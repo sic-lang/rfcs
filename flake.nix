@@ -19,6 +19,7 @@
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       imports = with inputs.devkit.flakeModules; [
         checks
+        claude-code
         commands
         commits
         editorconfig
