@@ -63,6 +63,7 @@ The steps outside the repositories are free, and those inside them are constrain
 - Implement, Record and Integrate happen in the repositories, through pull requests that follow this guide and pass the checks.
   Every pull request is opened as a draft and stays one until Integrate.
   - Implement changes one or more repositories, with one pull request per repository, but no RFC.
+    When it reveals a gap in an RFC, such as a missing case or a definition the implementation needs and the RFC lacks, raise it at once in the pull request, rather than working around it or changing the RFC silently to fit the implementation.
   - Record writes in an [RFC](#rfcs) what the implementation of the iteration confirmed, and only that iteration.
     Except to fix an RFC, implement first.
     An iteration may have nothing to record, which is fine: the point is to ask whether it has.
@@ -74,7 +75,7 @@ Only an integrator decides to integrate a pull request, never an AI or a tool, w
 
 ## RFCs
 
-An RFC records what an iteration confirmed, at its Record step, and is created and changed by these rules.
+An RFC records what an iteration confirmed, at its Record step, and is created, written and changed by these rules.
 
 ### Creating an RFC
 
@@ -84,6 +85,15 @@ An RFC is created in four steps:
 2. Open a pull request: the RFC is discussed in it.
 3. Rename the file after the number of the pull request, on four digits (`text/0042-short-name.md`), and link the pull request in its header.
 4. The pull request is merged if the RFC is accepted, and closed if it is rejected.
+
+### Writing an RFC
+
+An RFC follows these rules, in addition to the [style](#style) of every text:
+
+- Give every notation a single meaning: a notation shared by several definitions hides the cases where one of them is missing.
+- Name every definition, formula and rule, so that its formalization can be related to it.
+- End the text of a link with words, never with a formula, as `` $`\mathsf{rec}_{\mathcal{D}}(\Theta)`$ of the [fields of a block](#fields-of-a-block) ``: GitHub does not render a formula that ends the text of a link, and shows the text up to the next formula as one.
+- List in the pull request the decisions of the RFC to review, as a checklist whose boxes are ticked as soon as they are approved, and link each to the section of the RFC that gives its rationale.
 
 ### Changing an Accepted RFC
 
@@ -105,9 +115,14 @@ Install [Nix](https://nixos.org/), with flakes enabled, on Linux (x86_64 or aarc
 `nix develop` provides every tool the checks use, at the versions of the nixpkgs commit pinned by `flake.lock`.
 With [direnv](https://direnv.net/), `.envrc` loads it when entering the repository, once allowed with `direnv allow` after reading it.
 
-`nix run '.#build-book'` builds into `book/` the book published by GitHub Pages, to read it as it will be published, from `book/index.html`.
+`nix run '.#build-site'` builds into `book/` the site published by GitHub Pages, the book of the RFCs, to read it as it will be published, from `book/index.html`.
 
-For VS Code, `nix run '.#setup-vscode'` writes the recommended extensions and settings to `.vscode/`, which git ignores: the files are then yours to customize.
+[`flake.nix`](flake.nix) builds its checks and setups with the modules of [devkit](https://github.com/sic-lang/devkit), whose [skills](https://github.com/sic-lang/devkit/tree/main/skills) describe those that the modules provide.
+`nix run '.#setup'` runs every setup you confirm, and `nix run '.#setup-<name>'` one of them.
+The flake adds `setup-vscode`, which writes the recommended extensions and settings of VS Code to `.vscode/`, a directory that Git ignores.
+It never overwrites a file that differs from the recommended one unless given `--force`, so that the files are yours to customize.
+
+[Claude Code](https://code.claude.com/docs/en/overview) reads devkit's skills from its plugin, which each clone installs as the [`claude-code` skill](https://github.com/sic-lang/devkit/blob/main/skills/claude-code/SKILL.md) describes.
 
 ## Checks
 
