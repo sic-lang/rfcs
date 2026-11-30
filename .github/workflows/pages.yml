@@ -29,6 +29,8 @@ jobs:
           path: book
           # Keeps the .nojekyll file of the book, without which Pages builds gh-pages with Jekyll.
           include-hidden-files: true
+          # Only the deploy job of this run reads the artifact.
+          retention-days: 1
   deploy:
     needs: build
     permissions:
