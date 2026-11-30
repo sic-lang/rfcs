@@ -6,6 +6,11 @@ on:
       - opened
       - reopened
       - synchronize
+  # Unlike pull_request, pull_request_target runs even while the pull request conflicts with its
+  # base, so every closed pull request loses its preview.
+  # Its token can write, so its run checks out, downloads and runs no code of the pull request.
+  pull_request_target:
+    types:
       - closed
 
 permissions:
@@ -19,9 +24,9 @@ concurrency:
 
 jobs:
   build:
-    # A pull request from a fork gets a token that cannot write to the repository.
+    # On pull_request, a pull request from a fork gets a token that cannot write to the repository.
     if: >-
-      github.event.action != 'closed'
+      github.event_name == 'pull_request'
       && github.event.pull_request.head.repo.full_name == github.repository
     # ubuntu-26.04 waits until actionlint knows it (#27).
     runs-on: ubuntu-24.04
@@ -46,10 +51,11 @@ jobs:
           retention-days: 1
   deploy:
     needs: build
-    # !cancelled() lets this job run on closed, where the build job that it needs is skipped.
+    # !cancelled() lets this job run on pull_request_target, where the build job that it needs
+    # is skipped.
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository && !cancelled()
-      && (github.event.action == 'closed' || needs.build.result == 'success')
+      && (github.event_name == 'pull_request_target' || needs.build.result == 'success')
     permissions:
       contents: write
       pull-requests: write
@@ -57,7 +63,7 @@ jobs:
     steps:
       # The action commits to gh-pages from a clone of the repository.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-      - if: github.event.action != 'closed'
+      - if: github.event_name == 'pull_request'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
           name: book
