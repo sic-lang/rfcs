@@ -32,6 +32,10 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       action: ${{ steps.decide.outputs.action }}
+      # A re-run of part of the run keeps the outputs of the jobs that it leaves out, so the jobs
+      # that need this one act only in the attempt that read the state, and only a re-run of all the
+      # jobs deploys or removes the preview again.
+      attempt: ${{ github.run_attempt }}
     steps:
       # The run decides from the state of the pull request, which it reads once it holds the
       # concurrency group, rather than from the type of its event, so that every run removes the
@@ -51,7 +55,9 @@ jobs:
           esac >>"$GITHUB_OUTPUT"
   build:
     needs: decide
-    if: needs.decide.outputs.action == 'deploy'
+    if: >-
+      needs.decide.outputs.attempt == github.run_attempt
+      && needs.decide.outputs.action == 'deploy'
     runs-on: ubuntu-24.04
     steps:
       # The preview shows the branch of the pull request, not its merge with its base, which
@@ -79,7 +85,8 @@ jobs:
       - build
     # !cancelled() lets this job remove the preview while the build job that it needs is skipped.
     if: >-
-      (needs.decide.outputs.action == 'remove' || needs.build.result == 'success')
+      needs.decide.outputs.attempt == github.run_attempt
+      && (needs.decide.outputs.action == 'remove' || needs.build.result == 'success')
       && !cancelled()
     permissions:
       contents: write
