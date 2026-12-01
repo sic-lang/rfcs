@@ -71,8 +71,8 @@ jobs:
           exit 1
       # The preview shows the branch of the pull request, not its merge with its base, which
       # actions/checkout checks out by default.
-      # It takes the tip of the branch rather than the commit of the event, so that no run, late or
-      # started again, deploys a commit older than the preview.
+      # The job builds the tip of the branch rather than the commit of its event, so that no run,
+      # late or started again, builds a book older than the preview.
       # The full ref of the branch keeps actions/checkout from taking a tag of the same name.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
