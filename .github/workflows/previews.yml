@@ -24,7 +24,8 @@ concurrency:
 
 jobs:
   decide:
-    # On pull_request, a pull request from a fork gets a token that cannot write to the repository.
+    # On pull_request, a pull request from a fork gets a token that cannot write to the repository,
+    # so it never gets a preview, and its close has none to remove.
     if: github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       pull-requests: read
