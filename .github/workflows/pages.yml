@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       # A re-run that leaves out this job keeps its outputs from the attempt that ran it, so this
-      # one tells the deploy job whether its own attempt built the book.
+      # output tells the deploy job whether its own attempt built the book.
       attempt: ${{ github.run_attempt }}
     steps:
       # The job builds the tip of main rather than the commit of its event, so that no run, late or
