@@ -35,9 +35,10 @@ jobs:
       # actions/checkout checks out by default.
       # It takes the tip of the branch rather than the commit of the event, so that no run, late or
       # started again, deploys a commit older than the preview.
+      # The full ref of the branch keeps actions/checkout from taking a tag of the same name.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          ref: ${{ github.head_ref }}
+          ref: refs/heads/${{ github.head_ref }}
       - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b  # 31.11.3
       - name: Build the site
         run: nix run --quiet .#build-site
