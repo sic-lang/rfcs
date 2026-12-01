@@ -8,8 +8,8 @@ on:
 permissions:
   contents: read
 
-# One run at a time, so that the runs deploy in the order in which they build the tip of main,
-# and the one in progress is left to finish.
+# One run at a time, so that the runs deploy in the order in which they build the tip of main, and
+# the one in progress is left to finish.
 concurrency:
   group: pages
   cancel-in-progress: false
