@@ -83,7 +83,9 @@ jobs:
       # The removal of the preview would keep that file, which only the root of gh-pages needs.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: book
+          # A re-run of part of the run keeps the artifacts of earlier attempts, any of which a
+          # download by a shared name could take, so each attempt names its own.
+          name: book-${{ github.run_attempt }}
           path: book
           # Only the deploy job of this run reads the artifact.
           retention-days: 1
@@ -110,7 +112,7 @@ jobs:
       - if: needs.decide.outputs.action == 'deploy'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
-          name: book
+          name: book-${{ github.run_attempt }}
           path: book
       - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976  # v1.8.2
         with:
