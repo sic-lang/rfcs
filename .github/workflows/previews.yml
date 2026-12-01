@@ -16,8 +16,9 @@ on:
 permissions:
   contents: read
 
-# One run at a time for each pull request, so that an older one never replaces the preview of a
-# newer one, and the one in progress is left to finish.
+# One run at a time for each pull request, so that the runs deploy or remove its preview in the
+# order in which they read its state and build the tip of its branch, and the one in progress is
+# left to finish.
 concurrency:
   group: previews-${{ github.event.pull_request.number }}
   cancel-in-progress: false
