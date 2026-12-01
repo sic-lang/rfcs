@@ -33,9 +33,9 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       action: ${{ steps.decide.outputs.action }}
-      # A re-run of part of the run keeps the outputs of the jobs that it leaves out, so the jobs
-      # that need this one act only in the attempt that read the state, and only a re-run of all the
-      # jobs deploys or removes the preview again.
+      # A re-run that leaves out this job keeps its outputs from the attempt that ran it, so this
+      # output tells the build and deploy jobs whether their own attempt read the state of the pull
+      # request.
       attempt: ${{ github.run_attempt }}
     steps:
       # The run decides from the state of the pull request, which it reads once it holds the
