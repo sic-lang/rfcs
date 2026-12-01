@@ -61,12 +61,12 @@ jobs:
     steps:
       # The step fails the job rather than letting a condition skip it, which GitHub reports as a
       # success, so that the run shows that it neither deployed nor removed the preview.
-      - &refuse-partial-re-run
-        name: Refuse a re-run of part of the run
+      - &refuse-re-run-leaving-out-decide
+        name: Refuse a re-run that leaves out the decide job
         if: needs.decide.outputs.attempt != github.run_attempt
         run: |
-          echo '::error::A re-run of part of the run would act on the state of the pull request' \
-            'that an earlier attempt read: re-run all jobs.'
+          echo '::error::This attempt did not read the state of the pull request, and the state' \
+            'that an earlier attempt read can be out of date: re-run all jobs.'
           exit 1
       # The preview shows the branch of the pull request, not its merge with its base, which
       # actions/checkout checks out by default.
@@ -103,7 +103,7 @@ jobs:
       pull-requests: write
     runs-on: ubuntu-24.04
     steps:
-      - *refuse-partial-re-run
+      - *refuse-re-run-leaving-out-decide
       # The action commits to gh-pages from a clone of the repository.
       # The clone takes the default branch rather than the merge commit of the pull request, since
       # this job can write, and GitHub deletes the ref of that commit once the pull request closes.
