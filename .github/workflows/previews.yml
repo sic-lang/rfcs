@@ -104,7 +104,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - *refuse-re-run-leaving-out-decide
-      # The action commits to gh-pages from a clone of the repository.
+      # The deployment and the removal of the preview commit to gh-pages from a clone of the
+      # repository.
       # The clone takes the default branch rather than the merge commit of the pull request, since
       # this job can write, and GitHub deletes the ref of that commit once the pull request closes.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
