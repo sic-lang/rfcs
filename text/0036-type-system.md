@@ -483,3 +483,8 @@ These questions remain open:
   - Dependent elimination: the motive of the recursor depends on the term it eliminates, while the result of a destructor depends on the earlier observations of the term only; the dual would be destructors whose results depend on the observed term, as the self parameters of [Binder, Skupin, Süberkrüb and Ostermann](https://doi.org/10.1145/3649846).
   - Anonymous eliminations: the recursor and the corecursor are terms without names, so that an exact round trip needs either labels on them that tell a local elimination from a global one, as the local and global names of [Binder, Jabs, Skupin and Ostermann](https://doi.org/10.1145/3371098), or a statement of the inverse up to the lifting of the eliminations into definitions.
   - The order of the signature: the transposed block lists every elimination of the original block in the program, whose motives may mention entries declared after the block, while an entry of a signature refers only to the entries before it.
+
+  One asymmetry that remains is already known:
+  - The run of a program is closed at its input and open at its output.
+    It starts from a closed term in the empty heap, so that no value that it reads is missing, while its value may hold closures, whose observations it does not make, so that a binding of the multiplicity $`1`$ is read exactly once only when its value holds no closure.
+    A program whose result is of a data type that holds no codata type would be closed at its output as well, as the programs of ground type of [Plotkin](https://doi.org/10.1016/0304-3975(77)90044-5) are.
