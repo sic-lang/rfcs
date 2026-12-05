@@ -36,9 +36,9 @@ An RFC records a decision with its rationale, and is created, written and change
 
 An RFC is created in four steps:
 
-1. Copy [`0000-template.md`](0000-template.md) to `text/0000-short-name.md` and fill it in.
+1. Copy [`0000-template.adoc`](0000-template.adoc) to `text/0000-short-name.adoc` and fill it in.
 2. Open a pull request: the RFC is discussed in it.
-3. Rename the file after the number of the pull request, on four digits (`text/0042-short-name.md`), and link the pull request in its header.
+3. Rename the file after the number of the pull request, on four digits (`text/0042-short-name.adoc`), and link the pull request in its header.
 4. The pull request is merged if the RFC is accepted, and closed if it is rejected.
 
 ### Writing an RFC
@@ -63,7 +63,7 @@ An RFC follows these rules, in addition to the [style](#style) of every text:
 - Write an operator alone on its line without the spaces that TeX puts around a relation, such as `\text{⟺}` in place of `\iff`, so that the line does not look indented.
 - Say, right after the first sentence of each annex, the annexes on which it builds.
 - Let no annex state an example that illustrates the type system.
-- Put every point that an RFC defers or leaves open in its section [Unresolved Questions](0000-template.md#unresolved-questions), in the change that defers it.
+- Put every point that an RFC defers or leaves open in its section [Unresolved Questions](0000-template.adoc#unresolved-questions), in the change that defers it.
 
 The text of [RFC 0036](https://github.com/sic-lang/rfcs/pull/36) and its pull request never present the type system as layers or pillars, cite [RFC 0013](https://github.com/sic-lang/rfcs/pull/13) for a goal only, never for its layers, and never mention the refinement of the specifications, which is not part of the type system.
 They never present its grade `affine / linear` as a drawback or a cost.
