@@ -28,53 +28,9 @@ Every text of the repository follows this style:
 - Sort alphabetically the lists whose order has no meaning.
 - Start the README with one short sentence saying what the repository is, and copy it verbatim as the description of the repository on GitHub.
 
-## Workflow
-
-Work on a subject starts with Plan, then goes through iterations that each design, implement, record and adjust a part of it, and Integrate takes what an iteration records.
-
-```mermaid
-block-beta
-  columns 3
-  space Plan space
-  space:3
-  space Design space
-  space:3
-  Adjust space Implement
-  space:3
-  space Record space
-  space:3
-  space Integrate space
-  Plan --> Design
-  Design --> Implement
-  Implement --> Record
-  Record --> Adjust
-  Adjust --> Design
-  Record --> Integrate
-```
-
-The steps outside the repositories are free, and those inside them are constrained:
-
-- Plan, Design and Adjust happen outside the repositories, in whatever way suits the contributors, alone or in a group, with or without tools.
-  - Plan is a good time to get an overall view of the subject: its scope, its risks and their countermeasures, its decisive problems and their possible solutions.
-    The academic literature, the practice of other projects, experiments and prototypes can help, and writing them down helps more than keeping them in mind.
-  - Design can do the same for one iteration, sized to be easy to review, with the aim of deciding rather than exploring what is possible.
-  - Adjust is the moment to revise the plan, from the results, the problems and the solutions of the iteration, and to rethink it when the iterations do not fit together.
-- Implement, Record and Integrate happen in the repositories, through pull requests that follow this guide and pass the checks.
-  Every pull request is opened as a draft and stays one until Integrate.
-  - Implement changes one or more repositories, with one pull request per repository, but no RFC.
-    When it reveals a gap in an RFC, such as a missing case or a definition the implementation needs and the RFC lacks, raise it at once in the pull request, rather than working around it or changing the RFC silently to fit the implementation.
-  - Record writes in an [RFC](#rfcs) what the implementation of the iteration confirmed, and only that iteration.
-    Except to fix an RFC, implement first.
-    An iteration may have nothing to record, which is fine: the point is to ask whether it has.
-  - Integrate starts when the submitter judges a pull request ready, and only then: they mark it ready for review and ask an integrator to review and merge it.
-    When the integrator asks for changes, the submitter adds them to the pull request; when the integrator judges it not relevant to the project, it is closed.
-
-Contributors may use AI or any other tool to prepare their pull requests, and bear full responsibility for what they submit, whatever tools they used.
-Only an integrator decides to integrate a pull request, never an AI or a tool, which may assist them and perform the merge they decided; the integrator bears full responsibility for accepting or rejecting it.
-
 ## RFCs
 
-An RFC records what an iteration confirmed, at its Record step, and is created, written and changed by these rules.
+An RFC records a decision with its rationale, and is created, written and changed by these rules.
 
 ### Creating an RFC
 
@@ -94,12 +50,12 @@ An RFC follows these rules, in addition to the [style](#style) of every text:
 - Enclose in braces an inline formula that has a relation, an operator, a punctuation or a space, as `` $`{\Sigma \vdash t \longrightarrow u}`$ ``: GitHub breaks such a formula at the end of a line and misplaces its parts, while a group is never broken.
 - End the text of a link with words, never with a formula, as `` $`\mathsf{rec}_{\mathcal{D}}(\Theta)`$ of the [fields of a block](#fields-of-a-block) ``: GitHub does not render a formula that ends the text of a link, and shows the text up to the next formula as one.
 - Split an RFC too long for one file into annexes, the files of the directory named after it, each starting with its number on two digits, and let an annex link only to itself and to the annexes before it, on which it builds, so that the annexes read in order; the main document links to all of them.
-- List in the pull request the decisions of the RFC to review, as a checklist whose boxes are ticked as soon as they are approved, and link each to the section of the RFC that gives its rationale.
 
 ### Changing an Accepted RFC
 
 An accepted RFC is never deleted nor renumbered, and only receives very minor amendments, such as fixing a typo.
 A substantial change is a new RFC, which supersedes the old one: a note is added at the top of the old RFC, linking to the new one.
+An RFC withdrawn without a successor receives instead a note at its top that says that it no longer applies, linking to the issue that records the withdrawal and its reasons.
 
 ## Pull Requests
 
@@ -128,6 +84,12 @@ It never overwrites a file that differs from the recommended one unless given `-
 ## Checks
 
 `nix run '.#check'` runs every check of the pull requests, and `nix run '.#check-<name>'` one of them, such as `nix run '.#check-reuse'`.
+
+## Contributions of Agents
+
+Contributors may have AI agents prepare, submit and integrate contributions on their behalf.
+The person for whom the agents work answers for everything that they submit and integrate.
+Signing off a commit certifies the [Developer Certificate of Origin](#developer-certificate-of-origin), not a review of the commit.
 
 ## Developer Certificate of Origin
 
