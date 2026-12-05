@@ -48,6 +48,7 @@ An RFC follows these rules, in addition to the [style](#style) of every text:
 - Keep an RFC independent of how its content is proved or modeled: state no proof and no technique of proof, and never mention the [formalization](https://github.com/sic-lang/sic), which cites the RFCs; only an RFC about the formalization names its encoding, still without a proof.
 - Let the text of an RFC stand on its own: never mention the RFCs or the pull requests that it replaces, whose history its pull request may tell, and describe each alternative for itself.
 - Give every notation a single meaning: a notation shared by several definitions hides the cases where one of them is missing.
+- Give each concept a single word, in the prose as in the notation, so that two concepts never share a word.
 - Name every definition, formula and rule, so that its formalization can be related to it.
 - State every claim that the formalization must verify, a property or a statement of non-completeness included, as a named formula or a named rule, never as prose alone.
 - Name a formula that states a non-completeness with the prefix `incomplete_`.
