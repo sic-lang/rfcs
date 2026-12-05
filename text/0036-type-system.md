@@ -487,7 +487,7 @@ These questions remain open:
   - The order of the signature: the transposed block lists every elimination of the original block in the program, whose motives may mention entries declared after the block, while an entry of a signature refers only to the entries before it.
 
   Three asymmetries that remain are already known:
-  - The extensionality $`(\eta_c)`$ holds for a data type with a single constructor, while $`(\eta_d)`$ holds for a codata type with any number of destructors.
+  - The extensionality $`(\eta_c)`$ holds for a data type with a single constructor without recursive field, while $`(\eta_d)`$ holds for a codata type with any number of destructors, none of them recursive.
     The limit is that of the decidability of the equality: comparing two terms of a data type with no constructor or with several would have to guess a split into cases, and the $`\beta\eta`$-equivalence with sums and the empty type is known decidable only for simple types, where [Scherer](https://doi.org/10.1145/3009837.3009901) decides it.
   - The [evaluation](0036-type-system/20-evaluation.md) is by value everywhere, while its mirror would be by name.
     The limit is that of the logic, since the duality of the two strategies needs a classical sequent calculus, and one strategy for every type agrees with the [calling convention](#choices-on-the-reduction-and-erasure), which refuses a strategy by polarity.
