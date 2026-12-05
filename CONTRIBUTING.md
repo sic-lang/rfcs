@@ -128,6 +128,12 @@ It never overwrites a file that differs from the recommended one unless given `-
 
 `nix run '.#check'` runs every check of the pull requests, and `nix run '.#check-<name>'` one of them, such as `nix run '.#check-reuse'`.
 
+## Contributions of Agents
+
+Contributors may have AI agents prepare, submit and integrate contributions on their behalf.
+The person for whom the agents work answers for everything that they submit and integrate.
+Signing off a commit certifies the [Developer Certificate of Origin](#developer-certificate-of-origin), not a review of the commit.
+
 ## Developer Certificate of Origin
 
 By signing off a commit, you certify that you have the right to submit it under the license of the repository, as described by the [Developer Certificate of Origin 1.1](https://developercertificate.org/).
