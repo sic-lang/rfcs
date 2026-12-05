@@ -49,6 +49,8 @@ An RFC follows these rules, in addition to the [style](#style) of every text:
 - Let the text of an RFC stand on its own: never mention the RFCs or the pull requests that it replaces, whose history its pull request may tell, and describe each alternative for itself.
 - Give every notation a single meaning: a notation shared by several definitions hides the cases where one of them is missing.
 - Name every definition, formula and rule, so that its formalization can be related to it.
+- State every claim that the formalization must verify, a property or a statement of non-completeness included, as a named formula or a named rule, never as prose alone.
+- Name a formula that states a non-completeness with the prefix `incomplete_`.
 - End the text of a link with words, never with a formula, as `` $`\mathsf{rec}_{\mathcal{D}}(\Theta)`$ of the [fields of a block](#fields-of-a-block) ``: GitHub does not render a formula that ends the text of a link, and shows the text up to the next formula as one.
 
 ### Changing an Accepted RFC
