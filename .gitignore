@@ -6,6 +6,3 @@
 
 # Written by nix run .#build-site.
 /book/
-/mermaid-init.js
-/mermaid.min.js
-/src/

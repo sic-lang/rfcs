@@ -21,9 +21,9 @@ These principles guide every contribution:
 Every text of the repository follows this style:
 
 - Write in US English: documentation, comments, commit messages, issues and pull requests.
-- In Markdown files, write one sentence per line, without wrapping lines at a fixed length, so that editing a sentence only changes its own line.
+- In Markdown and AsciiDoc files, write one sentence per line, without wrapping lines at a fixed length, so that editing a sentence only changes its own line.
   A sentence too long to read on one line is probably too long.
-- Give every section of a Markdown file, whatever its level, at least one sentence of its own before its first subsection, which tells what the section holds.
+- Give every section of a Markdown or AsciiDoc file, whatever its level, at least one sentence of its own before its first subsection, which tells what the section holds.
 - Introduce every list, table and figure with a sentence before it.
 - Keep the items of a list in their own order when they have one, and sort alphabetically only the lists whose items have none.
 - Start the README with one short sentence saying what the repository is, and copy it verbatim as the description of the repository on GitHub.
@@ -36,15 +36,17 @@ An RFC records a decision with its rationale, and is created, written and change
 
 An RFC is created in four steps:
 
-1. Copy [`0000-template.md`](0000-template.md) to `text/0000-short-name.md` and fill it in.
+1. Copy [`0000-template.adoc`](0000-template.adoc) to `text/0000-short-name.adoc` and fill it in.
 2. Open a pull request: the RFC is discussed in it.
-3. Rename the file after the number of the pull request, on four digits (`text/0042-short-name.md`), and link the pull request in its header.
+3. Rename the file after the number of the pull request, on four digits (`text/0042-short-name.adoc`), and link the pull request in its header.
 4. The pull request is merged if the RFC is accepted, and closed if it is rejected.
 
 ### Writing an RFC
 
 An RFC follows these rules, in addition to the [style](#style) of every text:
 
+- Write an RFC in AsciiDoc, and each formula in LaTeX, in the forms that the checks read: inline as `latexmath:[x \in A]`, with a backslash before each closing bracket that the formula holds, as `latexmath:[[a, b\]]`, and before each `+` that would open an [inline passthrough](https://docs.asciidoctor.org/asciidoc/latest/pass/pass-macro/), as `latexmath:[{\+^{\mu}}]`, and in a block as a passthrough block of the style `latexmath`: a line `[latexmath]`, then the source between two lines `++++`.
+- Write a diagram in [Mermaid](https://mermaid.js.org/) as a listing block of the style `mermaid`, which the book draws.
 - Keep an RFC independent of how its content is proved or modeled: state no proof and no technique of proof, and never mention the [formalization](https://github.com/sic-lang/sic), which cites the RFCs; only an RFC about the formalization names its encoding, still without a proof.
 - Let the text of an RFC stand on its own: never mention the RFCs or the pull requests that it replaces, whose history its pull request may tell, and describe each alternative for itself.
 - Explain a construct, in the text that defines it, by its own rules, never by comparison with another construct, whose differences the comparison hides.
@@ -59,10 +61,9 @@ An RFC follows these rules, in addition to the [style](#style) of every text:
 - Write a premise that a declaration of the signature has a given form as two premises: that the declaration is in the signature, then its equality with the form, on the lines below `{=}`.
 - Write a formula too long for one line, about 80 characters, the width of a page on GitHub, as a prefix tree rather than shorten it by naming its parts: its operator alone on a line, then its operands on the lines below, indented, each written the same way.
 - Write an operator alone on its line without the spaces that TeX puts around a relation, such as `\text{⟺}` in place of `\iff`, so that the line does not look indented.
-- End the text of a link with words, never with a formula, as `` $`\mathsf{rec}_{\mathcal{D}}(\Theta)`$ of the [fields of a block](#fields-of-a-block) ``: GitHub does not render a formula that ends the text of a link, and shows the text up to the next formula as one.
 - Say, right after the first sentence of each annex, the annexes on which it builds.
 - Let no annex state an example that illustrates the type system.
-- Put every point that an RFC defers or leaves open in its section [Unresolved Questions](0000-template.md#unresolved-questions), in the change that defers it.
+- Put every point that an RFC defers or leaves open in its section [Unresolved Questions](0000-template.adoc#unresolved-questions), in the change that defers it.
 
 The text of [RFC 0036](https://github.com/sic-lang/rfcs/pull/36) and its pull request never present the type system as layers or pillars, cite [RFC 0013](https://github.com/sic-lang/rfcs/pull/13) for a goal only, never for its layers, and never mention the refinement of the specifications, which is not part of the type system.
 They never present its grade `affine / linear` as a drawback or a cost.
