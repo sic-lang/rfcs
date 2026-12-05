@@ -65,6 +65,7 @@ An RFC follows these rules, in addition to the [style](#style) of every text:
 - Put every point that an RFC defers or leaves open in its section [Unresolved Questions](0000-template.md#unresolved-questions), in the change that defers it.
 
 The text of [RFC 0036](https://github.com/sic-lang/rfcs/pull/36) and its pull request never present the type system as layers or pillars, cite [RFC 0013](https://github.com/sic-lang/rfcs/pull/13) for a goal only, never for its layers, and never mention the refinement of the specifications, which is not part of the type system.
+They never present its grade `affine / linear` as a drawback or a cost.
 
 ### Changing an Accepted RFC
 
