@@ -25,7 +25,7 @@ Every text of the repository follows this style:
   A sentence too long to read on one line is probably too long.
 - Give every section of a Markdown file, whatever its level, at least one sentence of its own before its first subsection, which tells what the section holds.
 - Introduce every list, table and figure with a sentence before it.
-- Sort alphabetically the lists whose order has no meaning.
+- Keep the items of a list in their own order when they have one, and sort alphabetically only the lists whose items have none.
 - Start the README with one short sentence saying what the repository is, and copy it verbatim as the description of the repository on GitHub.
 
 ## RFCs
@@ -45,9 +45,22 @@ An RFC is created in four steps:
 
 An RFC follows these rules, in addition to the [style](#style) of every text:
 
+- Keep an RFC independent of how its content is proved or modeled: state no proof and no technique of proof, and never mention the [formalization](https://github.com/sic-lang/sic), which cites the RFCs; only an RFC about the formalization names its encoding, still without a proof.
+- Let the text of an RFC stand on its own: never mention the RFCs or the pull requests that it replaces, whose history its pull request may tell, and describe each alternative for itself.
 - Give every notation a single meaning: a notation shared by several definitions hides the cases where one of them is missing.
 - Name every definition, formula and rule, so that its formalization can be related to it.
+- State every claim that the formalization must verify, a property or a statement of non-completeness included, as a named formula or a named rule, never as prose alone.
+- Name a formula that states a non-completeness with the prefix `incomplete_`.
+- State every condition of a rule, its levels, sorts and freshness included, as a premise or a side condition, and leave to the prose only its intuition and its conventions: a condition left in prose is easily missed.
+- Write a premise that a declaration of the signature has a given form as two premises: that the declaration is in the signature, then its equality with the form, on the lines below `{=}`.
+- Write a formula too long for one line, about 80 characters, the width of a page on GitHub, as a prefix tree rather than shorten it by naming its parts: its operator alone on a line, then its operands on the lines below, indented, each written the same way.
+- Write an operator alone on its line without the spaces that TeX puts around a relation, such as `\text{⟺}` in place of `\iff`, so that the line does not look indented.
 - End the text of a link with words, never with a formula, as `` $`\mathsf{rec}_{\mathcal{D}}(\Theta)`$ of the [fields of a block](#fields-of-a-block) ``: GitHub does not render a formula that ends the text of a link, and shows the text up to the next formula as one.
+- Say, right after the first sentence of each annex, the annexes on which it builds.
+- Let no annex state an example that illustrates the type system.
+- Put every point that an RFC defers or leaves open in its section [Unresolved Questions](0000-template.md#unresolved-questions), in the change that defers it.
+
+The text of [RFC 0036](https://github.com/sic-lang/rfcs/pull/36) and its pull request never present the type system as layers or pillars, cite [RFC 0013](https://github.com/sic-lang/rfcs/pull/13) for a goal only, never for its layers, and never mention the refinement of the specifications, which is not part of the type system.
 
 ### Changing an Accepted RFC
 
