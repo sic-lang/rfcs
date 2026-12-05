@@ -25,7 +25,7 @@ Every text of the repository follows this style:
   A sentence too long to read on one line is probably too long.
 - Give every section of a Markdown file, whatever its level, at least one sentence of its own before its first subsection, which tells what the section holds.
 - Introduce every list, table and figure with a sentence before it.
-- Keep the items of a list in their own order when they have one, such as the grades in the order 0, 1, ω, and sort alphabetically only the lists whose items have none.
+- Keep the items of a list in their own order when they have one, and sort alphabetically only the lists whose items have none.
 - Start the README with one short sentence saying what the repository is, and copy it verbatim as the description of the repository on GitHub.
 
 ## RFCs
