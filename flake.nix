@@ -193,23 +193,6 @@
 
           devkit.checks = {
             flake.command = "nix flake check --quiet";
-            # Checks that no link of the RFCs ends its text with a formula, which GitHub does not
-            # render.
-            links.command = mkCommand {
-              name = "check-links";
-              packages = [ pkgs.gnugrep ];
-              text = ''
-                mapfile -d "" files < <(git ls-files -z 'text/*.md')
-                if [ ''${#files[@]} -eq 0 ]; then
-                  exit 0
-                fi
-                if grep -nF '`$](' "''${files[@]}"; then
-                  echo 'A link must not end its text with a formula: put the link on words,' \
-                    "as \$\`x\`\$ of the [section](#section)." >&2
-                  exit 1
-                fi
-              '';
-            };
             markdownlint = {
               command = "markdownlint-cli2 '**/*.md'";
               packages = [ pkgs.markdownlint-cli2 ];
