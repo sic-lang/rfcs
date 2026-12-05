@@ -331,6 +331,7 @@
                 # in the editor.
                 ".vscode/extensions.json" = json.generate "extensions.json" {
                   recommendations = [
+                    "asciidoctor.asciidoctor-vscode"
                     "davidanson.vscode-markdownlint"
                     "editorconfig.editorconfig"
                     "github.vscode-github-actions"
@@ -346,6 +347,7 @@
                 };
                 ".vscode/settings.json" = json.generate "settings.json" {
                   # Lines are not wrapped at a fixed length.
+                  "[asciidoc]"."editor.wordWrap" = "on";
                   "[markdown]"."editor.wordWrap" = "on";
                   # The binaries of the development shell, loaded by direnv, instead of the bundled
                   # ones.
@@ -360,6 +362,9 @@
               };
             };
           };
+
+          # AsciiDoc puts one sentence on each line.
+          devkit.editorconfig.settings.sections."*.adoc".max_line_length = "unset";
 
           devkit.shell.packages = [ pkgs.nixd ];
 
