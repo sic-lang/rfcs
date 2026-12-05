@@ -173,6 +173,80 @@
               '';
             };
             site.command = buildSite;
+            # Checks that each part of a block of math between the spaces \\[1em] and \\[2em] that
+            # end its lines holds at most one name, and ends with \\[1em] after a formula and with
+            # \\[2em] after a rule, since the names are related to their formulas by these parts.
+            # A name is recognized as the check names does, once the space or the line break \\
+            # that ends its line is removed: after && for a formula, and after \; for a rule.
+            spacing.command = mkCommand {
+              name = "check-spacing";
+              packages = [ pkgs.gawk ];
+              text = ''
+                mapfile -d "" files < <(git ls-files -z 'text/*.md')
+                if [ ''${#files[@]} -eq 0 ]; then
+                  exit 0
+                fi
+                awk '
+                  function report(line, message) {
+                    printf "%s:%d: %s\n", FILENAME, line, message > "/dev/stderr"
+                    status = 1
+                  }
+                  function endPart(space) {
+                    if (formulas + rules > 1) {
+                      report(several, "this name shares its part with the name before it")
+                    }
+                    if (rules > 0 && space == "1em") {
+                      report(FNR, "a rule ends with \\\\[1em]")
+                    }
+                    if (formulas > 0 && space == "2em") {
+                      report(FNR, "a formula ends with \\\\[2em]")
+                    }
+                    formulas = rules = 0
+                  }
+                  FNR == 1 { block = math = 0 }
+                  /^```/ {
+                    if (math) {
+                      endPart("")
+                    }
+                    math = !block && $0 == "```math"
+                    block = !block
+                    next
+                  }
+                  math {
+                    line = $0
+                    sub(/[[:space:]]+$/, "", line)
+                    space = ""
+                    if (match(line, /\\\\\[[12]em\]$/)) {
+                      space = substr(line, RSTART + 3, 3)
+                      line = substr(line, 1, RSTART - 1)
+                    } else {
+                      sub(/\\\\$/, "", line)
+                    }
+                    sub(/[[:space:]]+$/, "", line)
+                    names = formulas + rules
+                    if (line ~ /&&\([^()]*\)$/) {
+                      formulas++
+                    } else if (line ~ /\\;\([^()]*\)$/) {
+                      rules++
+                    }
+                    if (names == 1 && formulas + rules == 2) {
+                      several = FNR
+                    }
+                    if (space != "") {
+                      endPart(space)
+                    }
+                  }
+                  END {
+                    if (status) {
+                      print "End each formula with \\\\[1em] and each rule with \\\\[2em]" \
+                        " when another follows it in its block of math, so that each part" \
+                        " between these spaces holds one name." > "/dev/stderr"
+                    }
+                    exit status
+                  }
+                ' "''${files[@]}"
+              '';
+            };
             taplo = {
               command = "taplo fmt --check";
               packages = [ pkgs.taplo ];
