@@ -21,9 +21,9 @@ These principles guide every contribution:
 Every text of the repository follows this style:
 
 - Write in US English: documentation, comments, commit messages, issues and pull requests.
-- In Markdown files, write one sentence per line, without wrapping lines at a fixed length, so that editing a sentence only changes its own line.
+- In Markdown and AsciiDoc files, write one sentence per line, without wrapping lines at a fixed length, so that editing a sentence only changes its own line.
   A sentence too long to read on one line is probably too long.
-- Give every section of a Markdown file, whatever its level, at least one sentence of its own before its first subsection, which tells what the section holds.
+- Give every section of a Markdown or AsciiDoc file, whatever its level, at least one sentence of its own before its first subsection, which tells what the section holds.
 - Introduce every list, table and figure with a sentence before it.
 - Keep the items of a list in their own order when they have one, and sort alphabetically only the lists whose items have none.
 - Start the README with one short sentence saying what the repository is, and copy it verbatim as the description of the repository on GitHub.
@@ -45,6 +45,8 @@ An RFC is created in four steps:
 
 An RFC follows these rules, in addition to the [style](#style) of every text:
 
+- Write an RFC in AsciiDoc, and each formula in LaTeX, in the forms that the checks read: inline as `latexmath:[x \in A]`, with a backslash before each closing bracket that the formula holds, as `latexmath:[[a, b\]]`, and in a block as a passthrough block of the style `latexmath`: a line `[latexmath]`, then the source between two lines `++++`.
+- Write a diagram in [Mermaid](https://mermaid.js.org/) as a listing block of the style `mermaid`, which the book draws.
 - Keep an RFC independent of how its content is proved or modeled: state no proof and no technique of proof, and never mention the [formalization](https://github.com/sic-lang/sic), which cites the RFCs; only an RFC about the formalization names its encoding, still without a proof.
 - Let the text of an RFC stand on its own: never mention the RFCs or the pull requests that it replaces, whose history its pull request may tell, and describe each alternative for itself.
 - Explain a construct, in the text that defines it, by its own rules, never by comparison with another construct, whose differences the comparison hides.
