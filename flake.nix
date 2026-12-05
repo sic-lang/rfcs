@@ -47,63 +47,141 @@
         }:
         let
           inherit (config.devkit) mkCommand mkSetup;
-          inherit (config.devkit.formats) json;
-          # Mermaid 12, in place of the Mermaid 11.6.0 that mdbook-mermaid 0.17.1 bundles, whose
-          # layout stretches the boxes of the subgraphs far wider than their nodes.
-          mermaidJs = pkgs.fetchurl {
+          inherit (config.devkit.formats) json yaml;
+          title = "The Sic RFC Book";
+          mathjax = "${pkgs.mathjax}/lib/node_modules/mathjax";
+          # The font of MathJax, which MathJax loads in the browser from the path of its fonts.
+          mathjaxFont = pkgs.fetchzip {
+            url =
+              "https://registry.npmjs.org/@mathjax/mathjax-newcm-font/-/"
+              + "mathjax-newcm-font-${pkgs.mathjax.version}.tgz";
+            hash = "sha256-vASoRPehVk4WV4OHr15E6CtWkPHYDM1Vsa5rmoLnQsg=";
+          };
+          mermaid = pkgs.fetchurl {
             url = "https://cdn.jsdelivr.net/npm/mermaid@12.2.0/dist/mermaid.min.js";
             hash = "sha256-qKam+AWwdKgmGiglyG+ZyAVKyzs19Qu34kpPnyw8O58=";
           };
-          # Builds the RFC book into book/: src/ links the README as the introduction and every
-          # entry of text/, and its SUMMARY.md lists the RFCs in the order of their file names, that
-          # is of their numbers, which never change: an accepted RFC is never renumbered.
-          # The annexes of an RFC, in the directory named after it, are its subchapters, in the
+          # The files that the book adds to the default UI of Antora.
+          supplementalUi = pkgs.symlinkJoin {
+            name = "supplemental-ui";
+            paths = [
+              ./site/supplemental-ui
+              # The entries of MathJax but the link es5 to its own directory, a cycle that Antora
+              # refuses.
+              (pkgs.runCommand "vendor" { } ''
+                mkdir -p "$out/js/vendor/mathjax"
+                for entry in ${mathjax}/*; do
+                  if [ "$entry" != ${mathjax}/es5 ]; then
+                    ln -s "$entry" "$out/js/vendor/mathjax/"
+                  fi
+                done
+                # The parts of the font that the output CHTML of MathJax loads.
+                mkdir "$out/js/vendor/mathjax-newcm-font"
+                ln -s ${mathjaxFont}/{chtml,chtml.js} "$out/js/vendor/mathjax-newcm-font/"
+                ln -s ${mermaid} "$out/js/vendor/mermaid.min.js"
+              '')
+            ];
+          };
+          # The component of the book, which holds every page, at the root of the site.
+          component = yaml.generate "antora.yml" {
+            name = "ROOT";
+            version = null;
+            inherit title;
+            nav = [ "modules/ROOT/nav.adoc" ];
+          };
+          playbook = yaml.generate "antora-playbook.yml" {
+            site = {
+              inherit title;
+              url = "https://sic-lang.github.io/rfcs";
+            };
+            content.sources = [
+              {
+                url = "./";
+                edit_url = false;
+              }
+            ];
+            ui = {
+              bundle.url = "${pkgs.antora-ui-default}/ui-bundle.zip";
+              supplemental_files = "${supplementalUi}";
+            };
+            asciidoc = {
+              # The identifiers that GitHub gives to the sections of an AsciiDoc file, so that a
+              # link to a section is the same on GitHub and in the book, and LaTeX as the notation
+              # of every formula.
+              attributes = {
+                idprefix = "";
+                idseparator = "-";
+                stem = "latexmath";
+              };
+              extensions = [ "${./site/extensions/mermaid.js}" ];
+            };
+            antora.extensions = [
+              {
+                require = "${./site/extensions/check-formulas.js}";
+                inherit mathjax;
+                configuration = "${./site/supplemental-ui/js/mathjax-config.js}";
+              }
+              "${pkgs.antora-lunr-extension}"
+            ];
+            runtime = {
+              cache_dir = "./cache";
+              # Fails the build on any warning, of Asciidoctor, of Antora or of the check of the
+              # formulas.
+              log = {
+                failure_level = "warn";
+                format = "pretty";
+              };
+            };
+          };
+          # Builds the RFC book into book/ with Antora, from a component that the command writes in
+          # a temporary Git repository, as Antora requires: its pages link every entry of text/,
+          # and its start page is the README, converted by pandoc.
+          # The navigation lists the RFCs in the order of their file names, that is of their
+          # numbers, which never change: an accepted RFC is never renumbered.
+          # The annexes of an RFC, in the directory named after it, are listed under it, in the
           # order of their file names, which start with their numbers.
           buildSite = mkCommand {
             name = "build-site";
             packages = [
-              pkgs.gnugrep
-              pkgs.mdbook
-              pkgs.mdbook-katex
-              pkgs.mdbook-mermaid
+              pkgs.antora
+              pkgs.gitMinimal
+              pkgs.gnused
+              pkgs.pandoc
             ];
             text = ''
-              rm -rf src
-              mkdir src
-              ln -s ../README.md src/introduction.md
-              ln -s ../LICENSES src/LICENSES
+              source=$(mktemp -d)
+              trap 'rm -rf "$source"' EXIT
+              pages=$source/modules/ROOT/pages
+              mkdir -p "$pages"
               for entry in text/*; do
-                ln -s "../$entry" "src/''${entry#text/}"
+                ln -s "$PWD/$entry" "$pages/''${entry#text/}"
               done
+              pandoc --from gfm --to asciidoc --standalone --wrap preserve \
+                --shift-heading-level-by -1 --output "$pages/index.adoc" README.md
               # An RFC without annexes has no directory, whose pattern then matches nothing.
               shopt -s nullglob
               {
-                printf '[Introduction](introduction.md)\n\n'
-                for file in text/*.md; do
-                  name=''${file#text/}
-                  printf -- '- [%s](%s)\n' "''${name%.md}" "$name"
-                  for annex in "''${file%.md}"/*.md; do
-                    annexName=''${annex#text/}
-                    annexTitle=''${annexName##*/}
-                    printf -- '  - [%s](%s)\n' "''${annexTitle%.md}" "$annexName"
+                for file in text/*.adoc; do
+                  printf '* xref:%s[]\n' "''${file#text/}"
+                  for annex in "''${file%.adoc}"/*.adoc; do
+                    printf '** xref:%s[]\n' "''${annex#text/}"
                   done
                 done
-              } >src/SUMMARY.md
-              # The JavaScript files of mdbook-mermaid, which its install command writes next to the
-              # book.toml it rewrites: a temporary one, which keeps that of the repository as it is.
-              mermaid=$(mktemp -d)
-              trap 'rm -rf "$mermaid"' EXIT
-              touch "$mermaid/book.toml"
-              RUST_LOG=warn mdbook-mermaid install "$mermaid"
-              cp "$mermaid"/*.js .
-              install -m 644 ${mermaidJs} mermaid.min.js
-              # mdbook-katex only warns of a formula that KaTeX refuses, whose source it keeps in
-              # the page: the build fails on that warning, which tells the formula and its error.
-              mdbook build 2>&1 | tee "$mermaid/build.log"
-              if grep -q 'keeping the original content' "$mermaid/build.log"; then
-                echo 'A formula does not render: see the warning of mdbook-katex above.' >&2
-                exit 1
-              fi
+              } >"$source/modules/ROOT/nav.adoc"
+              cp ${component} "$source/antora.yml"
+              cp ${playbook} "$source/antora-playbook.yml"
+              # Antora reads the files of a local repository from its worktree, once it has a
+              # commit.
+              export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+              git -C "$source" init --quiet
+              git -C "$source" -c user.name=build-site -c user.email= commit --quiet --allow-empty \
+                --message Book
+              rm -rf book
+              # The messages name each page by the file of the repository from which it comes.
+              antora --to-dir book "$source/antora-playbook.yml" 2>&1 |
+                sed -e "s|$pages/index.adoc|README.md|" -e "s|$pages/|text/|"
+              # The licenses, which the README links.
+              cp -r LICENSES book/
             '';
           };
         in
