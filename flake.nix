@@ -221,7 +221,7 @@
               name = "check-names";
               packages = [ pkgs.gnugrep ];
               text = ''
-                mapfile -d "" files < <(git ls-files -z 'text/*.md')
+                mapfile -d "" files < <(git ls-files -z 'text/*.adoc')
                 if [ ''${#files[@]} -eq 0 ]; then
                   exit 0
                 fi
@@ -261,7 +261,7 @@
               name = "check-spacing";
               packages = [ pkgs.gawk ];
               text = ''
-                mapfile -d "" files < <(git ls-files -z 'text/*.md')
+                mapfile -d "" files < <(git ls-files -z 'text/*.adoc')
                 if [ ''${#files[@]} -eq 0 ]; then
                   exit 0
                 fi
@@ -282,13 +282,15 @@
                     }
                     formulas = rules = 0
                   }
-                  FNR == 1 { block = math = 0 }
-                  /^```/ {
-                    if (math) {
-                      endPart("")
-                    }
-                    math = !block && $0 == "```math"
-                    block = !block
+                  FNR == 1 { math = 0; style = "" }
+                  math && $0 == "++++" {
+                    endPart("")
+                    math = 0
+                    next
+                  }
+                  !math {
+                    math = style == "[latexmath]" && $0 == "++++"
+                    style = $0
                     next
                   }
                   math {
