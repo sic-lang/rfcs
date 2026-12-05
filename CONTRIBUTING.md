@@ -47,6 +47,7 @@ An RFC follows these rules, in addition to the [style](#style) of every text:
 
 - Keep an RFC independent of how its content is proved or modeled: state no proof and no technique of proof, and never mention the [formalization](https://github.com/sic-lang/sic), which cites the RFCs; only an RFC about the formalization names its encoding, still without a proof.
 - Let the text of an RFC stand on its own: never mention the RFCs or the pull requests that it replaces, whose history its pull request may tell, and describe each alternative for itself.
+- Explain a construct, in the text that defines it, by its own rules, never by comparison with another construct, whose differences the comparison hides.
 - Give every notation a single meaning: a notation shared by several definitions hides the cases where one of them is missing.
 - Give each concept a single word, in the prose as in the notation, so that two concepts never share a word.
 - Name every definition, formula and rule, so that its formalization can be related to it.
@@ -55,7 +56,6 @@ An RFC follows these rules, in addition to the [style](#style) of every text:
 - Name a formula that states a non-completeness with the prefix `incomplete_`.
 - State every condition of a rule, its levels, sorts and freshness included, as a premise or a side condition, and leave to the prose only its intuition and its conventions: a condition left in prose is easily missed.
 - Mention a sort in a premise only when the rule uses it: a sort that the rule does not use is a condition that it does not need.
-- Explain a construct, in the text that defines it, by its own rules, never by comparison with another construct, whose differences the comparison hides.
 - Write a premise that a declaration of the signature has a given form as two premises: that the declaration is in the signature, then its equality with the form, on the lines below `{=}`.
 - Write a formula too long for one line, about 80 characters, the width of a page on GitHub, as a prefix tree rather than shorten it by naming its parts: its operator alone on a line, then its operands on the lines below, indented, each written the same way.
 - Write an operator alone on its line without the spaces that TeX puts around a relation, such as `\text{⟺}` in place of `\iff`, so that the line does not look indented.
