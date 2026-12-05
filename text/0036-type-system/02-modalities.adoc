@@ -1,13 +1,15 @@
-# Modalities
+= Modalities
+:stem: latexmath
 
 This annex defines the modalities, the structures of the multiplicities and of the grades, with their order and the properties that follow from their laws.
-It builds on the [notation](01-notation.md).
+It builds on the xref:./01-notation.adoc[notation].
 
-## Definitions
+== Definitions
 
-A modality $`\mathcal{M}`$, as [Abel, Danielsson and Eriksson](https://doi.org/10.1145/3607862) define it, is a set of elements $`\xi`$ with a zero $`0^{\xi}`$, a unit $`1^{\xi}`$, an addition $`{+}`$, a multiplication $`{\cdot}`$ and a meet $`{\wedge}`$, which form a semiring whose addition and multiplication distribute over the meet, with a well-behaved zero:
+A modality latexmath:[\mathcal{M}], as https://doi.org/10.1145/3607862[Abel&#44; Danielsson and Eriksson] define it, is a set of elements latexmath:[\xi] with a zero latexmath:[0^{\xi}], a unit latexmath:[1^{\xi}], an addition latexmath:[{+}], a multiplication latexmath:[{\cdot}] and a meet latexmath:[{\wedge}], which form a semiring whose addition and multiplication distribute over the meet, with a well-behaved zero:
 
-```math
+[latexmath]
+++++
 \begin{aligned}
 & (\xi_1 + \xi_2) + \xi_3 = \xi_1 + (\xi_2 + \xi_3) &&(\mathsf{semiring}_\xi.\mathsf{assoc}_{+}) \\[1em]
 & \xi_1 + \xi_2 = \xi_2 + \xi_1 &&(\mathsf{semiring}_\xi.\mathsf{comm}_{+}) \\[1em]
@@ -31,23 +33,25 @@ A modality $`\mathcal{M}`$, as [Abel, Danielsson and Eriksson](https://doi.org/1
 & \xi_1 \wedge \xi_2 = 0^{\xi} \implies \xi_1 = 0^{\xi} \text{ and } \xi_2 = 0^{\xi} &&(0_\xi.{\wedge}) \\[1em]
 & \xi_1 \cdot \xi_2 = 0^{\xi} \implies \xi_1 = 0^{\xi} \text{ or } \xi_2 = 0^{\xi} &&(0_\xi.{\cdot})
 \end{aligned}
-```
+++++
 
 A modality is ordered by its meet:
 
-```math
+[latexmath]
+++++
 \begin{aligned}
 & \xi_1 \le \xi_2 \iff \xi_1 = \xi_1 \wedge \xi_2 &&(\mathsf{order}_\xi)
 \end{aligned}
-```
+++++
 
-## Properties
+== Properties
 
 In every modality, the addition is monotone and the meet is the greatest lower bound of its operands:
 
-```math
+[latexmath]
+++++
 \begin{aligned}
 & \xi_1 \le \xi_2 \implies \xi_1 + \xi_3 \le \xi_2 + \xi_3 &&({+}{\le}_\xi) \\[1em]
 & \xi_3 \le \xi_1 \text{ and } \xi_3 \le \xi_2 \iff \xi_3 \le \xi_1 \wedge \xi_2 &&({\wedge}{\le}_\xi)
 \end{aligned}
-```
+++++
