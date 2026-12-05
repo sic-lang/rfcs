@@ -8,8 +8,8 @@ on:
 permissions:
   contents: read
 
-# One deployment at a time, so that an older one never replaces a newer one, and the one in
-# progress is left to finish.
+# One run at a time, so that the runs deploy in the order in which they build the tip of main, and
+# the one in progress is left to finish.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -18,23 +18,59 @@ jobs:
   build:
     # ubuntu-26.04 waits until actionlint knows it (#27).
     runs-on: ubuntu-24.04
+    outputs:
+      # A re-run that leaves out this job keeps its outputs from the attempt that ran it, so this
+      # output tells the deploy job whether its own attempt built the book.
+      attempt: ${{ github.run_attempt }}
+      commit: ${{ steps.checkout.outputs.commit }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      # The job builds the tip of main rather than the commit of its event, so that no run, late or
+      # started again, builds a book older than the one that gh-pages holds.
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: refs/heads/main
       - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b  # 31.11.3
       - name: Build the site
         run: nix run --quiet .#build-site
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
+          # A re-run of part of the run keeps the artifacts of earlier attempts, any of which a
+          # download by a shared name could take, so each attempt names its own.
+          name: book-${{ github.run_attempt }}
           path: book
+          # Keeps the .nojekyll file of the book, without which Pages builds gh-pages with Jekyll.
+          include-hidden-files: true
+          # Only the deploy job of this run reads the artifact.
+          retention-days: 1
   deploy:
     needs: build
     permissions:
-      id-token: write
-      pages: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: write
     runs-on: ubuntu-24.04
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
+      # The step fails the job rather than letting a condition skip it, which GitHub reports as a
+      # success, so that the run shows that it deployed nothing.
+      - name: Refuse a re-run that leaves out the build job
+        if: needs.build.outputs.attempt != github.run_attempt
+        run: |
+          echo '::error::This attempt did not build the book, and the book of an earlier attempt' \
+            'can be older than the one on gh-pages: re-run all jobs.'
+          exit 1
+      # The deployment commits to gh-pages from a clone of the repository.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: book-${{ github.run_attempt }}
+          path: book
+      - uses:
+          JamesIves/github-pages-deploy-action@4a3abc783e1a24aeb44c16e869ad83caf6b4cc23  # v4.7.4
+        with:
+          folder: book
+          # The default message names the commit of the event of the run, which can be older than
+          # the commit of main whose book the build job builds.
+          commit-message: Deploy the book of main at ${{ needs.build.outputs.commit }}
+          # pr-preview/ holds the previews of the pull requests, which the deployment neither
+          # deletes nor overwrites with a forced push.
+          clean-exclude: /pr-preview/
+          force: false
