@@ -1,0 +1,4 @@
+/* Centers the diagrams, which Mermaid draws in a pre element, aligned to the left by default. */
+pre.mermaid {
+  text-align: center;
+}
