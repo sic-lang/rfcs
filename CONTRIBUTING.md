@@ -66,7 +66,7 @@ An RFC follows these rules, in addition to the [style](#style) of every text:
 
 The text of [RFC 0036](https://github.com/sic-lang/rfcs/pull/36) and its pull request never present the type system as layers or pillars, cite [RFC 0013](https://github.com/sic-lang/rfcs/pull/13) for a goal only, never for its layers, and never mention the refinement of the specifications, which is not part of the type system.
 They never present its grade `affine / linear` as a drawback or a cost.
-When a deliverable uses an ownership constant without use at run time, report that use on the issue of its task, so that the choice of a constant ownership for the results of the recursive destructors can be reconsidered.
+When a deliverable uses, as an ownership, a constant without use at run time, report that use on the issue of its task, so that the choice of a constant ownership for the results of the recursive destructors can be reconsidered.
 
 ### Changing an Accepted RFC
 
