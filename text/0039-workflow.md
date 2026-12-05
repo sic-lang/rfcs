@@ -2,6 +2,9 @@
 
 Pull request: [sic-lang/rfcs#39](https://github.com/sic-lang/rfcs/pull/39)
 
+> [!NOTE]
+> This RFC no longer applies: the project withdrew its workflow without a successor, as [sic-lang/rfcs#65](https://github.com/sic-lang/rfcs/issues/65) records with its reasons.
+
 ## Summary
 
 Work on a subject of the project starts with a plan, then goes through iterations that each design, implement, record and adjust a part of it, and only what an iteration records is integrated.
