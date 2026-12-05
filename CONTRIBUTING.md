@@ -51,6 +51,8 @@ An RFC follows these rules, in addition to the [style](#style) of every text:
 - Name every definition, formula and rule, so that its formalization can be related to it.
 - State every claim that the formalization must verify, a property or a statement of non-completeness included, as a named formula or a named rule, never as prose alone.
 - Name a formula that states a non-completeness with the prefix `incomplete_`.
+- State every condition of a rule, its levels, sorts and freshness included, as a premise or a side condition, and leave to the prose only its intuition and its conventions: a condition left in prose is easily missed.
+- Write a premise that a declaration of the signature has a given form as two premises: that the declaration is in the signature, then its equality with the form, on the lines below `{=}`.
 - End the text of a link with words, never with a formula, as `` $`\mathsf{rec}_{\mathcal{D}}(\Theta)`$ of the [fields of a block](#fields-of-a-block) ``: GitHub does not render a formula that ends the text of a link, and shows the text up to the next formula as one.
 
 ### Changing an Accepted RFC
