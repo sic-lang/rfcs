@@ -57,6 +57,7 @@ An RFC follows these rules, in addition to the [style](#style) of every text:
 - Write an operator alone on its line without the spaces that TeX puts around a relation, such as `\text{⟺}` in place of `\iff`, so that the line does not look indented.
 - End the text of a link with words, never with a formula, as `` $`\mathsf{rec}_{\mathcal{D}}(\Theta)`$ of the [fields of a block](#fields-of-a-block) ``: GitHub does not render a formula that ends the text of a link, and shows the text up to the next formula as one.
 - Say, right after the first sentence of each annex, the annexes on which it builds.
+- Let no annex state an example that illustrates the type system.
 
 ### Changing an Accepted RFC
 
