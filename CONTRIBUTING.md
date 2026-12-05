@@ -98,6 +98,7 @@ An RFC follows these rules, in addition to the [style](#style) of every text:
 
 An accepted RFC is never deleted nor renumbered, and only receives very minor amendments, such as fixing a typo.
 A substantial change is a new RFC, which supersedes the old one: a note is added at the top of the old RFC, linking to the new one.
+An RFC withdrawn without a successor receives instead a note at its top that says that it no longer applies, linking to the issue that records the withdrawal and its reasons.
 
 ## Pull Requests
 
