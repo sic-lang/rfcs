@@ -53,6 +53,8 @@ An RFC follows these rules, in addition to the [style](#style) of every text:
 - Name a formula that states a non-completeness with the prefix `incomplete_`.
 - State every condition of a rule, its levels, sorts and freshness included, as a premise or a side condition, and leave to the prose only its intuition and its conventions: a condition left in prose is easily missed.
 - Write a premise that a declaration of the signature has a given form as two premises: that the declaration is in the signature, then its equality with the form, on the lines below `{=}`.
+- Write a formula too long for one line, about 80 characters, the width of a page on GitHub, as a prefix tree rather than shorten it by naming its parts: its operator alone on a line, then its operands on the lines below, indented, each written the same way.
+- Write an operator alone on its line without the spaces that TeX puts around a relation, such as `\text{⟺}` in place of `\iff`, so that the line does not look indented.
 - End the text of a link with words, never with a formula, as `` $`\mathsf{rec}_{\mathcal{D}}(\Theta)`$ of the [fields of a block](#fields-of-a-block) ``: GitHub does not render a formula that ends the text of a link, and shows the text up to the next formula as one.
 
 ### Changing an Accepted RFC
