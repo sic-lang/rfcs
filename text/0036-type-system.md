@@ -478,7 +478,7 @@ These questions remain open:
   Three statements together would answer:
   - The rules are closed under an involution that exchanges each construct with its dual, the data and the codata types, their introductions and their eliminations, the recursor and the corecursor: the dual of every rule is a rule of the system.
   - The transposition of a block of declared types in a program of the core, which turns data types into codata types by refunctionalization and back by defunctionalization, preserves the typing, the grades, the erasure and the reduction, and its two directions are mutual inverses, as [Binder, Jabs, Skupin and Ostermann](https://doi.org/10.1145/3371098) show for a language without dependent types, after [Rendel, Trieflinger and Ostermann](https://doi.org/10.1145/2784731.2784763), who proposed the two transformations as a test of the symmetry of data and codata.
-  - The asymmetries that remain are listed, each justified by a limit of the logic rather than by a choice, since the full duality, as that of [Wadler](https://doi.org/10.1145/944705.944723) between call-by-value and call-by-name, needs a classical sequent calculus.
+  - The asymmetries that remain are listed, each justified by a limit rather than by a choice: a limit of the logic, since the full duality, as that of [Wadler](https://doi.org/10.1145/944705.944723) between call-by-value and call-by-name, needs a classical sequent calculus, or by a limit of the decidability of the equality.
 
   Four obstacles to the transposition are already known:
   - Strict positivity: a recursion whose motive takes a term of the transposed type as an argument, as the addition of natural numbers, becomes a destructor that takes a term of its own type, which strict positivity forbids to keep the system consistent; [Binder, Skupin, Süberkrüb and Ostermann](https://doi.org/10.1145/3649846) avoid it by working in an inconsistent type theory, so that the transposition in Sic can only be partial, on a domain to characterize.
@@ -486,7 +486,9 @@ These questions remain open:
   - Anonymous eliminations: the recursor and the corecursor are terms without names, so that an exact round trip needs either labels on them that tell a local elimination from a global one, as the local and global names of [Binder, Jabs, Skupin and Ostermann](https://doi.org/10.1145/3371098), or a statement of the inverse up to the lifting of the eliminations into definitions.
   - The order of the signature: the transposed block lists every elimination of the original block in the program, whose motives may mention entries declared after the block, while an entry of a signature refers only to the entries before it.
 
-  One asymmetry that remains is already known:
+  Two asymmetries that remain are already known:
+  - The extensionality $`(\eta_c)`$ holds for a data type with a single constructor, while $`(\eta_d)`$ holds for a codata type with any number of destructors.
+    The limit is that of the decidability of the equality: comparing two terms of a data type with no constructor or with several would have to guess a split into cases, and the $`\beta\eta`$-equivalence with sums and the empty type is known decidable only for simple types, where [Scherer](https://doi.org/10.1145/3009837.3009901) decides it.
   - The run of a program is closed at its input and open at its output.
     It starts from a closed term in the empty heap, so that no value that it reads is missing, while its value may hold closures, whose observations it does not make, so that a binding of the multiplicity $`1`$ is read exactly once only when its value holds no closure.
     A program whose result is of a data type that holds no codata type would be closed at its output as well, as the programs of ground type of [Plotkin](https://doi.org/10.1016/0304-3975(77)90044-5) are.
