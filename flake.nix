@@ -104,10 +104,9 @@
               supplemental_files = "${supplementalUi}";
             };
             asciidoc = {
-              # The identifiers that GitHub gives to the sections of an AsciiDoc file, so that a
-              # link to a section is the same on GitHub and in the book, and LaTeX as the notation
-              # of every formula.
               attributes = {
+                # The identifiers that GitHub gives to the sections of an AsciiDoc file, so that a
+                # link to a section is the same on GitHub and in the book.
                 idprefix = "";
                 idseparator = "-";
                 stem = "latexmath";
@@ -132,10 +131,6 @@
           };
           # Antora reads a component only from a Git repository, so the command writes the component
           # of the book in a temporary one.
-          # The navigation lists the RFCs in the order of their file names, that is of their
-          # numbers, which never change: an accepted RFC is never renumbered.
-          # The annexes of an RFC, in the directory named after it, are listed under it, in the
-          # order of their file names, which start with their numbers.
           buildSite = mkCommand {
             name = "build-site";
             packages = [
@@ -154,6 +149,10 @@
               done
               pandoc --from gfm --to asciidoc --standalone --wrap preserve \
                 --shift-heading-level-by -1 --output "$pages/index.adoc" README.md
+              # The navigation lists the RFCs in the order of their file names, that is of their
+              # numbers, which never change: an accepted RFC is never renumbered.
+              # The annexes of an RFC, in the directory named after it, are listed under it, in the
+              # order of their file names, which start with their numbers.
               # An RFC without annexes has no directory, whose pattern then matches nothing.
               shopt -s nullglob
               {

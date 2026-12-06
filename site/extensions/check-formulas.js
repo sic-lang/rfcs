@@ -61,12 +61,6 @@ async function loadMathJax (mathjax, configuration) {
 // The formulas of a page converted from the AsciiDoc source, found as MathJax finds them in the
 // browser, in order, each with the message of the error that MathJax raises when it compiles it,
 // or null.
-// The texts that start with an opening delimiter or an inline formula of AsciiDoc outside every
-// formula found, up to the closing delimiter or bracket that follows it: a formula that the book
-// shows as text, such as one with an unbalanced brace, or one that a passthrough takes.
-// The inline formulas found that the source does not write, since Asciidoctor takes the
-// passthroughs out of a paragraph before its formulas: a + of a formula can open a passthrough that
-// takes the text up to the next +, in a formula or not.
 async function checkPage (MathJax, html, source) {
   const document = MathJax.startup.getDocument(html)
   const [strings] = document.domStrings.find(document.adaptor.body(document.document))
@@ -88,6 +82,9 @@ async function checkPage (MathJax, html, source) {
   }
 }
 
+// The texts that start with an opening delimiter or an inline formula of AsciiDoc outside every
+// formula found, up to the closing delimiter or bracket that follows it: a formula that the book
+// shows as text, such as one with an unbalanced brace, or one that a passthrough takes.
 function unfound (strings, found) {
   const texts = []
   strings.forEach((string, n) => {
@@ -102,8 +99,10 @@ function unfound (strings, found) {
   return texts
 }
 
-// The inline formulas that the source does not write, as Asciidoctor reads an inline formula, with
-// a closing bracket and an opening + escaped, but not as a passthrough.
+// The inline formulas found that the source does not write, as Asciidoctor reads an inline
+// formula, with a closing bracket and an opening + escaped, but not as a passthrough.
+// Asciidoctor takes the passthroughs out of a paragraph before its formulas, so a + of a formula
+// can open a passthrough that takes the text up to the next +, in a formula or not.
 function unwritten (formulas, source) {
   const written = new Set()
   for (const [macro, , , math] of source.matchAll(STEM_MACRO)) {
