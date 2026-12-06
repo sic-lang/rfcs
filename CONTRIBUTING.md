@@ -21,7 +21,7 @@ These principles guide every contribution:
 Every text of the repository follows this style:
 
 - Write in US English: documentation, comments, commit messages, issues and pull requests.
-- In Markdown and AsciiDoc files, write one sentence per line, without wrapping lines at a fixed length, so that editing a sentence only changes its own line.
+- In [Markdown](https://github.github.com/gfm/) and [AsciiDoc](https://docs.asciidoctor.org/asciidoc/latest/) files, write one sentence per line, without wrapping lines at a fixed length, so that editing a sentence only changes its own line.
   A sentence too long to read on one line is probably too long.
 - Give every section of a Markdown or AsciiDoc file, whatever its level, at least one sentence of its own before its first subsection, which tells what the section holds.
 - Introduce every list, table and figure with a sentence before it.
@@ -45,8 +45,8 @@ An RFC is created in four steps:
 
 An RFC follows these rules, in addition to the [style](#style) of every text:
 
-- Write an RFC in AsciiDoc, and each formula in LaTeX, in the forms that the checks read: inline as `latexmath:[x \in A]`, with a backslash before each closing bracket that the formula holds, as `latexmath:[[a, b\]]`, and before each `+` that would open an [inline passthrough](https://docs.asciidoctor.org/asciidoc/latest/pass/pass-macro/), as `latexmath:[{\+^{\mu}}]`, and in a block as a passthrough block of the style `latexmath`: a line `[latexmath]`, then the source between two lines `++++`.
-- Write a diagram in [Mermaid](https://mermaid.js.org/) as a listing block of the style `mermaid`, which the book draws.
+- Write an RFC in AsciiDoc, and each formula in LaTeX, in the forms that the checks read: inline as `latexmath:[x \in A]`, with a backslash before each closing bracket that the formula holds, as `latexmath:[[a, b\]]`, and before each `+` that would open an [inline passthrough](https://docs.asciidoctor.org/asciidoc/latest/pass/pass-macro/), as `latexmath:[{\+^{\mu}}]`, and in a block as a [passthrough block](https://docs.asciidoctor.org/asciidoc/latest/pass/pass-block/) of the style `latexmath`: a line `[latexmath]`, then the source between two lines `++++`.
+- Write a diagram in [Mermaid](https://mermaid.js.org/) as a [listing block](https://docs.asciidoctor.org/asciidoc/latest/verbatim/listing-blocks/) of the style `mermaid`, which the book draws.
 - Keep an RFC independent of how its content is proved or modeled: state no proof and no technique of proof, and never mention the [formalization](https://github.com/sic-lang/sic), which cites the RFCs; only an RFC about the formalization names its encoding, still without a proof.
 - Let the text of an RFC stand on its own: never mention the RFCs or the pull requests that it replaces, whose history its pull request may tell, and describe each alternative for itself.
 - Explain a construct, in the text that defines it, by its own rules, never by comparison with another construct, whose differences the comparison hides.
@@ -79,22 +79,22 @@ An RFC withdrawn without a successor receives instead a note at its top that say
 
 Pull requests follow these rules:
 
-- The merge queue merges a pull request with a merge commit once its merge with `main` passes the checks, and the commits it brings are exactly the ones that were reviewed.
+- The [merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) merges a pull request with a merge commit once its merge with `main` passes the checks, and the commits it brings are exactly the ones that were reviewed.
 - Never rewrite the history of a pull request once pushed: make every change, including those asked by the review, a new commit, meaningful on its own, so that the review stays readable.
 - A pull request needs no update from `main`, since the merge queue checks its merge with `main`.
   When it conflicts with `main`, merge `main` into it (`git merge --signoff origin/main`) and resolve the conflict in that merge commit.
 
 ## Development Environment
 
-Install [Nix](https://nixos.org/), with flakes enabled, on Linux (x86_64 or aarch64) or macOS (Apple silicon).
-`nix develop` provides every tool the checks use, at the versions of the nixpkgs commit pinned by `flake.lock`.
-With [direnv](https://direnv.net/), `.envrc` loads it when entering the repository, once allowed with `direnv allow` after reading it.
+Install [Nix](https://nixos.org/), with [flakes](https://nix.dev/concepts/flakes) enabled, on Linux (x86_64 or aarch64) or macOS (Apple silicon).
+`nix develop` provides every tool the checks use, at the versions of the nixpkgs commit pinned by [`flake.lock`](flake.lock).
+With [direnv](https://direnv.net/), [`.envrc`](.envrc) loads it when entering the repository, once allowed with `direnv allow` after reading it.
 
-`nix run '.#build-site'` builds the book of the RFCs, the site that GitHub Pages publishes, into `book/`, whose `book/index.html` shows it as it will be published.
+`nix run '.#build-site'` builds the book of the RFCs, the site that [GitHub Pages](https://docs.github.com/en/pages) publishes, into `book/`, whose `book/index.html` shows it as it will be published.
 
 [`flake.nix`](flake.nix) builds its checks and setups with the modules of [devkit](https://github.com/sic-lang/devkit), whose [skills](https://github.com/sic-lang/devkit/tree/main/skills) describe those that the modules provide.
 `nix run '.#setup'` runs every setup you confirm, and `nix run '.#setup-<name>'` one of them.
-The flake adds `setup-vscode`, which writes the recommended extensions and settings of VS Code to `.vscode/`, a directory that Git ignores.
+The flake adds `setup-vscode`, which writes the recommended extensions and settings of [VS Code](https://code.visualstudio.com/) to `.vscode/`, a directory that Git ignores.
 It never overwrites a file that differs from the recommended one unless given `--force`, so that the files are yours to customize.
 
 [Claude Code](https://code.claude.com/docs/en/overview) reads devkit's skills from its plugin, which each clone installs as the [`claude-code` skill](https://github.com/sic-lang/devkit/blob/main/skills/claude-code/SKILL.md) describes.
