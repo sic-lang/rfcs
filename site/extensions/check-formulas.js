@@ -3,9 +3,9 @@
 const fs = require('node:fs')
 const vm = require('node:vm')
 
-// Logs an error for each formula of a page that the MathJax of the book refuses or does not find,
-// or that its source does not write, with the configuration of the book, so that the failure level
-// of the build fails it.
+// The extension logs an error for each formula of a page that the MathJax of the book refuses or
+// does not find, or that its source does not write, with the configuration of the book, so that
+// the failure level of the build fails it.
 function register ({ config }) {
   const logger = this.getLogger('check-formulas')
   const sources = new Map()
@@ -38,9 +38,9 @@ function register ({ config }) {
   })
 }
 
-// MathJax in Node.js, from its directory mathjax, configured as in the browser by the file
-// configuration, with its TeX input only, and the errors thrown rather than written into the
-// formula.
+// loadMathJax returns MathJax in Node.js, from its directory mathjax, configured as in the browser
+// by the file configuration, with its TeX input only, and with the errors thrown rather than
+// written into the formula.
 async function loadMathJax (mathjax, configuration) {
   const browser = {}
   vm.runInNewContext(fs.readFileSync(configuration, 'utf8'), { window: browser })
@@ -58,9 +58,9 @@ async function loadMathJax (mathjax, configuration) {
   })
 }
 
-// The formulas of a page converted from the AsciiDoc source, found as MathJax finds them in the
-// browser, in order, each with the message of the error that MathJax raises when it compiles it,
-// or null.
+// checkPage returns the formulas of a page converted from the AsciiDoc source, found as MathJax
+// finds them in the browser, in order, each with the message of the error that MathJax raises when
+// it compiles it, or null.
 async function checkPage (MathJax, html, source) {
   const document = MathJax.startup.getDocument(html)
   const [strings] = document.domStrings.find(document.adaptor.body(document.document))
@@ -82,9 +82,10 @@ async function checkPage (MathJax, html, source) {
   }
 }
 
-// The texts that start with an opening delimiter or an inline formula of AsciiDoc outside every
-// formula found, up to the closing delimiter or bracket that follows it: a formula that the book
-// shows as text, such as one with an unbalanced brace, or one that a passthrough takes.
+// unfound returns the texts that start with an opening delimiter or an inline formula of AsciiDoc
+// outside every formula found, up to the closing delimiter or bracket that follows it: a formula
+// that the book shows as text, such as one with an unbalanced brace, or one that a passthrough
+// takes.
 function unfound (strings, found) {
   const texts = []
   strings.forEach((string, n) => {
@@ -99,8 +100,8 @@ function unfound (strings, found) {
   return texts
 }
 
-// The inline formulas found that the source does not write, as Asciidoctor reads an inline
-// formula, with a closing bracket and an opening + escaped, but not as a passthrough.
+// unwritten returns the inline formulas found that the source does not write, as Asciidoctor reads
+// an inline formula, with a closing bracket and an opening + escaped, but not as a passthrough.
 // Asciidoctor takes the passthroughs out of a paragraph before its formulas, so a + of a formula
 // can open a passthrough that takes the text up to the next +, in a formula or not.
 function unwritten (formulas, source) {
@@ -113,10 +114,12 @@ function unwritten (formulas, source) {
     .map(({ math }) => math)
 }
 
-// The opening delimiters of a formula, and the start of an inline formula of AsciiDoc.
+// OPENING matches the opening delimiters of a formula, and the start of an inline formula of
+// AsciiDoc.
 const OPENING = /\\[([]|(?:stem|(?:latex|ascii)math):\[/g
 
-// The inline formula of Asciidoctor, its regular expression InlineStemMacroRx.
+// STEM_MACRO is the regular expression InlineStemMacroRx with which Asciidoctor reads an inline
+// formula.
 const STEM_MACRO = /\\?(stem|(?:latex|ascii)math):([a-z]+(?:,[a-z-]+)*)?\[([\s\S]*?[^\\])\]/g
 
 module.exports = { checkPage, loadMathJax, register }

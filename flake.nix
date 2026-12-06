@@ -32,7 +32,7 @@
         shell
         yaml
       ];
-      # The popular systems for which all the tools are in nixpkgs' binary cache.
+      # These popular systems have all their tools in the binary cache of nixpkgs.
       systems = [
         "aarch64-darwin"
         "aarch64-linux"
@@ -50,7 +50,7 @@
           inherit (config.devkit.formats) json yaml;
           title = "The Sic RFC Book";
           mathjax = "${pkgs.mathjax}/lib/node_modules/mathjax";
-          # The font of MathJax, which MathJax loads in the browser from the path of its fonts.
+          # MathJax loads its font in the browser, from the path of its fonts.
           mathjaxFont = pkgs.fetchzip {
             url =
               "https://registry.npmjs.org/@mathjax/mathjax-newcm-font/-/"
@@ -65,8 +65,8 @@
             name = "supplemental-ui";
             paths = [
               ./site/supplemental-ui
-              # Every entry of MathJax except es5, a link to its own directory, which makes a cycle
-              # that Antora refuses.
+              # The vendor directory links every entry of MathJax except es5, a link to its own
+              # directory, which makes a cycle that Antora refuses.
               (pkgs.runCommand "vendor" { } ''
                 mkdir -p "$out/js/vendor/mathjax"
                 for entry in ${mathjax}/*; do
@@ -74,14 +74,14 @@
                     ln -s "$entry" "$out/js/vendor/mathjax/"
                   fi
                 done
-                # The parts of the font that the output CHTML of MathJax loads.
+                # The output CHTML of MathJax loads these parts of the font.
                 mkdir "$out/js/vendor/mathjax-newcm-font"
                 ln -s ${mathjaxFont}/{chtml,chtml.js} "$out/js/vendor/mathjax-newcm-font/"
                 ln -s ${mermaid} "$out/js/vendor/mermaid.min.js"
               '')
             ];
           };
-          # The component of the book, which holds every page, at the root of the site.
+          # The component of the book holds every page, at the root of the site.
           component = yaml.generate "antora.yml" {
             name = "ROOT";
             version = null;
@@ -105,8 +105,8 @@
             };
             asciidoc = {
               attributes = {
-                # The identifiers that GitHub gives to the sections of an AsciiDoc file, so that a
-                # link to a section is the same on GitHub and in the book.
+                # GitHub gives these identifiers to the sections of an AsciiDoc file, so that a link
+                # to a section is the same on GitHub and in the book.
                 idprefix = "";
                 idseparator = "-";
                 stem = "latexmath";
@@ -192,9 +192,9 @@
               command = "markdownlint-cli2 '**/*.md'";
               packages = [ pkgs.markdownlint-cli2 ];
             };
-            # Checks that a formula is named in its last column and a rule after its fraction, as
-            # the names are extracted, and that every name designates one formula or rule of the
-            # RFCs.
+            # The check names verifies that a formula is named in its last column and a rule after
+            # its fraction, as the names are extracted, and that every name designates one formula
+            # or rule of the RFCs.
             names.command = mkCommand {
               name = "check-names";
               packages = [ pkgs.gnugrep ];
@@ -203,8 +203,8 @@
                 if [ ''${#files[@]} -eq 0 ]; then
                   exit 0
                 fi
-                # A name, then the end of its line, which may break the formula with \\, or with a
-                # space as \\[1em] after a formula and \\[2em] after a rule.
+                # The pattern matches a name, then the end of its line, which may break the formula
+                # with \\, or with a space as \\[1em] after a formula and \\[2em] after a rule.
                 name='\([^()]*\)(?=\s*(\\\\(\[[12]em\])?)?\s*$)'
                 status=0
                 if grep -nP '&&' "''${files[@]}" | grep -vP "&&$name"; then
@@ -230,9 +230,10 @@
               '';
             };
             site.command = buildSite;
-            # Checks that each part of a block of math between the spaces \\[1em] and \\[2em] that
-            # end its lines holds at most one name, and ends with \\[1em] after a formula and with
-            # \\[2em] after a rule, since the names are related to their formulas by these parts.
+            # The check spacing verifies that each part of a block of math between the spaces
+            # \\[1em] and \\[2em] that end its lines holds at most one name, and ends with \\[1em]
+            # after a formula and with \\[2em] after a rule, since the names are related to their
+            # formulas by these parts.
             # A name is recognized as the check names does, once the space or the line break \\
             # that ends its line is removed: after && for a formula, and after \; for a rule.
             spacing.command = mkCommand {
@@ -322,8 +323,8 @@
               name = "setup-vscode";
               mode = "644";
               files = {
-                # One extension per tool of the checks, and the one that reviews the pull requests
-                # in the editor.
+                # The recommendations hold one extension per tool of the checks, and the one that
+                # reviews the pull requests in the editor.
                 ".vscode/extensions.json" = json.generate "extensions.json" {
                   recommendations = [
                     "asciidoctor.asciidoctor-vscode"
@@ -344,12 +345,12 @@
                   # Lines are not wrapped at a fixed length.
                   "[asciidoc]"."editor.wordWrap" = "on";
                   "[markdown]"."editor.wordWrap" = "on";
-                  # The binaries of the development shell, loaded by direnv, instead of the bundled
-                  # ones.
+                  # The editor runs the binaries of the development shell, loaded by direnv, instead
+                  # of the bundled ones.
                   "evenBetterToml.taplo.bundled" = false;
                   "shellcheck.executablePath" = "shellcheck";
-                  # The nixd language server, which then formats with nixfmt instead of
-                  # nix.formatterPath.
+                  # The editor runs the nixd language server, which then formats with nixfmt instead
+                  # of nix.formatterPath.
                   "nix.enableLanguageServer" = true;
                   "nix.serverPath" = "nixd";
                   "nix.serverSettings".nixd.formatting.command = [ "nixfmt" ];
