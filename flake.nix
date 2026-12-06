@@ -61,7 +61,6 @@
             url = "https://cdn.jsdelivr.net/npm/mermaid@12.2.0/dist/mermaid.min.js";
             hash = "sha256-qKam+AWwdKgmGiglyG+ZyAVKyzs19Qu34kpPnyw8O58=";
           };
-          # The files that the book adds to the default UI of Antora.
           supplementalUi = pkgs.symlinkJoin {
             name = "supplemental-ui";
             paths = [
@@ -125,17 +124,14 @@
             ];
             runtime = {
               cache_dir = "./cache";
-              # Fails the build on any warning, of Asciidoctor, of Antora or of the check of the
-              # formulas.
               log = {
                 failure_level = "warn";
                 format = "pretty";
               };
             };
           };
-          # Builds the RFC book into book/ with Antora, from a component that the command writes in
-          # a temporary Git repository, as Antora requires: its pages link every entry of text/,
-          # and its start page is the README, converted by pandoc.
+          # Antora reads a component only from a Git repository, so the command writes the component
+          # of the book in a temporary one.
           # The navigation lists the RFCs in the order of their file names, that is of their
           # numbers, which never change: an accepted RFC is never renumbered.
           # The annexes of an RFC, in the directory named after it, are listed under it, in the
