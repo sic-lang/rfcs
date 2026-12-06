@@ -65,8 +65,8 @@
             name = "supplemental-ui";
             paths = [
               ./site/supplemental-ui
-              # The entries of MathJax but the link es5 to its own directory, a cycle that Antora
-              # refuses.
+              # Every entry of MathJax except es5, a link to its own directory, which makes a cycle
+              # that Antora refuses.
               (pkgs.runCommand "vendor" { } ''
                 mkdir -p "$out/js/vendor/mathjax"
                 for entry in ${mathjax}/*; do
@@ -175,7 +175,7 @@
               # The messages name each page by the file of the repository from which it comes.
               antora --to-dir book "$source/antora-playbook.yml" 2>&1 |
                 sed -e "s|$pages/index.adoc|README.md|" -e "s|$pages/|text/|"
-              # The licenses, which the README links.
+              # The README links the licenses.
               cp -r LICENSES book/
             '';
           };
@@ -358,13 +358,12 @@
             };
           };
 
-          # AsciiDoc puts one sentence on each line.
+          # The AsciiDoc files put each sentence on a line of its own, whatever its length.
           devkit.editorconfig.settings.sections."*.adoc".max_line_length = "unset";
 
           devkit.shell.packages = [ pkgs.nixd ];
 
-          # Every command, which the flake check builds, and so lints, even those that no check
-          # runs.
+          # The flake check builds, and so lints, every command, even those that no check runs.
           checks = lib.mapAttrs (_: command: command.command.run) config.devkit.commands;
         };
     };
