@@ -32,7 +32,7 @@
         shell
         yaml
       ];
-      # The popular systems for which all the tools are in nixpkgs' binary cache.
+      # These popular systems have all their tools in the binary cache of nixpkgs.
       systems = [
         "aarch64-darwin"
         "aarch64-linux"
@@ -50,7 +50,7 @@
           inherit (config.devkit.formats) json yaml;
           title = "The Sic RFC Book";
           mathjax = "${pkgs.mathjax}/lib/node_modules/mathjax";
-          # The font of MathJax, which MathJax loads in the browser from the path of its fonts.
+          # MathJax loads its font in the browser, from the path of its fonts.
           mathjaxFont = pkgs.fetchzip {
             url =
               "https://registry.npmjs.org/@mathjax/mathjax-newcm-font/-/"
@@ -61,13 +61,12 @@
             url = "https://cdn.jsdelivr.net/npm/mermaid@12.2.0/dist/mermaid.min.js";
             hash = "sha256-qKam+AWwdKgmGiglyG+ZyAVKyzs19Qu34kpPnyw8O58=";
           };
-          # The files that the book adds to the default UI of Antora.
           supplementalUi = pkgs.symlinkJoin {
             name = "supplemental-ui";
             paths = [
               ./site/supplemental-ui
-              # The entries of MathJax but the link es5 to its own directory, a cycle that Antora
-              # refuses.
+              # The vendor directory links every entry of MathJax except es5, a link to its own
+              # directory, which makes a cycle that Antora refuses.
               (pkgs.runCommand "vendor" { } ''
                 mkdir -p "$out/js/vendor/mathjax"
                 for entry in ${mathjax}/*; do
@@ -75,14 +74,14 @@
                     ln -s "$entry" "$out/js/vendor/mathjax/"
                   fi
                 done
-                # The parts of the font that the output CHTML of MathJax loads.
+                # The output CHTML of MathJax loads these parts of the font.
                 mkdir "$out/js/vendor/mathjax-newcm-font"
                 ln -s ${mathjaxFont}/{chtml,chtml.js} "$out/js/vendor/mathjax-newcm-font/"
                 ln -s ${mermaid} "$out/js/vendor/mermaid.min.js"
               '')
             ];
           };
-          # The component of the book, which holds every page, at the root of the site.
+          # The component of the book holds every page, at the root of the site.
           component = yaml.generate "antora.yml" {
             name = "ROOT";
             version = null;
@@ -105,10 +104,9 @@
               supplemental_files = "${supplementalUi}";
             };
             asciidoc = {
-              # The identifiers that GitHub gives to the sections of an AsciiDoc file, so that a
-              # link to a section is the same on GitHub and in the book, and LaTeX as the notation
-              # of every formula.
               attributes = {
+                # GitHub gives these identifiers to the sections of an AsciiDoc file, so that a link
+                # to a section is the same on GitHub and in the book.
                 idprefix = "";
                 idseparator = "-";
                 stem = "latexmath";
@@ -125,21 +123,14 @@
             ];
             runtime = {
               cache_dir = "./cache";
-              # Fails the build on any warning, of Asciidoctor, of Antora or of the check of the
-              # formulas.
               log = {
                 failure_level = "warn";
                 format = "pretty";
               };
             };
           };
-          # Builds the RFC book into book/ with Antora, from a component that the command writes in
-          # a temporary Git repository, as Antora requires: its pages link every entry of text/,
-          # and its start page is the README, converted by pandoc.
-          # The navigation lists the RFCs in the order of their file names, that is of their
-          # numbers, which never change: an accepted RFC is never renumbered.
-          # The annexes of an RFC, in the directory named after it, are listed under it, in the
-          # order of their file names, which start with their numbers.
+          # Antora reads a component only from a Git repository, so the command writes the component
+          # of the book in a temporary one.
           buildSite = mkCommand {
             name = "build-site";
             packages = [
@@ -158,6 +149,10 @@
               done
               pandoc --from gfm --to asciidoc --standalone --wrap preserve \
                 --shift-heading-level-by -1 --output "$pages/index.adoc" README.md
+              # The navigation lists the RFCs in the order of their file names, that is of their
+              # numbers, which never change: an accepted RFC is never renumbered.
+              # The annexes of an RFC, in the directory named after it, are listed under it, in the
+              # order of their file names, which start with their numbers.
               # An RFC without annexes has no directory, whose pattern then matches nothing.
               shopt -s nullglob
               {
@@ -180,7 +175,7 @@
               # The messages name each page by the file of the repository from which it comes.
               antora --to-dir book "$source/antora-playbook.yml" 2>&1 |
                 sed -e "s|$pages/index.adoc|README.md|" -e "s|$pages/|text/|"
-              # The licenses, which the README links.
+              # The README links the licenses.
               cp -r LICENSES book/
             '';
           };
@@ -197,9 +192,9 @@
               command = "markdownlint-cli2 '**/*.md'";
               packages = [ pkgs.markdownlint-cli2 ];
             };
-            # Checks that a formula is named in its last column and a rule after its fraction, as
-            # the names are extracted, and that every name designates one formula or rule of the
-            # RFCs.
+            # The check names verifies that a formula is named in its last column and a rule after
+            # its fraction, as the names are extracted, and that every name designates one formula
+            # or rule of the RFCs.
             names.command = mkCommand {
               name = "check-names";
               packages = [ pkgs.gnugrep ];
@@ -208,8 +203,8 @@
                 if [ ''${#files[@]} -eq 0 ]; then
                   exit 0
                 fi
-                # A name, then the end of its line, which may break the formula with \\, or with a
-                # space as \\[1em] after a formula and \\[2em] after a rule.
+                # The pattern matches a name, then the end of its line, which may break the formula
+                # with \\, or with a space as \\[1em] after a formula and \\[2em] after a rule.
                 name='\([^()]*\)(?=\s*(\\\\(\[[12]em\])?)?\s*$)'
                 status=0
                 if grep -nP '&&' "''${files[@]}" | grep -vP "&&$name"; then
@@ -235,9 +230,10 @@
               '';
             };
             site.command = buildSite;
-            # Checks that each part of a block of math between the spaces \\[1em] and \\[2em] that
-            # end its lines holds at most one name, and ends with \\[1em] after a formula and with
-            # \\[2em] after a rule, since the names are related to their formulas by these parts.
+            # The check spacing verifies that each part of a block of math between the spaces
+            # \\[1em] and \\[2em] that end its lines holds at most one name, and ends with \\[1em]
+            # after a formula and with \\[2em] after a rule, since the names are related to their
+            # formulas by these parts.
             # A name is recognized as the check names does, once the space or the line break \\
             # that ends its line is removed: after && for a formula, and after \; for a rule.
             spacing.command = mkCommand {
@@ -327,8 +323,8 @@
               name = "setup-vscode";
               mode = "644";
               files = {
-                # One extension per tool of the checks, and the one that reviews the pull requests
-                # in the editor.
+                # The recommendations hold one extension per tool of the checks, and the one that
+                # reviews the pull requests in the editor.
                 ".vscode/extensions.json" = json.generate "extensions.json" {
                   recommendations = [
                     "asciidoctor.asciidoctor-vscode"
@@ -349,12 +345,12 @@
                   # Lines are not wrapped at a fixed length.
                   "[asciidoc]"."editor.wordWrap" = "on";
                   "[markdown]"."editor.wordWrap" = "on";
-                  # The binaries of the development shell, loaded by direnv, instead of the bundled
-                  # ones.
+                  # The editor runs the binaries of the development shell, loaded by direnv, instead
+                  # of the bundled ones.
                   "evenBetterToml.taplo.bundled" = false;
                   "shellcheck.executablePath" = "shellcheck";
-                  # The nixd language server, which then formats with nixfmt instead of
-                  # nix.formatterPath.
+                  # The editor runs the nixd language server, which then formats with nixfmt instead
+                  # of nix.formatterPath.
                   "nix.enableLanguageServer" = true;
                   "nix.serverPath" = "nixd";
                   "nix.serverSettings".nixd.formatting.command = [ "nixfmt" ];
@@ -363,13 +359,12 @@
             };
           };
 
-          # AsciiDoc puts one sentence on each line.
+          # The AsciiDoc files put each sentence on a line of its own, whatever its length.
           devkit.editorconfig.settings.sections."*.adoc".max_line_length = "unset";
 
           devkit.shell.packages = [ pkgs.nixd ];
 
-          # Every command, which the flake check builds, and so lints, even those that no check
-          # runs.
+          # The flake check builds, and so lints, every command, even those that no check runs.
           checks = lib.mapAttrs (_: command: command.command.run) config.devkit.commands;
         };
     };

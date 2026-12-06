@@ -1,8 +1,9 @@
-# The development shell cached by direnv.
+# direnv caches the development shell there.
 /.direnv/
 
-# Written by nix run .#setup-vscode, then personal.
+# nix run .#setup-vscode writes the configuration of VS Code there, which each contributor then
+# customizes.
 /.vscode/
 
-# Written by nix run .#build-site.
+# nix run .#build-site writes the book there.
 /book/
