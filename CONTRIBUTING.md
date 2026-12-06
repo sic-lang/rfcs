@@ -90,7 +90,7 @@ Install [Nix](https://nixos.org/), with flakes enabled, on Linux (x86_64 or aarc
 `nix develop` provides every tool the checks use, at the versions of the nixpkgs commit pinned by `flake.lock`.
 With [direnv](https://direnv.net/), `.envrc` loads it when entering the repository, once allowed with `direnv allow` after reading it.
 
-`nix run '.#build-site'` builds into `book/` the site published by GitHub Pages, the book of the RFCs, to read it as it will be published, from `book/index.html`.
+`nix run '.#build-site'` builds the book of the RFCs, the site that GitHub Pages publishes, into `book/`, whose `book/index.html` shows it as it will be published.
 
 [`flake.nix`](flake.nix) builds its checks and setups with the modules of [devkit](https://github.com/sic-lang/devkit), whose [skills](https://github.com/sic-lang/devkit/tree/main/skills) describe those that the modules provide.
 `nix run '.#setup'` runs every setup you confirm, and `nix run '.#setup-<name>'` one of them.
@@ -113,4 +113,4 @@ Signing off a commit certifies the [Developer Certificate of Origin](#developer-
 
 By signing off a commit, you certify that you have the right to submit it under the license of the repository, as described by the [Developer Certificate of Origin 1.1](https://developercertificate.org/).
 
-Trailers end the commit message, sorted alphabetically (e.g. `Co-Authored-By`, then `Signed-off-by`): write the other trailers at the end of the message, and let `git commit -s` add the sign-off after them.
+Trailers end the commit message, sorted alphabetically (for example, `Co-Authored-By`, then `Signed-off-by`): write the other trailers at the end of the message, and let `git commit -s` add the sign-off after them.
