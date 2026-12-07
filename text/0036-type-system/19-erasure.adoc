@@ -81,10 +81,10 @@ The term latexmath:[\mathsf{nested}_{\rho, \varrho}(x,\ \Xi,\ \bar N)] of a nest
 & \qquad \text{and} \\
 & \qquad \quad P = \text{↯} \text{ if } \rho' = 0 \\
 & \qquad \quad P = \mathsf{body}_{\rho, \varrho}(\Upsilon,\ M.d_i(\bar M) \mathrel{◀} \psi_0 \mathrel{◀} \varsigma_0,\ \bar N) \text{ otherwise} \\
-& \qquad \quad \bar M = (M_1 \mathrel{▶} \pi_1 \mathrel{◀} \varrho_1,\ \dots,\ M_c \mathrel{▶} \pi_c \mathrel{◀} \varrho_c) \\
+& \qquad \quad \bar M = (M_1 \mathrel{▶} \pi_1 \mathrel{◀} \varrho_1,\ \dots,\ M_n \mathrel{▶} \pi_n \mathrel{◀} \varrho_n) \\
 & \qquad \quad M_k = \text{↯} \text{ if } \pi_k = 0 \\
 & \qquad \quad M_k = z_k \text{ otherwise} \\
-& \qquad \quad \bar z = z_1, \dots, z_c \text{ do not occur in } M \text{ nor in } \bar N \\[1em]
+& \qquad \quad \bar z = z_1, \dots, z_n \text{ do not occur in } M \text{ nor in } \bar N \\[1em]
 & \mathsf{body}_{\rho, \varrho}(\star_Z,\ M,\ \bar N) = \mathsf{rec}_\rho\ M \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \text{ if } \rho \ne 0 &&(\mathsf{body}_\Upsilon) \\
 & \mathsf{body}_{\rho, \varrho}(\star_Z,\ M,\ \bar N) = \mathsf{rec}_0\ \mathsf{target}(Z) \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \text{ if } \rho = 0 \\
 & \mathsf{body}_{\rho, \varrho}(\Xi,\ M,\ \bar N) = \mathsf{corec}\ \mathsf{from}\ ()\ \mathsf{with}\ \mathsf{branches}_{\rho, \varrho}(\Xi,\ M,\ \bar N) \\[1em]
