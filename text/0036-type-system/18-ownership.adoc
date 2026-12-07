@@ -231,7 +231,7 @@ In a signature that holds the prelude, the xref:./12-prelude.adoc#unpacking[unpa
 \end{aligned}
 ++++
 
-In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resumption] of a position latexmath:[v] by a corecursor of the grade latexmath:[r] of the instance latexmath:[{T = D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], of the sort latexmath:[\kappa] of the quality latexmath:[s], has every ownership latexmath:[p] below the ownership latexmath:[{11}^{\mathsf{p}}] of the corecursor, a new value, and below the ownership latexmath:[{o \cdot \chi \cdot (\ulcorner m \urcorner \cdot q_s)}] that a xref:#definitions[recursor] gives the term already built, of the requirement latexmath:[\chi] and of the grade latexmath:[q_s], in a position of the ownership latexmath:[o], so that it has the ownership latexmath:[\chi] of the result of a recursive destructor, at run time, when the position is owned alone and latexmath:[{\chi \le {11}^{\mathsf{p}}}]:
+In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resumption] of a position latexmath:[t] by a corecursor of the grade latexmath:[r] of the instance latexmath:[{T = D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], of the sort latexmath:[\kappa] of the quality latexmath:[s], has every ownership latexmath:[p] below the ownership latexmath:[{11}^{\mathsf{p}}] of the corecursor, a new value, and below the ownership latexmath:[{o \cdot \chi \cdot (\ulcorner m \urcorner \cdot q_s)}] that a xref:#definitions[recursor] gives the term already built, of the requirement latexmath:[\chi] and of the grade latexmath:[q_s], in a position of the ownership latexmath:[o], so that it has the ownership latexmath:[\chi] of the result of a recursive destructor, at run time, when the position is owned alone and latexmath:[{\chi \le {11}^{\mathsf{p}}}]:
 
 [latexmath]
 ++++
@@ -239,7 +239,7 @@ In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resu
 & \text{⟹} &&(\mathsf{resume}_{◀}) \\
 & \quad \text{and} \\
 & \qquad \Sigma \ni \mathsf{prelude} \\
-& \qquad \Sigma;\ \varphi \vdash v \mathrel{◀} o;\ m \\
+& \qquad \Sigma;\ \varphi \vdash t \mathrel{◀} o;\ m \\
 & \qquad \text{the entries of } \Theta_j \text{ require } r_1, \dots, r_n \\
 & \qquad \Theta_j \text{ has the grades } q_1, \dots, q_n \\
 & \qquad \Sigma; \\
@@ -254,7 +254,7 @@ In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resu
 & \qquad \mathrel{◀} {11}^{\mathsf{p}};\ m \\
 & \qquad p \le {11}^{\mathsf{p}} \\
 & \qquad p \le o \cdot \chi \cdot (\ulcorner m \urcorner \cdot q_s) \\
-& \quad \Sigma;\ \varphi \vdash \mathsf{resume}_{r;\ \chi}(v,\ T : \kappa,\ \bar\Theta,\ \bar g) \mathrel{◀} p;\ m
+& \quad \Sigma;\ \varphi \vdash \mathsf{resume}_{r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g) \mathrel{◀} p;\ m
 \end{aligned}
 ++++
 

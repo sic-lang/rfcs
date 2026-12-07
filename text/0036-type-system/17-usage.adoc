@@ -212,7 +212,7 @@ In a signature that holds the prelude, the xref:./12-prelude.adoc#unpacking[unpa
 \end{aligned}
 ++++
 
-In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resumption] of a position latexmath:[v] by a corecursor of the grade latexmath:[r] of the instance latexmath:[{T = D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], of the sort latexmath:[\kappa] of the quality latexmath:[s], uses the variables of latexmath:[v] and those of the corecursor from the variables latexmath:[\bar y_j] of the state latexmath:[\Theta_j], which it uses latexmath:[{\ulcorner m \urcorner \cdot r}] times their grades, as a lower bound latexmath:[\delta'] of the uses latexmath:[\delta] of the corecursor and of no use allows, in a mode that allows the grade latexmath:[q_s] of a term already built, since a position resumes the corecursor or gives a term already built, as a xref:#definitions[recursor] shares the uses of its branches:
+In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resumption] of a position latexmath:[t] by a corecursor of the grade latexmath:[r] of the instance latexmath:[{T = D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], of the sort latexmath:[\kappa] of the quality latexmath:[s], uses the variables of latexmath:[t] and those of the corecursor from the variables latexmath:[\bar y_j] of the state latexmath:[\Theta_j], which it uses latexmath:[{\ulcorner m \urcorner \cdot r}] times their grades, as a lower bound latexmath:[\delta'] of the uses latexmath:[\delta] of the corecursor and of no use allows, in a mode that allows the grade latexmath:[q_s] of a term already built, since a position resumes the corecursor or gives a term already built, as a xref:#definitions[recursor] shares the uses of its branches:
 
 [latexmath]
 ++++
@@ -221,13 +221,13 @@ In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resu
 & \quad \text{and} \\
 & \qquad \Sigma \ni \mathsf{prelude} \\
 & \qquad \Sigma;\ {00}^{\gamma} \vdash T \mathrel{▶} {00}^{\mathsf{m}} \\
-& \qquad \Sigma;\ \gamma \vdash v \mathrel{▶} m \\
+& \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \\
 & \qquad \Theta_j \text{ has the grades } q_1, \dots, q_n \\
 & \qquad \Sigma;\ \delta \bullet (\ulcorner m \urcorner \cdot r \cdot q_1) \bullet \dots \bullet (\ulcorner m \urcorner \cdot r \cdot q_n) \vdash \mathsf{corec}_r\ T\ \mathsf{from}\ \bar y_j\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ \bar g \mathrel{▶} m \\
 & \qquad m \cdot^{\mathsf{m}} \llcorner q_s \lrcorner = m \\
 & \qquad \delta' \le^{\gamma} \delta \\
 & \qquad \delta' \le^{\gamma} {00}^{\gamma} \\
-& \quad \Sigma;\ \gamma +^{\gamma} \delta' \vdash \mathsf{resume}_{r;\ \chi}(v,\ T : \kappa,\ \bar\Theta,\ \bar g) \mathrel{▶} m
+& \quad \Sigma;\ \gamma +^{\gamma} \delta' \vdash \mathsf{resume}_{r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g) \mathrel{▶} m
 \end{aligned}
 ++++
 
