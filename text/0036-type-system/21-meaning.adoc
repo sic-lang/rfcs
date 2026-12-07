@@ -289,7 +289,7 @@ A position is read in a sort of the quality of the sort of the instance it holds
 ++++
 
 The graph latexmath:[\mathsf{ty}(s_n)[\Lambda\]] relates likewise destructors latexmath:[\bar d], none of which is recursive, and a closed substitution latexmath:[\theta] of their variables to the equality latexmath:[G] of the families of closed abstractions for them, written latexmath:[{(\bar d,\ \theta,\ G) \in \mathsf{ty}(s_n)[\Lambda\]}], where latexmath:[\Lambda] gives their nestings to the variables of the destructors, those of the arguments of the parameters: the destructors keep their variables, since the nesting of a result is read before the substitution replaces them.
-Its clauses are those of the destructors, where the result type of a destructor is read by the graph of the nestings, at its nesting, in which no name is a type of a block: a destructor whose result has no position is read as one that is not recursive, and the destructors after a destructor whose result has a position are the same for every abstraction for it, on which they do not depend, as those after a recursive destructor.
+Its clauses are those of the destructors: a destructor whose result has no position is read as one that is not recursive, its result type computing to types of sorts of exactly the quality of the sort latexmath:[\kappa_B] that it records, and the result type of a destructor whose result has a position is read by the graph of the nestings, at its nesting, in which no name is a type of a block, the destructors after it being the same for every abstraction for it, on which they do not depend, as those after a recursive destructor.
 The relations that a nesting holds are any relations, so that an abstraction that the equality of such a result relates to another need not be related to itself, and the destructors after it would have no equality at it:
 
 [latexmath]
@@ -307,7 +307,11 @@ The relations that a nesting holds are any relations, so that an abstraction tha
 & \quad \text{and} \\
 & \qquad \mathsf{nest}_\Lambda(B) = \bot \\
 & \qquad (\Theta[\theta],\ G_\Theta) \in \mathsf{ty}(U_n) \\
-& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ F(\bar t)) \in \mathsf{ty}(s_n)[\bot] \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v.\ B[\theta,\ \bar t / \bar x] \Downarrow v \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v. \\
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad B[\theta,\ \bar t / \bar x] \Downarrow v \\
+& \qquad \qquad \exists \kappa_1 \preceq s_n \text{ of the quality of } \kappa_B.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
 & \qquad \forall (\bar t_1,\ \bar t_2) \in G_\Theta.\ F(\bar t_1) = F(\bar t_2) \\
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
 & \qquad \forall (a,\ a) \in W.\ (\bar d,\ (\theta,\ a / d),\ G(a)) \in \mathsf{ty}(s_n)[\Lambda] \\
@@ -570,7 +574,7 @@ Of the four clauses that read an instance of a codata type at a nesting, of the 
 ++++
 
 The graph latexmath:[\mathsf{rt}_D(U_n)[\Lambda\]] relates likewise destructors latexmath:[\bar d] of the type latexmath:[D], none of which is recursive, and a closed substitution latexmath:[\theta] of their variables to the relation latexmath:[J] of the families of closed abstractions for them to the addresses of values, written latexmath:[{(\bar d,\ \theta,\ J) \in \mathsf{rt}_D(U_n)[\Lambda\]}], where latexmath:[\Lambda] gives their nestings to the variables of the destructors, as in the graph of the nestings of the equality.
-Its clauses are those of the destructors, where the result type of a destructor is read by the graphs of the nestings, at its nesting: a destructor whose result has no position is read as one that is not recursive, the destructors after it having the same relation for equal abstractions, as in the graph of the nestings of the equality, so that the relation reads alike the observations of a term and those of the canonical term that it computes to, and the destructors after a destructor whose result has a position are the same for every abstraction for it, as those after a recursive destructor, its abstraction being related at run time alone:
+Its clauses are those of the destructors: a destructor whose result has no position is read as one that is not recursive, its result type computing to types of sorts of exactly the quality of the sort latexmath:[\kappa_B] that it records, the destructors after it having the same relation for equal abstractions, as in the graph of the nestings of the equality, so that the relation reads alike the observations of a term and those of the canonical term that it computes to, and the result type of a destructor whose result has a position is read by the graph of the nestings of run time, at its nesting, the destructors after it being the same for every abstraction for it, as those after a recursive destructor, its abstraction being related at run time alone:
 
 [latexmath]
 ++++
@@ -591,8 +595,12 @@ Its clauses are those of the destructors, where the result type of a destructor 
 & \qquad \mathsf{nest}_\Lambda(B) = \bot \\
 & \qquad (\Theta[\theta],\ G_\Theta) \in \mathsf{ty}(U_n) \\
 & \qquad (\Theta[\theta],\ J_\Theta) \in \mathsf{rt}(U_n) \\
-& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ F(\bar t)) \in \mathsf{ty}(U_n)[\bot] \\
-& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ Q(\bar t)) \in \mathsf{rt}(U_n)[\bot] \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v.\ B[\theta,\ \bar t / \bar x] \Downarrow v \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v. \\
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad B[\theta,\ \bar t / \bar x] \Downarrow v \\
+& \qquad \qquad \exists \kappa_1 \preceq U_n \text{ of the quality of } \kappa_B.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v.\ B[\theta,\ \bar t / \bar x] \Downarrow v \implies (v,\ Q(\bar t)) \in \mathsf{rt}_\Downarrow(U_n) \\
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
 & \qquad \forall (a,\ a) \in W.\ (\bar d,\ (\theta,\ a / d),\ J(a)) \in \mathsf{rt}_D(U_n)[\Lambda] \\
 & \qquad \forall (a_1,\ a_2) \in W.\ J(a_1) = J(a_2) \\[1em]
