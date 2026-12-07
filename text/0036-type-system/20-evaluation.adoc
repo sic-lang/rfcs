@@ -138,14 +138,14 @@ The demand latexmath:[[\ell\]] is one read of the cell at the address latexmath:
 The judgment latexmath:[{H \vdash \ell \mathrel{▶} \mu}] reads: a use of the value at the address latexmath:[\ell] of the heap latexmath:[H] reads the cells as the demand latexmath:[\mu] allows.
 The judgment latexmath:[{H \vdash \bar\ell \mathrel{▶} \bar\pi \mathrel{▶} \mu}] reads: the values at the addresses latexmath:[\bar\ell], each used as many times as its multiplicity in latexmath:[\bar\pi], read the cells as latexmath:[\mu] allows.
 The judgment latexmath:[{H \vdash E \mathrel{▶}_\nu \mu}] reads: a term that reads the variables of the environment latexmath:[E] as the xref:./10-grade-vectors.adoc#vectors-of-multiplicities[vector of multiplicities] latexmath:[\nu] allows reads the cells as latexmath:[\mu] allows, latexmath:[\nu(x)] reads of the cell of each variable latexmath:[x], each using its value.
-The value latexmath:[\text{↯}] reads no cell, a constructor passes on the reads of its fields, each as many times as its multiplicity, and a closure does the reads of its branches, which read the variables of its scope as some latexmath:[\delta] that the usage of its branches allows, and passes on those of its state, each entry as many times as its multiplicity; a value may have several demands, one for each choice of latexmath:[\delta] in each closure that it reaches:
+The value latexmath:[\text{↯}] reads no cell, a constructor passes on the reads of its fields, each as many times as its multiplicity, and a closure does the reads of its branches, which read the variables of its scope as some latexmath:[\nu] that the usage of its branches allows, and passes on those of its state, each entry as many times as its multiplicity; a value may have several demands, one for each choice of latexmath:[\nu] in each closure that it reaches:
 
 [latexmath]
 ++++
 \begin{gathered}
 \frac{H(\ell) = \text{↯}}{H \vdash \ell \mathrel{▶} 0^{\mu}}\;(\mathsf{demand}_\ell.\text{↯}) \\[2em]
 \frac{H(\ell) = c_i(\bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho) \quad H \vdash \bar\ell \mathrel{▶} \bar\pi \mathrel{▶} \mu}{H \vdash \ell \mathrel{▶} \mu}\;(\mathsf{demand}_\ell.c) \\[2em]
-\frac{\begin{aligned}& H(\ell) = \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \\[0.6em] & \delta \vdash \bar P \mathrel{▶} \\[0.6em] & H \vdash E \mathrel{▶}_\delta \mu_1 \\[0.6em] & H \vdash \bar\ell \mathrel{▶} \bar\pi \mathrel{▶} \mu_2\end{aligned}}{H \vdash \ell \mathrel{▶} \mu_1 +^{\mu} \mu_2}\;(\mathsf{demand}_\ell.\mathsf{corec}) \\[2em]
+\frac{\begin{aligned}& H(\ell) = \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \\[0.6em] & \nu \vdash \bar P \mathrel{▶} \\[0.6em] & H \vdash E \mathrel{▶}_{\nu} \mu_1 \\[0.6em] & H \vdash \bar\ell \mathrel{▶} \bar\pi \mathrel{▶} \mu_2\end{aligned}}{H \vdash \ell \mathrel{▶} \mu_1 +^{\mu} \mu_2}\;(\mathsf{demand}_\ell.\mathsf{corec}) \\[2em]
 \frac{}{H \vdash () \mathrel{▶} () \mathrel{▶} 0^{\mu}}\;(\mathsf{demand}_{\bar\ell}.\varepsilon) \\[2em]
 \frac{H \vdash \ell \mathrel{▶} \mu_1 \quad H \vdash \bar\ell \mathrel{▶} \bar\pi \mathrel{▶} \mu_2}{H \vdash (\ell,\ \bar\ell) \mathrel{▶} (\pi,\ \bar\pi) \mathrel{▶} \pi \cdot^{\mu} \mu_1 +^{\mu} \mu_2}\;(\mathsf{demand}_{\bar\ell}.{,}) \\[2em]
 \frac{}{H \vdash \varepsilon \mathrel{▶}_\nu 0^{\mu}}\;(\mathsf{demand}_E.\varepsilon) \\[2em]
@@ -181,14 +181,14 @@ A position makes one reference to its value unless its multiplicity is latexmath
 \end{aligned}
 ++++
 
-A closure does not hold the ownership of the variables of its scope, which the xref:./19-erasure.adoc#definitions[ownership] of the corecursor that builds it gives, nor the usage of its branches, which bounds their reads of its scope: an annotation latexmath:[\mathcal{A}] of the heap gives them, latexmath:[{\mathcal{A}(\ell) = (\varphi_\ell,\ \delta_\ell)}] for the closure at the address latexmath:[\ell], so that the reach of a value and what it claims read the same usage.
+A closure does not hold the ownership of the variables of its scope, which the xref:./19-erasure.adoc#definitions[ownership] of the corecursor that builds it gives, nor the usage of its branches, which bounds their reads of its scope: an annotation latexmath:[\mathcal{A}] of the heap gives them, latexmath:[{\mathcal{A}(\ell) = (\varphi_\ell,\ \nu_\ell)}] for the closure at the address latexmath:[\ell], so that the reach of a value and what it claims read the same usage.
 An annotation latexmath:[\mathcal{A}'] extends an annotation latexmath:[\mathcal{A}] of a heap latexmath:[H], written latexmath:[{\mathcal{A} \sqsubseteq_H \mathcal{A}'}], when it gives the same ownership and usage at each address of latexmath:[H]:
 
 [latexmath]
 ++++
 \begin{aligned}
-& \mathcal{A}(\ell) = (\varphi_\ell,\ \delta_\ell) &&(\mathsf{annotation}_H) \\
-& \quad \text{where}\ \varphi_\ell \text{ and } \delta_\ell \text{ are vectors of multiplicities over the scope of the closure at } \ell \\[1em]
+& \mathcal{A}(\ell) = (\varphi_\ell,\ \nu_\ell) &&(\mathsf{annotation}_H) \\
+& \quad \text{where}\ \varphi_\ell \text{ and } \nu_\ell \text{ are vectors of multiplicities over the scope of the closure at } \ell \\[1em]
 & \mathcal{A} \sqsubseteq_H \mathcal{A}' \iff \forall \ell \le |H|.\ \mathcal{A}'(\ell) = \mathcal{A}(\ell) &&(\sqsubseteq_{\mathcal{A}})
 \end{aligned}
 ++++
@@ -196,14 +196,14 @@ An annotation latexmath:[\mathcal{A}'] extends an annotation latexmath:[\mathcal
 The judgment latexmath:[{H;\ \mathcal{A} \vdash \ell \mathrel{⇝} \mu}] reads: a use of the value at the address latexmath:[\ell] of the heap latexmath:[H], annotated by latexmath:[\mathcal{A}], refers to the addresses as the reach latexmath:[\mu] counts.
 The judgment latexmath:[{H;\ \mathcal{A} \vdash \bar\ell \mathrel{⇝} \bar\pi \mathrel{⇝} \mu}] reads: the values at the addresses latexmath:[\bar\ell], at the multiplicities latexmath:[\bar\pi], refer to the addresses as latexmath:[\mu] counts.
 The judgment latexmath:[{H;\ \mathcal{A} \vdash E \mathrel{⇝}_\nu \mu}] reads: a term that reads the variables of the environment latexmath:[E] as latexmath:[\nu] allows refers to the addresses as latexmath:[\mu] counts, latexmath:[\nu(x)] reads of the cell of each variable latexmath:[x], each referring to the cell and to its value.
-A value refers to itself, a constructor to its fields, and a closure to the cells of its scope as its branches read them, as the usage latexmath:[\delta_\ell] that the annotation gives it allows, and to its state, as the demands do, the positions counting their references rather than their uses:
+A value refers to itself, a constructor to its fields, and a closure to the cells of its scope as its branches read them, as the usage latexmath:[\nu_\ell] that the annotation gives it allows, and to its state, as the demands do, the positions counting their references rather than their uses:
 
 [latexmath]
 ++++
 \begin{gathered}
 \frac{H(\ell) = \text{↯}}{H;\ \mathcal{A} \vdash \ell \mathrel{⇝} [\ell]}\;(\mathsf{reach}_\ell.\text{↯}) \\[2em]
 \frac{H(\ell) = c_i(\bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho) \quad H;\ \mathcal{A} \vdash \bar\ell \mathrel{⇝} \bar\pi \mathrel{⇝} \mu}{H;\ \mathcal{A} \vdash \ell \mathrel{⇝} [\ell] +^{\mu} \mu}\;(\mathsf{reach}_\ell.c) \\[2em]
-\frac{\begin{aligned}& H(\ell) = \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \\[0.6em] & \mathcal{A}(\ell) = (\varphi_\ell,\ \delta_\ell) \\[0.6em] & H;\ \mathcal{A} \vdash E \mathrel{⇝}_{\delta_\ell} \mu_1 \\[0.6em] & H;\ \mathcal{A} \vdash \bar\ell \mathrel{⇝} \bar\pi \mathrel{⇝} \mu_2\end{aligned}}{H;\ \mathcal{A} \vdash \ell \mathrel{⇝} [\ell] +^{\mu} (\mu_1 +^{\mu} \mu_2)}\;(\mathsf{reach}_\ell.\mathsf{corec}) \\[2em]
+\frac{\begin{aligned}& H(\ell) = \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \\[0.6em] & \mathcal{A}(\ell) = (\varphi_\ell,\ \nu_\ell) \\[0.6em] & H;\ \mathcal{A} \vdash E \mathrel{⇝}_{\nu_\ell} \mu_1 \\[0.6em] & H;\ \mathcal{A} \vdash \bar\ell \mathrel{⇝} \bar\pi \mathrel{⇝} \mu_2\end{aligned}}{H;\ \mathcal{A} \vdash \ell \mathrel{⇝} [\ell] +^{\mu} (\mu_1 +^{\mu} \mu_2)}\;(\mathsf{reach}_\ell.\mathsf{corec}) \\[2em]
 \frac{}{H;\ \mathcal{A} \vdash () \mathrel{⇝} () \mathrel{⇝} 0^{\mu}}\;(\mathsf{reach}_{\bar\ell}.\varepsilon) \\[2em]
 \frac{H;\ \mathcal{A} \vdash \ell \mathrel{⇝} \mu_1 \quad H;\ \mathcal{A} \vdash \bar\ell \mathrel{⇝} \bar\pi \mathrel{⇝} \mu_2}{H;\ \mathcal{A} \vdash (\ell,\ \bar\ell) \mathrel{⇝} (\pi,\ \bar\pi) \mathrel{⇝} \lceil \pi \rceil \cdot^{\mu} \mu_1 +^{\mu} \mu_2}\;(\mathsf{reach}_{\bar\ell}.{,}) \\[2em]
 \frac{}{H;\ \mathcal{A} \vdash \varepsilon \mathrel{⇝}_\nu 0^{\mu}}\;(\mathsf{reach}_E.\varepsilon) \\[2em]
@@ -220,7 +220,7 @@ A value claims itself, a constructor and a closure what each field and each entr
 \frac{}{H;\ \mathcal{A} \vdash \ell \mathrel{⊳} \ell}\;(\mathsf{claim}.\mathsf{self}) \\[2em]
 \frac{H(\ell) = c_i(\bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho) \quad \pi_k \ne 0 \quad \varrho_k = 1 \quad H;\ \mathcal{A} \vdash \ell_k \mathrel{⊳} \ell'}{H;\ \mathcal{A} \vdash \ell \mathrel{⊳} \ell'}\;(\mathsf{claim}.c) \\[2em]
 \frac{H(\ell) = \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \quad \pi_k \ne 0 \quad \varrho_k = 1 \quad H;\ \mathcal{A} \vdash \ell_k \mathrel{⊳} \ell'}{H;\ \mathcal{A} \vdash \ell \mathrel{⊳} \ell'}\;(\mathsf{claim}.\mathsf{state}) \\[2em]
-\frac{\begin{aligned}& H(\ell) = \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \\[0.6em] & \mathcal{A}(\ell) = (\varphi_\ell,\ \delta_\ell) \\[0.6em] & \delta_\ell(x) \ne 0 \\[0.6em] & \varphi_\ell(x) = 1 \\[0.6em] & H;\ \mathcal{A} \vdash E(x) \mathrel{⊳} \ell'\end{aligned}}{H;\ \mathcal{A} \vdash \ell \mathrel{⊳} \ell'}\;(\mathsf{claim}.\mathsf{scope}) \\[2em]
+\frac{\begin{aligned}& H(\ell) = \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \\[0.6em] & \mathcal{A}(\ell) = (\varphi_\ell,\ \nu_\ell) \\[0.6em] & \nu_\ell(x) \ne 0 \\[0.6em] & \varphi_\ell(x) = 1 \\[0.6em] & H;\ \mathcal{A} \vdash E(x) \mathrel{⊳} \ell'\end{aligned}}{H;\ \mathcal{A} \vdash \ell \mathrel{⊳} \ell'}\;(\mathsf{claim}.\mathsf{scope}) \\[2em]
 \frac{H(\ell') = \mathsf{bind}_\pi(\ell) \quad H;\ \mathcal{A} \vdash \ell \mathrel{⊳} \ell''}{H;\ \mathcal{A} \vdash \ell' \mathrel{⊳} \ell''}\;(\mathsf{claim}.\mathsf{bind})
 \end{gathered}
 ++++
@@ -236,8 +236,8 @@ A term that owns the variables of the environment latexmath:[E] as latexmath:[\v
 & \quad \forall \ell, E, \bar P, \bar\ell, \bar\pi, \bar\varrho. \\
 & \qquad \text{⟹} \text{ where} \\
 & \qquad \quad H(\ell) = \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \\
-& \qquad \quad \varphi_\Sigma;\ \varphi_\ell \vdash \bar P \mathrel{◀} \wedge\ \delta_\ell \vdash \bar P \mathrel{▶} \\
-& \qquad \quad \mathcal{A}(\ell) = (\varphi_\ell,\ \delta_\ell) \\[1em]
+& \qquad \quad \varphi_\Sigma;\ \varphi_\ell \vdash \bar P \mathrel{◀} \wedge\ \nu_\ell \vdash \bar P \mathrel{▶} \\
+& \qquad \quad \mathcal{A}(\ell) = (\varphi_\ell,\ \nu_\ell) \\[1em]
 & \vdash \mathcal{P} \mathrel{◀} \varphi_\Sigma \iff \forall f, \bar s, \bar p, M.\ \mathcal{P}(f.\{\bar s;\ \bar p\}) = M \implies \varphi_\Sigma;\ 0^{\nu} \vdash M \mathrel{◀} \varphi_\Sigma(f) &&(\mathsf{own}_{\mathcal{P}})
 \end{aligned}
 ++++
