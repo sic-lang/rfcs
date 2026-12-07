@@ -48,7 +48,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[{\lambda, \Lambda}] |Nestings of the types, and the nestings latexmath:[\Lambda] of the variables of a scope
 |latexmath:[h] |Objects that a nesting holds at its positions
 |latexmath:[\iota] |Interpretations of the constant declarations
-|latexmath:[{\sigma, \tau}] |Substitutions of the first order
+|latexmath:[\sigma] |Substitutions of the first order
 |latexmath:[\theta] |Substitutions of the second order
 |latexmath:[\alpha] |Renamings, which give variables to variables
 |latexmath:[{\mu, \nu}] |Vectors of elements of a modality, one element per index
