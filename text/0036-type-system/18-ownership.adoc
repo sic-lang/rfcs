@@ -182,14 +182,14 @@ The judgment latexmath:[{\vdash \Sigma \mathrel{◀}}] checks the body of a cons
 \begin{aligned}
 & \text{⟹} &&(\mathsf{ext}_{◀}.t) \\
 & \quad \text{and} \\
-& \qquad \text{the names of } \Sigma,\ e_1, \dots, e_n \text{ are distinct} \\
+& \qquad \text{the names of } \Sigma,\ \mathcal{E}_1, \dots, \mathcal{E}_n \text{ are distinct} \\
 & \qquad \Sigma;\ \varphi \vdash t \mathrel{◀} p;\ m \\
-& \quad \Sigma,\ e_1, \dots, e_n;\ \varphi \vdash t \mathrel{◀} p;\ m \\[1em]
+& \quad \Sigma,\ \mathcal{E}_1, \dots, \mathcal{E}_n;\ \varphi \vdash t \mathrel{◀} p;\ m \\[1em]
 & \text{⟹} &&(\mathsf{ext}_{◀}.\bar t) \\
 & \quad \text{and} \\
-& \qquad \text{the names of } \Sigma,\ e_1, \dots, e_n \text{ are distinct} \\
+& \qquad \text{the names of } \Sigma,\ \mathcal{E}_1, \dots, \mathcal{E}_n \text{ are distinct} \\
 & \qquad \Sigma;\ \varphi \vdash \bar t \mathrel{◀} \bar o;\ \Theta;\ m \\
-& \quad \Sigma,\ e_1, \dots, e_n;\ \varphi \vdash \bar t \mathrel{◀} \bar o;\ \Theta;\ m
+& \quad \Sigma,\ \mathcal{E}_1, \dots, \mathcal{E}_n;\ \varphi \vdash \bar t \mathrel{◀} \bar o;\ \Theta;\ m
 \end{aligned}
 ++++
 

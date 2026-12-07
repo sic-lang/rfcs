@@ -199,10 +199,10 @@ A signature declares its liftings in order when each lifting that it declares of
 \begin{aligned}
 & \text{⟺} &&(\mathsf{order}_{\uparrow}) \\
 & \quad \Sigma \text{ declares its liftings in order} \\
-& \quad \forall \Sigma_1,\ e_1, \dots, e_n,\ \mathcal{D},\ D,\ \Pi,\ \bar d'. \\
+& \quad \forall \Sigma_1,\ \mathcal{E}_1, \dots, \mathcal{E}_n,\ \mathcal{D},\ D,\ \Pi,\ \bar d'. \\
 & \qquad \text{⟹} \\
 & \qquad \quad \text{and} \\
-& \qquad \qquad \Sigma = \Sigma_1,\ \mathsf{lifting}_\Pi(\mathcal{D},\ D,\ \bar d'),\ e_1, \dots, e_n \\
+& \qquad \qquad \Sigma = \Sigma_1,\ \mathsf{lifting}_\Pi(\mathcal{D},\ D,\ \bar d'),\ \mathcal{E}_1, \dots, \mathcal{E}_n \\
 & \qquad \qquad \mathcal{D} \in \Sigma \\
 & \qquad \qquad D \text{ is a type of } \mathcal{D} \\
 & \qquad \quad \text{and} \\
