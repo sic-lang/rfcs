@@ -228,7 +228,7 @@ A telescope is in it when its first type, if its nesting has no position, comput
 ++++
 
 The graph latexmath:[\mathsf{ty}(s_n)[\bar R\]] relates likewise closed destructors latexmath:[\bar d] to the equality latexmath:[G] of the families latexmath:[\bar a] of closed abstractions for them, one abstraction latexmath:[a_d] for each destructor latexmath:[d], written latexmath:[{(\bar d,\ G) \in \mathsf{ty}(s_n)[\bar R\]}], where latexmath:[\bar R] gives a relation latexmath:[R] at the position of each recursive destructor, and latexmath:[\bot] at the others.
-Destructors are in it when the arguments latexmath:[\Theta] of the first one are a telescope in the universe latexmath:[U_n], whatever the quality latexmath:[s], and, if it is not recursive, its result type computes at equal arguments latexmath:[\bar t], and to types of sorts that latexmath:[s_n] bounds, with an equality latexmath:[F(\bar t)] of their terms that is the same for equal arguments, and the destructors after it are for each abstraction for it, the same for equal abstractions, two abstractions being equal when they give equal results at equal arguments; if it is recursive, its results have the relation latexmath:[R] that latexmath:[\bar R] gives it, and the destructors after it are the same for every abstraction for it, on which they do not depend:
+Destructors are in it when the arguments latexmath:[\Theta] of the first one are a telescope in the universe latexmath:[U_n], whatever the quality latexmath:[s], and, if it is not recursive, its result type computes at equal arguments latexmath:[\bar t], and to types of sorts that latexmath:[s_n] bounds, of exactly the quality of the sort latexmath:[\kappa_B] that it records, with an equality latexmath:[F(\bar t)] of their terms that is the same for equal arguments, and the destructors after it are for each abstraction for it, the same for equal abstractions, two abstractions being equal when they give equal results at equal arguments; if it is recursive, its results have the relation latexmath:[R] that latexmath:[\bar R] gives it, and the destructors after it are the same for every abstraction for it, on which they do not depend:
 
 [latexmath]
 ++++
@@ -243,7 +243,10 @@ Destructors are in it when the arguments latexmath:[\Theta] of the first one are
 & \quad \text{and} \\
 & \qquad (\Theta,\ G_\Theta) \in \mathsf{ty}(U_n) \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v.\ B[\bar t / \bar x] \Downarrow v \\
-& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v.\ B[\bar t / \bar x] \Downarrow v \implies \exists \kappa_1 \preceq s_n.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v. \\
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad B[\bar t / \bar x] \Downarrow v \\
+& \qquad \qquad \exists \kappa_1 \preceq s_n \text{ of the quality of } \kappa_B.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
 & \qquad \forall (\bar t_1,\ \bar t_2) \in G_\Theta.\ F(\bar t_1) = F(\bar t_2) \\
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
 & \qquad \forall (a,\ a) \in W.\ (\bar d[a / d],\ G(a)) \in \mathsf{ty}(s_n)[\bar R] \\
@@ -500,7 +503,7 @@ A first type whose nesting latexmath:[\lambda] has a position, as that of a recu
 
 The graph latexmath:[\mathsf{rt}_D(U_n)[\bar Q\]] of the destructors of the type latexmath:[D] relates closed destructors latexmath:[\bar d] to the relation latexmath:[J] of the families latexmath:[\bar a] of closed abstractions for them to the addresses of values, written latexmath:[{(\bar d,\ J) \in \mathsf{rt}_D(U_n)[\bar Q\]}], where latexmath:[\bar Q] gives a relation latexmath:[Q] at the position of each recursive destructor, and latexmath:[\bot] at the others.
 The arguments of the first destructor are a telescope in latexmath:[U_n], with the equality latexmath:[G_\Theta], and of run time, with the relation latexmath:[J_\Theta].
-If the destructor is not recursive, its result type computes at the arguments that the equality gives, to types with the equality latexmath:[F(\bar t)] and the relation of run time latexmath:[Q(\bar t)]: its abstraction is one that the equality gives to it, related by latexmath:[(\circledR_{\bar x})] at its case when its grade latexmath:[p] has a use at run time, and the destructors after it are of run time for each abstraction that the equality gives to it.
+If the destructor is not recursive, its result type computes at the arguments that the equality gives, to types of sorts of exactly the quality of the sort latexmath:[\kappa_B] that it records, with the equality latexmath:[F(\bar t)] and the relation of run time latexmath:[Q(\bar t)]: its abstraction is one that the equality gives to it, related by latexmath:[(\circledR_{\bar x})] at its case when its grade latexmath:[p] has a use at run time, and the destructors after it are of run time for each abstraction that the equality gives to it.
 If it is recursive, its results have the relation latexmath:[Q] that latexmath:[\bar Q] gives it, and the destructors after it are the same for every abstraction for it:
 
 [latexmath]
@@ -520,7 +523,10 @@ If it is recursive, its results have the relation latexmath:[Q] that latexmath:[
 & \qquad (\Theta,\ G_\Theta) \in \mathsf{ty}(U_n) \\
 & \qquad (\Theta,\ J_\Theta) \in \mathsf{rt}(U_n) \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v.\ B[\bar t / \bar x] \Downarrow v \\
-& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v.\ B[\bar t / \bar x] \Downarrow v \implies \exists \kappa_1 \preceq U_n.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v. \\
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad B[\bar t / \bar x] \Downarrow v \\
+& \qquad \qquad \exists \kappa_1 \preceq U_n \text{ of the quality of } \kappa_B.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v.\ B[\bar t / \bar x] \Downarrow v \implies (v,\ Q(\bar t)) \in \mathsf{rt}_\Downarrow(U_n) \\
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
 & \qquad \forall (a,\ a) \in W.\ (\bar d[a / d],\ J(a)) \in \mathsf{rt}_D(U_n)[\bar Q] \\[1em]
