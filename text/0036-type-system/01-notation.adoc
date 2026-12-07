@@ -16,7 +16,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[\mathcal{M}] |Modalities
 |latexmath:[\xi] |Elements of a modality
 |latexmath:[\pi] |Multiplicities, and the factors of the recursive results
-|latexmath:[S] |Sets of numbers of uses, of pairs of numbers of uses, or of grades
+|latexmath:[S] |Sets of numbers of uses, of pairs of numbers of uses, of grades, or of pairs of grades
 |latexmath:[{p, q, r, e}] |Grades, latexmath:[e] being the grade of a recursive result
 |latexmath:[\beta] |Axes of the grades, their projections on the run-time multiplicity or on the total multiplicity
 |latexmath:[I] |Sets of indices, which index a family of grades or the elements of a vector
@@ -57,6 +57,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[\mathcal{F}] |Results of the terms of the types of a block lifted, latexmath:[\mathcal{F}(D, t)] being that of the term latexmath:[t] of the type latexmath:[D]
 |latexmath:[Z] |Skeletons of the data types
 |latexmath:[\varphi] |Ownerships of the variables of a scope, one grade per variable whose telescope is empty, and the ownerships latexmath:[\varphi_\Sigma] of the constants of a signature
+|latexmath:[L] |Families of sets of pairs of multiplicities, one set per axis of the grades
 |latexmath:[{M, N, P}] |Terms of the target language of the erasure, latexmath:[N] being a branch of a recursor and latexmath:[P] a branch of a corecursor
 |latexmath:[\varkappa] |Resumptions of the branches of the corecursors of the target language, which tell whether a branch resumes its corecursor and from how many entries
 |latexmath:[V] |Values of the evaluation

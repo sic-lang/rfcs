@@ -54,19 +54,19 @@ A recursor, written as in its typing, has the ownership of its branches, each ch
 Here latexmath:[\bar\lambda] are the xref:./08-syntax.adoc#fields-of-a-block[nestings] of the fields, and latexmath:[{\mathsf{own}_p(\bar\lambda) \cdot \bar e}] gives each recursive result the ownership latexmath:[\mathsf{own}_p(\lambda)] of the nesting latexmath:[\lambda] of its field times its grade, latexmath:[(\mathsf{own}_{\bar\lambda})], one result for each element of latexmath:[\bar\lambda] that is not latexmath:[\bot], in order.
 The requirement latexmath:[\hat r] of the recursion is the meet, on each xref:./04-grades.adoc#definitions[axis] of the grades, of latexmath:[1], of the coefficient of the variable of each recursive field that the recursor uses, the requirement latexmath:[r_b] of its entry times the grade latexmath:[{\ulcorner m \urcorner \cdot r \cdot q_b}] with which the branch uses it, and, for each nested field that the recursor uses and each prefix latexmath:[{d_1 \dots d_h}] of a path of its xref:./14-recursive-results.adoc#ownerships-of-the-shapes[shape], the empty one included, of the requirement latexmath:[r_b] times the product latexmath:[{\varsigma \cdot \psi^-_1 \cdot \ldots \cdot \psi^-_h}] along the prefix times this grade, a field without use being eliminated by no recursion: the branches run at each level of the recursion, on the term and then on a recursive field or on an observation of a nested field, and a recursion is a use of its field, whose ownership is the ownership of the value that holds it times the coefficient of the variable of the field, as that of its variable, or of an observation, whose ownership the products along its path bound, so that they see the term at the ownership latexmath:[{o \cdot \hat r}], which every level has, since the grades are idempotent, latexmath:[{\hat r \cdot \hat r = \hat r}], and latexmath:[\hat r] is below the coefficient of each recursive field that the recursor uses.
 Every value that a recursion observes then keeps the ownership latexmath:[{o \cdot \hat r}], the value at the end of each prefix of a path, which the next destructor of the path observes, as the value at its end, on which the recursion runs, so that one check of the branches covers the recursions on the observations of the nested fields too.
-The requirement latexmath:[\mathsf{recursion}(K;\ L)] of a recursion reads a set latexmath:[K] of pairs latexmath:[{u \mathrel{◀} r}] of grades, the grade latexmath:[u] with which a recursive field is used and the requirement latexmath:[r] of its entry, and, for each axis latexmath:[\beta], a set latexmath:[L(\beta)] of pairs latexmath:[{\pi \mathrel{◀} \varrho}] of multiplicities on the axis, the multiplicity latexmath:[\pi] with which a nested field is used and its requirement times the product along a prefix of a path of its shape, latexmath:[\varrho]:
+The requirement latexmath:[\mathsf{recursion}(S;\ L)] of a recursion reads a set latexmath:[S] of pairs latexmath:[{q \mathrel{◀} r}] of grades, the grade latexmath:[q] with which a recursive field is used and the requirement latexmath:[r] of its entry, and, for each axis latexmath:[\beta], a set latexmath:[L(\beta)] of pairs latexmath:[{\pi \mathrel{◀} \varrho}] of multiplicities on the axis, the multiplicity latexmath:[\pi] with which a nested field is used and its requirement times the product along a prefix of a path of its shape, latexmath:[\varrho]:
 
 [latexmath]
 ++++
 \begin{aligned}
 & {=} &&(\mathsf{recursion}_p) \\
-& \quad \mathsf{recursion}(K;\ L) \\
+& \quad \mathsf{recursion}(S;\ L) \\
 & \quad \langle \\
 & \qquad {\wedge} \\
-& \qquad \quad 1 \wedge \bigwedge \{\pi_3 \cdot \pi_1 \mid (\langle \pi_1, \pi_2 \rangle \mathrel{◀} \langle \pi_3, \pi_4 \rangle) \in K,\ \pi_1 \ne 0\} \\
+& \qquad \quad 1 \wedge \bigwedge \{\pi_3 \cdot \pi_1 \mid (\langle \pi_1, \pi_2 \rangle \mathrel{◀} \langle \pi_3, \pi_4 \rangle) \in S,\ \pi_1 \ne 0\} \\
 & \qquad \quad \bigwedge \{\varrho \cdot \pi \mid (\pi \mathrel{◀} \varrho) \in L(\mathsf{run}),\ \pi \ne 0\}, \\
 & \qquad {\wedge} \\
-& \qquad \quad 1 \wedge \bigwedge \{\pi_4 \cdot \pi_2 \mid (\langle \pi_1, \pi_2 \rangle \mathrel{◀} \langle \pi_3, \pi_4 \rangle) \in K,\ \pi_2 \ne 0\} \\
+& \qquad \quad 1 \wedge \bigwedge \{\pi_4 \cdot \pi_2 \mid (\langle \pi_1, \pi_2 \rangle \mathrel{◀} \langle \pi_3, \pi_4 \rangle) \in S,\ \pi_2 \ne 0\} \\
 & \qquad \quad \bigwedge \{\varrho \cdot \pi \mid (\pi \mathrel{◀} \varrho) \in L(\mathsf{total}),\ \pi \ne 0\} \\
 & \quad \rangle
 \end{aligned}
@@ -79,10 +79,10 @@ The requirement latexmath:[{\mathsf{recursion}_{\Sigma; m}(\mathcal{D}.\{\bar s'
 \begin{aligned}
 & {=} &&(\mathsf{recursion}_{\mathcal{D}}) \\
 & \quad \mathsf{recursion}_{\Sigma; m}(\mathcal{D}.\{\bar s';\ \bar p'\};\ s_C,\ r,\ \varsigma,\ \chi) \\
-& \quad \mathsf{recursion}(K;\ L) \\
+& \quad \mathsf{recursion}(S;\ L) \\
 & \quad \text{where} \\
 & \qquad \text{and} \\
-& \qquad \quad K = \{\ulcorner m \urcorner \cdot r \cdot q_{jib} \mathrel{◀} r_{jib} \mid \\
+& \qquad \quad S = \{\ulcorner m \urcorner \cdot r \cdot q_{jib} \mathrel{◀} r_{jib} \mid \\
 & \qquad \qquad \text{the element } b \text{ of } \mathsf{rec}_{\mathcal{D}}(\Theta_{ji}) \text{ is not } \bot\} \\
 & \qquad \quad L(\beta) = \{\beta(\ulcorner m \urcorner \cdot r \cdot q_{jib}) \mathrel{◀} \beta(r_{jib}) \cdot v \mid \\
 & \qquad \qquad \text{and} \\
