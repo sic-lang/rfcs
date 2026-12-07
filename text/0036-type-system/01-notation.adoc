@@ -36,6 +36,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[o] |Ownerships of the arguments of a second-order variable
 |latexmath:[e] |Entries of a signature
 |latexmath:[\Delta] |Parameters of a type declaration
+|latexmath:[\Phi] |Constraints of the type declarations, predicates on the instances of their sort and grade variables
 |latexmath:[\mathcal{D}] |Type declarations, blocks of types declared together
 |latexmath:[{D, T}] |Names of declared types, and their instances
 |latexmath:[c] |Constructors of the data types

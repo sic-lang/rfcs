@@ -105,7 +105,7 @@ The parameters latexmath:[\mathsf{parameters}_\Sigma(T.c)] of the fields of the 
 \begin{aligned}
 & \mathsf{parameters}_\Sigma(T.c) = \text{the parameters of } \Theta &&(\mathsf{parameters}_c) \\
 & \quad \text{if} \\
-& \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \\
+& \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad \dots; \\
 & \qquad \qquad D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \dots \mid c : \Theta \mid \dots; \\
@@ -122,7 +122,7 @@ The parameters latexmath:[\mathsf{parameters}_\Sigma(T.d)] of the destructor lat
 \begin{aligned}
 & \mathsf{parameters}_\Sigma(T.d) = (\text{the parameters of } \Theta,\ \psi,\ \varsigma) &&(\mathsf{parameters}_d) \\
 & \quad \text{if} \\
-& \qquad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \\
+& \qquad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad \dots; \\
 & \qquad \qquad D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \dots \mid d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \dots; \\
@@ -140,7 +140,7 @@ The grades latexmath:[\mathsf{grades}_\Sigma(T.\bar g)] of the branches of a cor
 & \mathsf{grades}_\Sigma(T.\bar g) = p_{11}, \dots, p_{kn_k} &&(\mathsf{grades}_{\bar g}) \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
-& \qquad \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \\
+& \qquad \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \qquad \mathsf{where} \\
 & \qquad \qquad \quad D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar d_1; \\
 & \qquad \qquad \quad \dots; \\

@@ -44,7 +44,7 @@ The result of a term latexmath:[t] of an instance latexmath:[{T = D.\{\bar s';\ 
 \end{gathered}
 ++++
 
-In the rule latexmath:[(\mathsf{res}_D)], latexmath:[{\mathcal{D}' = \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa\ \mathsf{where}\ \dots}] is a block of codata types whose type latexmath:[D] has the destructors latexmath:[\bar d], latexmath:[\bar\lambda] are the nestings of the arguments, none of which has a position when the instance has none, and latexmath:[\bar z_i] are the variables of latexmath:[\Theta_i], which the branch binds.
+In the rule latexmath:[(\mathsf{res}_D)], latexmath:[{\mathcal{D}' = \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots}] is a block of codata types whose type latexmath:[D] has the destructors latexmath:[\bar d], latexmath:[\bar\lambda] are the nestings of the arguments, none of which has a position when the instance has none, and latexmath:[\bar z_i] are the variables of latexmath:[\Theta_i], which the branch binds.
 The signature declares the lifting of latexmath:[D] at latexmath:[\Pi'] with destructors latexmath:[\bar d''], whose names latexmath:[{d_1, \dots, d_n}] give the corecursor its branches: each is asked to be the name of a destructor of latexmath:[D], which the destructors of a xref:./13-liftings.adoc#signatures[lifting that a well-formed signature holds] are.
 The result of an observation follows the result of its destructor at the arguments of the instance, which is not a part of the type of the field, down to the terms of the types of the block: the terms of the results are thus a relation by rules too.
 
@@ -80,7 +80,7 @@ It is built within the depth latexmath:[k] of the number of the types of the blo
 \begin{aligned}
 & \mathsf{skeleton}_\Sigma(T) = \mathsf{skeleton}^k(D) &&(\mathsf{skeleton}_D) \\
 & \quad \text{if} \\
-& \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \\
+& \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar c_1; \\
 & \qquad \qquad \dots; \\
@@ -237,7 +237,7 @@ The shape is a function on the syntax, which the erasure computes in the mode la
 & \quad \text{if} \\
 & \qquad \text{and} \\
 & \qquad \quad e = \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \text{ for some } \mathcal{D}' \text{ and } \bar d'' \\
-& \qquad \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \\
+& \qquad \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \qquad \mathsf{where} \\
 & \qquad \qquad \quad \dots;\ D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \bar d;\ \dots \\
 & \qquad \quad \text{is the last entry of } \Sigma \text{ that declares a codata type } D \\
@@ -260,7 +260,7 @@ In the rules latexmath:[(\mathsf{shape}_A)] and latexmath:[(\mathsf{shape}_{\bar
 === Shapes of the Nested Fields
 
 The shapes of the nested fields of a constructor are those of their types, at the nestings of these types in its block, which the ownership of a recursor and its erasure read.
-The shapes latexmath:[\Lambda_\Sigma(\mathcal{D}.\{\bar s';\ \bar p'\})] of the types of a block of data types latexmath:[{\mathcal{D} = \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \dots;\ \dots;\ D_k \mathrel{▶} \dots}] at the xref:./09-substitution.adoc#instances-of-the-entries[instance] latexmath:[\bar s'], latexmath:[\bar p'] of its sort and grade variables, written latexmath:[{\mathcal{D}.\{\bar s';\ \bar p'\}}], give each type latexmath:[D_j] of the block the shape of the recursor itself, on the xref:#skeletons[skeleton] of latexmath:[D_j] at this instance, which the recursor of the multiplicity latexmath:[0] runs on, the factor latexmath:[{11}^{\mathsf{p}}] and the ownership latexmath:[\chi], as the xref:./13-liftings.adoc#types[lifting] of the block gives them, no object to the other types, and no position to the variables, since the lifting of a block lifts no variable; the skeleton reads the instance of latexmath:[D_j] by its sort and grade arguments only, and latexmath:[\bar x_\Delta] are the xref:./08-syntax.adoc#telescopes-and-contexts[parameters themselves] of latexmath:[\Delta]:
+The shapes latexmath:[\Lambda_\Sigma(\mathcal{D}.\{\bar s';\ \bar p'\})] of the types of a block of data types latexmath:[{\mathcal{D} = \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \dots;\ \dots;\ D_k \mathrel{▶} \dots}] at the xref:./09-substitution.adoc#instances-of-the-entries[instance] latexmath:[\bar s'], latexmath:[\bar p'] of its sort and grade variables, written latexmath:[{\mathcal{D}.\{\bar s';\ \bar p'\}}], give each type latexmath:[D_j] of the block the shape of the recursor itself, on the xref:#skeletons[skeleton] of latexmath:[D_j] at this instance, which the recursor of the multiplicity latexmath:[0] runs on, the factor latexmath:[{11}^{\mathsf{p}}] and the ownership latexmath:[\chi], as the xref:./13-liftings.adoc#types[lifting] of the block gives them, no object to the other types, and no position to the variables, since the lifting of a block lifts no variable; the skeleton reads the instance of latexmath:[D_j] by its sort and grade arguments only, and latexmath:[\bar x_\Delta] are the xref:./08-syntax.adoc#telescopes-and-contexts[parameters themselves] of latexmath:[\Delta]:
 
 [latexmath]
 ++++
