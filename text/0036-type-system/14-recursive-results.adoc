@@ -98,7 +98,7 @@ It is built within the depth latexmath:[k] of the number of the types of the blo
 \end{aligned}
 ++++
 
-In the skeleton of a constructor latexmath:[{c : \Theta}], latexmath:[Z_l] is latexmath:[\mathsf{skeleton}^n(D')] when the element latexmath:[l] of latexmath:[\mathsf{rec}_{\mathcal{D}}(\Theta)], defined with the xref:./08-syntax.adoc#fields-of-a-block[fields of a block], is a type latexmath:[D'] of the block, and latexmath:[\square] when it is latexmath:[\bot].
+In the skeleton of a constructor latexmath:[{c : \Theta}], latexmath:[Z_b] is latexmath:[\mathsf{skeleton}^n(D')] when the element latexmath:[b] of latexmath:[\mathsf{rec}_{\mathcal{D}}(\Theta)], defined with the xref:./08-syntax.adoc#fields-of-a-block[fields of a block], is a type latexmath:[D'] of the block, and latexmath:[\square] when it is latexmath:[\bot].
 The depth is reached only on a type without closed term: along a path of a closed term, from a term to the term of one of its recursive fields, no type of the block comes twice, since each type has one constructor, so that the term would hold a term of the same form, without end.
 
 === Shapes
