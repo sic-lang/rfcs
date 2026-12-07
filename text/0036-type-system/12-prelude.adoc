@@ -80,19 +80,19 @@ The level latexmath:[\mathsf{level}_{\bar\kappa}(l)] of a packing is the join of
 
 === Unpacking
 
-The unpacking latexmath:[{\mathsf{unpack}_r\ u : \langle \Theta \rangle_{\bar\kappa;\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ b}] of the term latexmath:[u] of the packing of latexmath:[\Theta] into the term latexmath:[b], over the variables of latexmath:[\Theta], is a recursor on each pair, then on the unit, each using its term with the grade latexmath:[r], with the motive latexmath:[{z.\, C}] of the sort latexmath:[\kappa], which does not depend on the term latexmath:[z] eliminated; the branch of the pair unpacks its second field into latexmath:[b], which does not use the variable latexmath:[y] of this field, and these recursors, on types without nested field, carry the ownership latexmath:[{11}^{\mathsf{p}}] twice:
+The unpacking latexmath:[{\mathsf{unpack}_r\ t : \langle \Theta \rangle_{\bar\kappa;\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ u}] of the term latexmath:[t] of the packing of latexmath:[\Theta] into the term latexmath:[u], over the variables of latexmath:[\Theta], is a recursor on each pair, then on the unit, each using its term with the grade latexmath:[r], with the motive latexmath:[{z.\, C}] of the sort latexmath:[\kappa], which does not depend on the term latexmath:[z] eliminated; the branch of the pair unpacks its second field into latexmath:[u], which does not use the variable latexmath:[y] of this field, and these recursors, on types without nested field, carry the ownership latexmath:[{11}^{\mathsf{p}}] twice:
 
 [latexmath]
 ++++
 \begin{aligned}
 & {=} &&(\mathsf{unpack}) \\
-& \quad \mathsf{unpack}_r\ u : \langle \varepsilon \rangle_{();\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ b \\
-& \quad \mathsf{rec}_{r;\ {11}^{\mathsf{p}};\ {11}^{\mathsf{p}}}\ (\mathsf{Unit}.\{;\ l;\}\ ())\ u\ \mathsf{return}\ z.\, C : \kappa\ \mathsf{with}\ \mathsf{Unit}.\mathsf{mk}() \Rightarrow b \\[1em]
+& \quad \mathsf{unpack}_r\ t : \langle \varepsilon \rangle_{();\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ u \\
+& \quad \mathsf{rec}_{r;\ {11}^{\mathsf{p}};\ {11}^{\mathsf{p}}}\ (\mathsf{Unit}.\{;\ l;\}\ ())\ t\ \mathsf{return}\ z.\, C : \kappa\ \mathsf{with}\ \mathsf{Unit}.\mathsf{mk}() \Rightarrow u \\[1em]
 & {=} \\
-& \quad \mathsf{unpack}_r\ u : \langle x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta \rangle_{(s_{l'},\ \bar\kappa);\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ b \\
-& \quad \mathsf{rec}_{r;\ {11}^{\mathsf{p}};\ {11}^{\mathsf{p}}}\ (\mathsf{Pair}.\{s;\ l', \mathsf{level}_{\bar\kappa}(l);\ p, r'\}\ (A,\ x.\, \langle \Theta \rangle_{\bar\kappa;\ l}))\ u \\
+& \quad \mathsf{unpack}_r\ t : \langle x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta \rangle_{(s_{l'},\ \bar\kappa);\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ u \\
+& \quad \mathsf{rec}_{r;\ {11}^{\mathsf{p}};\ {11}^{\mathsf{p}}}\ (\mathsf{Pair}.\{s;\ l', \mathsf{level}_{\bar\kappa}(l);\ p, r'\}\ (A,\ x.\, \langle \Theta \rangle_{\bar\kappa;\ l}))\ t \\
 & \qquad \mathsf{return}\ z.\, C : \kappa \\
-& \qquad \mathsf{with}\ \mathsf{Pair}.\mathsf{mk}(x,\ y) \Rightarrow \mathsf{unpack}_r\ y : \langle \Theta \rangle_{\bar\kappa;\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ b
+& \qquad \mathsf{with}\ \mathsf{Pair}.\mathsf{mk}(x,\ y) \Rightarrow \mathsf{unpack}_r\ y : \langle \Theta \rangle_{\bar\kappa;\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ u
 \end{aligned}
 ++++
 
