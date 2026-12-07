@@ -370,14 +370,14 @@ The nestings latexmath:[\bar\lambda] of the arguments of an instance give their 
 \end{aligned}
 ++++
 
-A nesting whose positions hold the names of the types of a block gives, for an object latexmath:[h_D] given for each type latexmath:[D] of the block, the nesting with the same positions, which hold these objects, written latexmath:[{\lambda \mapsto h_D}], and latexmath:[{\bar\lambda \mapsto h_D}] for each of several nestings:
+A nesting whose positions hold the names of the types of a block gives, for an object latexmath:[\mathcal{O}_D] given for each type latexmath:[D] of the block, the nesting with the same positions, which hold these objects, written latexmath:[{\lambda \mapsto \mathcal{O}_D}], and latexmath:[{\bar\lambda \mapsto \mathcal{O}_D}] for each of several nestings:
 
 [latexmath]
 ++++
 \begin{aligned}
-& (\bot \mapsto h_D) = \bot &&(\mathsf{map}_\lambda) \\
-& (D \mapsto h_D) = h_D \\
-& ((\bar\lambda) \mapsto h_D) = (\bar\lambda \mapsto h_D)
+& (\bot \mapsto \mathcal{O}_D) = \bot &&(\mathsf{map}_\lambda) \\
+& (D \mapsto \mathcal{O}_D) = \mathcal{O}_D \\
+& ((\bar\lambda) \mapsto \mathcal{O}_D) = (\bar\lambda \mapsto \mathcal{O}_D)
 \end{aligned}
 ++++
 
