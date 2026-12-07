@@ -47,7 +47,7 @@ The computation, the equality latexmath:[\mathsf{eq}] and the meaning of the jud
 === Equality of the Canonical Terms
 
 A closed canonical type latexmath:[v] is known by its canonical terms and by their equality latexmath:[\mathsf{eq}(v)], a relation between closed terms, which the sorts, the data types, the codata types and the equalities give, together with the types themselves.
-The graph latexmath:[\mathsf{ty}(U_n)] of the universe latexmath:[U_n] relates each of its types latexmath:[v] to the equality latexmath:[R] of its canonical terms, written latexmath:[{(v,\ R) \in \mathsf{ty}(U_n)}], and the graph latexmath:[\mathsf{ty}(\Omega_n)] of the universe of propositions latexmath:[\Omega_n] relates each of its propositions latexmath:[v] to its truth latexmath:[b], written latexmath:[{(v,\ b) \in \mathsf{ty}(\Omega_n)}].
+The graph latexmath:[\mathsf{ty}(U_n)] of the universe latexmath:[U_n] relates each of its types latexmath:[v] to the equality latexmath:[R] of its canonical terms, written latexmath:[{(v,\ R) \in \mathsf{ty}(U_n)}], and the graph latexmath:[\mathsf{ty}(\Omega_n)] of the universe of propositions latexmath:[\Omega_n] relates each of its propositions latexmath:[v] to its truth latexmath:[\tau], written latexmath:[{(v,\ \tau) \in \mathsf{ty}(\Omega_n)}].
 A graph gives one type at a time, and two types are equal when they have the same equality of terms and, in each program, the same relations of run time, which the graph latexmath:[\mathsf{rt}_{\mathcal{P}}(U_n)] of the xref:#relations-of-run-time[relations of run time] in the program latexmath:[\mathcal{P}] gives at each level together with latexmath:[\mathsf{ty}(U_n)], so that two types that the typing does not equate may be equal in the meaning, such as two data types without constructors.
 The value latexmath:[[\![l\]\!\]] of a level latexmath:[l] without variables is its xref:./06-levels.adoc[value] under any assignment.
 
@@ -58,7 +58,7 @@ The closed terms of a type that is not a proposition are equal when they compute
 \begin{aligned}
 & \mathsf{eq}_\Downarrow(R) = \{(t,\ u) \mid \exists v,\ w.\ t \Downarrow v,\ u \Downarrow w \text{ and } (v,\ w) \in R\} &&(\mathsf{eq}_\Downarrow) \\[1em]
 & (v,\ \mathsf{eq}_\Downarrow(R)) \in \mathsf{ty}_\Downarrow(U_n) \text{ if } (v,\ R) \in \mathsf{ty}(U_n) &&(\mathsf{ty}_\Downarrow) \\
-& (v,\ \{(t,\ u) \mid b\}) \in \mathsf{ty}_\Downarrow(\Omega_n) \text{ if } (v,\ b) \in \mathsf{ty}(\Omega_n)
+& (v,\ \{(t,\ u) \mid \tau\}) \in \mathsf{ty}_\Downarrow(\Omega_n) \text{ if } (v,\ \tau) \in \mathsf{ty}(\Omega_n)
 \end{aligned}
 ++++
 
@@ -74,7 +74,7 @@ A universe is a type of the universe above its level, whose terms are the types 
 & \qquad \quad \forall \mathcal{P}.\ \exists Q.\ (A,\ Q) \in \mathsf{rt}_{\mathcal{P}}(U_{n - 1}) \text{ and } (B,\ Q) \in \mathsf{rt}_{\mathcal{P}}(U_{n - 1})\}) \\
 & \quad \mathsf{ty}(U_n) \text{ if } [\![l]\!] + 1 = n \\[1em]
 & \in &&(\mathsf{ty}_\Omega) \\
-& \quad (\Omega_l,\ \{(A,\ B) \mid \exists b_1,\ b_2.\ (A,\ b_1) \in \mathsf{ty}(\Omega_{n - 1}),\ (B,\ b_2) \in \mathsf{ty}(\Omega_{n - 1}) \text{ and } b_1 \iff b_2\}) \\
+& \quad (\Omega_l,\ \{(A,\ B) \mid \exists \tau_1,\ \tau_2.\ (A,\ \tau_1) \in \mathsf{ty}(\Omega_{n - 1}),\ (B,\ \tau_2) \in \mathsf{ty}(\Omega_{n - 1}) \text{ and } \tau_1 \iff \tau_2\}) \\
 & \quad \mathsf{ty}(U_n) \text{ if } [\![l]\!] + 1 = n
 \end{aligned}
 ++++
@@ -328,9 +328,9 @@ A closed canonical type has the equality that a universe gives it, and a proposi
 \begin{aligned}
 & \mathsf{eq}(v) = R \text{ if } (v,\ R) \in \mathsf{ty}(U_n) &&(\mathsf{eq}_{\mathsf{type}}) \\[1em]
 & \mathsf{eq}(v) = \{(t,\ u) \mid t \text{ and } u \text{ are closed terms}\} &&(\mathsf{eq}_{\mathsf{true}}) \\
-& \quad \text{if}\ (v,\ b) \in \mathsf{ty}(\Omega_n) \text{ with a true } b \\[1em]
-& \mathsf{eq}(v) = \varnothing \text{ if } (v,\ b) \in \mathsf{ty}(\Omega_n) \text{ with a false } b &&(\mathsf{eq}_{\mathsf{false}}) \\[1em]
-& v \text{ is a proposition} \iff \exists n,\ b.\ (v,\ b) \in \mathsf{ty}(\Omega_n) &&(\mathsf{prop}_v) \\[1em]
+& \quad \text{if}\ (v,\ \tau) \in \mathsf{ty}(\Omega_n) \text{ with a true } \tau \\[1em]
+& \mathsf{eq}(v) = \varnothing \text{ if } (v,\ \tau) \in \mathsf{ty}(\Omega_n) \text{ with a false } \tau &&(\mathsf{eq}_{\mathsf{false}}) \\[1em]
+& v \text{ is a proposition} \iff \exists n,\ \tau.\ (v,\ \tau) \in \mathsf{ty}(\Omega_n) &&(\mathsf{prop}_v) \\[1em]
 & A \text{ computes to a proposition} \iff \exists v.\ A \Downarrow v \text{ and } v \text{ is a proposition} &&(\mathsf{prop}_\Downarrow)
 \end{aligned}
 ++++
@@ -436,7 +436,7 @@ The type of a field, or of the result of a destructor, has the relation of the g
 ++++
 \begin{aligned}
 & (v,\ \circledR_\Downarrow(R)) \in \mathsf{rt}_\Downarrow(U_n) \text{ if } (v,\ R) \in \mathsf{rt}(U_m) \text{ with } m \le n &&(\mathsf{rt}_\Downarrow) \\
-& (v,\ \{(H,\ t,\ \ell) \mid t \text{ is a closed term}\}) \in \mathsf{rt}_\Downarrow(U_n) \text{ if } (v,\ b) \in \mathsf{ty}(\Omega_m) \text{ with } m \le n
+& (v,\ \{(H,\ t,\ \ell) \mid t \text{ is a closed term}\}) \in \mathsf{rt}_\Downarrow(U_n) \text{ if } (v,\ \tau) \in \mathsf{ty}(\Omega_m) \text{ with } m \le n
 \end{aligned}
 ++++
 
@@ -610,7 +610,7 @@ A closed canonical type has the relation of run time that a universe gives it, a
 ++++
 \begin{aligned}
 & \circledR(v) = R \text{ if } (v,\ R) \in \mathsf{rt}(U_n) &&(\circledR_{\mathsf{type}}) \\[1em]
-& \circledR(v) = \{(H,\ t,\ \ell) \mid t \text{ is a closed term}\} \text{ if } (v,\ b) \in \mathsf{ty}(\Omega_n) &&(\circledR_{\mathsf{prop}})
+& \circledR(v) = \{(H,\ t,\ \ell) \mid t \text{ is a closed term}\} \text{ if } (v,\ \tau) \in \mathsf{ty}(\Omega_n) &&(\circledR_{\mathsf{prop}})
 \end{aligned}
 ++++
 
