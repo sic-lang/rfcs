@@ -253,7 +253,7 @@ In a signature whose names are distinct, the result of a destructor of a lifting
 
 In a signature whose names are distinct, the destructor of the lifting of latexmath:[D] at latexmath:[\Pi] that lifts a destructor latexmath:[d] of latexmath:[D], at the instance of the lifting that the instance latexmath:[{T = D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a}] lifted at a term latexmath:[t] is, has the arguments of latexmath:[d] at the arguments latexmath:[\bar a] and at the xref:./09-substitution.adoc[observations] of latexmath:[t] by the destructors latexmath:[\bar d_1] before latexmath:[d], used latexmath:[{r \cdot \pi}] times more, and its result is the result of latexmath:[d], at these arguments and observations, lifted at the observation of latexmath:[t] by latexmath:[d], at the variables latexmath:[\bar x] of its arguments: the type of the recursive result of this observation, of the factor latexmath:[\pi].
 The arguments latexmath:[\bar a] and this result are lifted where no parameter is lifted, whatever the block lifted is, as the type of a field of a block is, while the destructors latexmath:[\bar d'] are those of the lifting at latexmath:[\Pi]: the arguments lifted latexmath:[\bar a'] give each parameter of latexmath:[\Pi] its motive, latexmath:[\overline{\pi'', \chi''}] the factor and the ownership of this motive, and the result is lifted at its xref:./08-syntax.adoc#nesting[nesting], where latexmath:[{\Lambda = (\Delta \mapsto \bar\lambda)}] gives the parameters the nestings of the arguments, no position to the destructors and no object to a declared type.
-The destructors latexmath:[\bar d'_1] of the lifting before it are given any abstractions latexmath:[\bar f], on which neither its arguments nor its result depend:
+The destructors latexmath:[\bar d'_1] of the lifting before it are given any abstractions latexmath:[\bar a_1], on which neither its arguments nor its result depend:
 
 [latexmath]
 ++++
@@ -274,11 +274,11 @@ The destructors latexmath:[\bar d'_1] of the lifting before it are given any abs
 & \quad \exists l_0,\ \pi,\ \chi'. \\
 & \qquad \text{and} \\
 & \qquad \quad {=} \\
-& \qquad \qquad \Theta'[(\bar a',\ t) / (\Delta \uparrow,\ y),\ \bar f / \bar d'_1] \\
+& \qquad \qquad \Theta'[(\bar a',\ t) / (\Delta \uparrow,\ y),\ \bar a_1 / \bar d'_1] \\
 & \qquad \qquad (r \cdot \pi) \cdot \Theta[\bar a / \Delta,\ t.T / \bar d_1] \\
 & \qquad \quad \Sigma \\
 & \qquad \quad {\vdash}\ B[\bar a / \Delta,\ t.T / \bar d_1] \uparrow_{\mathsf{nest}_\Lambda(B)} t.(T.d)(\bar x) \\
-& \qquad \quad {=}\ B'[(\bar a',\ t) / (\Delta \uparrow,\ y),\ \bar f / \bar d'_1] \\
+& \qquad \quad {=}\ B'[(\bar a',\ t) / (\Delta \uparrow,\ y),\ \bar a_1 / \bar d'_1] \\
 & \qquad \quad {:}\ (s_C)_{l_0} \\
 & \qquad \quad {\triangleright}\ \pi;\ \chi'
 \end{aligned}

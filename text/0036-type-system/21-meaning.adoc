@@ -152,7 +152,7 @@ The canonical terms of an instance of a codata type are its corecursors, at any 
 & = &&(\mathsf{eq}_d) \\
 & \quad \mathsf{eq}_d(D_j,\ G) \\
 & \quad \{(v,\ w) \mid v \text{ and } w \text{ are corecursors of instances of } D_j \text{ and } (\mathsf{obs}(v),\ \mathsf{obs}(w)) \in G\} \\[1em]
-& \mathsf{true}_d(G) \iff \exists \bar f.\ (\bar f,\ \bar f) \in G &&(\mathsf{true}_d)
+& \mathsf{true}_d(G) \iff \exists \bar a.\ (\bar a,\ \bar a) \in G &&(\mathsf{true}_d)
 \end{aligned}
 ++++
 
@@ -224,31 +224,31 @@ A telescope is in it when its first type, if its nesting has no position, comput
 \end{aligned}
 ++++
 
-The graph latexmath:[\mathsf{ty}(s_n)[\bar R\]] relates likewise closed destructors latexmath:[\bar d] to the equality latexmath:[G] of the families latexmath:[\bar f] of closed abstractions for them, one abstraction latexmath:[f_d] for each destructor latexmath:[d], written latexmath:[{(\bar d,\ G) \in \mathsf{ty}(s_n)[\bar R\]}], where latexmath:[\bar R] gives a relation latexmath:[R] at the position of each recursive destructor, and latexmath:[\bot] at the others.
+The graph latexmath:[\mathsf{ty}(s_n)[\bar R\]] relates likewise closed destructors latexmath:[\bar d] to the equality latexmath:[G] of the families latexmath:[\bar a] of closed abstractions for them, one abstraction latexmath:[a_d] for each destructor latexmath:[d], written latexmath:[{(\bar d,\ G) \in \mathsf{ty}(s_n)[\bar R\]}], where latexmath:[\bar R] gives a relation latexmath:[R] at the position of each recursive destructor, and latexmath:[\bot] at the others.
 Destructors are in it when the arguments latexmath:[\Theta] of the first one are a telescope in the universe latexmath:[U_n], whatever the quality latexmath:[s], and, if it is not recursive, its result type computes at equal arguments latexmath:[\bar t], and to types of sorts that latexmath:[s_n] bounds, with an equality latexmath:[F(\bar t)] of their terms that is the same for equal arguments, and the destructors after it are for each abstraction for it, the same for equal abstractions, two abstractions being equal when they give equal results at equal arguments; if it is recursive, its results have the relation latexmath:[R] that latexmath:[\bar R] gives it, and the destructors after it are the same for every abstraction for it, on which they do not depend:
 
 [latexmath]
 ++++
 \begin{aligned}
-& (\varepsilon,\ \{(\bar f,\ \bar g) \mid \bar f \text{ and } \bar g \text{ are families of closed abstractions}\}) \in \mathsf{ty}(s_n)[\bar R] &&(\mathsf{ty}_{\bar d\varepsilon}) \\[1em]
+& (\varepsilon,\ \{(\bar a_1,\ \bar a_2) \mid \bar a_1 \text{ and } \bar a_2 \text{ are families of closed abstractions}\}) \in \mathsf{ty}(s_n)[\bar R] &&(\mathsf{ty}_{\bar d\varepsilon}) \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\bar d|}) \\
-& \quad ((d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d),\ \{(\bar f,\ \bar g) \mid (f_d,\ g_d) \in W \text{ and } (\bar f,\ \bar g) \in G(f_d)\}) \\
+& \quad ((d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d),\ \{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G(a_{1d})\}) \\
 & \quad \mathsf{ty}(s_n)[\bot,\ \bar R] \\
 & \quad \text{and} \\
 & \qquad (\Theta,\ G_\Theta) \in \mathsf{ty}(U_n) \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v.\ B[\bar t / \bar x] \Downarrow v \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v.\ B[\bar t / \bar x] \Downarrow v \implies \exists \kappa_1 \preceq s_n.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
 & \qquad \forall (\bar t_1,\ \bar t_2) \in G_\Theta.\ F(\bar t_1) = F(\bar t_2) \\
-& \qquad W = \{(f_1,\ f_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (f_1[\bar t / \bar x],\ f_2[\bar u / \bar x]) \in F(\bar t)\} \\
-& \qquad \forall (f,\ f) \in W.\ (\bar d[f / d],\ G(f)) \in \mathsf{ty}(s_n)[\bar R] \\
-& \qquad \forall (f_1,\ f_2) \in W.\ G(f_1) = G(f_2) \\[1em]
+& \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
+& \qquad \forall (a,\ a) \in W.\ (\bar d[a / d],\ G(a)) \in \mathsf{ty}(s_n)[\bar R] \\
+& \qquad \forall (a_1,\ a_2) \in W.\ G(a_1) = G(a_2) \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\bar d\mathsf{rec}}) \\
-& \quad ((d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d),\ \{(\bar f,\ \bar g) \mid (f_d,\ g_d) \in W \text{ and } (\bar f,\ \bar g) \in G\}) \\
+& \quad ((d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d),\ \{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G\}) \\
 & \quad \mathsf{ty}(s_n)[R,\ \bar R] \\
 & \quad \text{and} \\
 & \qquad (\Theta,\ G_\Theta) \in \mathsf{ty}(U_n) \\
-& \qquad W = \{(f_1,\ f_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (f_1[\bar t / \bar x],\ f_2[\bar u / \bar x]) \in R\} \\
-& \qquad \forall f.\ (\bar d[f / d],\ G) \in \mathsf{ty}(s_n)[\bar R]
+& \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in R\} \\
+& \qquad \forall a.\ (\bar d[a / d],\ G) \in \mathsf{ty}(s_n)[\bar R]
 \end{aligned}
 ++++
 
@@ -286,35 +286,35 @@ The relations that a nesting holds are any relations, so that an abstraction tha
 ++++
 \begin{aligned}
 & \in &&(\mathsf{ty}_{\lambda\varepsilon}) \\
-& \quad (\varepsilon,\ \theta,\ \{(\bar f,\ \bar g) \mid \bar f \text{ and } \bar g \text{ are families of closed abstractions}\}) \\
+& \quad (\varepsilon,\ \theta,\ \{(\bar a_1,\ \bar a_2) \mid \bar a_1 \text{ and } \bar a_2 \text{ are families of closed abstractions}\}) \\
 & \quad \mathsf{ty}(s_n)[\Lambda] \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\lambda|}) \\
 & \quad ( \\
 & \qquad (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \qquad \theta, \\
-& \qquad \{(\bar f,\ \bar g) \mid (f_d,\ g_d) \in W \text{ and } (\bar f,\ \bar g) \in G(f_d)\}) \\
+& \qquad \{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G(a_{1d})\}) \\
 & \quad \mathsf{ty}(s_n)[\Lambda] \\
 & \quad \text{and} \\
 & \qquad \mathsf{nest}_\Lambda(B) = \bot \\
 & \qquad (\Theta[\theta],\ G_\Theta) \in \mathsf{ty}(U_n) \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ F(\bar t)) \in \mathsf{ty}(s_n)[\bot] \\
 & \qquad \forall (\bar t_1,\ \bar t_2) \in G_\Theta.\ F(\bar t_1) = F(\bar t_2) \\
-& \qquad W = \{(f_1,\ f_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (f_1[\bar t / \bar x],\ f_2[\bar u / \bar x]) \in F(\bar t)\} \\
-& \qquad \forall (f,\ f) \in W.\ (\bar d,\ (\theta,\ f / d),\ G(f)) \in \mathsf{ty}(s_n)[\Lambda] \\
-& \qquad \forall (f_1,\ f_2) \in W.\ G(f_1) = G(f_2) \\[1em]
+& \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
+& \qquad \forall (a,\ a) \in W.\ (\bar d,\ (\theta,\ a / d),\ G(a)) \in \mathsf{ty}(s_n)[\Lambda] \\
+& \qquad \forall (a_1,\ a_2) \in W.\ G(a_1) = G(a_2) \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\lambda|\lambda}) \\
 & \quad ( \\
 & \qquad (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \qquad \theta, \\
-& \qquad \{(\bar f,\ \bar g) \mid (f_d,\ g_d) \in W \text{ and } (\bar f,\ \bar g) \in G\}) \\
+& \qquad \{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G\}) \\
 & \quad \mathsf{ty}(s_n)[\Lambda] \\
 & \quad \text{and} \\
 & \qquad \mathsf{nest}_\Lambda(B) \neq \bot \\
 & \qquad (\Theta[\theta],\ G_\Theta) \in \mathsf{ty}(U_n) \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ F(\bar t)) \in \mathsf{ty}(s_n)[\mathsf{nest}_\Lambda(B)] \\
 & \qquad \forall (\bar t_1,\ \bar t_2) \in G_\Theta.\ F(\bar t_1) = F(\bar t_2) \\
-& \qquad W = \{(f_1,\ f_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (f_1[\bar t / \bar x],\ f_2[\bar u / \bar x]) \in F(\bar t)\} \\
-& \qquad \forall f.\ (\bar d,\ (\theta,\ f / d),\ G) \in \mathsf{ty}(s_n)[\Lambda]
+& \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
+& \qquad \forall a.\ (\bar d,\ (\theta,\ a / d),\ G) \in \mathsf{ty}(s_n)[\Lambda]
 \end{aligned}
 ++++
 
@@ -405,17 +405,17 @@ The relations of the instances of the types of a block of codata types are the g
 \end{aligned}
 ++++
 
-A closed abstraction latexmath:[f] for the destructor of the case latexmath:[i], whose arguments have the parameters latexmath:[{\bar q \mathrel{◀} \bar r}] and the relation latexmath:[J_\Theta], whose result has the ownership latexmath:[\psi], which requires the ownership latexmath:[\varsigma] of the value that it observes, and whose result type has the relation latexmath:[Q(\bar t)] at the arguments latexmath:[\bar t], is related to the value at the address latexmath:[\ell] when, in each heap that extends latexmath:[H], its observation at arguments that latexmath:[J_\Theta] relates to addresses, passed at the multiplicities at run time of their grades and at the requirements at run time of their requirements, with the ownership at run time of the result and the requirement at run time on the value, gives, at each weight, a value, reading some cells, that latexmath:[Q] relates to the result of latexmath:[f]; the heap of the observation extends latexmath:[H], since the arguments may be computed after the value at latexmath:[\ell]:
+A closed abstraction latexmath:[a] for the destructor of the case latexmath:[i], whose arguments have the parameters latexmath:[{\bar q \mathrel{◀} \bar r}] and the relation latexmath:[J_\Theta], whose result has the ownership latexmath:[\psi], which requires the ownership latexmath:[\varsigma] of the value that it observes, and whose result type has the relation latexmath:[Q(\bar t)] at the arguments latexmath:[\bar t], is related to the value at the address latexmath:[\ell] when, in each heap that extends latexmath:[H], its observation at arguments that latexmath:[J_\Theta] relates to addresses, passed at the multiplicities at run time of their grades and at the requirements at run time of their requirements, with the ownership at run time of the result and the requirement at run time on the value, gives, at each weight, a value, reading some cells, that latexmath:[Q] relates to the result of latexmath:[a]; the heap of the observation extends latexmath:[H], since the arguments may be computed after the value at latexmath:[\ell]:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \text{⟺} &&(\circledR_{\bar x}) \\
-& \quad (H,\ f,\ \ell) \in \circledR_{\bar x}(i,\ \bar q \mathrel{◀} \bar r,\ \psi,\ \varsigma,\ J_\Theta,\ Q) \\
+& \quad (H,\ a,\ \ell) \in \circledR_{\bar x}(i,\ \bar q \mathrel{◀} \bar r,\ \psi,\ \varsigma,\ J_\Theta,\ Q) \\
 & \quad \forall H' \sqsupseteq H.\ \forall (H',\ \bar t,\ \bar\ell) \in J_\Theta.\ \forall \varpi.\ \exists \ell',\ H'',\ \mathcal{T}. \\
 & \qquad \text{and} \\
 & \qquad \quad \mathcal{P};\ \varpi;\ H' \vdash \ell.d_i(\bar\ell \mathrel{▶} \mathsf{run}(\bar q) \mathrel{◀} \mathsf{run}(\bar r)) \mathrel{◀} \mathsf{run}(\psi) \mathrel{◀} \mathsf{run}(\varsigma) \Downarrow \ell';\ H'';\ \mathcal{T} \\
-& \qquad \quad (H'',\ f[\bar t / \bar x],\ \ell') \in Q(\bar t)
+& \qquad \quad (H'',\ a[\bar t / \bar x],\ \ell') \in Q(\bar t)
 \end{aligned}
 ++++
 
@@ -491,7 +491,7 @@ A first type whose nesting latexmath:[\lambda] has a position, as that of a recu
 \end{aligned}
 ++++
 
-The graph latexmath:[\mathsf{rt}_D(U_n)[\bar Q\]] of the destructors of the type latexmath:[D] relates closed destructors latexmath:[\bar d] to the relation latexmath:[J] of the families latexmath:[\bar f] of closed abstractions for them to the addresses of values, written latexmath:[{(\bar d,\ J) \in \mathsf{rt}_D(U_n)[\bar Q\]}], where latexmath:[\bar Q] gives a relation latexmath:[Q] at the position of each recursive destructor, and latexmath:[\bot] at the others.
+The graph latexmath:[\mathsf{rt}_D(U_n)[\bar Q\]] of the destructors of the type latexmath:[D] relates closed destructors latexmath:[\bar d] to the relation latexmath:[J] of the families latexmath:[\bar a] of closed abstractions for them to the addresses of values, written latexmath:[{(\bar d,\ J) \in \mathsf{rt}_D(U_n)[\bar Q\]}], where latexmath:[\bar Q] gives a relation latexmath:[Q] at the position of each recursive destructor, and latexmath:[\bot] at the others.
 The arguments of the first destructor are a telescope in latexmath:[U_n], with the equality latexmath:[G_\Theta], and of run time, with the relation latexmath:[J_\Theta].
 If the destructor is not recursive, its result type computes at the arguments that the equality gives, to types with the equality latexmath:[F(\bar t)] and the relation of run time latexmath:[Q(\bar t)]: its abstraction is one that the equality gives to it, related by latexmath:[(\circledR_{\bar x})] at its case when its grade latexmath:[p] has a use at run time, and the destructors after it are of run time for each abstraction that the equality gives to it.
 If it is recursive, its results have the relation latexmath:[Q] that latexmath:[\bar Q] gives it, and the destructors after it are the same for every abstraction for it:
@@ -499,14 +499,14 @@ If it is recursive, its results have the relation latexmath:[Q] that latexmath:[
 [latexmath]
 ++++
 \begin{aligned}
-& (\varepsilon,\ \{(H,\ \bar f,\ \ell) \mid \bar f \text{ is a family of closed abstractions}\}) \in \mathsf{rt}_D(U_n)[\bar Q] &&(\mathsf{rt}_{\bar d\varepsilon}) \\[1em]
+& (\varepsilon,\ \{(H,\ \bar a,\ \ell) \mid \bar a \text{ is a family of closed abstractions}\}) \in \mathsf{rt}_D(U_n)[\bar Q] &&(\mathsf{rt}_{\bar d\varepsilon}) \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\bar d|}) \\
 & \quad ((d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
-& \quad \phantom{(}\{(H,\ \bar f,\ \ell) \mid \\
+& \quad \phantom{(}\{(H,\ \bar a,\ \ell) \mid \\
 & \qquad \text{and} \\
-& \qquad \quad (f_d,\ f_d) \in W \\
-& \qquad \quad (p \notin S^{{11}^{\mathsf{m}}} \implies (H,\ f_d,\ \ell) \in \circledR_{\bar x}(i,\ \bar q' \mathrel{◀} \bar r',\ \psi,\ \varsigma,\ J_\Theta,\ Q)) \\
-& \qquad \quad (H,\ \bar f,\ \ell) \in J(f_d)\}) \\
+& \qquad \quad (a_d,\ a_d) \in W \\
+& \qquad \quad (p \notin S^{{11}^{\mathsf{m}}} \implies (H,\ a_d,\ \ell) \in \circledR_{\bar x}(i,\ \bar q' \mathrel{◀} \bar r',\ \psi,\ \varsigma,\ J_\Theta,\ Q)) \\
+& \qquad \quad (H,\ \bar a,\ \ell) \in J(a_d)\}) \\
 & \quad \mathsf{rt}_D(U_n)[\bot,\ \bar Q] \\
 & \quad \text{and} \\
 & \qquad i = \mathsf{case}_\Sigma(D.d) \text{ and } \bar q' \mathrel{◀} \bar r' \text{ the parameters of } \Theta \\
@@ -515,19 +515,19 @@ If it is recursive, its results have the relation latexmath:[Q] that latexmath:[
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v.\ B[\bar t / \bar x] \Downarrow v \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v.\ B[\bar t / \bar x] \Downarrow v \implies \exists \kappa_1 \preceq U_n.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v.\ B[\bar t / \bar x] \Downarrow v \implies (v,\ Q(\bar t)) \in \mathsf{rt}_\Downarrow(U_n) \\
-& \qquad W = \{(f_1,\ f_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (f_1[\bar t / \bar x],\ f_2[\bar u / \bar x]) \in F(\bar t)\} \\
-& \qquad \forall (f,\ f) \in W.\ (\bar d[f / d],\ J(f)) \in \mathsf{rt}_D(U_n)[\bar Q] \\[1em]
+& \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
+& \qquad \forall (a,\ a) \in W.\ (\bar d[a / d],\ J(a)) \in \mathsf{rt}_D(U_n)[\bar Q] \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\bar d\mathsf{rec}}) \\
 & \quad ((d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
-& \quad \phantom{(}\{(H,\ \bar f,\ \ell) \mid \\
+& \quad \phantom{(}\{(H,\ \bar a,\ \ell) \mid \\
 & \qquad \text{and} \\
-& \qquad \quad (p \notin S^{{11}^{\mathsf{m}}} \implies (H,\ f_d,\ \ell) \in \circledR_{\bar x}(i,\ \bar q' \mathrel{◀} \bar r',\ \psi,\ \varsigma,\ J_\Theta,\ \bar t \mapsto Q)) \\
-& \qquad \quad (H,\ \bar f,\ \ell) \in J\}) \\
+& \qquad \quad (p \notin S^{{11}^{\mathsf{m}}} \implies (H,\ a_d,\ \ell) \in \circledR_{\bar x}(i,\ \bar q' \mathrel{◀} \bar r',\ \psi,\ \varsigma,\ J_\Theta,\ \bar t \mapsto Q)) \\
+& \qquad \quad (H,\ \bar a,\ \ell) \in J\}) \\
 & \quad \mathsf{rt}_D(U_n)[Q,\ \bar Q] \\
 & \quad \text{and} \\
 & \qquad i = \mathsf{case}_\Sigma(D.d) \text{ and } \bar q' \mathrel{◀} \bar r' \text{ the parameters of } \Theta \\
 & \qquad (\Theta,\ J_\Theta) \in \mathsf{rt}(U_n) \\
-& \qquad \forall f.\ (\bar d[f / d],\ J) \in \mathsf{rt}_D(U_n)[\bar Q]
+& \qquad \forall a.\ (\bar d[a / d],\ J) \in \mathsf{rt}_D(U_n)[\bar Q]
 \end{aligned}
 ++++
 
@@ -562,16 +562,16 @@ Its clauses are those of the destructors, where the result type of a destructor 
 [latexmath]
 ++++
 \begin{aligned}
-& (\varepsilon,\ \theta,\ \{(H,\ \bar f,\ \ell) \mid \bar f \text{ is a family of closed abstractions}\}) \in \mathsf{rt}_D(U_n)[\Lambda] &&(\mathsf{rt}_{\lambda\varepsilon}) \\[1em]
+& (\varepsilon,\ \theta,\ \{(H,\ \bar a,\ \ell) \mid \bar a \text{ is a family of closed abstractions}\}) \in \mathsf{rt}_D(U_n)[\Lambda] &&(\mathsf{rt}_{\lambda\varepsilon}) \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\lambda|}) \\
 & \quad ( \\
 & \qquad (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \qquad \theta, \\
-& \qquad \{(H,\ \bar f,\ \ell) \mid \\
+& \qquad \{(H,\ \bar a,\ \ell) \mid \\
 & \qquad \quad \text{and} \\
-& \qquad \qquad (f_d,\ f_d) \in W \\
-& \qquad \qquad (p \notin S^{{11}^{\mathsf{m}}} \implies (H,\ f_d,\ \ell) \in \circledR_{\bar x}(i,\ \bar q' \mathrel{◀} \bar r',\ \psi,\ \varsigma,\ J_\Theta,\ Q)) \\
-& \qquad \qquad (H,\ \bar f,\ \ell) \in J(f_d)\}) \\
+& \qquad \qquad (a_d,\ a_d) \in W \\
+& \qquad \qquad (p \notin S^{{11}^{\mathsf{m}}} \implies (H,\ a_d,\ \ell) \in \circledR_{\bar x}(i,\ \bar q' \mathrel{◀} \bar r',\ \psi,\ \varsigma,\ J_\Theta,\ Q)) \\
+& \qquad \qquad (H,\ \bar a,\ \ell) \in J(a_d)\}) \\
 & \quad \mathsf{rt}_D(U_n)[\Lambda] \\
 & \quad \text{and} \\
 & \qquad i = \mathsf{case}_\Sigma(D.d) \text{ and } \bar q' \mathrel{◀} \bar r' \text{ the parameters of } \Theta \\
@@ -580,17 +580,17 @@ Its clauses are those of the destructors, where the result type of a destructor 
 & \qquad (\Theta[\theta],\ J_\Theta) \in \mathsf{rt}(U_n) \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ F(\bar t)) \in \mathsf{ty}(U_n)[\bot] \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ Q(\bar t)) \in \mathsf{rt}(U_n)[\bot] \\
-& \qquad W = \{(f_1,\ f_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (f_1[\bar t / \bar x],\ f_2[\bar u / \bar x]) \in F(\bar t)\} \\
-& \qquad \forall (f,\ f) \in W.\ (\bar d,\ (\theta,\ f / d),\ J(f)) \in \mathsf{rt}_D(U_n)[\Lambda] \\
-& \qquad \forall (f_1,\ f_2) \in W.\ J(f_1) = J(f_2) \\[1em]
+& \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
+& \qquad \forall (a,\ a) \in W.\ (\bar d,\ (\theta,\ a / d),\ J(a)) \in \mathsf{rt}_D(U_n)[\Lambda] \\
+& \qquad \forall (a_1,\ a_2) \in W.\ J(a_1) = J(a_2) \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\lambda|\lambda}) \\
 & \quad ( \\
 & \qquad (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \qquad \theta, \\
-& \qquad \{(H,\ \bar f,\ \ell) \mid \\
+& \qquad \{(H,\ \bar a,\ \ell) \mid \\
 & \qquad \quad \text{and} \\
-& \qquad \qquad (p \notin S^{{11}^{\mathsf{m}}} \implies (H,\ f_d,\ \ell) \in \circledR_{\bar x}(i,\ \bar q' \mathrel{◀} \bar r',\ \psi,\ \varsigma,\ J_\Theta,\ Q)) \\
-& \qquad \qquad (H,\ \bar f,\ \ell) \in J\}) \\
+& \qquad \qquad (p \notin S^{{11}^{\mathsf{m}}} \implies (H,\ a_d,\ \ell) \in \circledR_{\bar x}(i,\ \bar q' \mathrel{◀} \bar r',\ \psi,\ \varsigma,\ J_\Theta,\ Q)) \\
+& \qquad \qquad (H,\ \bar a,\ \ell) \in J\}) \\
 & \quad \mathsf{rt}_D(U_n)[\Lambda] \\
 & \quad \text{and} \\
 & \qquad i = \mathsf{case}_\Sigma(D.d) \text{ and } \bar q' \mathrel{◀} \bar r' \text{ the parameters of } \Theta \\
@@ -598,7 +598,7 @@ Its clauses are those of the destructors, where the result type of a destructor 
 & \qquad (\Theta[\theta],\ G_\Theta) \in \mathsf{ty}(U_n) \\
 & \qquad (\Theta[\theta],\ J_\Theta) \in \mathsf{rt}(U_n) \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ Q(\bar t)) \in \mathsf{rt}(U_n)[\mathsf{nest}_\Lambda(B)] \\
-& \qquad \forall f.\ (\bar d,\ (\theta,\ f / d),\ J) \in \mathsf{rt}_D(U_n)[\Lambda]
+& \qquad \forall a.\ (\bar d,\ (\theta,\ a / d),\ J) \in \mathsf{rt}_D(U_n)[\Lambda]
 \end{aligned}
 ++++
 
