@@ -159,7 +159,7 @@ An argument whose nesting has a position and that has no shape gives the instanc
 [latexmath]
 ++++
 \begin{aligned}
-& \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(x[\bar t],\ \lambda) = h \text{ if } \Lambda(x) \text{ is a position that holds } h &&(\mathsf{shape}_A) \\
+& \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(x[\bar t],\ \lambda) = \mathcal{O} \text{ if } \Lambda(x) \text{ is a position that holds } \mathcal{O} &&(\mathsf{shape}_A) \\
 & \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a,\ \lambda) = \Lambda(D) \\
 & \quad \text{if } \lambda \text{ is a position and } \Lambda \text{ gives an object to } D \\
 & {=} \\
@@ -175,11 +175,11 @@ An argument whose nesting has a position and that has no shape gives the instanc
 & \mathsf{shape}^\Lambda_{\Sigma; m; \beta}((),\ ()) = () &&(\mathsf{shape}_{\bar a}) \\
 & {=} \\
 & \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}((\bar a,\ \bar x.\, B),\ (\bar\lambda,\ \lambda)) \\
-& \quad (\bar\lambda',\ h) \\
+& \quad (\bar\lambda',\ \mathcal{O}) \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
 & \qquad \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(\bar a,\ \bar\lambda) = \bar\lambda' \\
-& \qquad \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(B,\ \lambda) = h \\
+& \qquad \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(B,\ \lambda) = \mathcal{O} \\
 & {=} \\
 & \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}((\bar a,\ \bar x.\, B),\ (\bar\lambda,\ \lambda)) \\
 & \quad (\bar\lambda',\ \bot) \\
@@ -255,7 +255,7 @@ The shape is a function on the syntax, which the erasure computes in the mode la
 ++++
 
 In the rule latexmath:[(\mathsf{shape}_\Sigma)], latexmath:[\Pi'] is the set of the parameters of latexmath:[D] whose elements of latexmath:[\bar\lambda'] are positions, and latexmath:[\Pi] the parameters at which latexmath:[D] is strictly positive, which the shape does not read.
-In the rules latexmath:[(\mathsf{shape}_A)] and latexmath:[(\mathsf{shape}_{\bar a})], an element of latexmath:[\bar\lambda'] is a position that holds a shape or latexmath:[\bot], and latexmath:[h] is a shape latexmath:[{\Upsilon;\ \pi;\ \chi'}].
+In the rules latexmath:[(\mathsf{shape}_A)] and latexmath:[(\mathsf{shape}_{\bar a})], an element of latexmath:[\bar\lambda'] is a position that holds a shape or latexmath:[\bot], and latexmath:[\mathcal{O}] is a shape latexmath:[{\Upsilon;\ \pi;\ \chi'}].
 
 === Shapes of the Nested Fields
 

@@ -336,12 +336,12 @@ The names of a signature are distinct when each of its entries introduces distin
 
 === Nesting
 
-The nesting of a type gives the positions at which the types of a block occur in it, below the instances of other declared types: a nesting latexmath:[\lambda] is no position, latexmath:[\bot], a position that holds an object latexmath:[h], such as the name of a type of the block, or the nestings of the arguments of an instance:
+The nesting of a type gives the positions at which the types of a block occur in it, below the instances of other declared types: a nesting latexmath:[\lambda] is no position, latexmath:[\bot], a position that holds an object latexmath:[\mathcal{O}], such as the name of a type of the block, or the nestings of the arguments of an instance:
 
 [latexmath]
 ++++
 \begin{aligned}
-& \lambda \mathrel{::=} \bot \mid h \mid (\bar\lambda) &&(\mathsf{syntax}_\lambda)
+& \lambda \mathrel{::=} \bot \mid \mathcal{O} \mid (\bar\lambda) &&(\mathsf{syntax}_\lambda)
 \end{aligned}
 ++++
 
