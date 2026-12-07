@@ -15,15 +15,15 @@ The meaning of a judgment is written with latexmath:[\vDash] in place of latexma
 
 === Levels Without Variables
 
-A closed term has no level variable, and an assignment latexmath:[\rho] of natural numbers to the level variables gives a closed instance of an object with level variables.
-The level latexmath:[\underline{n}] is the level without variables whose value is the natural number latexmath:[n], and the instantiation latexmath:[[\rho\]] of a term, of arguments, of a telescope, of a context or of a sort xref:./09-substitution.adoc[instantiates] each of its level variables latexmath:[l] by the level whose value is latexmath:[\rho(l)]:
+A closed term has no level variable, and an assignment latexmath:[\eta] of natural numbers to the level variables gives a closed instance of an object with level variables.
+The level latexmath:[\underline{n}] is the level without variables whose value is the natural number latexmath:[n], and the instantiation latexmath:[[\eta\]] of a term, of arguments, of a telescope, of a context or of a sort xref:./09-substitution.adoc[instantiates] each of its level variables latexmath:[l] by the level whose value is latexmath:[\eta(l)]:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \underline{0} = 0 &&(\mathsf{numeral}_l) \\
 & \underline{n + 1} = \underline{n} + 1 \\[1em]
-& [\rho] = [\underline{\rho(\bar l)} / \bar l] \text{ where } \bar l \text{ are the level variables} &&(\mathsf{inst}_\rho)
+& [\eta] = [\underline{\eta(\bar l)} / \bar l] \text{ where } \bar l \text{ are the level variables} &&(\mathsf{inst}_\eta)
 \end{aligned}
 ++++
 
@@ -700,12 +700,12 @@ A constant definition is meaningful when its body is a term of its type, and a c
 \begin{aligned}
 & \text{⟺} &&({\vDash}\mathsf{def}) \\
 & \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
-& \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall \rho. \\
-& \qquad \Sigma \vDash t[\bar s' / \bar s,\ \bar p' / \bar p][\rho] : A[\bar s' / \bar s,\ \bar p' / \bar p][\rho] \\[1em]
+& \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall \eta. \\
+& \qquad \Sigma \vDash t[\bar s' / \bar s,\ \bar p' / \bar p][\eta] : A[\bar s' / \bar s,\ \bar p' / \bar p][\eta] \\[1em]
 & \text{⟺} &&({\vDash}\mathsf{decl}) \\
 & \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \\
-& \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall \rho. \\
-& \qquad \Sigma \vDash \iota(f.\{\bar s';\ \bar p'\})[\rho] : A[\bar s' / \bar s,\ \bar p' / \bar p][\rho]
+& \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall \eta. \\
+& \qquad \Sigma \vDash \iota(f.\{\bar s';\ \bar p'\})[\eta] : A[\bar s' / \bar s,\ \bar p' / \bar p][\eta]
 \end{aligned}
 ++++
 
@@ -890,7 +890,7 @@ A judgment latexmath:[\mathcal{J}] in a context latexmath:[\Gamma] whose objects
 [latexmath]
 ++++
 \begin{aligned}
-& \Sigma;\ \Gamma \vDash \mathcal{J} \iff \forall \rho.\ \Sigma;\ \Gamma[\rho] \vDash \mathcal{J}[\rho] &&(\vDash_\rho)
+& \Sigma;\ \Gamma \vDash \mathcal{J} \iff \forall \eta.\ \Sigma;\ \Gamma[\eta] \vDash \mathcal{J}[\eta] &&(\vDash_\eta)
 \end{aligned}
 ++++
 
@@ -1040,7 +1040,7 @@ A meaningful signature has xref:./08-syntax.adoc[distinct] names, as a well-form
 \end{aligned}
 ++++
 
-Every judgment of the typing is meaningful under an interpretation that interprets its signature, which is the soundness of the typing; a judgment whose objects have level variables is then meaningful at every assignment of them, by latexmath:[(\vDash_\rho)]:
+Every judgment of the typing is meaningful under an interpretation that interprets its signature, which is the soundness of the typing; a judgment whose objects have level variables is then meaningful at every assignment of them, by latexmath:[(\vDash_\eta)]:
 
 [latexmath]
 ++++

@@ -150,7 +150,7 @@ This is the fundamental lemma of the run time: what the erasure of the term comp
 & \qquad \text{the variables of } \Gamma \text{ are all of the first order} \\
 & \qquad \Sigma;\ \Gamma \vdash t : A \\
 & \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
-& \quad \forall \rho.\ \Sigma;\ \gamma;\ \Gamma[\rho] \vDash^{\circledR} t[\rho] : A[\rho] \\[1em]
+& \quad \forall \eta.\ \Sigma;\ \gamma;\ \Gamma[\eta] \vDash^{\circledR} t[\eta] : A[\eta] \\[1em]
 & \text{⟹} &&(\mathsf{fund}_{\bar t}) \\
 & \quad \text{and} \\
 & \qquad \iota \text{ interprets } \Sigma \\
@@ -159,7 +159,7 @@ This is the fundamental lemma of the run time: what the erasure of the term comp
 & \qquad \text{the variables of } \Gamma \text{ are all of the first order} \\
 & \qquad \Sigma;\ \Gamma \vdash \bar t : \Theta \\
 & \qquad \Sigma;\ \gamma \vdash \bar t \mathrel{▶} \bar p;\ {11}^{\mathsf{m}} \text{ where } \bar p \text{ are the grades of the entries of } \Theta \\
-& \quad \forall \rho.\ \Sigma;\ \gamma;\ \Gamma[\rho] \vDash^{\circledR} \bar t[\rho] : \Theta[\rho]
+& \quad \forall \eta.\ \Sigma;\ \gamma;\ \Gamma[\eta] \vDash^{\circledR} \bar t[\eta] : \Theta[\eta]
 \end{aligned}
 ++++
 
@@ -175,10 +175,10 @@ The soundness of the extraction is the fundamental lemma for a closed term, run 
 & \qquad \vdash \Sigma \mathrel{▶} \\
 & \qquad \Sigma;\ \varepsilon \vdash t : A \\
 & \qquad \Sigma;\ \varepsilon \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
-& \quad \forall \rho.\ \exists \ell, H, \mathcal{T}. \\
+& \quad \forall \eta.\ \exists \ell, H, \mathcal{T}. \\
 & \qquad \text{and} \\
-& \qquad\quad \mathcal{P};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t[\rho] \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
-& \qquad\quad t[\rho] \circledR_H \ell : A[\rho] \\[1em]
+& \qquad\quad \mathcal{P};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t[\eta] \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
+& \qquad\quad t[\eta] \circledR_H \ell : A[\eta] \\[1em]
 & \text{⟹} &&(\mathsf{sound}_c) \\
 & \quad \text{and} \\
 & \qquad \iota \text{ interprets } \Sigma \\
@@ -187,18 +187,18 @@ The soundness of the extraction is the fundamental lemma for a closed term, run 
 & \qquad \Sigma;\ \varepsilon \vdash t : A \\
 & \qquad \Sigma;\ \varepsilon \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
 & \qquad D \text{ is a data type of } \Sigma \\
-& \qquad A[\rho] \Downarrow D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a \\
+& \qquad A[\eta] \Downarrow D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a \\
 & \qquad D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a \text{ is not a proposition} \\
 & \quad \exists \ell, H, \mathcal{T}, T, c, \bar t, \bar\ell, \bar\pi, \bar\varrho. \\
 & \qquad \text{and} \\
-& \qquad\quad \mathcal{P};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t[\rho] \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
+& \qquad\quad \mathcal{P};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t[\eta] \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
 & \qquad\quad T \text{ is an instance of } D \\
-& \qquad\quad t[\rho] \Downarrow T.c(\bar t) \\
+& \qquad\quad t[\eta] \Downarrow T.c(\bar t) \\
 & \qquad\quad H(\ell) = c_i(\bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho) \text{ with } i = \mathsf{case}_\Sigma(D.c)
 \end{aligned}
 ++++
 
-The extraction conserves the bindings: the erasure by latexmath:[S^{{11}^{\mathsf{m}}}] of a closed term used in the mode latexmath:[{11}^{\mathsf{m}}], run at the weight latexmath:[1] in the empty heap under the program of a signature whose names are distinct, that xref:./13-liftings.adoc#signatures[declares its liftings in order] and whose entries use their variables as their grades allow, reads each cell of its heap as the multiplicity of the cell allows, once the reads that its value can still do are counted, and each cell of the multiplicity latexmath:[1] exactly once when its value holds no closure, by latexmath:[(\mathsf{erase}_{▶})], latexmath:[(\mathsf{usage}_{\lfloor \Sigma \rfloor})], latexmath:[(\mathsf{cons})] and latexmath:[(\mathsf{cons}_{\mathsf{data}})], since the grades of the empty context have the run-time multiplicities latexmath:[0^{\nu}]; the erasure keeps no level, so that the run is that of latexmath:[(\mathsf{sound}_{\lfloor\rfloor})] at every assignment latexmath:[\rho], and the usage alone bounds the reads, without the typing:
+The extraction conserves the bindings: the erasure by latexmath:[S^{{11}^{\mathsf{m}}}] of a closed term used in the mode latexmath:[{11}^{\mathsf{m}}], run at the weight latexmath:[1] in the empty heap under the program of a signature whose names are distinct, that xref:./13-liftings.adoc#signatures[declares its liftings in order] and whose entries use their variables as their grades allow, reads each cell of its heap as the multiplicity of the cell allows, once the reads that its value can still do are counted, and each cell of the multiplicity latexmath:[1] exactly once when its value holds no closure, by latexmath:[(\mathsf{erase}_{▶})], latexmath:[(\mathsf{usage}_{\lfloor \Sigma \rfloor})], latexmath:[(\mathsf{cons})] and latexmath:[(\mathsf{cons}_{\mathsf{data}})], since the grades of the empty context have the run-time multiplicities latexmath:[0^{\nu}]; the erasure keeps no level, so that the run is that of latexmath:[(\mathsf{sound}_{\lfloor\rfloor})] at every assignment latexmath:[\eta], and the usage alone bounds the reads, without the typing:
 
 [latexmath]
 ++++

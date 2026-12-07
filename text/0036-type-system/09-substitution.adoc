@@ -386,7 +386,7 @@ The value of an instantiated level is the value of the level under the values of
 [latexmath]
 ++++
 \begin{aligned}
-& [\![l[\bar l' / \bar l]]\!]_\rho = [\![l]\!]_{\rho'} \text{ if } \rho'(l_i) = [\![l'_i]\!]_\rho \text{ for each } i &&(\mathsf{instance}_l) \\[1em]
+& [\![l[\bar l' / \bar l]]\!]_\eta = [\![l]\!]_{\eta'} \text{ if } \eta'(l_i) = [\![l'_i]\!]_\eta \text{ for each } i &&(\mathsf{instance}_l) \\[1em]
 & l[\bar l_1 / \bar l][\bar l_2 / \bar l'] = l[\bar l_1[\bar l_2 / \bar l'] / \bar l] &&(\mathsf{comp}_l.l) \\[1em]
 & t[\bar l_1 / \bar l][\bar l_2 / \bar l'] = t[\bar l_1[\bar l_2 / \bar l'] / \bar l] &&(\mathsf{comp}_l.t) \\[1em]
 & \Theta[\bar l_1 / \bar l][\bar l_2 / \bar l'] = \Theta[\bar l_1[\bar l_2 / \bar l'] / \bar l] &&(\mathsf{comp}_l.\Theta) \\[1em]

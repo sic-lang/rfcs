@@ -22,7 +22,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[I] |Sets of indices, which index a family of grades or the elements of a vector
 |latexmath:[m] |Modes
 |latexmath:[l] |Levels
-|latexmath:[\rho] |Assignments of the level variables
+|latexmath:[\eta] |Assignments of the level variables
 |latexmath:[s] |Qualities of the sorts, latexmath:[U] and latexmath:[\Omega], and the sort variables that stand for them
 |latexmath:[\kappa] |Sorts
 |latexmath:[{x, y, z}] |Variables
