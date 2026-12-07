@@ -36,7 +36,7 @@ The signature latexmath:[\iota(\Sigma)] is latexmath:[\Sigma] in which each cons
 ++++
 \begin{aligned}
 & \iota(\varnothing) = \varnothing &&(\mathsf{interpret}_\Sigma) \\
-& \iota(\Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p) = \iota(\Sigma),\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} \iota(f) \\
+& \iota(\Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p) = \iota(\Sigma),\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} \iota(f) \\
 & \iota(\Sigma,\ \mathcal{E}) = \iota(\Sigma),\ \mathcal{E} \text{ otherwise}
 \end{aligned}
 ++++
@@ -706,11 +706,11 @@ A constant definition is meaningful when its body is a term of its type, and a c
 ++++
 \begin{aligned}
 & \text{⟺} &&({\vDash}\mathsf{def}) \\
-& \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
+& \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
 & \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall \eta. \\
 & \qquad \Sigma \vDash t[\bar s' / \bar s,\ \bar p' / \bar p][\eta] : A[\bar s' / \bar s,\ \bar p' / \bar p][\eta] \\[1em]
 & \text{⟺} &&({\vDash}\mathsf{decl}) \\
-& \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \\
+& \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\
 & \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall \eta. \\
 & \qquad \Sigma \vDash \iota(f.\{\bar s';\ \bar p'\})[\eta] : A[\bar s' / \bar s,\ \bar p' / \bar p][\eta]
 \end{aligned}
@@ -910,7 +910,7 @@ An interpretation latexmath:[\iota] interprets a signature when it gives each co
 \begin{aligned}
 & \text{⟺} &&(\mathsf{hyp}_\iota) \\
 & \quad \iota \text{ interprets } \Sigma \\
-& \quad \forall (f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p) \in \Sigma.\ \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p
+& \quad \forall (f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p) \in \Sigma.\ \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p
 \end{aligned}
 ++++
 
@@ -1056,13 +1056,13 @@ Every judgment of the typing is meaningful under an interpretation that interpre
 & \text{⟹} &&(\mathsf{sound}.\mathsf{def}) \\
 & \quad \text{and} \\
 & \qquad \iota \text{ interprets } \Sigma \\
-& \qquad \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
-& \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\[1em]
+& \qquad \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
+& \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\[1em]
 & \text{⟹} &&(\mathsf{sound}.\mathsf{decl}) \\
 & \quad \text{and} \\
-& \qquad \iota \text{ interprets } \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \\
-& \qquad \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \\
-& \quad \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \\[1em]
+& \qquad \iota \text{ interprets } \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\
+& \qquad \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\
+& \quad \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\[1em]
 & \text{⟹} &&(\mathsf{sound}.\mathsf{data}) \\
 & \quad \text{and} \\
 & \qquad \iota \text{ interprets } \Sigma \\

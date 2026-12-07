@@ -18,7 +18,7 @@ A transport reduces to its term, whatever its motive and its proof: this is the 
 
 [latexmath]
 ++++
-\frac{\begin{aligned}& (f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t) \in \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p\end{aligned}}{\Sigma \vdash f.\{\bar s';\ \bar l';\ \bar p'\} \longrightarrow t[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p]}\;(\delta_{\longrightarrow})
+\frac{\begin{aligned}& (f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t) \in \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p\end{aligned}}{\Sigma \vdash f.\{\bar s';\ \bar l';\ \bar p'\} \longrightarrow t[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p]}\;(\delta_{\longrightarrow})
 ++++
 
 [latexmath]
@@ -41,7 +41,7 @@ A term is neutral when its reduction is stuck on a variable or on a declared con
 & \quad \text{a neutral term in } \Sigma \\
 & \quad {\mid} \\
 & \qquad x[\bar t] \\
-& \qquad f.\{\bar s';\ \bar l';\ \bar p'\} \text{ if } (f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p) \in \Sigma \\
+& \qquad f.\{\bar s';\ \bar l';\ \bar p'\} \text{ if } (f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p) \in \Sigma \\
 & \qquad \mathsf{rec}_{r;\ \varsigma;\ \chi}\ T\ n\ \mathsf{return}\ \bar C : \kappa_C\ \mathsf{with}\ \bar u \text{ if } n \text{ is a neutral term in } \Sigma \\
 & \qquad n.(T.d)(\bar t) \text{ if } n \text{ is a neutral term in } \Sigma \\[1em]
 & {\mathrel{::=}} &&(\mathsf{whnf}_t) \\

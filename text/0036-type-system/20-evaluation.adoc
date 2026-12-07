@@ -43,7 +43,7 @@ The program latexmath:[\lfloor \Sigma \rfloor_S] of a signature latexmath:[\Sigm
 ++++
 \begin{aligned}
 & \lfloor \Sigma \rfloor_S(f.\{\bar s';\ \bar p'\}) = \lfloor t[\bar s' / \bar s,\ \bar p' / \bar p] \rfloor_S &&(\mathsf{erase}_\Sigma) \\
-& \quad \text{if}\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} {11}^{\mathsf{m}} \mathrel{◀} p \mathrel{≔} t \text{ is this entry}
+& \quad \text{if}\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} {11}^{\mathsf{m}} \mathrel{◀} p \mathrel{≔} t \text{ is this entry}
 \end{aligned}
 ++++
 
@@ -512,7 +512,7 @@ The program of a signature has its ownership, when the names of the signature ar
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
 & \qquad \vdash \Sigma \mathrel{◀} \\
-& \qquad \forall f,\ p'.\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p' \text{ is an entry of } \Sigma \implies \varphi_\Sigma(f) = \mathsf{run}(p') \\
+& \qquad \forall f,\ p'.\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p' \text{ is an entry of } \Sigma \implies \varphi_\Sigma(f) = \mathsf{run}(p') \\
 & \quad \vdash \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}} \mathrel{◀} \varphi_\Sigma
 \end{aligned}
 ++++
