@@ -66,9 +66,10 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[R] |Relations between closed terms, the equalities of the terms of the closed canonical types
 |latexmath:[\tau] |Truth values of the propositions
 |latexmath:[F] |Equalities of the closed terms of a type, as a graph reads them from the computation of the type or at its nesting, which relate terms that need not be canonical, unlike latexmath:[R], latexmath:[F(\bar t)] being that of a result type at the arguments latexmath:[\bar t]
-|latexmath:[G] |Equalities and relations of run time of the rest of a telescope or of the destructors after the first one, latexmath:[G(a)] and latexmath:[G(f)] being those for the term latexmath:[a] of the first entry or the abstraction latexmath:[f] for the first destructor
+|latexmath:[G] |Equalities of the rest of a telescope or of the destructors after the first one, latexmath:[G(a)] and latexmath:[G(f)] being those for the term latexmath:[a] of the first entry or the abstraction latexmath:[f] for the first destructor
 |latexmath:[W] |Equalities of the closed abstractions for a destructor, which relate two abstractions when their results at equal arguments are equal
 |latexmath:[Q] |Relations of run time, which relate closed terms to addresses in a heap
+|latexmath:[J] |Relations of run time of a telescope, of the fields of a constructor or of destructors, which relate families of closed terms or of closed abstractions to addresses in a heap, latexmath:[J(a)] and latexmath:[J(f)] being those of the rest of a telescope or of the destructors after the first one, for the term latexmath:[a] of the first entry or the abstraction latexmath:[f] for the first destructor
 |===
 
 No digit is double-struck: the zero and the unit of a modality, a grade, a mode or a vector of grades written with digits has plain digits and, as an exponent, the letter of its kind: latexmath:[\xi] for a modality, latexmath:[\mathsf{p}] for a grade and latexmath:[\mathsf{m}] for a mode, upright, latexmath:[\mu] for a vector and latexmath:[\gamma] for a vector of grades.
