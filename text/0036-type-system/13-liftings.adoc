@@ -136,7 +136,7 @@ An instance of a lifting that the signature declares has the meet of the grades 
 \frac{\bar\pi \text{ gives } C_Y \text{ the factor } \pi}{\Sigma \vdash \mathsf{factor}_{\bar\pi}(C_Y[\bar t]) = \pi}\;(\mathsf{factor}_X) \\[2em]
 \frac{\begin{aligned}& \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d') \in \Sigma \\[0.6em] & \bar s',\ \bar p' \text{ as many as the sort and grade variables of the lifting} \\[0.6em] & \Sigma \vdash \mathsf{factor}_{\bar\pi_\uparrow[\bar p' / \bar p_\uparrow]}(\bar d'[\bar s' / \bar s_\uparrow,\ \bar p' / \bar p_\uparrow]) = \hat\pi \\[0.6em] & \pi = \hat\pi \text{ when } \hat\pi \ne \bot \text{, and } \pi = {00}^{\mathsf{p}} \text{ when } \hat\pi = \bot\end{aligned}}{\Sigma \vdash \mathsf{factor}_{\bar\pi}(D^{\Pi'}.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) = \pi}\;(\mathsf{factor}_D) \\[2em]
 \frac{}{\Sigma \vdash \mathsf{factor}_{\bar\pi}(\varepsilon) = \bot}\;(\mathsf{factor}_{\bar d\varepsilon}) \\[2em]
-\frac{\Sigma \vdash \mathsf{factor}_{\bar\pi}(B) = \pi \quad \Sigma \vdash \mathsf{factor}_{\bar\pi}(\bar d) = \hat\pi}{\Sigma \vdash \mathsf{factor}_{\bar\pi}(d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) = (p \cdot \pi) \wedge \hat\pi}\;(\mathsf{factor}_{\bar d,})
+\frac{\Sigma \vdash \mathsf{factor}_{\bar\pi}(B) = \pi \quad \Sigma \vdash \mathsf{factor}_{\bar\pi}(\bar d) = \hat\pi}{\Sigma \vdash \mathsf{factor}_{\bar\pi}(d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) = (p \cdot \pi) \wedge \hat\pi}\;(\mathsf{factor}_{\bar d,})
 \end{gathered}
 ++++
 
@@ -147,15 +147,15 @@ The factor is a relation, as the lifting is: an instance of a lifting that the s
 
 The relation latexmath:[{\Sigma \vdash \bar d \uparrow y = \bar d'}] reads: the destructors latexmath:[\bar d'] are the destructors latexmath:[\bar d] of the type latexmath:[D] lifted at the term latexmath:[y] of its instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar x_\Delta}] at the xref:./08-syntax.adoc#telescopes-and-contexts[parameters themselves].
 The lifting has each destructor whose result, which has no position since the declaration of a lifting lifts no block, is lifted at the observation of latexmath:[y] by it, at its arguments latexmath:[\bar x], used latexmath:[{r \cdot \pi}] times more, where latexmath:[\pi] is the factor of the recursive result whose type is the result lifted, since the recursor eliminates this observation latexmath:[r] times and this recursive result uses the scope latexmath:[\pi] times, with this result, of the ownership latexmath:[\chi'] of this recursive result whatever the ownerships of the arguments are, and the requirement latexmath:[\varsigma]; it has no destructor for a destructor in whose result no parameter lifted occurs.
-The sort of the result lifted is bounded by the sort latexmath:[{\kappa' = (s_C)_{l \sqcup \bigsqcup \bar l_\Pi}}] of the lifting, where latexmath:[l] is the level of the sort of the block, as the formation of a destructor requires of its result: the relation reads the syntax only, while the level of the lifting of an instance is the level of the type that it lifts, which nothing here compares to the level of the block.
+The destructor lifted records the sort latexmath:[(s_C)_{l'}] that the lifting gives its result, which is bounded by the sort latexmath:[{\kappa' = (s_C)_{l \sqcup \bigsqcup \bar l_\Pi}}] of the lifting, where latexmath:[l] is the level of the sort of the block, as the formation of a destructor requires of its result: the relation reads the syntax only, while the level of the lifting of an instance is the level of the type that it lifts, which nothing here compares to the level of the block.
 In the destructors after it, each destructor is the xref:./09-substitution.adoc[observation] of latexmath:[y] by it, so that the destructors of the lifting do not depend on one another, and none is used by the types of those after it:
 
 [latexmath]
 ++++
 \begin{gathered}
 \frac{}{\Sigma \vdash \varepsilon \uparrow y = \varepsilon}\;(\uparrow_{\bar d\varepsilon}) \\[2em]
-\frac{\begin{aligned}& \Sigma \vdash B \uparrow_\bot y.(T.d)(\bar x) = B' : (s_C)_{l'} \mathrel{\triangleright} \pi;\ \chi' \\[0.6em] & (s_C)_{l'} \preceq \kappa' \\[0.6em] & \Sigma \vdash \bar d[y.T / d] \uparrow y = \bar d'\end{aligned}}{\begin{aligned}& \Sigma \\ & {\vdash}\ (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma' \mid \bar d) \uparrow y \\ & {=}\ (d : ((r \cdot \pi) \cdot \Theta \vdash B' \mathrel{◀} \chi') \mathrel{▶} \mathsf{grade}_{s_C}(p);\ {00}^{\mathsf{p}} \mathrel{◀} \varsigma \mid \bar d')\end{aligned}}\;(\uparrow_{\bar d|}) \\[2em]
-\frac{\begin{aligned}& \text{no parameter of } \Pi \text{ occurs in } B \\[0.6em] & \Sigma \vdash \bar d[y.T / d] \uparrow y = \bar d'\end{aligned}}{\Sigma \vdash (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma' \mid \bar d) \uparrow y = \bar d'}\;(\uparrow_{\bar d\notin})
+\frac{\begin{aligned}& \Sigma \vdash B \uparrow_\bot y.(T.d)(\bar x) = B' : (s_C)_{l'} \mathrel{\triangleright} \pi;\ \chi' \\[0.6em] & (s_C)_{l'} \preceq \kappa' \\[0.6em] & \Sigma \vdash \bar d[y.T / d] \uparrow y = \bar d'\end{aligned}}{\begin{aligned}& \Sigma \\ & {\vdash}\ (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma' \mid \bar d) \uparrow y \\ & {=}\ (d : ((r \cdot \pi) \cdot \Theta \vdash B' : (s_C)_{l'} \mathrel{◀} \chi') \mathrel{▶} \mathsf{grade}_{s_C}(p);\ {00}^{\mathsf{p}} \mathrel{◀} \varsigma \mid \bar d')\end{aligned}}\;(\uparrow_{\bar d|}) \\[2em]
+\frac{\begin{aligned}& \text{no parameter of } \Pi \text{ occurs in } B \\[0.6em] & \Sigma \vdash \bar d[y.T / d] \uparrow y = \bar d'\end{aligned}}{\Sigma \vdash (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma' \mid \bar d) \uparrow y = \bar d'}\;(\uparrow_{\bar d\notin})
 \end{gathered}
 ++++
 
@@ -267,10 +267,10 @@ The destructors latexmath:[\bar d'_1] of the lifting before it are given any abs
 & \qquad \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi;\ \bar l'';\ \overline{\pi'', \chi''};\ \bar a') \\
 & \qquad {=} \\
 & \qquad \quad \bar d_D[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \\
-& \qquad \quad (\bar d_1 \mid d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma_0 \mid \bar d_2) \\
+& \qquad \quad (\bar d_1 \mid d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma_0 \mid \bar d_2) \\
 & \qquad {=} \\
 & \qquad \quad \bar d'[\bar s' / \bar s,\ \bar l', \bar l'' / \bar l, \bar l_\Pi,\ \bar p', \overline{\pi'', \chi''} / \bar p, \overline{\pi, \chi}_\Pi] \\
-& \qquad \quad (\bar d'_1 \mid d : (\Theta' \vdash B' \mathrel{◀} \psi') \mathrel{▶} p';\ q' \mathrel{◀} \varsigma' \mid \bar d'_2) \\
+& \qquad \quad (\bar d'_1 \mid d : (\Theta' \vdash B' : \kappa_{B'} \mathrel{◀} \psi') \mathrel{▶} p';\ q' \mathrel{◀} \varsigma' \mid \bar d'_2) \\
 & \quad \exists l_0,\ \pi,\ \chi'. \\
 & \qquad \text{and} \\
 & \qquad \quad {=} \\

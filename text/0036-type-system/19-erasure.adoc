@@ -125,7 +125,7 @@ The parameters latexmath:[\mathsf{parameters}_\Sigma(T.d)] of the destructor lat
 & \qquad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad \dots; \\
-& \qquad \qquad D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \dots \mid d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \dots; \\
+& \qquad \qquad D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \dots \mid d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \dots; \\
 & \qquad \qquad \dots \\
 & \qquad \quad \text{is this entry} \\[1em]
 & \mathsf{parameters}_\Sigma(T.d) = ((),\ \psi_\bot,\ {\omega\omega}^{\mathsf{p}}) \text{ if } \Sigma \text{ has no such entry}
@@ -147,7 +147,7 @@ The grades latexmath:[\mathsf{grades}_\Sigma(T.\bar g)] of the branches of a cor
 & \qquad \qquad \quad D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \bar d_k \\
 & \qquad \qquad \text{is this entry} \\
 & \qquad \quad D = D_h \\
-& \qquad \quad d_{ji} : (\Theta_{ji} \vdash B_{ji} \mathrel{◀} \psi_{ji}) \mathrel{▶} p_{ji};\ q_{ji} \mathrel{◀} \varsigma_{ji} \text{ in } \bar d_j \\[1em]
+& \qquad \quad d_{ji} : (\Theta_{ji} \vdash B_{ji} : \kappa_{B_{ji}} \mathrel{◀} \psi_{ji}) \mathrel{▶} p_{ji};\ q_{ji} \mathrel{◀} \varsigma_{ji} \text{ in } \bar d_j \\[1em]
 & \mathsf{grades}_\Sigma(T.\bar g) = () \text{ if } \Sigma \text{ has no such entry}
 \end{aligned}
 ++++
@@ -236,9 +236,9 @@ The arguments latexmath:[\mathsf{arguments}_\Sigma(T.\bar g)] of the branches of
 & \mathsf{arguments}_\Sigma(T.\bar g) = (j_1,\ \bar q_1 \mathrel{◀} \bar r_1,\ \psi_1,\ \varsigma_1), \dots, (j_n,\ \bar q_n \mathrel{◀} \bar r_n,\ \psi_n,\ \varsigma_n) &&(\mathsf{arguments}_{\bar g}) \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
-& \qquad \quad d_1 : (\Theta_1 \vdash B_1 \mathrel{◀} \psi_1) \mathrel{▶} p_1;\ q_1 \mathrel{◀} \varsigma_1, \\
+& \qquad \quad d_1 : (\Theta_1 \vdash B_1 : \kappa_{B_1} \mathrel{◀} \psi_1) \mathrel{▶} p_1;\ q_1 \mathrel{◀} \varsigma_1, \\
 & \qquad \quad \dots, \\
-& \qquad \quad d_n : (\Theta_n \vdash B_n \mathrel{◀} \psi_n) \mathrel{▶} p_n;\ q_n \mathrel{◀} \varsigma_n \\
+& \qquad \quad d_n : (\Theta_n \vdash B_n : \kappa_{B_n} \mathrel{◀} \psi_n) \mathrel{▶} p_n;\ q_n \mathrel{◀} \varsigma_n \\
 & \qquad \qquad \text{are the destructors of this entry} \\
 & \qquad \quad d_i \text{ a destructor of } D_{j_i} \\
 & \qquad \quad \bar q_i \mathrel{◀} \bar r_i \text{ the parameters of } \Theta_i \\[1em]
