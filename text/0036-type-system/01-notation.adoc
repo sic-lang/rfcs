@@ -55,7 +55,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[{\mu, \nu}] |Vectors of elements of a modality, one element per index
 |latexmath:[{\gamma, \delta, \zeta}] |Vectors of grades, one grade per variable of a scope, latexmath:[\zeta] being the grades with which a declared type uses its parameters
 |latexmath:[Z] |Skeletons of the data types
-|latexmath:[\varphi] |Ownerships of the variables of a scope, one grade per variable whose telescope is empty
+|latexmath:[\varphi] |Ownerships of the variables of a scope, one grade per variable whose telescope is empty, and the ownerships latexmath:[\varphi_\Sigma] of the constants of a signature
 |latexmath:[{M, N, P}] |Terms of the target language of the erasure, latexmath:[N] being a branch of a recursor and latexmath:[P] a branch of a corecursor
 |latexmath:[V] |Values of the evaluation
 |latexmath:[H] |Heaps

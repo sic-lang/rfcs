@@ -225,20 +225,20 @@ A value claims itself, a constructor and a closure what each field and each entr
 \end{gathered}
 ++++
 
-A term that owns the variables of the environment latexmath:[E] as latexmath:[\varphi] gives and reads them as latexmath:[\nu] allows claims what the cell of each variable that it owns alone and reads claims, latexmath:[{H;\ \mathcal{A} \vdash E \mathrel{⊳}_{\varphi;\nu} \ell}]; an annotation is valid for a heap, latexmath:[{\vdash_\Omega H \mathrel{◀} \mathcal{A}}], when the branches of each closure have their xref:./19-erasure.adoc#definitions[ownership] under the ownership of its scope and their usage under the usage of its scope, given the ownership latexmath:[\Omega] of each constant; a program has the ownerships latexmath:[\Omega], latexmath:[{\vdash \mathcal{P} \mathrel{◀} \Omega}], when each of its bodies has the ownership that latexmath:[\Omega] gives its constant:
+A term that owns the variables of the environment latexmath:[E] as latexmath:[\varphi] gives and reads them as latexmath:[\nu] allows claims what the cell of each variable that it owns alone and reads claims, latexmath:[{H;\ \mathcal{A} \vdash E \mathrel{⊳}_{\varphi;\nu} \ell}]; an annotation is valid for a heap, latexmath:[{\vdash_{\varphi_\Sigma} H \mathrel{◀} \mathcal{A}}], when the branches of each closure have their xref:./19-erasure.adoc#definitions[ownership] under the ownership of its scope and their usage under the usage of its scope, given the ownership latexmath:[\varphi_\Sigma] of each constant; a program has the ownerships latexmath:[\varphi_\Sigma], latexmath:[{\vdash \mathcal{P} \mathrel{◀} \varphi_\Sigma}], when each of its bodies has the ownership that latexmath:[\varphi_\Sigma] gives its constant:
 
 [latexmath]
 ++++
 \begin{aligned}
 & H;\ \mathcal{A} \vdash E \mathrel{⊳}_{\varphi;\nu} \ell \iff \exists x.\ \varphi(x) = 1 \wedge \nu(x) \ne 0 \wedge H;\ \mathcal{A} \vdash E(x) \mathrel{⊳} \ell &&(\mathsf{claim}_E) \\[1em]
 & \text{⟺} &&(\mathsf{valid}_{\mathcal{A}}) \\
-& \quad \vdash_\Omega H \mathrel{◀} \mathcal{A} \\
+& \quad \vdash_{\varphi_\Sigma} H \mathrel{◀} \mathcal{A} \\
 & \quad \forall \ell, E, \bar P, \bar\ell, \bar\pi, \bar\varrho. \\
 & \qquad \text{⟹} \text{ where} \\
 & \qquad \quad H(\ell) = \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \\
-& \qquad \quad \Omega;\ \varphi_\ell \vdash \bar P \mathrel{◀} \wedge\ \delta_\ell \vdash \bar P \mathrel{▶} \\
+& \qquad \quad \varphi_\Sigma;\ \varphi_\ell \vdash \bar P \mathrel{◀} \wedge\ \delta_\ell \vdash \bar P \mathrel{▶} \\
 & \qquad \quad \mathcal{A}(\ell) = (\varphi_\ell,\ \delta_\ell) \\[1em]
-& \vdash \mathcal{P} \mathrel{◀} \Omega \iff \forall f, \bar s, \bar p, M.\ \mathcal{P}(f.\{\bar s;\ \bar p\}) = M \implies \Omega;\ 0^{\nu} \vdash M \mathrel{◀} \Omega(f) &&(\mathsf{own}_{\mathcal{P}})
+& \vdash \mathcal{P} \mathrel{◀} \varphi_\Sigma \iff \forall f, \bar s, \bar p, M.\ \mathcal{P}(f.\{\bar s;\ \bar p\}) = M \implies \varphi_\Sigma;\ 0^{\nu} \vdash M \mathrel{◀} \varphi_\Sigma(f) &&(\mathsf{own}_{\mathcal{P}})
 \end{aligned}
 ++++
 
@@ -503,7 +503,7 @@ A closed term run at the weight latexmath:[1] in the empty heap therefore reads 
 \end{aligned}
 ++++
 
-The program of a signature has its ownership, when the names of the signature are distinct and its entries have their ownerships, given ownerships latexmath:[\Omega] of the constants that are the run-time multiplicities of those of their entries, defined or declared: each of its bodies is the erasure at run time of the body of a constant definition of the mode latexmath:[{11}^{\mathsf{m}}], whose value has the ownership of the definition in the signature before it, and so in the whole signature, which has more entries after it, all of distinct names, latexmath:[(\mathsf{ext}_{◀}.t)], in which the program erases it, latexmath:[(\mathsf{erase}_{◀})]:
+The program of a signature has its ownership, when the names of the signature are distinct and its entries have their ownerships, given ownerships latexmath:[\varphi_\Sigma] of the constants that are the run-time multiplicities of those of their entries, defined or declared: each of its bodies is the erasure at run time of the body of a constant definition of the mode latexmath:[{11}^{\mathsf{m}}], whose value has the ownership of the definition in the signature before it, and so in the whole signature, which has more entries after it, all of distinct names, latexmath:[(\mathsf{ext}_{◀}.t)], in which the program erases it, latexmath:[(\mathsf{erase}_{◀})]:
 
 [latexmath]
 ++++
@@ -512,8 +512,8 @@ The program of a signature has its ownership, when the names of the signature ar
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
 & \qquad \vdash \Sigma \mathrel{◀} \\
-& \qquad \forall f,\ p'.\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p' \text{ is an entry of } \Sigma \implies \Omega(f) = \mathsf{run}(p') \\
-& \quad \vdash \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}} \mathrel{◀} \Omega
+& \qquad \forall f,\ p'.\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p' \text{ is an entry of } \Sigma \implies \varphi_\Sigma(f) = \mathsf{run}(p') \\
+& \quad \vdash \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}} \mathrel{◀} \varphi_\Sigma
 \end{aligned}
 ++++
 
@@ -525,11 +525,11 @@ A frame latexmath:[\mu'] is a reach of the heap, which counts the references of 
 \begin{aligned}
 & \text{⟹} &&(\mathsf{reach}_\Downarrow) \\
 & \quad \text{and} \\
-& \qquad \vdash \mathcal{P} \mathrel{◀} \Omega \\
+& \qquad \vdash \mathcal{P} \mathrel{◀} \varphi_\Sigma \\
 & \qquad \vdash \mathcal{P} \mathrel{▶} \\
-& \qquad \Omega;\ \varphi \vdash M \mathrel{◀} o \\
+& \qquad \varphi_\Sigma;\ \varphi \vdash M \mathrel{◀} o \\
 & \qquad \nu \vdash M \mathrel{▶} \\
-& \qquad \vdash_\Omega H \mathrel{◀} \mathcal{A} \\
+& \qquad \vdash_{\varphi_\Sigma} H \mathrel{◀} \mathcal{A} \\
 & \qquad H;\ \mathcal{A} \vdash E \mathrel{⇝}_\nu \mu_E \\
 & \qquad \forall \ell'.\ |H| < \ell' \implies \mu'(\ell') = 0 \\
 & \qquad \forall \ell'.\ H;\ \mathcal{A} \vdash E \mathrel{⊳}_{\varphi;\nu} \ell' \implies \mu'(\ell') + \mu_E(\ell') \ne \omega \\
@@ -537,7 +537,7 @@ A frame latexmath:[\mu'] is a reach of the heap, which counts the references of 
 & \quad \exists \mathcal{A}', \mu. \\
 & \qquad \text{and} \\
 & \qquad\quad \mathcal{A} \sqsubseteq_H \mathcal{A}' \\
-& \qquad\quad \vdash_\Omega H' \mathrel{◀} \mathcal{A}' \\
+& \qquad\quad \vdash_{\varphi_\Sigma} H' \mathrel{◀} \mathcal{A}' \\
 & \qquad\quad H';\ \mathcal{A}' \vdash \ell \mathrel{⇝} \mu \\
 & \qquad\quad \forall \ell' \le |H|.\ \mu_E(\ell') = 0 \implies \mu(\ell') = 0 \\
 & \qquad\quad o = 1 \implies \forall \ell'.\ H';\ \mathcal{A}' \vdash \ell \mathrel{⊳} \ell' \implies \mu'(\ell') + \mu(\ell') \ne \omega
@@ -551,11 +551,11 @@ The value of a term owned alone is unique at run time: no frame refers to it, so
 \begin{aligned}
 & \text{⟹} &&(\mathsf{uniq}_\Downarrow) \\
 & \quad \text{and} \\
-& \qquad \vdash \mathcal{P} \mathrel{◀} \Omega \\
+& \qquad \vdash \mathcal{P} \mathrel{◀} \varphi_\Sigma \\
 & \qquad \vdash \mathcal{P} \mathrel{▶} \\
-& \qquad \Omega;\ \varphi \vdash M \mathrel{◀} 1 \\
+& \qquad \varphi_\Sigma;\ \varphi \vdash M \mathrel{◀} 1 \\
 & \qquad \nu \vdash M \mathrel{▶} \\
-& \qquad \vdash_\Omega H \mathrel{◀} \mathcal{A} \\
+& \qquad \vdash_{\varphi_\Sigma} H \mathrel{◀} \mathcal{A} \\
 & \qquad H;\ \mathcal{A} \vdash E \mathrel{⇝}_\nu \mu_E \\
 & \qquad \forall \ell'.\ |H| < \ell' \implies \mu'(\ell') = 0 \\
 & \qquad \forall \ell'.\ H;\ \mathcal{A} \vdash E \mathrel{⊳}_{\varphi;\nu} \ell' \implies \mu'(\ell') + \mu_E(\ell') \ne \omega \\
