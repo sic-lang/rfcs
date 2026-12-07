@@ -111,7 +111,7 @@ The destructors latexmath:[\bar d] of a codata type, latexmath:[{d_1 : (\Theta_1
 ++++
 \begin{gathered}
 \frac{}{\Sigma;\ {00}^{\gamma} \vdash \varepsilon \mathrel{▶} m}\;(\bar d_{\varepsilon▶}) \\[2em]
-\frac{\begin{aligned}& \Sigma;\ \gamma \vdash \Theta \mathrel{▶} m \odot p \\[0.6em] & \Theta = (x_1 : A_1 \mathrel{▶} p_1;\ q_1 \mathrel{◀} r_1,\ \dots,\ x_n : A_n \mathrel{▶} p_n;\ q_n \mathrel{◀} r_n) \\[0.6em] & \Sigma;\ \delta \bullet (\ulcorner m \odot p \urcorner \cdot q_1) \bullet \dots \bullet (\ulcorner m \odot p \urcorner \cdot q_n) \vdash B \mathrel{▶} m \odot p \\[0.6em] & \Sigma;\ \eta \bullet (\ulcorner m \urcorner \cdot q) \vdash \bar d \mathrel{▶} m\end{aligned}}{\Sigma;\ (p \cdot^{\gamma} (\gamma +^{\gamma} \delta)) +^{\gamma} \eta \vdash (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) \mathrel{▶} m}\;(\bar d_{|▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ \gamma \vdash \Theta \mathrel{▶} m \odot p \\[0.6em] & \Theta = (x_1 : A_1 \mathrel{▶} p_1;\ q_1 \mathrel{◀} r_1,\ \dots,\ x_n : A_n \mathrel{▶} p_n;\ q_n \mathrel{◀} r_n) \\[0.6em] & \Sigma;\ \delta_1 \bullet (\ulcorner m \odot p \urcorner \cdot q_1) \bullet \dots \bullet (\ulcorner m \odot p \urcorner \cdot q_n) \vdash B \mathrel{▶} m \odot p \\[0.6em] & \Sigma;\ \delta_2 \bullet (\ulcorner m \urcorner \cdot q) \vdash \bar d \mathrel{▶} m\end{aligned}}{\Sigma;\ (p \cdot^{\gamma} (\gamma +^{\gamma} \delta_1)) +^{\gamma} \delta_2 \vdash (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) \mathrel{▶} m}\;(\bar d_{|▶}) \\[2em]
 \frac{\begin{aligned}& \Sigma;\ \gamma \vdash \bar d \mathrel{▶} m \\[0.6em] & \delta \le^{\gamma} \gamma\end{aligned}}{\Sigma;\ \delta \vdash \bar d \mathrel{▶} m}\;(\mathsf{sub}_{\bar d▶})
 \end{gathered}
 ++++
@@ -212,7 +212,7 @@ In a signature that holds the prelude, the xref:./12-prelude.adoc#unpacking[unpa
 \end{aligned}
 ++++
 
-In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resumption] of a position latexmath:[v] by a corecursor of the grade latexmath:[r] of the instance latexmath:[{T = D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], of the sort latexmath:[\kappa] of the quality latexmath:[s], uses the variables of latexmath:[v] and those of the corecursor from the variables latexmath:[\bar y_j] of the state latexmath:[\Theta_j], which it uses latexmath:[{\ulcorner m \urcorner \cdot r}] times their grades, as a lower bound latexmath:[\eta] of the uses latexmath:[\delta] of the corecursor and of no use allows, in a mode that allows the grade latexmath:[q_s] of a term already built, since a position resumes the corecursor or gives a term already built, as a xref:#definitions[recursor] shares the uses of its branches:
+In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resumption] of a position latexmath:[v] by a corecursor of the grade latexmath:[r] of the instance latexmath:[{T = D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], of the sort latexmath:[\kappa] of the quality latexmath:[s], uses the variables of latexmath:[v] and those of the corecursor from the variables latexmath:[\bar y_j] of the state latexmath:[\Theta_j], which it uses latexmath:[{\ulcorner m \urcorner \cdot r}] times their grades, as a lower bound latexmath:[\delta'] of the uses latexmath:[\delta] of the corecursor and of no use allows, in a mode that allows the grade latexmath:[q_s] of a term already built, since a position resumes the corecursor or gives a term already built, as a xref:#definitions[recursor] shares the uses of its branches:
 
 [latexmath]
 ++++
@@ -225,9 +225,9 @@ In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resu
 & \qquad \Theta_j \text{ has the grades } q_1, \dots, q_n \\
 & \qquad \Sigma;\ \delta \bullet (\ulcorner m \urcorner \cdot r \cdot q_1) \bullet \dots \bullet (\ulcorner m \urcorner \cdot r \cdot q_n) \vdash \mathsf{corec}_r\ T\ \mathsf{from}\ \bar y_j\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ \bar g \mathrel{▶} m \\
 & \qquad m \cdot^{\mathsf{m}} \llcorner q_s \lrcorner = m \\
-& \qquad \eta \le^{\gamma} \delta \\
-& \qquad \eta \le^{\gamma} {00}^{\gamma} \\
-& \quad \Sigma;\ \gamma +^{\gamma} \eta \vdash \mathsf{resume}_{r;\ \chi}(v,\ T : \kappa,\ \bar\Theta,\ \bar g) \mathrel{▶} m
+& \qquad \delta' \le^{\gamma} \delta \\
+& \qquad \delta' \le^{\gamma} {00}^{\gamma} \\
+& \quad \Sigma;\ \gamma +^{\gamma} \delta' \vdash \mathsf{resume}_{r;\ \chi}(v,\ T : \kappa,\ \bar\Theta,\ \bar g) \mathrel{▶} m
 \end{aligned}
 ++++
 
