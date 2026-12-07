@@ -344,7 +344,7 @@ The shape requires latexmath:[o], written latexmath:[{\Xi \text{ requires } o;\ 
 & \qquad \qquad \qquad \quad \bar o' = \mathsf{args}_\varsigma(\Upsilon,\ \bar o,\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi') \\
 & \qquad \qquad \qquad \text{and} \\
 & \qquad \qquad \qquad \quad \bar\varrho \le \bar o' \\
-& \qquad \qquad \qquad \quad \exists v.\ \psi_0[\bar o'] = v \\
+& \qquad \qquad \qquad \quad \exists \varpi.\ \psi_0[\bar o'] = \varpi \\
 & \qquad \qquad \Upsilon \text{ meets } o;\ \varsigma \\
 & \qquad \Xi \text{ meets } o;\ \varsigma \\[1em]
 & \star_Z \text{ meets } o;\ \varsigma &&(\mathsf{meets}_\Upsilon) \\[1em]
@@ -355,13 +355,13 @@ The shape requires latexmath:[o], written latexmath:[{\Xi \text{ requires } o;\ 
 & \qquad \text{⟹} \\
 & \qquad \quad \rho' \ne 0 \\
 & \qquad \quad \text{and} \\
-& \qquad \qquad \forall \bar o, \bar o', v. \\
+& \qquad \qquad \forall \bar o, \bar o', \varpi. \\
 & \qquad \qquad \quad \text{⟹} \\
 & \qquad \qquad \qquad \text{and} \\
 & \qquad \qquad \qquad \quad \bar\varrho' \le \bar o \\
 & \qquad \qquad \qquad \quad \bar o' = \mathsf{args}_\varsigma(\Upsilon,\ \bar o,\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi') \\
-& \qquad \qquad \qquad \quad \psi_0[\bar o'] = v \\
-& \qquad \qquad \qquad o \le o \cdot v \\
+& \qquad \qquad \qquad \quad \psi_0[\bar o'] = \varpi \\
+& \qquad \qquad \qquad o \le o \cdot \varpi \\
 & \qquad \qquad \Upsilon \text{ keeps } o;\ \varsigma \\
 & \qquad \Xi \text{ keeps } o;\ \varsigma \\[1em]
 & \star_Z \text{ keeps } o;\ \varsigma &&(\mathsf{keeps}_\Upsilon) \\[1em]
@@ -385,11 +385,11 @@ What the shape of a nested field gives the requirement of the recursion, latexma
 & \quad \mathsf{prefixes}_\varsigma(\pi,\ \Xi) \\
 & {=} \text{ otherwise} \\
 & \quad \mathsf{prefixes}_\varsigma(\pi,\ ((i,\ \rho',\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi' \mathrel{◀} \bar\varrho',\ \psi,\ \varsigma',\ \psi_0,\ \varsigma_0,\ \Upsilon),\ \Xi)) \\
-& \quad \{\pi \cdot v\} \cup \mathsf{prefixes}_\varsigma(\pi \cdot v,\ \Upsilon) \cup \mathsf{prefixes}_\varsigma(\pi,\ \Xi) \\
+& \quad \{\pi \cdot \varpi\} \cup \mathsf{prefixes}_\varsigma(\pi \cdot \varpi,\ \Upsilon) \cup \mathsf{prefixes}_\varsigma(\pi,\ \Xi) \\
 & \quad \text{where} \\
 & \qquad \text{and} \\
-& \qquad \quad v = \psi_0[\mathsf{args}_\varsigma(\Upsilon,\ \bar\varrho',\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi')] \text{ if it is defined} \\
-& \qquad \quad v = 1 \text{ otherwise} \\[1em]
+& \qquad \quad \varpi = \psi_0[\mathsf{args}_\varsigma(\Upsilon,\ \bar\varrho',\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi')] \text{ if it is defined} \\
+& \qquad \quad \varpi = 1 \text{ otherwise} \\[1em]
 & \mathsf{prefixes}_\varsigma(\pi,\ \star_Z) = \varnothing &&(\mathsf{prefixes}_\Upsilon) \\[1em]
 & \mathsf{recursion}_\varsigma(\Xi) = \{\varsigma\} \cup \mathsf{prefixes}_\varsigma(\varsigma,\ \Xi) &&(\mathsf{recursion}_\Xi)
 \end{aligned}
