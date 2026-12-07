@@ -63,6 +63,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[E] |Environments, the address of each variable of a scope
 |latexmath:[\mathcal{P}] |Programs of the target language
 |latexmath:[\mathcal{T}] |Traces of the reads of a run, the addresses of the cells that it reads, in their order
+|latexmath:[\mathcal{A}] |Annotations of the heaps, which give the closure at each address the ownership and the usage of its scope
 |latexmath:[{v, w}] |Canonical terms
 |latexmath:[R] |Relations between closed terms, the equalities of the terms of the closed canonical types
 |latexmath:[\tau] |Truth values of the propositions
