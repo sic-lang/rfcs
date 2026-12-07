@@ -151,7 +151,10 @@ The canonical terms of an instance of a codata type are its corecursors, at any 
 \begin{aligned}
 & = &&(\mathsf{eq}_d) \\
 & \quad \mathsf{eq}_d(D_j,\ G) \\
-& \quad \{(v,\ v') \mid v \text{ and } v' \text{ are corecursors of instances of } D_j \text{ and } (\mathsf{obs}(v),\ \mathsf{obs}(v')) \in G\} \\[1em]
+& \quad \{(v,\ v') \mid \\
+& \qquad \text{and} \\
+& \qquad \quad v \text{ and } v' \text{ are corecursors of instances of } D_j \\
+& \qquad \quad (\mathsf{obs}(v),\ \mathsf{obs}(v')) \in G\} \\[1em]
 & \mathsf{true}_d(G) \iff \exists \bar a.\ (\bar a,\ \bar a) \in G &&(\mathsf{true}_d)
 \end{aligned}
 ++++
@@ -230,9 +233,12 @@ Destructors are in it when the arguments latexmath:[\Theta] of the first one are
 [latexmath]
 ++++
 \begin{aligned}
-& (\varepsilon,\ \{(\bar a_1,\ \bar a_2) \mid \bar a_1 \text{ and } \bar a_2 \text{ are families of closed abstractions}\}) \in \mathsf{ty}(s_n)[\bar R] &&(\mathsf{ty}_{\bar d\varepsilon}) \\[1em]
+& \in &&(\mathsf{ty}_{\bar d\varepsilon}) \\
+& \quad (\varepsilon,\ \{(\bar a_1,\ \bar a_2) \mid \bar a_1 \text{ and } \bar a_2 \text{ are families of closed abstractions}\}) \\
+& \quad \mathsf{ty}(s_n)[\bar R] \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\bar d|}) \\
-& \quad ((d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d),\ \{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G(a_{1d})\}) \\
+& \quad ((d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad \phantom{(}\{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G(a_{1d})\}) \\
 & \quad \mathsf{ty}(s_n)[\bot,\ \bar R] \\
 & \quad \text{and} \\
 & \qquad (\Theta,\ G_\Theta) \in \mathsf{ty}(U_n) \\
@@ -243,7 +249,8 @@ Destructors are in it when the arguments latexmath:[\Theta] of the first one are
 & \qquad \forall (a,\ a) \in W.\ (\bar d[a / d],\ G(a)) \in \mathsf{ty}(s_n)[\bar R] \\
 & \qquad \forall (a_1,\ a_2) \in W.\ G(a_1) = G(a_2) \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\bar d\mathsf{rec}}) \\
-& \quad ((d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d),\ \{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G\}) \\
+& \quad ((d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad \phantom{(}\{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G\}) \\
 & \quad \mathsf{ty}(s_n)[R,\ \bar R] \\
 & \quad \text{and} \\
 & \qquad (\Theta,\ G_\Theta) \in \mathsf{ty}(U_n) \\
