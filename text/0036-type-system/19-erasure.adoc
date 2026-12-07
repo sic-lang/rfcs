@@ -289,7 +289,7 @@ The erasure latexmath:[{\lfloor t \rfloor_{S, p}}] of a position of grade latexm
 & \quad \mathsf{corec}\ \mathsf{from}\ \lfloor \bar t \rfloor_{S, ()}\ \mathsf{with}\ \lfloor \bar g \rfloor_{S, \mathsf{grades}_\Sigma(T.\bar g), \bar\varkappa, \bar{\bar o}} \\[1em]
 & \lfloor t \mathrel{{\sim}.\{s;\ l\}_A} u \rfloor_S = \text{↯} \\
 & \lfloor \mathsf{refl}.\{s;\ l\}_A(t) \rfloor_S = \text{↯} \\
-& \lfloor \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C,\ t,\ u) \rfloor_S = \lfloor u \rfloor_S \\
+& \lfloor \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u) \rfloor_S = \lfloor u \rfloor_S \\
 & \lfloor \mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u) \rfloor_S = \text{↯} \\
 & \lfloor \mathsf{coind}(T,\ t_1,\ t_2,\ (x_1,\ x_2).\, \bar A,\ t,\ \bar g) \rfloor_S = \text{↯} \\[1em]
 & \lfloor t \rfloor_{S, p} = \text{↯} \text{ if } p \in S \\

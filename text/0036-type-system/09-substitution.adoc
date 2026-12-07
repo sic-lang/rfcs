@@ -43,8 +43,8 @@ A substitution latexmath:[\sigma] of the first order gives a term latexmath:[\si
 & (t \mathrel{{\sim}.\{s;\ l\}_A} u)[\sigma] = t[\sigma] \mathrel{{\sim}.\{s;\ l\}_{A[\sigma]}} u[\sigma] \\
 & (\mathsf{refl}.\{s;\ l\}_A(t))[\sigma] = \mathsf{refl}.\{s;\ l\}_{A[\sigma]}(t[\sigma]) \\[1em]
 & {=} \\
-& \quad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C,\ t,\ u)[\sigma] \\
-& \quad \mathsf{transp}(A[\sigma],\ t_1[\sigma],\ t_2[\sigma],\ x.\, C[\sigma],\ t[\sigma],\ u[\sigma]) \\[1em]
+& \quad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u)[\sigma] \\
+& \quad \mathsf{transp}(A[\sigma],\ t_1[\sigma],\ t_2[\sigma],\ x.\, C[\sigma] : \kappa,\ t[\sigma],\ u[\sigma]) \\[1em]
 & {=} \\
 & \quad \mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u)[\sigma] \\
 & \quad \mathsf{propext}.\{l\}(A[\sigma],\ B[\sigma],\ x.\, t[\sigma],\ y.\, u[\sigma]) \\[1em]
@@ -121,8 +121,8 @@ A substitution latexmath:[\theta] of the second order gives each variable latexm
 & (t \mathrel{{\sim}.\{s;\ l\}_A} u)[\theta] = t[\theta] \mathrel{{\sim}.\{s;\ l\}_{A[\theta]}} u[\theta] \\
 & (\mathsf{refl}.\{s;\ l\}_A(t))[\theta] = \mathsf{refl}.\{s;\ l\}_{A[\theta]}(t[\theta]) \\[1em]
 & {=} \\
-& \quad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C,\ t,\ u)[\theta] \\
-& \quad \mathsf{transp}(A[\theta],\ t_1[\theta],\ t_2[\theta],\ x.\, C[\theta],\ t[\theta],\ u[\theta]) \\[1em]
+& \quad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u)[\theta] \\
+& \quad \mathsf{transp}(A[\theta],\ t_1[\theta],\ t_2[\theta],\ x.\, C[\theta] : \kappa,\ t[\theta],\ u[\theta]) \\[1em]
 & {=} \\
 & \quad \mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u)[\theta] \\
 & \quad \mathsf{propext}.\{l\}(A[\theta],\ B[\theta],\ x.\, t[\theta],\ y.\, u[\theta]) \\[1em]
@@ -280,10 +280,10 @@ It instantiates the level of a sort, and the levels of every term, argument, mot
 & \quad (\mathsf{refl}.\{s;\ l_1\}_A(t))[\bar l' / \bar l] \\
 & \quad \mathsf{refl}.\{s;\ l_1[\bar l' / \bar l]\}_{A[\bar l' / \bar l]}(t[\bar l' / \bar l]) \\[1em]
 & {=} \\
-& \quad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C,\ t,\ u)[\bar l' / \bar l] \\
+& \quad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u)[\bar l' / \bar l] \\
 & \quad \mathsf{transp}( \\
 & \qquad A[\bar l' / \bar l],\ t_1[\bar l' / \bar l],\ t_2[\bar l' / \bar l], \\
-& \qquad x.\, C[\bar l' / \bar l],\ t[\bar l' / \bar l],\ u[\bar l' / \bar l]) \\[1em]
+& \qquad x.\, C[\bar l' / \bar l] : \kappa[\bar l' / \bar l],\ t[\bar l' / \bar l],\ u[\bar l' / \bar l]) \\[1em]
 & {=} \\
 & \quad \mathsf{propext}.\{l_1\}(A,\ B,\ x.\, t,\ y.\, u)[\bar l' / \bar l] \\
 & \quad \mathsf{propext}.\{l_1[\bar l' / \bar l]\}( \\
