@@ -47,27 +47,27 @@ The program latexmath:[\lfloor \Sigma \rfloor_S] of a signature latexmath:[\Sigm
 \end{aligned}
 ++++
 
-The judgment latexmath:[{\mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell;\ H';\ R}] reads: in the program latexmath:[\mathcal{P}], the term latexmath:[M] of the target language, at the weight latexmath:[\varpi], in the environment latexmath:[E] and the heap latexmath:[H], evaluates to the address latexmath:[\ell] of its value in the heap latexmath:[H'], reading the cells latexmath:[R], a sequence of addresses in the order of the reads, with an address for each read; latexmath:[R_1 \cdot R_2] joins two sequences.
-The judgment latexmath:[{\mathcal{P};\ \varpi;\ H;\ E \vdash \bar M \Downarrow \bar\ell;\ H';\ R}] reads: the terms latexmath:[\bar M] evaluate, the first one first, each at the weight latexmath:[\varpi] times its multiplicity, to the addresses latexmath:[\bar\ell].
+The judgment latexmath:[{\mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell;\ H';\ \mathcal{T}}] reads: in the program latexmath:[\mathcal{P}], the term latexmath:[M] of the target language, at the weight latexmath:[\varpi], in the environment latexmath:[E] and the heap latexmath:[H], evaluates to the address latexmath:[\ell] of its value in the heap latexmath:[H'], reading the cells latexmath:[\mathcal{T}], a sequence of addresses in the order of the reads, with an address for each read; latexmath:[\mathcal{T}_1 \cdot \mathcal{T}_2] joins two sequences.
+The judgment latexmath:[{\mathcal{P};\ \varpi;\ H;\ E \vdash \bar M \Downarrow \bar\ell;\ H';\ \mathcal{T}}] reads: the terms latexmath:[\bar M] evaluate, the first one first, each at the weight latexmath:[\varpi] times its multiplicity, to the addresses latexmath:[\bar\ell].
 A variable reads its cell, which gives the address of its value, a constant evaluates its body in the empty environment, latexmath:[\text{↯}], a constructor and a corecursor evaluate their fields and their state and allocate their value, which stores them at the xref:./19-erasure.adoc#definitions[multiplicities] latexmath:[\bar\pi(\bar M)] and at the requirements latexmath:[\bar\varrho(\bar M)] of their terms, a recursor evaluates its term, at the weight times its multiplicity, and eliminates its value, and an observation evaluates its term and its arguments and observes the value of its term, with the multiplicities and the requirements of its arguments and the ownership of the result of its destructor:
 
 [latexmath]
 ++++
 \begin{gathered}
 \frac{\begin{aligned}& E(x) = c \\[0.6em] & H(c) = \mathsf{bind}_\pi(\ell)\end{aligned}}{\mathcal{P};\ \varpi;\ H;\ E \vdash x \Downarrow \ell;\ H;\ c}\;(\mathsf{eval}_x) \\[2em]
-\frac{\begin{aligned}& \mathcal{P}(f.\{\bar s;\ \bar p\}) = M \\[0.6em] & \mathcal{P};\ \varpi;\ H;\ \varepsilon \vdash M \Downarrow \ell;\ H';\ R\end{aligned}}{\mathcal{P};\ \varpi;\ H;\ E \vdash f.\{\bar s;\ \bar p\} \Downarrow \ell;\ H';\ R}\;(\mathsf{eval}_f) \\[2em]
+\frac{\begin{aligned}& \mathcal{P}(f.\{\bar s;\ \bar p\}) = M \\[0.6em] & \mathcal{P};\ \varpi;\ H;\ \varepsilon \vdash M \Downarrow \ell;\ H';\ \mathcal{T}\end{aligned}}{\mathcal{P};\ \varpi;\ H;\ E \vdash f.\{\bar s;\ \bar p\} \Downarrow \ell;\ H';\ \mathcal{T}}\;(\mathsf{eval}_f) \\[2em]
 \frac{}{\mathcal{P};\ \varpi;\ H;\ E \vdash \text{↯} \Downarrow |H| + 1;\ (H,\ \text{↯});\ ()}\;(\mathsf{eval}_{\text{↯}}) \\[2em]
-\frac{\mathcal{P};\ \varpi;\ H;\ E \vdash \bar M \Downarrow \bar\ell;\ H';\ R}{\mathcal{P};\ \varpi;\ H;\ E \vdash c_i(\bar M) \Downarrow |H'| + 1;\ (H',\ c_i(\bar\ell \mathrel{▶} \bar\pi(\bar M) \mathrel{◀} \bar\varrho(\bar M)));\ R}\;(\mathsf{eval}_c) \\[2em]
-\frac{\begin{aligned}& \mathcal{P};\ \varpi \cdot \rho;\ H_1;\ E \vdash M \Downarrow \ell;\ H_2;\ R_1 \\[0.6em] & \mathcal{P};\ \varpi;\ H_2;\ E \vdash \mathsf{rec}_\rho\ \ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \Downarrow \ell';\ H_3;\ R_2\end{aligned}}{\mathcal{P};\ \varpi;\ H_1;\ E \vdash \mathsf{rec}_\rho\ M \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \Downarrow \ell';\ H_3;\ R_1 \cdot R_2}\;(\mathsf{eval}_{\mathsf{rec}}) \\[2em]
-\frac{\begin{aligned}& \mathcal{P};\ \varpi;\ H_1;\ E \vdash M \Downarrow \ell;\ H_2;\ R_1 \\[0.6em] & \mathcal{P};\ \varpi;\ H_2;\ E \vdash \bar M \Downarrow \bar\ell;\ H_3;\ R_2 \\[0.6em] & \mathcal{P};\ \varpi;\ H_3 \vdash \ell.d_i(\bar\ell \mathrel{▶} \bar\pi(\bar M) \mathrel{◀} \bar\varrho(\bar M)) \mathrel{◀} \psi \mathrel{◀} \varsigma \Downarrow \ell';\ H_4;\ R_3\end{aligned}}{\mathcal{P};\ \varpi;\ H_1;\ E \vdash M.d_i(\bar M) \mathrel{◀} \psi \mathrel{◀} \varsigma \Downarrow \ell';\ H_4;\ R_1 \cdot R_2 \cdot R_3}\;(\mathsf{eval}_d) \\[2em]
-\frac{\mathcal{P};\ \varpi;\ H;\ E \vdash \bar M \Downarrow \bar\ell;\ H';\ R}{\begin{aligned}& \mathcal{P};\ \varpi;\ H;\ E \\ & {\vdash}\ \mathsf{corec}\ \mathsf{from}\ \bar M\ \mathsf{with}\ \bar P \\ & {\Downarrow}\ |H'| + 1;\ (H',\ \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi(\bar M) \mathrel{◀} \bar\varrho(\bar M) \rangle);\ R\end{aligned}}\;(\mathsf{eval}_{\mathsf{corec}}) \\[2em]
+\frac{\mathcal{P};\ \varpi;\ H;\ E \vdash \bar M \Downarrow \bar\ell;\ H';\ \mathcal{T}}{\mathcal{P};\ \varpi;\ H;\ E \vdash c_i(\bar M) \Downarrow |H'| + 1;\ (H',\ c_i(\bar\ell \mathrel{▶} \bar\pi(\bar M) \mathrel{◀} \bar\varrho(\bar M)));\ \mathcal{T}}\;(\mathsf{eval}_c) \\[2em]
+\frac{\begin{aligned}& \mathcal{P};\ \varpi \cdot \rho;\ H_1;\ E \vdash M \Downarrow \ell;\ H_2;\ \mathcal{T}_1 \\[0.6em] & \mathcal{P};\ \varpi;\ H_2;\ E \vdash \mathsf{rec}_\rho\ \ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \Downarrow \ell';\ H_3;\ \mathcal{T}_2\end{aligned}}{\mathcal{P};\ \varpi;\ H_1;\ E \vdash \mathsf{rec}_\rho\ M \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \Downarrow \ell';\ H_3;\ \mathcal{T}_1 \cdot \mathcal{T}_2}\;(\mathsf{eval}_{\mathsf{rec}}) \\[2em]
+\frac{\begin{aligned}& \mathcal{P};\ \varpi;\ H_1;\ E \vdash M \Downarrow \ell;\ H_2;\ \mathcal{T}_1 \\[0.6em] & \mathcal{P};\ \varpi;\ H_2;\ E \vdash \bar M \Downarrow \bar\ell;\ H_3;\ \mathcal{T}_2 \\[0.6em] & \mathcal{P};\ \varpi;\ H_3 \vdash \ell.d_i(\bar\ell \mathrel{▶} \bar\pi(\bar M) \mathrel{◀} \bar\varrho(\bar M)) \mathrel{◀} \psi \mathrel{◀} \varsigma \Downarrow \ell';\ H_4;\ \mathcal{T}_3\end{aligned}}{\mathcal{P};\ \varpi;\ H_1;\ E \vdash M.d_i(\bar M) \mathrel{◀} \psi \mathrel{◀} \varsigma \Downarrow \ell';\ H_4;\ \mathcal{T}_1 \cdot \mathcal{T}_2 \cdot \mathcal{T}_3}\;(\mathsf{eval}_d) \\[2em]
+\frac{\mathcal{P};\ \varpi;\ H;\ E \vdash \bar M \Downarrow \bar\ell;\ H';\ \mathcal{T}}{\begin{aligned}& \mathcal{P};\ \varpi;\ H;\ E \\ & {\vdash}\ \mathsf{corec}\ \mathsf{from}\ \bar M\ \mathsf{with}\ \bar P \\ & {\Downarrow}\ |H'| + 1;\ (H',\ \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi(\bar M) \mathrel{◀} \bar\varrho(\bar M) \rangle);\ \mathcal{T}\end{aligned}}\;(\mathsf{eval}_{\mathsf{corec}}) \\[2em]
 \frac{}{\mathcal{P};\ \varpi;\ H;\ E \vdash () \Downarrow ();\ H;\ ()}\;(\mathsf{eval}_{\bar M}.\varepsilon) \\[2em]
-\frac{\begin{aligned}& \mathcal{P};\ \varpi \cdot \pi;\ H_1;\ E \vdash M \Downarrow \ell;\ H_2;\ R_1 \\[0.6em] & \mathcal{P};\ \varpi;\ H_2;\ E \vdash \bar M \Downarrow \bar\ell;\ H_3;\ R_2\end{aligned}}{\mathcal{P};\ \varpi;\ H_1;\ E \vdash (M \mathrel{▶} \pi \mathrel{◀} \varrho,\ \bar M) \Downarrow (\ell,\ \bar\ell);\ H_3;\ R_1 \cdot R_2}\;(\mathsf{eval}_{\bar M}.{,})
+\frac{\begin{aligned}& \mathcal{P};\ \varpi \cdot \pi;\ H_1;\ E \vdash M \Downarrow \ell;\ H_2;\ \mathcal{T}_1 \\[0.6em] & \mathcal{P};\ \varpi;\ H_2;\ E \vdash \bar M \Downarrow \bar\ell;\ H_3;\ \mathcal{T}_2\end{aligned}}{\mathcal{P};\ \varpi;\ H_1;\ E \vdash (M \mathrel{▶} \pi \mathrel{◀} \varrho,\ \bar M) \Downarrow (\ell,\ \bar\ell);\ H_3;\ \mathcal{T}_1 \cdot \mathcal{T}_2}\;(\mathsf{eval}_{\bar M}.{,})
 \end{gathered}
 ++++
 
-The judgment latexmath:[{\mathcal{P};\ \varpi;\ H;\ E \vdash \mathsf{rec}_\rho\ \ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \Downarrow \ell';\ H';\ R}] reads: the recursor of the multiplicity latexmath:[\rho], of the requirement latexmath:[\varrho] of its recursion, with the branches latexmath:[\bar N], in the environment latexmath:[E], at the weight latexmath:[\varpi], eliminates the value at the address latexmath:[\ell], a constructor, to the address latexmath:[\ell'].
-The branch of the case of the constructor evaluates, with cells for its fields and for its recursive results, at the multiplicities of their binders times the weight, latexmath:[{\varpi \cdot \bar\pi}] multiplying each multiplicity of latexmath:[\bar\pi] by latexmath:[\varpi] on the left, each result the recursor on its field, for latexmath:[{w_j = l}], or the corecursor latexmath:[\mathsf{nested}_{\rho, \varrho}(x,\ \Xi,\ \bar N)] of a xref:./19-erasure.adoc#definitions[nested result], for latexmath:[{w_j = l.\Xi}], at the weight times the multiplicity of its binder, or latexmath:[\text{↯}] when it is erased, which the judgment latexmath:[{\mathcal{P};\ \varpi;\ H;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow \bar w \mathrel{▶} \bar\pi' \Downarrow \bar\ell';\ H';\ R}] gives, in order, for the fields at the addresses latexmath:[\bar\ell].
+The judgment latexmath:[{\mathcal{P};\ \varpi;\ H;\ E \vdash \mathsf{rec}_\rho\ \ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \Downarrow \ell';\ H';\ \mathcal{T}}] reads: the recursor of the multiplicity latexmath:[\rho], of the requirement latexmath:[\varrho] of its recursion, with the branches latexmath:[\bar N], in the environment latexmath:[E], at the weight latexmath:[\varpi], eliminates the value at the address latexmath:[\ell], a constructor, to the address latexmath:[\ell'].
+The branch of the case of the constructor evaluates, with cells for its fields and for its recursive results, at the multiplicities of their binders times the weight, latexmath:[{\varpi \cdot \bar\pi}] multiplying each multiplicity of latexmath:[\bar\pi] by latexmath:[\varpi] on the left, each result the recursor on its field, for latexmath:[{w_j = l}], or the corecursor latexmath:[\mathsf{nested}_{\rho, \varrho}(x,\ \Xi,\ \bar N)] of a xref:./19-erasure.adoc#definitions[nested result], for latexmath:[{w_j = l.\Xi}], at the weight times the multiplicity of its binder, or latexmath:[\text{↯}] when it is erased, which the judgment latexmath:[{\mathcal{P};\ \varpi;\ H;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow \bar w \mathrel{▶} \bar\pi' \Downarrow \bar\ell';\ H';\ \mathcal{T}}] gives, in order, for the fields at the addresses latexmath:[\bar\ell].
 The corecursor of a nested result captures the scope of the recursor and a variable latexmath:[x] for its field, which is not in this scope, bound to a new cell of the field at the multiplicity of the uses that the corecursor makes of the field, latexmath:[{\mathsf{factor}(\Xi) \cdot \rho}], times the weight, since each of its observations runs the recursor on an observation of the field.
 The branch must read each field within latexmath:[\rho] times the multiplicity latexmath:[\pi_{0l}] at which the constructor stores it: by its cell, at the multiplicity latexmath:[\pi_l] of its binder, and by the recursions on it, each of which eliminates its value at latexmath:[\rho] again, and is computed once but read as the binder of its result allows, each read using the value that the recursion builds from the field, latexmath:[\mathsf{recursions}(\bar w,\ \bar\pi',\ l)] times, which adds the multiplicities of the binders of the recursive results whose field is latexmath:[l], each times the xref:./19-erasure.adoc#definitions[factor] of the result, latexmath:[1] for the recursor and latexmath:[\mathsf{factor}(\Xi)] for a nested result, which uses the field as often as its shape allows at each read.
 The branch must also give the variable of each field a coefficient of ownership latexmath:[\kappa_l] within the requirement latexmath:[\varrho_{0l}] at which the constructor stores the field times the uses of the field that the recursor gives, latexmath:[{\rho \cdot \pi_{0l}}], as the xref:./18-ownership.adoc[ownership] gives the variable the ownership of the term times the requirement of the field times these uses.
@@ -87,22 +87,22 @@ The requirement latexmath:[\varrho] of the recursion must be within the requirem
 [latexmath]
 ++++
 \begin{gathered}
-\frac{\begin{aligned}& H_1(\ell) = c_i(\bar\ell \mathrel{▶} \bar\pi_0 \mathrel{◀} \bar\varrho_0) \\[0.6em] & \text{the branch } i \text{ of } \bar N \text{ is } (\bar x \mathrel{▶} \bar\pi \mathrel{◀} \bar\kappa;\ \bar y \mathrel{▶} \bar\pi' \leftarrow \bar w).\, N \\[0.6em] & \bar\ell \text{ and } \bar x \text{ are as many} \\[0.6em] & \forall l \le |\bar x|.\ \rho \cdot \pi_{0l} \le \pi_l + \rho \cdot \mathsf{recursions}(\bar w,\ \bar\pi',\ l) \\[0.6em] & \forall l \le |\bar x|.\ \kappa_l \le \varrho_{0l} \cdot (\rho \cdot \pi_{0l}) \\[0.6em] & \forall l \in \bar w.\ \varrho \le \varrho_{0l} \cdot (\rho \cdot \pi_{0l}) \\[0.6em] & \mathcal{P};\ \varpi;\ H_1;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow \bar w \mathrel{▶} \bar\pi' \Downarrow \bar\ell';\ H_2;\ R_1 \\[0.6em] & \mathcal{P};\ \varpi;\ (H_2,\ \mathsf{bind}_{\varpi \cdot \bar\pi, \varpi \cdot \bar\pi'}(\bar\ell,\ \bar\ell'));\ E,\ \bar x\, \bar y \mapsto |H_2| + \bar n \vdash N \Downarrow \ell';\ H_3;\ R_2\end{aligned}}{\mathcal{P};\ \varpi;\ H_1;\ E \vdash \mathsf{rec}_\rho\ \ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \Downarrow \ell';\ H_3;\ R_1 \cdot R_2}\;(\iota_\Downarrow) \\[2em]
+\frac{\begin{aligned}& H_1(\ell) = c_i(\bar\ell \mathrel{▶} \bar\pi_0 \mathrel{◀} \bar\varrho_0) \\[0.6em] & \text{the branch } i \text{ of } \bar N \text{ is } (\bar x \mathrel{▶} \bar\pi \mathrel{◀} \bar\kappa;\ \bar y \mathrel{▶} \bar\pi' \leftarrow \bar w).\, N \\[0.6em] & \bar\ell \text{ and } \bar x \text{ are as many} \\[0.6em] & \forall l \le |\bar x|.\ \rho \cdot \pi_{0l} \le \pi_l + \rho \cdot \mathsf{recursions}(\bar w,\ \bar\pi',\ l) \\[0.6em] & \forall l \le |\bar x|.\ \kappa_l \le \varrho_{0l} \cdot (\rho \cdot \pi_{0l}) \\[0.6em] & \forall l \in \bar w.\ \varrho \le \varrho_{0l} \cdot (\rho \cdot \pi_{0l}) \\[0.6em] & \mathcal{P};\ \varpi;\ H_1;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow \bar w \mathrel{▶} \bar\pi' \Downarrow \bar\ell';\ H_2;\ \mathcal{T}_1 \\[0.6em] & \mathcal{P};\ \varpi;\ (H_2,\ \mathsf{bind}_{\varpi \cdot \bar\pi, \varpi \cdot \bar\pi'}(\bar\ell,\ \bar\ell'));\ E,\ \bar x\, \bar y \mapsto |H_2| + \bar n \vdash N \Downarrow \ell';\ H_3;\ \mathcal{T}_2\end{aligned}}{\mathcal{P};\ \varpi;\ H_1;\ E \vdash \mathsf{rec}_\rho\ \ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \Downarrow \ell';\ H_3;\ \mathcal{T}_1 \cdot \mathcal{T}_2}\;(\iota_\Downarrow) \\[2em]
 \frac{}{\mathcal{P};\ \varpi;\ H;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow () \mathrel{▶} () \Downarrow ();\ H;\ ()}\;(\mathsf{results}_\Downarrow.\varepsilon) \\[2em]
-\frac{\mathcal{P};\ \varpi;\ (H_1,\ \text{↯});\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow \bar w \mathrel{▶} \bar\pi' \Downarrow \bar\ell';\ H_2;\ R}{\mathcal{P};\ \varpi;\ H_1;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow (\bot,\ \bar w) \mathrel{▶} (\pi',\ \bar\pi') \Downarrow (|H_1| + 1,\ \bar\ell');\ H_2;\ R}\;(\mathsf{results}_\Downarrow.\text{↯}) \\[2em]
-\frac{\begin{aligned}& \ell_j \text{ is the address at the position } j \text{ in } \bar\ell \\[0.6em] & \mathcal{P};\ \varpi \cdot \pi';\ H_1;\ E \vdash \mathsf{rec}_\rho\ \ell_j \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \Downarrow \ell';\ H_2;\ R_1 \\[0.6em] & \mathcal{P};\ \varpi;\ H_2;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow \bar w \mathrel{▶} \bar\pi' \Downarrow \bar\ell';\ H_3;\ R_2\end{aligned}}{\mathcal{P};\ \varpi;\ H_1;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow (j,\ \bar w) \mathrel{▶} (\pi',\ \bar\pi') \Downarrow (\ell',\ \bar\ell');\ H_3;\ R_1 \cdot R_2}\;(\mathsf{results}_\Downarrow.\mathsf{rec}) \\[2em]
-\frac{\begin{aligned}& \ell_j \text{ is the address at the position } j \text{ in } \bar\ell \\[0.6em] & x \text{ is not in the scope of } E \\[0.6em] & \mathcal{P};\ \varpi \cdot \pi';\ (H_1,\ \mathsf{bind}_{(\varpi \cdot \pi') \cdot (\mathsf{factor}(\Xi) \cdot \rho)}(\ell_j));\ E,\ x \mapsto |H_1| + 1 \\ & {\vdash}\ \mathsf{nested}_{\rho, \varrho}(x,\ \Xi,\ \bar N) \\ & {\Downarrow}\ \ell';\ H_2;\ R_1 \\[0.6em] & \mathcal{P};\ \varpi;\ H_2;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow \bar w \mathrel{▶} \bar\pi' \Downarrow \bar\ell';\ H_3;\ R_2\end{aligned}}{\mathcal{P};\ \varpi;\ H_1;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow (j.\Xi,\ \bar w) \mathrel{▶} (\pi',\ \bar\pi') \Downarrow (\ell',\ \bar\ell');\ H_3;\ R_1 \cdot R_2}\;(\mathsf{results}_\Downarrow.\mathsf{nest})
+\frac{\mathcal{P};\ \varpi;\ (H_1,\ \text{↯});\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow \bar w \mathrel{▶} \bar\pi' \Downarrow \bar\ell';\ H_2;\ \mathcal{T}}{\mathcal{P};\ \varpi;\ H_1;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow (\bot,\ \bar w) \mathrel{▶} (\pi',\ \bar\pi') \Downarrow (|H_1| + 1,\ \bar\ell');\ H_2;\ \mathcal{T}}\;(\mathsf{results}_\Downarrow.\text{↯}) \\[2em]
+\frac{\begin{aligned}& \ell_j \text{ is the address at the position } j \text{ in } \bar\ell \\[0.6em] & \mathcal{P};\ \varpi \cdot \pi';\ H_1;\ E \vdash \mathsf{rec}_\rho\ \ell_j \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \Downarrow \ell';\ H_2;\ \mathcal{T}_1 \\[0.6em] & \mathcal{P};\ \varpi;\ H_2;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow \bar w \mathrel{▶} \bar\pi' \Downarrow \bar\ell';\ H_3;\ \mathcal{T}_2\end{aligned}}{\mathcal{P};\ \varpi;\ H_1;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow (j,\ \bar w) \mathrel{▶} (\pi',\ \bar\pi') \Downarrow (\ell',\ \bar\ell');\ H_3;\ \mathcal{T}_1 \cdot \mathcal{T}_2}\;(\mathsf{results}_\Downarrow.\mathsf{rec}) \\[2em]
+\frac{\begin{aligned}& \ell_j \text{ is the address at the position } j \text{ in } \bar\ell \\[0.6em] & x \text{ is not in the scope of } E \\[0.6em] & \mathcal{P};\ \varpi \cdot \pi';\ (H_1,\ \mathsf{bind}_{(\varpi \cdot \pi') \cdot (\mathsf{factor}(\Xi) \cdot \rho)}(\ell_j));\ E,\ x \mapsto |H_1| + 1 \\ & {\vdash}\ \mathsf{nested}_{\rho, \varrho}(x,\ \Xi,\ \bar N) \\ & {\Downarrow}\ \ell';\ H_2;\ \mathcal{T}_1 \\[0.6em] & \mathcal{P};\ \varpi;\ H_2;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow \bar w \mathrel{▶} \bar\pi' \Downarrow \bar\ell';\ H_3;\ \mathcal{T}_2\end{aligned}}{\mathcal{P};\ \varpi;\ H_1;\ E \vdash \mathsf{rec}_\rho\ \bar\ell \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \leftarrow (j.\Xi,\ \bar w) \mathrel{▶} (\pi',\ \bar\pi') \Downarrow (\ell',\ \bar\ell');\ H_3;\ \mathcal{T}_1 \cdot \mathcal{T}_2}\;(\mathsf{results}_\Downarrow.\mathsf{nest})
 \end{gathered}
 ++++
 
-The judgment latexmath:[{\mathcal{P};\ \varpi;\ H \vdash \ell.d_i(\bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho) \mathrel{◀} \psi \mathrel{◀} \varsigma \Downarrow \ell';\ H';\ R}] reads: the observation by the destructor of the case latexmath:[i], of the ownership latexmath:[\psi] of its result and requiring the ownership latexmath:[\varsigma] of the value that it observes, at the weight latexmath:[\varpi], applied to the arguments at the addresses latexmath:[\bar\ell], at the multiplicities latexmath:[\bar\pi] and at the requirements latexmath:[\bar\varrho], of the value at the address latexmath:[\ell], a closure, evaluates to the address latexmath:[\ell'].
+The judgment latexmath:[{\mathcal{P};\ \varpi;\ H \vdash \ell.d_i(\bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho) \mathrel{◀} \psi \mathrel{◀} \varsigma \Downarrow \ell';\ H';\ \mathcal{T}}] reads: the observation by the destructor of the case latexmath:[i], of the ownership latexmath:[\psi] of its result and requiring the ownership latexmath:[\varsigma] of the value that it observes, at the weight latexmath:[\varpi], applied to the arguments at the addresses latexmath:[\bar\ell], at the multiplicities latexmath:[\bar\pi] and at the requirements latexmath:[\bar\varrho], of the value at the address latexmath:[\ell], a closure, evaluates to the address latexmath:[\ell'].
 The branch of the case evaluates in the environment of the closure, at the weight, with cells for its state and for the arguments, at the multiplicities of their binders times the weight, whose binders must be within the multiplicities at which the closure stores its state and the observation passes its arguments, whose ownerships must be within the requirements at which they are stored or passed, the branch giving each entry latexmath:[l] of the state the ownership latexmath:[{\varsigma' \cdot \varrho_l \cdot \pi_l}] and assuming of each argument the requirement latexmath:[\varrho'_l], whose result must have the ownership latexmath:[\psi] that the observation expects, and whose destructor must require of the value no more than the observation does, latexmath:[{\varsigma' \le \varsigma}], since the closure may have been built at an other instance, and its value is resumed, which the judgment latexmath:[{H \vdash \langle E;\ \bar P \rangle \circlearrowleft_k \ell \mathrel{◀} \psi \Downarrow \ell';\ H'}] gives: the value at the address latexmath:[\ell] itself when the branch resumes no state, latexmath:[{k = \bot}], a new closure of the same environment and branches from the state of latexmath:[n] entries that latexmath:[\mathsf{next}] packs, latexmath:[{k = n}], each at the multiplicity and at the requirement at which the pack stores it, times those latexmath:[\pi] and latexmath:[\varrho] of the field of latexmath:[\mathsf{next}], latexmath:[{\pi \cdot \bar\pi}] multiplying each multiplicity of latexmath:[\bar\pi] by latexmath:[\pi] on the left, or from latexmath:[n] erased entries, latexmath:[{k = \text{↯}_n}], which stand at the address latexmath:[\ell_1] of the new state without reading it, at the multiplicity and at the requirement latexmath:[0], latexmath:[\ell_1^n] and latexmath:[0^n] being latexmath:[n] times latexmath:[\ell_1] and latexmath:[0], which requires the field of latexmath:[\mathsf{next}] to have the multiplicity latexmath:[0], or the term already built that latexmath:[\mathsf{done}] holds, which requires its field to have a multiplicity other than latexmath:[0] and a requirement that gives the term at least the constant latexmath:[\chi_\psi] of latexmath:[\psi], latexmath:[\omega] when latexmath:[\psi] has none, as the type of the positions of the destructor gives it, these constructors being the cases latexmath:[1] and latexmath:[2] of the type of positions; a value that the resumption would leave at a multiplicity that hides its reads would never release a linear variable that it captures, and the evaluation is stuck otherwise.
 The judgment latexmath:[{H \vdash \mathsf{unpack}_k(\ell) = \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho}] reads: the value at the address latexmath:[\ell] packs the latexmath:[k] entries at the addresses latexmath:[\bar\ell], the first fields of latexmath:[k] nested pairs, each the case latexmath:[1] of the pair, at the multiplicities latexmath:[\bar\pi] and at the requirements latexmath:[\bar\varrho] at which the pairs store them, each times those of the second fields that hold its pair, the pairs ending with a constructor without field, the unit of the prelude, which the unpacking never reads, so that it must hold nothing:
 
 [latexmath]
 ++++
 \begin{gathered}
-\frac{\begin{aligned}& H_1(\ell) = \langle E;\ \bar P;\ \bar\ell_1 \mathrel{▶} \bar\pi_1 \mathrel{◀} \bar\varrho_1 \rangle \\[0.6em] & \text{the branch } i \text{ of } \bar P \text{ is } (\bar y \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho;\ \bar z \mathrel{▶} \bar\pi' \mathrel{◀} \bar\varrho' \circlearrowleft k \mathrel{◀} \psi' \mathrel{◀} \varsigma').\, P \\[0.6em] & \bar\ell_1 \text{ and } \bar y \text{ are as many} \\[0.6em] & \bar\ell_2 \text{ and } \bar z \text{ are as many} \\[0.6em] & \forall l \le |\bar y|.\ \pi_{1l} \le \pi_l \\[0.6em] & \forall l \le |\bar z|.\ \pi_{2l} \le \pi'_l \\[0.6em] & \forall l \le |\bar y|.\ \varrho_l \cdot \pi_l \le \varrho_{1l} \cdot \pi_l \\[0.6em] & \forall l \le |\bar z|.\ \varrho'_l \le \varrho_{2l} \\[0.6em] & \psi' = \psi \\[0.6em] & \varsigma' \le \varsigma \\[0.6em] & \mathcal{P};\ \varpi;\ (H_1,\ \mathsf{bind}_{\varpi \cdot \bar\pi, \varpi \cdot \bar\pi'}(\bar\ell_1,\ \bar\ell_2));\ E,\ \bar y\, \bar z \mapsto |H_1| + \bar n \vdash P \Downarrow \ell_3;\ H_2;\ R \\[0.6em] & H_2 \vdash \langle E;\ \bar P \rangle \circlearrowleft_k \ell_3 \mathrel{◀} \psi \Downarrow \ell';\ H_3\end{aligned}}{\mathcal{P};\ \varpi;\ H_1 \vdash \ell.d_i(\bar\ell_2 \mathrel{▶} \bar\pi_2 \mathrel{◀} \bar\varrho_2) \mathrel{◀} \psi \mathrel{◀} \varsigma \Downarrow \ell';\ H_3;\ R}\;(\beta_\Downarrow) \\[2em]
+\frac{\begin{aligned}& H_1(\ell) = \langle E;\ \bar P;\ \bar\ell_1 \mathrel{▶} \bar\pi_1 \mathrel{◀} \bar\varrho_1 \rangle \\[0.6em] & \text{the branch } i \text{ of } \bar P \text{ is } (\bar y \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho;\ \bar z \mathrel{▶} \bar\pi' \mathrel{◀} \bar\varrho' \circlearrowleft k \mathrel{◀} \psi' \mathrel{◀} \varsigma').\, P \\[0.6em] & \bar\ell_1 \text{ and } \bar y \text{ are as many} \\[0.6em] & \bar\ell_2 \text{ and } \bar z \text{ are as many} \\[0.6em] & \forall l \le |\bar y|.\ \pi_{1l} \le \pi_l \\[0.6em] & \forall l \le |\bar z|.\ \pi_{2l} \le \pi'_l \\[0.6em] & \forall l \le |\bar y|.\ \varrho_l \cdot \pi_l \le \varrho_{1l} \cdot \pi_l \\[0.6em] & \forall l \le |\bar z|.\ \varrho'_l \le \varrho_{2l} \\[0.6em] & \psi' = \psi \\[0.6em] & \varsigma' \le \varsigma \\[0.6em] & \mathcal{P};\ \varpi;\ (H_1,\ \mathsf{bind}_{\varpi \cdot \bar\pi, \varpi \cdot \bar\pi'}(\bar\ell_1,\ \bar\ell_2));\ E,\ \bar y\, \bar z \mapsto |H_1| + \bar n \vdash P \Downarrow \ell_3;\ H_2;\ \mathcal{T} \\[0.6em] & H_2 \vdash \langle E;\ \bar P \rangle \circlearrowleft_k \ell_3 \mathrel{◀} \psi \Downarrow \ell';\ H_3\end{aligned}}{\mathcal{P};\ \varpi;\ H_1 \vdash \ell.d_i(\bar\ell_2 \mathrel{▶} \bar\pi_2 \mathrel{◀} \bar\varrho_2) \mathrel{◀} \psi \mathrel{◀} \varsigma \Downarrow \ell';\ H_3;\ \mathcal{T}}\;(\beta_\Downarrow) \\[2em]
 \frac{}{H \vdash \langle E;\ \bar P \rangle \circlearrowleft_\bot \ell \mathrel{◀} \psi \Downarrow \ell;\ H}\;(\mathsf{resume}_\Downarrow.\bot) \\[2em]
 \frac{\begin{aligned}& H(\ell) = c_1(\ell_1 \mathrel{▶} \pi \mathrel{◀} \varrho) \\[0.6em] & H \vdash \mathsf{unpack}_n(\ell_1) = \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho\end{aligned}}{H \vdash \langle E;\ \bar P \rangle \circlearrowleft_n \ell \mathrel{◀} \psi \Downarrow |H| + 1;\ (H,\ \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \pi \cdot \bar\pi \mathrel{◀} \varrho \cdot \bar\varrho \rangle)}\;(\mathsf{resume}_\Downarrow.\mathsf{next}) \\[2em]
 \frac{H(\ell) = c_1(\ell_1 \mathrel{▶} 0 \mathrel{◀} \varrho)}{H \vdash \langle E;\ \bar P \rangle \circlearrowleft_{\text{↯}_n} \ell \mathrel{◀} \psi \Downarrow |H| + 1;\ (H,\ \langle E;\ \bar P;\ \ell_1^n \mathrel{▶} 0^n \mathrel{◀} 0^n \rangle)}\;(\mathsf{resume}_\Downarrow.\text{↯}) \\[2em]
@@ -124,14 +124,14 @@ A heap latexmath:[H'] extends a heap latexmath:[H], written latexmath:[{H \sqsub
 
 The guarantees on the uses at run time compare the cells that a run reads with a demand, the reads that remain to be done.
 A demand latexmath:[D] is a vector over the addresses of the heaps whose elements are xref:./03-multiplicities.adoc[multiplicities], latexmath:[D(c)] bounding the reads of the cell at the address latexmath:[c]; its zero latexmath:[0^D] gives each address the multiplicity latexmath:[0], and its operations and its order are those of the vectors, written latexmath:[{+^D}], latexmath:[{\cdot^D}] and latexmath:[{\le^D}].
-The demand latexmath:[[c\]] is one read of the cell at the address latexmath:[c], and the uses latexmath:[\#R] of a trace latexmath:[R] give each address the multiplicity of the number of its reads in latexmath:[R], latexmath:[\omega] for more than one:
+The demand latexmath:[[c\]] is one read of the cell at the address latexmath:[c], and the uses latexmath:[\#\mathcal{T}] of a trace latexmath:[\mathcal{T}] give each address the multiplicity of the number of its reads in latexmath:[\mathcal{T}], latexmath:[\omega] for more than one:
 
 [latexmath]
 ++++
 \begin{aligned}
 & D(c) \text{ is a multiplicity for every address } c &&(\mathsf{demand}_D) \\[1em]
 & [c](c) = 1 \text{ and } [c](c') = 0 \text{ if } c' \ne c &&(\mathsf{unit}_D) \\[1em]
-& \#R(c) = 0,\ 1 \text{ or } \omega \text{ if } c \text{ occurs no time, once or more than once in } R &&(\mathsf{uses}_R)
+& \#\mathcal{T}(c) = 0,\ 1 \text{ or } \omega \text{ if } c \text{ occurs no time, once or more than once in } \mathcal{T} &&(\mathsf{uses}_{\mathcal{T}})
 \end{aligned}
 ++++
 
@@ -251,12 +251,12 @@ The evaluation is deterministic: a term evaluates to one address, in one heap, r
 \begin{aligned}
 & \text{⟹} &&(\mathsf{det}_\Downarrow) \\
 & \quad \text{and} \\
-& \qquad \mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell_1;\ H_1;\ R_1 \\
-& \qquad \mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell_2;\ H_2;\ R_2 \\
+& \qquad \mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell_1;\ H_1;\ \mathcal{T}_1 \\
+& \qquad \mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell_2;\ H_2;\ \mathcal{T}_2 \\
 & \quad \text{and} \\
 & \qquad \ell_1 = \ell_2 \\
 & \qquad H_1 = H_2 \\
-& \qquad R_1 = R_2
+& \qquad \mathcal{T}_1 = \mathcal{T}_2
 \end{aligned}
 ++++
 
@@ -271,7 +271,7 @@ The extension of the heaps keeps the values, and the evaluation extends the heap
 & \qquad H(\ell) = V \\
 & \quad H'(\ell) = V \\[1em]
 & \text{⟹} &&(\mathsf{ext}_\Downarrow) \\
-& \quad \mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell;\ H';\ R \\
+& \quad \mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell;\ H';\ \mathcal{T} \\
 & \quad H \sqsubseteq H'
 \end{aligned}
 ++++
@@ -281,8 +281,8 @@ The uses of a trace add along its parts, and the uses of one read are its demand
 [latexmath]
 ++++
 \begin{aligned}
-& \#(R_1 \cdot R_2) = \#R_1 +^D \#R_2 &&(\mathsf{uses}_R.{\cdot}) \\[1em]
-& \#(c) = [c] &&(\mathsf{uses}_R.\mathsf{unit})
+& \#(\mathcal{T}_1 \cdot \mathcal{T}_2) = \#\mathcal{T}_1 +^D \#\mathcal{T}_2 &&(\mathsf{uses}_{\mathcal{T}}.{\cdot}) \\[1em]
+& \#(c) = [c] &&(\mathsf{uses}_{\mathcal{T}}.\mathsf{unit})
 \end{aligned}
 ++++
 
@@ -468,11 +468,11 @@ The bindings are conserved: a run at a weight latexmath:[\varpi] other than late
 & \qquad \varpi \ne 0 \\
 & \qquad \nu \vdash M \mathrel{▶} \\
 & \qquad H \vdash E \mathrel{▶}_\nu D_E \\
-& \qquad \mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell;\ H';\ R \\
+& \qquad \mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell;\ H';\ \mathcal{T} \\
 & \quad \exists D. \\
 & \qquad \text{and} \\
 & \qquad\quad H' \vdash \ell \mathrel{▶} D \\
-& \qquad\quad \varpi \cdot^D D_E +^D \mathsf{new}_H(H,\ H') \le^D \#R +^D \varpi \cdot^D D
+& \qquad\quad \varpi \cdot^D D_E +^D \mathsf{new}_H(H,\ H') \le^D \#\mathcal{T} +^D \varpi \cdot^D D
 \end{aligned}
 ++++
 
@@ -485,21 +485,21 @@ A closed term run at the weight latexmath:[1] in the empty heap therefore reads 
 & \quad \text{and} \\
 & \qquad \vdash \mathcal{P} \mathrel{▶} \\
 & \qquad 0^{\nu} \vdash M \mathrel{▶} \\
-& \qquad \mathcal{P};\ 1;\ \varepsilon;\ \varepsilon \vdash M \Downarrow \ell;\ H;\ R \\
+& \qquad \mathcal{P};\ 1;\ \varepsilon;\ \varepsilon \vdash M \Downarrow \ell;\ H;\ \mathcal{T} \\
 & \quad \exists D. \\
 & \qquad \text{and} \\
 & \qquad\quad H \vdash \ell \mathrel{▶} D \\
-& \qquad\quad \forall c, \pi, \ell'.\ H(c) = \mathsf{bind}_\pi(\ell') \implies \pi \le \#R(c) + D(c) \\[1em]
+& \qquad\quad \forall c, \pi, \ell'.\ H(c) = \mathsf{bind}_\pi(\ell') \implies \pi \le \#\mathcal{T}(c) + D(c) \\[1em]
 & \text{⟹} &&(\mathsf{cons}_{\mathsf{data}}) \\
 & \quad \text{and} \\
 & \qquad \vdash \mathcal{P} \mathrel{▶} \\
 & \qquad 0^{\nu} \vdash M \mathrel{▶} \\
-& \qquad \mathcal{P};\ 1;\ \varepsilon;\ \varepsilon \vdash M \Downarrow \ell;\ H;\ R \\
+& \qquad \mathcal{P};\ 1;\ \varepsilon;\ \varepsilon \vdash M \Downarrow \ell;\ H;\ \mathcal{T} \\
 & \qquad H \vdash \mathsf{data}(\ell) \\
 & \quad \forall c, \ell'. \\
 & \qquad \text{and} \\
-& \qquad\quad H(c) = \mathsf{bind}_1(\ell') \implies c \text{ occurs once in } R \\
-& \qquad\quad H(c) = \mathsf{bind}_0(\ell') \implies c \text{ occurs no time in } R
+& \qquad\quad H(c) = \mathsf{bind}_1(\ell') \implies c \text{ occurs once in } \mathcal{T} \\
+& \qquad\quad H(c) = \mathsf{bind}_0(\ell') \implies c \text{ occurs no time in } \mathcal{T}
 \end{aligned}
 ++++
 
@@ -533,7 +533,7 @@ A frame latexmath:[F] is a reach of the heap, which counts the references of wha
 & \qquad H;\ g \vdash E \mathrel{⇝}_\nu U_E \\
 & \qquad \forall b.\ |H| < b \implies F(b) = 0 \\
 & \qquad \forall b.\ H;\ g \vdash E \mathrel{⊳}_{\varphi;\nu} b \implies F(b) + U_E(b) \ne \omega \\
-& \qquad \mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell;\ H';\ R \\
+& \qquad \mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell;\ H';\ \mathcal{T} \\
 & \quad \exists g', U. \\
 & \qquad \text{and} \\
 & \qquad\quad g \sqsubseteq_H g' \\
@@ -559,7 +559,7 @@ The value of a term owned alone is unique at run time: no frame refers to it, so
 & \qquad H;\ g \vdash E \mathrel{⇝}_\nu U_E \\
 & \qquad \forall b.\ |H| < b \implies F(b) = 0 \\
 & \qquad \forall b.\ H;\ g \vdash E \mathrel{⊳}_{\varphi;\nu} b \implies F(b) + U_E(b) \ne \omega \\
-& \qquad \mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell;\ H';\ R \\
+& \qquad \mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell;\ H';\ \mathcal{T} \\
 & \quad F(\ell) = 0
 \end{aligned}
 ++++

@@ -412,9 +412,9 @@ A closed abstraction latexmath:[f] for the destructor of the case latexmath:[i],
 \begin{aligned}
 & \text{⟺} &&(\circledR_{\bar x}) \\
 & \quad (H,\ f,\ \ell) \in \circledR_{\bar x}(i,\ \bar q \mathrel{◀} \bar r,\ \psi,\ \varsigma,\ S_\Theta,\ F) \\
-& \quad \forall H' \sqsupseteq H.\ \forall (H',\ \bar t,\ \bar\ell) \in S_\Theta.\ \forall \varpi.\ \exists \ell',\ H'',\ R. \\
+& \quad \forall H' \sqsupseteq H.\ \forall (H',\ \bar t,\ \bar\ell) \in S_\Theta.\ \forall \varpi.\ \exists \ell',\ H'',\ \mathcal{T}. \\
 & \qquad \text{and} \\
-& \qquad \quad \mathcal{P};\ \varpi;\ H' \vdash \ell.d_i(\bar\ell \mathrel{▶} \mathsf{run}(\bar q) \mathrel{◀} \mathsf{run}(\bar r)) \mathrel{◀} \mathsf{run}(\psi) \mathrel{◀} \mathsf{run}(\varsigma) \Downarrow \ell';\ H'';\ R \\
+& \qquad \quad \mathcal{P};\ \varpi;\ H' \vdash \ell.d_i(\bar\ell \mathrel{▶} \mathsf{run}(\bar q) \mathrel{◀} \mathsf{run}(\bar r)) \mathrel{◀} \mathsf{run}(\psi) \mathrel{◀} \mathsf{run}(\varsigma) \Downarrow \ell';\ H'';\ \mathcal{T} \\
 & \qquad \quad (H'',\ f[\bar t / \bar x],\ \ell') \in F(\bar t)
 \end{aligned}
 ++++

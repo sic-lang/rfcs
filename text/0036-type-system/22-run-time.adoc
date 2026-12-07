@@ -50,9 +50,9 @@ A term is valid at run time with the grades latexmath:[\gamma] in a context whos
 & \qquad\qquad (\theta,\ \theta) \in \mathsf{eq}(\Gamma) \\
 & \qquad\qquad H \vdash E \mapsto V \\
 & \qquad\qquad (\theta,\ V) \in \circledR_H(\Gamma;\ \gamma) \\
-& \qquad\quad \exists \ell, H', R. \\
+& \qquad\quad \exists \ell, H', \mathcal{T}. \\
 & \qquad\qquad \text{and} \\
-& \qquad\qquad\quad \mathcal{P};\ \varpi;\ H;\ E \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H';\ R \\
+& \qquad\qquad\quad \mathcal{P};\ \varpi;\ H;\ E \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H';\ \mathcal{T} \\
 & \qquad\qquad\quad H \sqsubseteq H' \\
 & \qquad\qquad\quad t[\theta] \circledR_{H'} \ell : A[\theta]
 \end{aligned}
@@ -85,9 +85,9 @@ Arguments of a telescope latexmath:[\Theta], whose entries have the grades latex
 & \qquad\qquad (\theta,\ \theta) \in \mathsf{eq}(\Gamma) \\
 & \qquad\qquad H \vdash E \mapsto V \\
 & \qquad\qquad (\theta,\ V) \in \circledR_H(\Gamma;\ \gamma) \\
-& \qquad\quad \exists \bar\ell, H', R. \\
+& \qquad\quad \exists \bar\ell, H', \mathcal{T}. \\
 & \qquad\qquad \text{and} \\
-& \qquad\qquad\quad \mathcal{P};\ \varpi;\ H;\ E \vdash \lfloor \bar t \rfloor_{S^{{11}^{\mathsf{m}}}, \bar p} \Downarrow \bar\ell;\ H';\ R \\
+& \qquad\qquad\quad \mathcal{P};\ \varpi;\ H;\ E \vdash \lfloor \bar t \rfloor_{S^{{11}^{\mathsf{m}}}, \bar p} \Downarrow \bar\ell;\ H';\ \mathcal{T} \\
 & \qquad\qquad\quad H \sqsubseteq H' \\
 & \qquad\qquad\quad \bar t[\theta] \circledR_{H'}^{\bar p} \bar\ell : \Theta[\theta]
 \end{aligned}
@@ -175,9 +175,9 @@ The soundness of the extraction is the fundamental lemma for a closed term, run 
 & \qquad \vdash \Sigma \mathrel{▶} \\
 & \qquad \Sigma;\ \varepsilon \vdash t : A \\
 & \qquad \Sigma;\ \varepsilon \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
-& \quad \forall \rho.\ \exists \ell, H, R. \\
+& \quad \forall \rho.\ \exists \ell, H, \mathcal{T}. \\
 & \qquad \text{and} \\
-& \qquad\quad \mathcal{P};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t[\rho] \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ R \\
+& \qquad\quad \mathcal{P};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t[\rho] \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
 & \qquad\quad t[\rho] \circledR_H \ell : A[\rho] \\[1em]
 & \text{⟹} &&(\mathsf{sound}_c) \\
 & \quad \text{and} \\
@@ -189,9 +189,9 @@ The soundness of the extraction is the fundamental lemma for a closed term, run 
 & \qquad D \text{ is a data type of } \Sigma \\
 & \qquad A[\rho] \Downarrow D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a \\
 & \qquad D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a \text{ is not a proposition} \\
-& \quad \exists \ell, H, R, T, c, \bar t, \bar\ell, \bar\pi, \bar\varrho. \\
+& \quad \exists \ell, H, \mathcal{T}, T, c, \bar t, \bar\ell, \bar\pi, \bar\varrho. \\
 & \qquad \text{and} \\
-& \qquad\quad \mathcal{P};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t[\rho] \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ R \\
+& \qquad\quad \mathcal{P};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t[\rho] \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
 & \qquad\quad T \text{ is an instance of } D \\
 & \qquad\quad t[\rho] \Downarrow T.c(\bar t) \\
 & \qquad\quad H(\ell) = c_i(\bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho) \text{ with } i = \mathsf{case}_\Sigma(D.c)
@@ -209,23 +209,23 @@ The extraction conserves the bindings: the erasure by latexmath:[S^{{11}^{\maths
 & \qquad \Sigma \text{ declares its liftings in order} \\
 & \qquad \vdash \Sigma \mathrel{▶} \\
 & \qquad \Sigma;\ \varepsilon \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
-& \qquad \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ R \\
+& \qquad \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
 & \quad \exists D. \\
 & \qquad \text{and} \\
 & \qquad\quad H \vdash \ell \mathrel{▶} D \\
-& \qquad\quad \forall c, \pi, \ell'.\ H(c) = \mathsf{bind}_\pi(\ell') \implies \pi \le \#R(c) + D(c) \\[1em]
+& \qquad\quad \forall c, \pi, \ell'.\ H(c) = \mathsf{bind}_\pi(\ell') \implies \pi \le \#\mathcal{T}(c) + D(c) \\[1em]
 & \text{⟹} &&(\mathsf{cons}_{\lfloor\rfloor}.\mathsf{data}) \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
 & \qquad \Sigma \text{ declares its liftings in order} \\
 & \qquad \vdash \Sigma \mathrel{▶} \\
 & \qquad \Sigma;\ \varepsilon \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
-& \qquad \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ R \\
+& \qquad \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
 & \qquad H \vdash \mathsf{data}(\ell) \\
 & \quad \forall c, \ell'. \\
 & \qquad \text{and} \\
-& \qquad\quad H(c) = \mathsf{bind}_1(\ell') \implies c \text{ occurs once in } R \\
-& \qquad\quad H(c) = \mathsf{bind}_0(\ell') \implies c \text{ occurs no time in } R
+& \qquad\quad H(c) = \mathsf{bind}_1(\ell') \implies c \text{ occurs once in } \mathcal{T} \\
+& \qquad\quad H(c) = \mathsf{bind}_0(\ell') \implies c \text{ occurs no time in } \mathcal{T}
 \end{aligned}
 ++++
 
@@ -246,7 +246,7 @@ As for the conservation of the bindings, the run is the same at every assignment
 & \qquad \Sigma;\ \varepsilon \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
 & \qquad \Sigma;\ \varepsilon \vdash t \mathrel{◀} p;\ {11}^{\mathsf{m}} \\
 & \qquad \mathsf{run}(p) = 1 \\
-& \qquad \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ R \\
+& \qquad \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
 & \quad \exists g, U. \\
 & \qquad \text{and} \\
 & \qquad\quad \vdash_\Omega H \mathrel{◀} g \\
