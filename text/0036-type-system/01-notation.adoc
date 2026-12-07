@@ -83,6 +83,8 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[\mathcal{J}] |Judgments
 |===
 
+The letters of the ownerships, latexmath:[o], latexmath:[\varphi], latexmath:[\psi], latexmath:[\varsigma] and latexmath:[\chi], are read in the modality of their language: they are grades in the typing, and multiplicities in the target language of the erasure.
+
 No digit is double-struck: the zero and the unit of a modality, a grade, a mode or a vector of grades written with digits has plain digits and, as an exponent, the letter of its kind: latexmath:[\xi] for a modality, latexmath:[\mathsf{p}] for a grade and latexmath:[\mathsf{m}] for a mode, upright, latexmath:[\mu] for a vector and latexmath:[\gamma] for a vector of grades.
 An operation on the modes, on the vectors or on the vectors of grades carries the same exponent, as latexmath:[{\cdot^{\mathsf{m}}}], latexmath:[{\+^{\mu}}] and latexmath:[{+^{\gamma}}], so that it is told apart from the operation of the grades.
 
