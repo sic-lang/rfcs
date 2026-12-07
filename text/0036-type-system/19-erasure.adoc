@@ -66,28 +66,28 @@ The factor latexmath:[\mathsf{factor}(w)] of a recursive result is latexmath:[0]
 \end{aligned}
 ++++
 
-The branches latexmath:[\mathsf{branches}_{\rho, \varrho}(\Xi,\ O,\ \bar N)] built from the shape latexmath:[\Xi], for the recursor of the multiplicity latexmath:[\rho], of the requirement latexmath:[\varrho] of its recursion and of the branches latexmath:[\bar N], on the observations of the term latexmath:[O], the path from the field, are a branch for each destructor of the shape, without state, which binds new variables latexmath:[\bar z] for its arguments, observes latexmath:[O] by the destructor that it lifts at these arguments, each at the multiplicity and at the requirement of its argument in the observation, or latexmath:[\text{↯}] at the multiplicity latexmath:[0], since an argument of this multiplicity is never read and its term must be data, and gives the result latexmath:[\mathsf{body}_{\rho, \varrho}(\Upsilon,\ O',\ \bar N)] of this observation latexmath:[O'], or latexmath:[\text{↯}] when the destructor is never observed at run time.
-This result is the recursor on the observation, for latexmath:[\star_Z], or the recursor of the multiplicity latexmath:[0] on the term of the skeleton latexmath:[Z] of the motive when latexmath:[\rho] is latexmath:[0], as the erasure of a recursor on an erased term, and the corecursor without state of the next lifting, whose branches observe latexmath:[O'] in turn, for a shape latexmath:[\Xi].
+The branches latexmath:[\mathsf{branches}_{\rho, \varrho}(\Xi,\ M,\\bar N)] built from the shape latexmath:[\Xi], for the recursor of the multiplicity latexmath:[\rho], of the requirement latexmath:[\varrho] of its recursion and of the branches latexmath:[\bar N], on the observations of the term latexmath:[M], the path from the field, are a branch for each destructor of the shape, without state, which binds new variables latexmath:[\bar z] for its arguments, observes latexmath:[M] by the destructor that it lifts at these arguments, each at the multiplicity and at the requirement of its argument in the observation, or latexmath:[\text{↯}] at the multiplicity latexmath:[0], since an argument of this multiplicity is never read and its term must be data, and gives the result latexmath:[\mathsf{body}_{\rho, \varrho}(\Upsilon,\ M',\ \bar N)] of this observation latexmath:[M'], or latexmath:[\text{↯}] when the destructor is never observed at run time.
+This result is the recursor on the observation, for latexmath:[\star_Z], or the recursor of the multiplicity latexmath:[0] on the term of the skeleton latexmath:[Z] of the motive when latexmath:[\rho] is latexmath:[0], as the erasure of a recursor on an erased term, and the corecursor without state of the next lifting, whose branches observe latexmath:[M'] in turn, for a shape latexmath:[\Xi].
 The term latexmath:[\mathsf{nested}_{\rho, \varrho}(x,\ \Xi,\ \bar N)] of a nested result, at run time, is the corecursor without state of its shape, whose branches observe the field, the variable latexmath:[x], so that its scope is the scope of the recursor with latexmath:[x]:
 
 [latexmath]
 ++++
 \begin{aligned}
-& \mathsf{branches}_{\rho, \varrho}((),\ O,\ \bar N) = () &&(\mathsf{branches}_\Xi) \\[1em]
+& \mathsf{branches}_{\rho, \varrho}((),\ M,\\bar N) = () &&(\mathsf{branches}_\Xi) \\[1em]
 & {=} \\
-& \quad \mathsf{branches}_{\rho, \varrho}(((i,\ \rho',\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi' \mathrel{◀} \bar\varrho',\ \psi,\ \varsigma,\ \psi_0,\ \varsigma_0,\ \Upsilon),\ \Xi),\ O,\ \bar N) \\
-& \quad ((() \mathrel{▶} () \mathrel{◀} ();\ \bar z \mathrel{▶} \bar\pi' \mathrel{◀} \bar\varrho' \circlearrowleft \bot \mathrel{◀} \psi \mathrel{◀} \varsigma).\, P,\ \mathsf{branches}_{\rho, \varrho}(\Xi,\ O,\ \bar N)) \\
+& \quad \mathsf{branches}_{\rho, \varrho}(((i,\ \rho',\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi' \mathrel{◀} \bar\varrho',\ \psi,\ \varsigma,\ \psi_0,\ \varsigma_0,\ \Upsilon),\ \Xi),\ M,\\bar N) \\
+& \quad ((() \mathrel{▶} () \mathrel{◀} ();\ \bar z \mathrel{▶} \bar\pi' \mathrel{◀} \bar\varrho' \circlearrowleft \bot \mathrel{◀} \psi \mathrel{◀} \varsigma).\, P,\ \mathsf{branches}_{\rho, \varrho}(\Xi,\ M,\\bar N)) \\
 & \quad \text{where} \\
 & \qquad \text{and} \\
 & \qquad \quad P = \text{↯} \text{ if } \rho' = 0 \\
-& \qquad \quad P = \mathsf{body}_{\rho, \varrho}(\Upsilon,\ O.d_i(\bar M) \mathrel{◀} \psi_0 \mathrel{◀} \varsigma_0,\ \bar N) \text{ otherwise} \\
+& \qquad \quad P = \mathsf{body}_{\rho, \varrho}(\Upsilon,\ M.d_i(\bar M) \mathrel{◀} \psi_0 \mathrel{◀} \varsigma_0,\ \bar N) \text{ otherwise} \\
 & \qquad \quad \bar M = (M_1 \mathrel{▶} \pi_1 \mathrel{◀} \varrho_1,\ \dots,\ M_c \mathrel{▶} \pi_c \mathrel{◀} \varrho_c) \\
 & \qquad \quad M_k = \text{↯} \text{ if } \pi_k = 0 \\
 & \qquad \quad M_k = z_k \text{ otherwise} \\
-& \qquad \quad \bar z = z_1, \dots, z_c \text{ do not occur in } O \text{ nor in } \bar N \\[1em]
-& \mathsf{body}_{\rho, \varrho}(\star_Z,\ O,\ \bar N) = \mathsf{rec}_\rho\ O \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \text{ if } \rho \ne 0 &&(\mathsf{body}_\Upsilon) \\
-& \mathsf{body}_{\rho, \varrho}(\star_Z,\ O,\ \bar N) = \mathsf{rec}_0\ \mathsf{target}(Z) \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \text{ if } \rho = 0 \\
-& \mathsf{body}_{\rho, \varrho}(\Xi,\ O,\ \bar N) = \mathsf{corec}\ \mathsf{from}\ ()\ \mathsf{with}\ \mathsf{branches}_{\rho, \varrho}(\Xi,\ O,\ \bar N) \\[1em]
+& \qquad \quad \bar z = z_1, \dots, z_c \text{ do not occur in } M \text{ nor in } \bar N \\[1em]
+& \mathsf{body}_{\rho, \varrho}(\star_Z,\ M,\\bar N) = \mathsf{rec}_\rho\ M \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \text{ if } \rho \ne 0 &&(\mathsf{body}_\Upsilon) \\
+& \mathsf{body}_{\rho, \varrho}(\star_Z,\ M,\\bar N) = \mathsf{rec}_0\ \mathsf{target}(Z) \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \text{ if } \rho = 0 \\
+& \mathsf{body}_{\rho, \varrho}(\Xi,\ M,\\bar N) = \mathsf{corec}\ \mathsf{from}\ ()\ \mathsf{with}\ \mathsf{branches}_{\rho, \varrho}(\Xi,\ M,\\bar N) \\[1em]
 & \mathsf{nested}_{\rho, \varrho}(x,\ \Xi,\ \bar N) = \mathsf{corec}\ \mathsf{from}\ ()\ \mathsf{with}\ \mathsf{branches}_{\rho, \varrho}(\Xi,\ x,\ \bar N) &&(\mathsf{nested}_\Xi)
 \end{aligned}
 ++++
