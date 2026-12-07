@@ -84,10 +84,10 @@ The requirement latexmath:[{\mathsf{recursion}_{\Sigma; m}(\mathcal{D}.\{\bar s'
 & \qquad \text{and} \\
 & \qquad \quad S = \{\ulcorner m \urcorner \cdot r \cdot q_{jib} \mathrel{◀} r_{jib} \mid \\
 & \qquad \qquad \text{the element } b \text{ of } \mathsf{rec}_{\mathcal{D}}(\Theta_{ji}) \text{ is not } \bot\} \\
-& \qquad \quad L(\beta) = \{\beta(\ulcorner m \urcorner \cdot r \cdot q_{jib}) \mathrel{◀} \beta(r_{jib}) \cdot v \mid \\
+& \qquad \quad L(\beta) = \{\beta(\ulcorner m \urcorner \cdot r \cdot q_{jib}) \mathrel{◀} \beta(r_{jib}) \cdot \pi \mid \\
 & \qquad \qquad \text{and} \\
 & \qquad \qquad \quad \Xi_{jib,\beta} \ne \bot \\
-& \qquad \qquad \quad v \in \mathsf{recursion}_{\beta(\varsigma)}(\Xi_{jib,\beta})\} \\
+& \qquad \qquad \quad \pi \in \mathsf{recursion}_{\beta(\varsigma)}(\Xi_{jib,\beta})\} \\
 & \qquad \quad \forall j, i.\ \text{the entries of } \Theta_{ji}[\bar s' / \bar s,\ \bar p' / \bar p] \text{ require } r_{ji1}, \dots, r_{jik_{ji}} \\
 & \qquad \quad \forall j, i.\ \Theta_{ji}[\bar s' / \bar s,\ \bar p' / \bar p] \text{ has the grades } q_{ji1}, \dots, q_{jik_{ji}} \\
 & \qquad \quad \forall j, i, \beta.\ \mathsf{shapes}_{\Sigma; m; \beta}(\mathcal{D}.\{\bar s';\ \bar p'\},\ \Theta_{ji}) = \Xi_{ji1,\beta}, \dots, \Xi_{jik_{ji},\beta}
