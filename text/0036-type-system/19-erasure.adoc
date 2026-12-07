@@ -419,7 +419,7 @@ In the rules, latexmath:[{\nu \bullet \bar\pi \bullet \bar\pi'}] extends latexma
 [latexmath]
 ++++
 \begin{aligned}
-& \nu \bullet (\pi_1, \dots, \pi_a) \bullet (\pi'_1, \dots, \pi'_b) = \nu \bullet \pi_1 \bullet \dots \bullet \pi_a \bullet \pi'_1 \bullet \dots \bullet \pi'_b &&(\bullet_\nu)
+& \nu \bullet (\pi_1, \dots, \pi_n) \bullet (\pi'_1, \dots, \pi'_k) = \nu \bullet \pi_1 \bullet \dots \bullet \pi_n \bullet \pi'_1 \bullet \dots \bullet \pi'_k &&(\bullet_\nu)
 \end{aligned}
 ++++
 
