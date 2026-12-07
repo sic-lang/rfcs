@@ -32,7 +32,7 @@ A binder of the variables latexmath:[\bar x], at the multiplicities latexmath:[\
 ++++
 \begin{aligned}
 & (H,\ \mathsf{bind}_{(\pi_1, \dots, \pi_n)}((\ell_1, \dots, \ell_n))) = (H,\ \mathsf{bind}_{\pi_1}(\ell_1),\ \dots,\ \mathsf{bind}_{\pi_n}(\ell_n)) &&(\mathsf{bind}_H) \\[1em]
-& H \vdash (c_1, \dots, c_n) \mapsto (\ell_1, \dots, \ell_n) \iff \forall i.\ \exists \pi.\ H(c_i) = \mathsf{bind}_\pi(\ell_i) &&(\mapsto_H)
+& H \vdash (\ell'_1, \dots, \ell'_n) \mapsto (\ell_1, \dots, \ell_n) \iff \forall i.\ \exists \pi.\ H(\ell'_i) = \mathsf{bind}_\pi(\ell_i) &&(\mapsto_H)
 \end{aligned}
 ++++
 
@@ -54,7 +54,7 @@ A variable reads its cell, which gives the address of its value, a constant eval
 [latexmath]
 ++++
 \begin{gathered}
-\frac{\begin{aligned}& E(x) = c \\[0.6em] & H(c) = \mathsf{bind}_\pi(\ell)\end{aligned}}{\mathcal{P};\ \varpi;\ H;\ E \vdash x \Downarrow \ell;\ H;\ c}\;(\mathsf{eval}_x) \\[2em]
+\frac{\begin{aligned}& E(x) = \ell' \\[0.6em] & H(\ell') = \mathsf{bind}_\pi(\ell)\end{aligned}}{\mathcal{P};\ \varpi;\ H;\ E \vdash x \Downarrow \ell;\ H;\ \ell'}\;(\mathsf{eval}_x) \\[2em]
 \frac{\begin{aligned}& \mathcal{P}(f.\{\bar s;\ \bar p\}) = M \\[0.6em] & \mathcal{P};\ \varpi;\ H;\ \varepsilon \vdash M \Downarrow \ell;\ H';\ \mathcal{T}\end{aligned}}{\mathcal{P};\ \varpi;\ H;\ E \vdash f.\{\bar s;\ \bar p\} \Downarrow \ell;\ H';\ \mathcal{T}}\;(\mathsf{eval}_f) \\[2em]
 \frac{}{\mathcal{P};\ \varpi;\ H;\ E \vdash \text{↯} \Downarrow |H| + 1;\ (H,\ \text{↯});\ ()}\;(\mathsf{eval}_{\text{↯}}) \\[2em]
 \frac{\mathcal{P};\ \varpi;\ H;\ E \vdash \bar M \Downarrow \bar\ell;\ H';\ \mathcal{T}}{\mathcal{P};\ \varpi;\ H;\ E \vdash c_i(\bar M) \Downarrow |H'| + 1;\ (H',\ c_i(\bar\ell \mathrel{▶} \bar\pi(\bar M) \mathrel{◀} \bar\varrho(\bar M)));\ \mathcal{T}}\;(\mathsf{eval}_c) \\[2em]
@@ -123,15 +123,15 @@ A heap latexmath:[H'] extends a heap latexmath:[H], written latexmath:[{H \sqsub
 ++++
 
 The guarantees on the uses at run time compare the cells that a run reads with a demand, the reads that remain to be done.
-A demand latexmath:[\mu] is a vector over the addresses of the heaps whose elements are xref:./03-multiplicities.adoc[multiplicities], latexmath:[\mu(c)] bounding the reads of the cell at the address latexmath:[c]; its zero latexmath:[0^{\mu}] gives each address the multiplicity latexmath:[0], and its operations and its order are those of the vectors, written latexmath:[{+^{\mu}}], latexmath:[{\cdot^{\mu}}] and latexmath:[{\le^{\mu}}].
-The demand latexmath:[[c\]] is one read of the cell at the address latexmath:[c], and the uses latexmath:[\#\mathcal{T}] of a trace latexmath:[\mathcal{T}] give each address the multiplicity of the number of its reads in latexmath:[\mathcal{T}], latexmath:[\omega] for more than one:
+A demand latexmath:[\mu] is a vector over the addresses of the heaps whose elements are xref:./03-multiplicities.adoc[multiplicities], latexmath:[\mu(\ell)] bounding the reads of the cell at the address latexmath:[\ell]; its zero latexmath:[0^{\mu}] gives each address the multiplicity latexmath:[0], and its operations and its order are those of the vectors, written latexmath:[{+^{\mu}}], latexmath:[{\cdot^{\mu}}] and latexmath:[{\le^{\mu}}].
+The demand latexmath:[[\ell\]] is one read of the cell at the address latexmath:[\ell], and the uses latexmath:[\#\mathcal{T}] of a trace latexmath:[\mathcal{T}] give each address the multiplicity of the number of its reads in latexmath:[\mathcal{T}], latexmath:[\omega] for more than one:
 
 [latexmath]
 ++++
 \begin{aligned}
-& \mu(c) \text{ is a multiplicity for every address } c &&(\mathsf{demand}_\mu) \\[1em]
-& [c](c) = 1 \text{ and } [c](c') = 0 \text{ if } c' \ne c &&(\mathsf{unit}_\mu) \\[1em]
-& \#\mathcal{T}(c) = 0,\ 1 \text{ or } \omega \text{ if } c \text{ occurs no time, once or more than once in } \mathcal{T} &&(\mathsf{uses}_{\mathcal{T}})
+& \mu(\ell) \text{ is a multiplicity for every address } \ell &&(\mathsf{demand}_\mu) \\[1em]
+& [\ell](\ell) = 1 \text{ and } [\ell](\ell') = 0 \text{ if } \ell' \ne \ell &&(\mathsf{unit}_\mu) \\[1em]
+& \#\mathcal{T}(\ell) = 0,\ 1 \text{ or } \omega \text{ if } \ell \text{ occurs no time, once or more than once in } \mathcal{T} &&(\mathsf{uses}_{\mathcal{T}})
 \end{aligned}
 ++++
 
@@ -149,7 +149,7 @@ The value latexmath:[\text{↯}] reads no cell, a constructor passes on the read
 \frac{}{H \vdash () \mathrel{▶} () \mathrel{▶} 0^{\mu}}\;(\mathsf{demand}_{\bar\ell}.\varepsilon) \\[2em]
 \frac{H \vdash \ell \mathrel{▶} \mu_1 \quad H \vdash \bar\ell \mathrel{▶} \bar\pi \mathrel{▶} \mu_2}{H \vdash (\ell,\ \bar\ell) \mathrel{▶} (\pi,\ \bar\pi) \mathrel{▶} \pi \cdot^{\mu} \mu_1 +^{\mu} \mu_2}\;(\mathsf{demand}_{\bar\ell}.{,}) \\[2em]
 \frac{}{H \vdash \varepsilon \mathrel{▶}_\nu 0^{\mu}}\;(\mathsf{demand}_E.\varepsilon) \\[2em]
-\frac{H(c) = \mathsf{bind}_\pi(\ell) \quad H \vdash \ell \mathrel{▶} \mu_1 \quad H \vdash E \mathrel{▶}_\nu \mu_2}{H \vdash (E,\ x \mapsto c) \mathrel{▶}_{\nu \bullet \pi'} \pi' \cdot^{\mu} ([c] +^{\mu} \mu_1) +^{\mu} \mu_2}\;(\mathsf{demand}_E.{,})
+\frac{H(\ell') = \mathsf{bind}_\pi(\ell) \quad H \vdash \ell \mathrel{▶} \mu_1 \quad H \vdash E \mathrel{▶}_\nu \mu_2}{H \vdash (E,\ x \mapsto \ell') \mathrel{▶}_{\nu \bullet \pi'} \pi' \cdot^{\mu} ([\ell'] +^{\mu} \mu_1) +^{\mu} \mu_2}\;(\mathsf{demand}_E.{,})
 \end{gathered}
 ++++
 
@@ -158,7 +158,7 @@ The cells that a run allocates, latexmath:[\mathsf{new}_H(H,\ H')], give each ad
 [latexmath]
 ++++
 \begin{aligned}
-& \mathsf{new}_H(H,\ H')(c) = \pi \text{ if } |H| < c \text{ and } H'(c) = \mathsf{bind}_\pi(\ell), \text{ and } 0 \text{ otherwise} &&(\mathsf{new}_H) \\[1em]
+& \mathsf{new}_H(H,\ H')(\ell') = \pi \text{ if } |H| < \ell' \text{ and } H'(\ell') = \mathsf{bind}_\pi(\ell), \text{ and } 0 \text{ otherwise} &&(\mathsf{new}_H) \\[1em]
 & \vdash \mathcal{P} \mathrel{▶} \iff \forall f, \bar s, \bar p, M.\ \mathcal{P}(f.\{\bar s;\ \bar p\}) = M \implies 0^{\nu} \vdash M \mathrel{▶} &&(\mathsf{usage}_{\mathcal{P}})
 \end{aligned}
 ++++
@@ -207,30 +207,30 @@ A value refers to itself, a constructor to its fields, and a closure to the cell
 \frac{}{H;\ g \vdash () \mathrel{⇝} () \mathrel{⇝} 0^{\mu}}\;(\mathsf{reach}_{\bar\ell}.\varepsilon) \\[2em]
 \frac{H;\ g \vdash \ell \mathrel{⇝} \mu_1 \quad H;\ g \vdash \bar\ell \mathrel{⇝} \bar\pi \mathrel{⇝} \mu_2}{H;\ g \vdash (\ell,\ \bar\ell) \mathrel{⇝} (\pi,\ \bar\pi) \mathrel{⇝} \lceil \pi \rceil \cdot^{\mu} \mu_1 +^{\mu} \mu_2}\;(\mathsf{reach}_{\bar\ell}.{,}) \\[2em]
 \frac{}{H;\ g \vdash \varepsilon \mathrel{⇝}_\nu 0^{\mu}}\;(\mathsf{reach}_E.\varepsilon) \\[2em]
-\frac{H(c) = \mathsf{bind}_\pi(\ell) \quad H;\ g \vdash \ell \mathrel{⇝} \mu_1 \quad H;\ g \vdash E \mathrel{⇝}_\nu \mu_2}{H;\ g \vdash (E,\ x \mapsto c) \mathrel{⇝}_{\nu \bullet \pi'} \pi' \cdot^{\mu} ([c] +^{\mu} \mu_1) +^{\mu} \mu_2}\;(\mathsf{reach}_E.{,})
+\frac{H(\ell') = \mathsf{bind}_\pi(\ell) \quad H;\ g \vdash \ell \mathrel{⇝} \mu_1 \quad H;\ g \vdash E \mathrel{⇝}_\nu \mu_2}{H;\ g \vdash (E,\ x \mapsto \ell') \mathrel{⇝}_{\nu \bullet \pi'} \pi' \cdot^{\mu} ([\ell'] +^{\mu} \mu_1) +^{\mu} \mu_2}\;(\mathsf{reach}_E.{,})
 \end{gathered}
 ++++
 
-The judgment latexmath:[{H;\ g \vdash \ell \mathrel{⊳} b}] reads: the value at the address latexmath:[\ell] of the heap latexmath:[H], annotated by latexmath:[g], claims the address latexmath:[b], which it holds alone when it is owned alone.
+The judgment latexmath:[{H;\ g \vdash \ell \mathrel{⊳} \ell'}] reads: the value at the address latexmath:[\ell] of the heap latexmath:[H], annotated by latexmath:[g], claims the address latexmath:[\ell'], which it holds alone when it is owned alone.
 A value claims itself, a constructor and a closure what each field and each entry of the state that they store at the requirement latexmath:[1] and at a multiplicity other than latexmath:[0] claims, a closure what the cell of each variable of its scope that it owns alone and reads claims, as the annotation gives the ownership and the usage of its scope, and a cell what the value that it binds claims; each claim follows a reference that the reach counts, so that what a value claims is in its reach:
 
 [latexmath]
 ++++
 \begin{gathered}
 \frac{}{H;\ g \vdash \ell \mathrel{⊳} \ell}\;(\mathsf{claim}.\mathsf{self}) \\[2em]
-\frac{H(\ell) = c_i(\bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho) \quad \pi_k \ne 0 \quad \varrho_k = 1 \quad H;\ g \vdash \ell_k \mathrel{⊳} b}{H;\ g \vdash \ell \mathrel{⊳} b}\;(\mathsf{claim}.c) \\[2em]
-\frac{H(\ell) = \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \quad \pi_k \ne 0 \quad \varrho_k = 1 \quad H;\ g \vdash \ell_k \mathrel{⊳} b}{H;\ g \vdash \ell \mathrel{⊳} b}\;(\mathsf{claim}.\mathsf{state}) \\[2em]
-\frac{\begin{aligned}& H(\ell) = \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \\[0.6em] & g(\ell) = (\varphi_\ell,\ \delta_\ell) \\[0.6em] & \delta_\ell(x) \ne 0 \\[0.6em] & \varphi_\ell(x) = 1 \\[0.6em] & H;\ g \vdash E(x) \mathrel{⊳} b\end{aligned}}{H;\ g \vdash \ell \mathrel{⊳} b}\;(\mathsf{claim}.\mathsf{scope}) \\[2em]
-\frac{H(c) = \mathsf{bind}_\pi(\ell) \quad H;\ g \vdash \ell \mathrel{⊳} b}{H;\ g \vdash c \mathrel{⊳} b}\;(\mathsf{claim}.\mathsf{bind})
+\frac{H(\ell) = c_i(\bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho) \quad \pi_k \ne 0 \quad \varrho_k = 1 \quad H;\ g \vdash \ell_k \mathrel{⊳} \ell'}{H;\ g \vdash \ell \mathrel{⊳} \ell'}\;(\mathsf{claim}.c) \\[2em]
+\frac{H(\ell) = \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \quad \pi_k \ne 0 \quad \varrho_k = 1 \quad H;\ g \vdash \ell_k \mathrel{⊳} \ell'}{H;\ g \vdash \ell \mathrel{⊳} \ell'}\;(\mathsf{claim}.\mathsf{state}) \\[2em]
+\frac{\begin{aligned}& H(\ell) = \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \\[0.6em] & g(\ell) = (\varphi_\ell,\ \delta_\ell) \\[0.6em] & \delta_\ell(x) \ne 0 \\[0.6em] & \varphi_\ell(x) = 1 \\[0.6em] & H;\ g \vdash E(x) \mathrel{⊳} \ell'\end{aligned}}{H;\ g \vdash \ell \mathrel{⊳} \ell'}\;(\mathsf{claim}.\mathsf{scope}) \\[2em]
+\frac{H(\ell') = \mathsf{bind}_\pi(\ell) \quad H;\ g \vdash \ell \mathrel{⊳} \ell''}{H;\ g \vdash \ell' \mathrel{⊳} \ell''}\;(\mathsf{claim}.\mathsf{bind})
 \end{gathered}
 ++++
 
-A term that owns the variables of the environment latexmath:[E] as latexmath:[\varphi] gives and reads them as latexmath:[\nu] allows claims what the cell of each variable that it owns alone and reads claims, latexmath:[{H;\ g \vdash E \mathrel{⊳}_{\varphi;\nu} b}]; an annotation is valid for a heap, latexmath:[{\vdash_\Omega H \mathrel{◀} g}], when the branches of each closure have their xref:./19-erasure.adoc#definitions[ownership] under the ownership of its scope and their usage under the usage of its scope, given the ownership latexmath:[\Omega] of each constant; a program has the ownerships latexmath:[\Omega], latexmath:[{\vdash \mathcal{P} \mathrel{◀} \Omega}], when each of its bodies has the ownership that latexmath:[\Omega] gives its constant:
+A term that owns the variables of the environment latexmath:[E] as latexmath:[\varphi] gives and reads them as latexmath:[\nu] allows claims what the cell of each variable that it owns alone and reads claims, latexmath:[{H;\ g \vdash E \mathrel{⊳}_{\varphi;\nu} \ell}]; an annotation is valid for a heap, latexmath:[{\vdash_\Omega H \mathrel{◀} g}], when the branches of each closure have their xref:./19-erasure.adoc#definitions[ownership] under the ownership of its scope and their usage under the usage of its scope, given the ownership latexmath:[\Omega] of each constant; a program has the ownerships latexmath:[\Omega], latexmath:[{\vdash \mathcal{P} \mathrel{◀} \Omega}], when each of its bodies has the ownership that latexmath:[\Omega] gives its constant:
 
 [latexmath]
 ++++
 \begin{aligned}
-& H;\ g \vdash E \mathrel{⊳}_{\varphi;\nu} b \iff \exists x.\ \varphi(x) = 1 \wedge \nu(x) \ne 0 \wedge H;\ g \vdash E(x) \mathrel{⊳} b &&(\mathsf{claim}_E) \\[1em]
+& H;\ g \vdash E \mathrel{⊳}_{\varphi;\nu} \ell \iff \exists x.\ \varphi(x) = 1 \wedge \nu(x) \ne 0 \wedge H;\ g \vdash E(x) \mathrel{⊳} \ell &&(\mathsf{claim}_E) \\[1em]
 & \text{⟺} &&(\mathsf{valid}_g) \\
 & \quad \vdash_\Omega H \mathrel{◀} g \\
 & \quad \forall \ell, E, \bar P, \bar\ell, \bar\pi, \bar\varrho. \\
@@ -282,7 +282,7 @@ The uses of a trace add along its parts, and the uses of one read are its demand
 ++++
 \begin{aligned}
 & \#(\mathcal{T}_1 \cdot \mathcal{T}_2) = \#\mathcal{T}_1 +^{\mu} \#\mathcal{T}_2 &&(\mathsf{uses}_{\mathcal{T}}.{\cdot}) \\[1em]
-& \#(c) = [c] &&(\mathsf{uses}_{\mathcal{T}}.\mathsf{unit})
+& \#(\ell) = [\ell] &&(\mathsf{uses}_{\mathcal{T}}.\mathsf{unit})
 \end{aligned}
 ++++
 
@@ -324,13 +324,13 @@ The reaches hold in each heap that extends their heap, annotated by an annotatio
 & \text{⟹} &&(\mathsf{reach}_\ell.{<}) \\
 & \quad \text{and} \\
 & \qquad H;\ g \vdash \ell \mathrel{⇝} \mu \\
-& \qquad |H| < a \\
-& \quad \mu(a) = 0 \\[1em]
+& \qquad |H| < \ell' \\
+& \quad \mu(\ell') = 0 \\[1em]
 & \text{⟹} &&(\mathsf{reach}_E.{<}) \\
 & \quad \text{and} \\
 & \qquad H;\ g \vdash E \mathrel{⇝}_\nu \mu \\
-& \qquad |H| < a \\
-& \quad \mu(a) = 0
+& \qquad |H| < \ell \\
+& \quad \mu(\ell) = 0
 \end{aligned}
 ++++
 
@@ -364,20 +364,20 @@ What a value claims is in its reach, what a cell claims is the cell or in the re
 \begin{aligned}
 & \text{⟹} &&(\mathsf{claim}.{⇝}) \\
 & \quad \text{and} \\
-& \qquad H;\ g \vdash \ell \mathrel{⊳} b \\
+& \qquad H;\ g \vdash \ell \mathrel{⊳} \ell' \\
 & \qquad H;\ g \vdash \ell \mathrel{⇝} \mu \\
-& \quad \mu(b) \ne 0 \\[1em]
+& \quad \mu(\ell') \ne 0 \\[1em]
 & \text{⟹} &&(\mathsf{claim}.\mathsf{bind}_{⇝}) \\
 & \quad \text{and} \\
-& \qquad H;\ g \vdash c \mathrel{⊳} b \\
-& \qquad H(c) = \mathsf{bind}_\pi(\ell) \\
+& \qquad H;\ g \vdash \ell' \mathrel{⊳} \ell'' \\
+& \qquad H(\ell') = \mathsf{bind}_\pi(\ell) \\
 & \qquad H;\ g \vdash \ell \mathrel{⇝} \mu \\
-& \quad ([c] +^{\mu} \mu)(b) \ne 0 \\[1em]
+& \quad ([\ell'] +^{\mu} \mu)(\ell'') \ne 0 \\[1em]
 & \text{⟹} &&(\mathsf{claim}_E.{⇝}) \\
 & \quad \text{and} \\
-& \qquad H;\ g \vdash E \mathrel{⊳}_{\varphi;\nu} b \\
+& \qquad H;\ g \vdash E \mathrel{⊳}_{\varphi;\nu} \ell \\
 & \qquad H;\ g \vdash E \mathrel{⇝}_\nu \mu \\
-& \quad \mu(b) \ne 0
+& \quad \mu(\ell) \ne 0
 \end{aligned}
 ++++
 
@@ -390,24 +390,24 @@ The claims hold in each heap that extends their heap, annotated by an annotation
 & \quad \text{and} \\
 & \qquad H \sqsubseteq H' \\
 & \qquad g \sqsubseteq_H g' \\
-& \qquad H;\ g \vdash \ell \mathrel{⊳} b \\
-& \quad H';\ g' \vdash \ell \mathrel{⊳} b \\[1em]
+& \qquad H;\ g \vdash \ell \mathrel{⊳} \ell' \\
+& \quad H';\ g' \vdash \ell \mathrel{⊳} \ell' \\[1em]
 & \text{⟹} &&(\mathsf{claim}.{\sqsupseteq}) \\
 & \quad \text{and} \\
 & \qquad H \sqsubseteq H' \\
 & \qquad g \sqsubseteq_H g' \\
-& \qquad H';\ g' \vdash \ell \mathrel{⊳} b \\
+& \qquad H';\ g' \vdash \ell \mathrel{⊳} \ell'' \\
 & \qquad \text{or} \\
 & \qquad\quad \exists \mu.\ H;\ g \vdash \ell \mathrel{⇝} \mu \\
 & \qquad\quad \exists \pi, \ell', \mu.\ H(\ell) = \mathsf{bind}_\pi(\ell') \text{ and } H;\ g \vdash \ell' \mathrel{⇝} \mu \\
-& \quad H;\ g \vdash \ell \mathrel{⊳} b \\[1em]
+& \quad H;\ g \vdash \ell \mathrel{⊳} \ell'' \\[1em]
 & \text{⟹} &&(\mathsf{claim}_E.{\sqsupseteq}) \\
 & \quad \text{and} \\
 & \qquad H \sqsubseteq H' \\
 & \qquad g \sqsubseteq_H g' \\
-& \qquad H';\ g' \vdash E \mathrel{⊳}_{\varphi;\nu} b \\
+& \qquad H';\ g' \vdash E \mathrel{⊳}_{\varphi;\nu} \ell \\
 & \qquad H;\ g \vdash E \mathrel{⇝}_\nu \mu \\
-& \quad H;\ g \vdash E \mathrel{⊳}_{\varphi;\nu} b
+& \quad H;\ g \vdash E \mathrel{⊳}_{\varphi;\nu} \ell
 \end{aligned}
 ++++
 
@@ -489,17 +489,17 @@ A closed term run at the weight latexmath:[1] in the empty heap therefore reads 
 & \quad \exists \mu. \\
 & \qquad \text{and} \\
 & \qquad\quad H \vdash \ell \mathrel{▶} \mu \\
-& \qquad\quad \forall c, \pi, \ell'.\ H(c) = \mathsf{bind}_\pi(\ell') \implies \pi \le \#\mathcal{T}(c) + \mu(c) \\[1em]
+& \qquad\quad \forall \ell', \pi, \ell''.\ H(\ell') = \mathsf{bind}_\pi(\ell'') \implies \pi \le \#\mathcal{T}(\ell') + \mu(\ell') \\[1em]
 & \text{⟹} &&(\mathsf{cons}_{\mathsf{data}}) \\
 & \quad \text{and} \\
 & \qquad \vdash \mathcal{P} \mathrel{▶} \\
 & \qquad 0^{\nu} \vdash M \mathrel{▶} \\
 & \qquad \mathcal{P};\ 1;\ \varepsilon;\ \varepsilon \vdash M \Downarrow \ell;\ H;\ \mathcal{T} \\
 & \qquad H \vdash \mathsf{data}(\ell) \\
-& \quad \forall c, \ell'. \\
+& \quad \forall \ell', \ell''. \\
 & \qquad \text{and} \\
-& \qquad\quad H(c) = \mathsf{bind}_1(\ell') \implies c \text{ occurs once in } \mathcal{T} \\
-& \qquad\quad H(c) = \mathsf{bind}_0(\ell') \implies c \text{ occurs no time in } \mathcal{T}
+& \qquad\quad H(\ell') = \mathsf{bind}_1(\ell'') \implies \ell' \text{ occurs once in } \mathcal{T} \\
+& \qquad\quad H(\ell') = \mathsf{bind}_0(\ell'') \implies \ell' \text{ occurs no time in } \mathcal{T}
 \end{aligned}
 ++++
 
@@ -531,16 +531,16 @@ A frame latexmath:[\mu'] is a reach of the heap, which counts the references of 
 & \qquad \nu \vdash M \mathrel{▶} \\
 & \qquad \vdash_\Omega H \mathrel{◀} g \\
 & \qquad H;\ g \vdash E \mathrel{⇝}_\nu \mu_E \\
-& \qquad \forall b.\ |H| < b \implies \mu'(b) = 0 \\
-& \qquad \forall b.\ H;\ g \vdash E \mathrel{⊳}_{\varphi;\nu} b \implies \mu'(b) + \mu_E(b) \ne \omega \\
+& \qquad \forall \ell'.\ |H| < \ell' \implies \mu'(\ell') = 0 \\
+& \qquad \forall \ell'.\ H;\ g \vdash E \mathrel{⊳}_{\varphi;\nu} \ell' \implies \mu'(\ell') + \mu_E(\ell') \ne \omega \\
 & \qquad \mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell;\ H';\ \mathcal{T} \\
 & \quad \exists g', \mu. \\
 & \qquad \text{and} \\
 & \qquad\quad g \sqsubseteq_H g' \\
 & \qquad\quad \vdash_\Omega H' \mathrel{◀} g' \\
 & \qquad\quad H';\ g' \vdash \ell \mathrel{⇝} \mu \\
-& \qquad\quad \forall b \le |H|.\ \mu_E(b) = 0 \implies \mu(b) = 0 \\
-& \qquad\quad o = 1 \implies \forall b.\ H';\ g' \vdash \ell \mathrel{⊳} b \implies \mu'(b) + \mu(b) \ne \omega
+& \qquad\quad \forall \ell' \le |H|.\ \mu_E(\ell') = 0 \implies \mu(\ell') = 0 \\
+& \qquad\quad o = 1 \implies \forall \ell'.\ H';\ g' \vdash \ell \mathrel{⊳} \ell' \implies \mu'(\ell') + \mu(\ell') \ne \omega
 \end{aligned}
 ++++
 
@@ -557,8 +557,8 @@ The value of a term owned alone is unique at run time: no frame refers to it, so
 & \qquad \nu \vdash M \mathrel{▶} \\
 & \qquad \vdash_\Omega H \mathrel{◀} g \\
 & \qquad H;\ g \vdash E \mathrel{⇝}_\nu \mu_E \\
-& \qquad \forall b.\ |H| < b \implies \mu'(b) = 0 \\
-& \qquad \forall b.\ H;\ g \vdash E \mathrel{⊳}_{\varphi;\nu} b \implies \mu'(b) + \mu_E(b) \ne \omega \\
+& \qquad \forall \ell'.\ |H| < \ell' \implies \mu'(\ell') = 0 \\
+& \qquad \forall \ell'.\ H;\ g \vdash E \mathrel{⊳}_{\varphi;\nu} \ell' \implies \mu'(\ell') + \mu_E(\ell') \ne \omega \\
 & \qquad \mathcal{P};\ \varpi;\ H;\ E \vdash M \Downarrow \ell;\ H';\ \mathcal{T} \\
 & \quad \mu'(\ell) = 0
 \end{aligned}

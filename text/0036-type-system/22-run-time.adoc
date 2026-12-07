@@ -23,16 +23,16 @@ A closed term is related to an address at a closed type when the type computes t
 \end{aligned}
 ++++
 
-A closed substitution latexmath:[\theta] of a context whose variables are all of the first order is related, with the grades latexmath:[\gamma], to the addresses latexmath:[V] of the values of its variables in a heap latexmath:[H], the last one first, when each variable whose grade is not in latexmath:[S^{{11}^{\mathsf{m}}}], so that the erasure keeps its uses, is related to its address at its type; the erasure keeps no abstraction, so that a second-order variable has no address:
+A closed substitution latexmath:[\theta] of a context whose variables are all of the first order is related, with the grades latexmath:[\gamma], to the addresses latexmath:[\bar\ell] of the values of its variables in a heap latexmath:[H], the last one first, when each variable whose grade is not in latexmath:[S^{{11}^{\mathsf{m}}}], so that the erasure keeps its uses, is related to its address at its type; the erasure keeps no abstraction, so that a second-order variable has no address:
 
 [latexmath]
 ++++
 \begin{aligned}
 & (\varepsilon,\ \varepsilon) \in \circledR_H(\varepsilon;\ \varepsilon) &&(\circledR_\varepsilon) \\[1em]
 & \text{⟺} &&(\circledR_x) \\
-& \quad ((\theta,\ t),\ (V,\ \ell)) \in \circledR_H(\Gamma,\ x : A;\ \gamma \bullet p) \\
+& \quad ((\theta,\ t),\ (\bar\ell,\ \ell)) \in \circledR_H(\Gamma,\ x : A;\ \gamma \bullet p) \\
 & \quad \text{and} \\
-& \qquad (\theta,\ V) \in \circledR_H(\Gamma;\ \gamma) \\
+& \qquad (\theta,\ \bar\ell) \in \circledR_H(\Gamma;\ \gamma) \\
 & \qquad p \notin S^{{11}^{\mathsf{m}}} \implies t \circledR_H \ell : A[\theta]
 \end{aligned}
 ++++
@@ -44,12 +44,12 @@ A term is valid at run time with the grades latexmath:[\gamma] in a context whos
 \begin{aligned}
 & \text{⟺} &&({\vDash}^{\circledR}) \\
 & \quad \Sigma;\ \gamma;\ \Gamma \vDash^{\circledR} t : A \\
-& \quad \forall \varpi, \theta, H, E, V. \\
+& \quad \forall \varpi, \theta, H, E, \bar\ell. \\
 & \qquad \text{⟹} \\
 & \qquad\quad \text{and} \\
 & \qquad\qquad (\theta,\ \theta) \in \mathsf{eq}(\Gamma) \\
-& \qquad\qquad H \vdash E \mapsto V \\
-& \qquad\qquad (\theta,\ V) \in \circledR_H(\Gamma;\ \gamma) \\
+& \qquad\qquad H \vdash E \mapsto \bar\ell \\
+& \qquad\qquad (\theta,\ \bar\ell) \in \circledR_H(\Gamma;\ \gamma) \\
 & \qquad\quad \exists \ell, H', \mathcal{T}. \\
 & \qquad\qquad \text{and} \\
 & \qquad\qquad\quad \mathcal{P};\ \varpi;\ H;\ E \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H';\ \mathcal{T} \\
@@ -79,12 +79,12 @@ Arguments of a telescope latexmath:[\Theta], whose entries have the grades latex
 \begin{aligned}
 & \text{⟺} &&({\vDash}^{\circledR}_{\bar t}) \\
 & \quad \Sigma;\ \gamma;\ \Gamma \vDash^{\circledR} \bar t : \Theta \\
-& \quad \forall \varpi, \theta, H, E, V. \\
+& \quad \forall \varpi, \theta, H, E, \bar\ell. \\
 & \qquad \text{⟹} \\
 & \qquad\quad \text{and} \\
 & \qquad\qquad (\theta,\ \theta) \in \mathsf{eq}(\Gamma) \\
-& \qquad\qquad H \vdash E \mapsto V \\
-& \qquad\qquad (\theta,\ V) \in \circledR_H(\Gamma;\ \gamma) \\
+& \qquad\qquad H \vdash E \mapsto \bar\ell \\
+& \qquad\qquad (\theta,\ \bar\ell) \in \circledR_H(\Gamma;\ \gamma) \\
 & \qquad\quad \exists \bar\ell, H', \mathcal{T}. \\
 & \qquad\qquad \text{and} \\
 & \qquad\qquad\quad \mathcal{P};\ \varpi;\ H;\ E \vdash \lfloor \bar t \rfloor_{S^{{11}^{\mathsf{m}}}, \bar p} \Downarrow \bar\ell;\ H';\ \mathcal{T} \\
@@ -213,7 +213,7 @@ The extraction conserves the bindings: the erasure by latexmath:[S^{{11}^{\maths
 & \quad \exists \mu. \\
 & \qquad \text{and} \\
 & \qquad\quad H \vdash \ell \mathrel{▶} \mu \\
-& \qquad\quad \forall c, \pi, \ell'.\ H(c) = \mathsf{bind}_\pi(\ell') \implies \pi \le \#\mathcal{T}(c) + \mu(c) \\[1em]
+& \qquad\quad \forall \ell', \pi, \ell''.\ H(\ell') = \mathsf{bind}_\pi(\ell'') \implies \pi \le \#\mathcal{T}(\ell') + \mu(\ell') \\[1em]
 & \text{⟹} &&(\mathsf{cons}_{\lfloor\rfloor}.\mathsf{data}) \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
@@ -222,10 +222,10 @@ The extraction conserves the bindings: the erasure by latexmath:[S^{{11}^{\maths
 & \qquad \Sigma;\ \varepsilon \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
 & \qquad \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
 & \qquad H \vdash \mathsf{data}(\ell) \\
-& \quad \forall c, \ell'. \\
+& \quad \forall \ell', \ell''. \\
 & \qquad \text{and} \\
-& \qquad\quad H(c) = \mathsf{bind}_1(\ell') \implies c \text{ occurs once in } \mathcal{T} \\
-& \qquad\quad H(c) = \mathsf{bind}_0(\ell') \implies c \text{ occurs no time in } \mathcal{T}
+& \qquad\quad H(\ell') = \mathsf{bind}_1(\ell'') \implies \ell' \text{ occurs once in } \mathcal{T} \\
+& \qquad\quad H(\ell') = \mathsf{bind}_0(\ell'') \implies \ell' \text{ occurs no time in } \mathcal{T}
 \end{aligned}
 ++++
 
@@ -251,6 +251,6 @@ As for the conservation of the bindings, the run is the same at every assignment
 & \qquad \text{and} \\
 & \qquad\quad \vdash_\Omega H \mathrel{◀} g \\
 & \qquad\quad H;\ g \vdash \ell \mathrel{⇝} \mu \\
-& \qquad\quad \forall b.\ H;\ g \vdash \ell \mathrel{⊳} b \implies \mu(b) \ne \omega
+& \qquad\quad \forall \ell'.\ H;\ g \vdash \ell \mathrel{⊳} \ell' \implies \mu(\ell') \ne \omega
 \end{aligned}
 ++++
