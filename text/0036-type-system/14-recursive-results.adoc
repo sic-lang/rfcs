@@ -232,11 +232,11 @@ The shape is a function on the syntax, which the erasure computes in the mode la
 \begin{aligned}
 & \mathsf{shape}_{\varnothing; m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \text{ is not defined} &&(\mathsf{shape}_\Sigma) \\
 & {=} \\
-& \quad \mathsf{shape}_{(\Sigma,\ e); m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \\
+& \quad \mathsf{shape}_{(\Sigma,\ \mathcal{E}); m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \\
 & \quad \Xi;\ \pi \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
-& \qquad \quad e = \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \text{ for some } \mathcal{D}' \text{ and } \bar d'' \\
+& \qquad \quad \mathcal{E} = \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \text{ for some } \mathcal{D}' \text{ and } \bar d'' \\
 & \qquad \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \qquad \mathsf{where} \\
 & \qquad \qquad \quad \dots;\ D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \bar d;\ \dots \\
@@ -247,10 +247,10 @@ The shape is a function on the syntax, which the erasure computes in the mode la
 & \qquad \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D,\ \bar d[\bar s' / \bar s,\ \bar p' / \bar p]) = \Xi;\ \hat\pi \\
 & \qquad \quad \pi = \hat\pi \text{ when } \hat\pi \ne \bot \text{, and } \pi = {00}^{\mathsf{p}} \text{ when } \hat\pi = \bot \\
 & {=} \\
-& \quad \mathsf{shape}_{(\Sigma,\ e); m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \\
+& \quad \mathsf{shape}_{(\Sigma,\ \mathcal{E}); m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \\
 & \quad \mathsf{shape}_{\Sigma; m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \\
-& \quad \text{if } e \text{ is not a lifting of } D \text{ at } \Pi' \\
-& \mathsf{shape}_{(\Sigma,\ e); m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \text{ is not defined otherwise}
+& \quad \text{if } \mathcal{E} \text{ is not a lifting of } D \text{ at } \Pi' \\
+& \mathsf{shape}_{(\Sigma,\ \mathcal{E}); m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \text{ is not defined otherwise}
 \end{aligned}
 ++++
 

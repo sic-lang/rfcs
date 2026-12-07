@@ -205,8 +205,8 @@ An entry is one of three cases, the last of which, a type declaration latexmath:
 [latexmath]
 ++++
 \begin{aligned}
-& {\mathrel{::=}} &&(\mathsf{syntax}_e) \\
-& \quad e \\
+& {\mathrel{::=}} &&(\mathsf{syntax}_{\mathcal{E}}) \\
+& \quad \mathcal{E} \\
 & \quad {\mid} \\
 & \qquad f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
 & \qquad f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \\
@@ -252,7 +252,7 @@ The names that an entry introduces are latexmath:[{D_1, \dots, D_k}] for a type 
 [latexmath]
 ++++
 \begin{aligned}
-& \mathsf{names}(f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t) = \{f\} &&(\mathsf{names}_e) \\
+& \mathsf{names}(f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t) = \{f\} &&(\mathsf{names}_{\mathcal{E}}) \\
 & \mathsf{names}(f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p) = \{f\} \\[1em]
 & {=} \\
 & \quad \mathsf{names}( \\
@@ -273,22 +273,22 @@ The names that an entry introduces are latexmath:[{D_1, \dots, D_k}] for a type 
 \end{aligned}
 ++++
 
-A signature is either empty, written latexmath:[\varnothing], or a signature latexmath:[\Sigma] extended by an entry latexmath:[e], written latexmath:[{\Sigma,\ e}]:
+A signature is either empty, written latexmath:[\varnothing], or a signature latexmath:[\Sigma] extended by an entry latexmath:[\mathcal{E}], written latexmath:[{\Sigma,\ \mathcal{E}}]:
 
 [latexmath]
 ++++
 \begin{aligned}
-& \Sigma \mathrel{::=} \varnothing \mid \Sigma,\ e &&(\mathsf{syntax}_\Sigma)
+& \Sigma \mathrel{::=} \varnothing \mid \Sigma,\ \mathcal{E} &&(\mathsf{syntax}_\Sigma)
 \end{aligned}
 ++++
 
-A signature has the entries latexmath:[{e \in \Sigma}] that extend it, its last entry and those of the signature it extends:
+A signature has the entries latexmath:[{\mathcal{E} \in \Sigma}] that extend it, its last entry and those of the signature it extends:
 
 [latexmath]
 ++++
 \begin{gathered}
-\frac{}{e \in (\Sigma,\ e)}\;(\in_\Sigma.e) \\[2em]
-\frac{e_1 \in \Sigma}{e_1 \in (\Sigma,\ e_2)}\;(\in_\Sigma.e,e)
+\frac{}{\mathcal{E} \in (\Sigma,\ \mathcal{E})}\;(\in_\Sigma.\mathcal{E}) \\[2em]
+\frac{\mathcal{E}_1 \in \Sigma}{\mathcal{E}_1 \in (\Sigma,\ \mathcal{E}_2)}\;(\in_\Sigma.\mathcal{E},\mathcal{E})
 \end{gathered}
 ++++
 
@@ -325,12 +325,12 @@ The names of a signature are distinct when each of its entries introduces distin
 \begin{aligned}
 & \text{the names of } \varnothing \text{ are distinct} &&(\mathsf{names}_\Sigma) \\[1em]
 & \text{⟺} \\
-& \quad \text{the names of } \Sigma,\ e \text{ are distinct} \\
+& \quad \text{the names of } \Sigma,\ \mathcal{E} \text{ are distinct} \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
-& \qquad e \text{ introduces each of its names once} \\
-& \qquad \forall e' \in \Sigma.\ \mathsf{names}(e) \cap \mathsf{names}(e') = \varnothing \\
-& \qquad e \text{ names the constructors or the destructors of each of its types once}
+& \qquad \mathcal{E} \text{ introduces each of its names once} \\
+& \qquad \forall \mathcal{E}' \in \Sigma.\ \mathsf{names}(\mathcal{E}) \cap \mathsf{names}(\mathcal{E}') = \varnothing \\
+& \qquad \mathcal{E} \text{ names the constructors or the destructors of each of its types once}
 \end{aligned}
 ++++
 
@@ -473,8 +473,8 @@ A name is introduced by one entry at most of a signature whose names are distinc
 & \text{⟹} &&(\mathsf{unique}_\Sigma) \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
-& \qquad e_1 \in \Sigma \text{ and } e_2 \in \Sigma \\
-& \qquad e_1 \text{ and } e_2 \text{ introduce the same name} \\
-& \quad e_1 = e_2
+& \qquad \mathcal{E}_1 \in \Sigma \text{ and } \mathcal{E}_2 \in \Sigma \\
+& \qquad \mathcal{E}_1 \text{ and } \mathcal{E}_2 \text{ introduce the same name} \\
+& \quad \mathcal{E}_1 = \mathcal{E}_2
 \end{aligned}
 ++++

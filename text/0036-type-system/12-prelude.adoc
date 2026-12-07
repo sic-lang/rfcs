@@ -53,7 +53,7 @@ The prelude is the signature of the three declarations, in this order, and a sig
 ++++
 \begin{aligned}
 & \mathsf{prelude} = \varnothing,\ \mathsf{Unit},\ \mathsf{Pair},\ \mathsf{Step} &&(\mathsf{prelude}_\Sigma) \\[1em]
-& \Sigma \ni \mathsf{prelude} \iff \forall e \in \mathsf{prelude}.\ e \in \Sigma &&(\mathsf{prelude}_\in)
+& \Sigma \ni \mathsf{prelude} \iff \forall \mathcal{E} \in \mathsf{prelude}.\ \mathcal{E} \in \Sigma &&(\mathsf{prelude}_\in)
 \end{aligned}
 ++++
 

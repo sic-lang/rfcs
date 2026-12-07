@@ -37,7 +37,7 @@ The signature latexmath:[\iota(\Sigma)] is latexmath:[\Sigma] in which each cons
 \begin{aligned}
 & \iota(\varnothing) = \varnothing &&(\mathsf{interpret}_\Sigma) \\
 & \iota(\Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p) = \iota(\Sigma),\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} \iota(f) \\
-& \iota(\Sigma,\ e) = \iota(\Sigma),\ e \text{ otherwise}
+& \iota(\Sigma,\ \mathcal{E}) = \iota(\Sigma),\ \mathcal{E} \text{ otherwise}
 \end{aligned}
 ++++
 
@@ -647,7 +647,7 @@ Two closed types are equal when they compute to canonical types with the same eq
 
 === Signatures and Entries
 
-A signature is meaningful when its names are xref:./08-syntax.adoc[distinct], as the rules of the xref:./15-typing.adoc[signatures] require, and each of its entries is meaningful in the whole signature, written latexmath:[\Sigma \vDash e] for an entry latexmath:[e] of latexmath:[\Sigma].
+A signature is meaningful when its names are xref:./08-syntax.adoc[distinct], as the rules of the xref:./15-typing.adoc[signatures] require, and each of its entries is meaningful in the whole signature, written latexmath:[\Sigma \vDash \mathcal{E}] for an entry latexmath:[\mathcal{E}] of latexmath:[\Sigma].
 An entry is not made meaningful in the signature before it alone: a type declaration quantifies over the closed terms of its fields, which a larger signature may add, so that a type meaningful in a signature need not be in a larger one, while the typing ensures that it is:
 
 [latexmath]
@@ -657,7 +657,7 @@ An entry is not made meaningful in the signature before it alone: a type declara
 & \quad \vDash \Sigma \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
-& \qquad \forall e \in \Sigma.\ \Sigma \vDash e
+& \qquad \forall \mathcal{E} \in \Sigma.\ \Sigma \vDash \mathcal{E}
 \end{aligned}
 ++++
 

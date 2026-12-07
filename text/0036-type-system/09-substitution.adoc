@@ -325,7 +325,7 @@ The instance of an entry with the sort variables latexmath:[\bar s], the level v
 [latexmath]
 ++++
 \begin{aligned}
-& A[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] = A[\bar s' / \bar s,\ \bar p' / \bar p][\bar l' / \bar l] &&(\mathsf{inst}_e)
+& A[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] = A[\bar s' / \bar s,\ \bar p' / \bar p][\bar l' / \bar l] &&(\mathsf{inst}_{\mathcal{E}})
 \end{aligned}
 ++++
 
