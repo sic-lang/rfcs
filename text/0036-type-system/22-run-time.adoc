@@ -210,10 +210,10 @@ The extraction conserves the bindings: the erasure by latexmath:[S^{{11}^{\maths
 & \qquad \vdash \Sigma \mathrel{▶} \\
 & \qquad \Sigma;\ \varepsilon \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
 & \qquad \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
-& \quad \exists D. \\
+& \quad \exists \mu. \\
 & \qquad \text{and} \\
-& \qquad\quad H \vdash \ell \mathrel{▶} D \\
-& \qquad\quad \forall c, \pi, \ell'.\ H(c) = \mathsf{bind}_\pi(\ell') \implies \pi \le \#\mathcal{T}(c) + D(c) \\[1em]
+& \qquad\quad H \vdash \ell \mathrel{▶} \mu \\
+& \qquad\quad \forall c, \pi, \ell'.\ H(c) = \mathsf{bind}_\pi(\ell') \implies \pi \le \#\mathcal{T}(c) + \mu(c) \\[1em]
 & \text{⟹} &&(\mathsf{cons}_{\lfloor\rfloor}.\mathsf{data}) \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
