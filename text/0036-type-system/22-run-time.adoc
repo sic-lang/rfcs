@@ -102,7 +102,7 @@ A program realizes a signature when it gives each constant that the xref:./20-ev
 & \quad \mathcal{P} \text{ realizes } \Sigma \\
 & \quad \text{and} \\
 & \qquad \forall f.\{\bar s';\ \bar p'\}.\ \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}}(f.\{\bar s';\ \bar p'\}) = M \implies \mathcal{P}(f.\{\bar s';\ \bar p'\}) = M \\
-& \qquad \forall (f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} {11}^{\mathsf{m}} \mathrel{◀} p) \in \Sigma.\ \forall \bar s', \bar l', \bar p'. \\
+& \qquad \forall (f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} {11}^{\mathsf{m}} \mathrel{◀} p) \in \Sigma.\ \forall \bar s', \bar l', \bar p'. \\
 & \qquad\quad \Sigma;\ {00}^{\gamma};\ \varepsilon \vDash^{\circledR} f.\{\bar s';\ \bar l';\ \bar p'\} : A[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p]
 \end{aligned}
 ++++
@@ -242,7 +242,7 @@ As for the conservation of the bindings, the run is the same at every assignment
 & \qquad \Sigma \text{ declares its liftings in order} \\
 & \qquad \vdash \Sigma \mathrel{▶} \\
 & \qquad \vdash \Sigma \mathrel{◀} \\
-& \qquad \forall f,\ p'.\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p' \text{ is an entry of } \Sigma \implies \varphi_\Sigma(f) = \mathsf{run}(p') \\
+& \qquad \forall f,\ p'.\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p' \text{ is an entry of } \Sigma \implies \varphi_\Sigma(f) = \mathsf{run}(p') \\
 & \qquad \Sigma;\ \varepsilon \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
 & \qquad \Sigma;\ \varepsilon \vdash t \mathrel{◀} p;\ {11}^{\mathsf{m}} \\
 & \qquad \mathsf{run}(p) = 1 \\

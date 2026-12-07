@@ -36,7 +36,7 @@ A term in a scope is one of thirteen cases:
 & \qquad \mathsf{corec}_r\ (D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a)\ \mathsf{from}\ \bar t\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ \bar g \\
 & \qquad t \mathrel{{\sim}.\{s;\ l\}_A} u \\
 & \qquad \mathsf{refl}.\{s;\ l\}_A(t) \\
-& \qquad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C,\ t,\ u) \\
+& \qquad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u) \\
 & \qquad \mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u) \\
 & \qquad \mathsf{coind}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a,\ t_1,\ t_2,\ (x_1,\ x_2).\, \bar A,\ t,\ \bar g)
 \end{aligned}
@@ -54,7 +54,7 @@ The cases are:
 * A corecursor latexmath:[{\mathsf{corec}_r\ T\ \mathsf{from}\ \bar t\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ \bar g}], which builds a term of the instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}] from the state latexmath:[\bar t], used with the grade latexmath:[r], with states latexmath:[\bar\Theta], one for each type of the block of latexmath:[D], and branches latexmath:[\bar g], one for each destructor of each type of the block, in the order of the declaration: the corecursor carries its instance, as a constructor does, so that the term determines its type.
 * An equality latexmath:[{t \mathrel{{\sim}.\{s;\ l\}_A} u}] of the terms latexmath:[t] and latexmath:[u] of the type latexmath:[A], whose sort has the quality latexmath:[s] and the level latexmath:[l]: the equality carries the type of its terms and the quality and the level of the sort of this type, so that the term determines its type and its sort.
 * A proof latexmath:[{\mathsf{refl}.\{s;\ l\}_A(t)}] of the equality of the term latexmath:[t] of the type latexmath:[A] with itself, which carries the type of its term and the quality and the level of the sort of this type, as the equality does, so that the term determines its type.
-* A transport latexmath:[{\mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C,\ t,\ u)}] of the term latexmath:[u] along the proof latexmath:[t] of the equality of the terms latexmath:[t_1] and latexmath:[t_2] of the type latexmath:[A], with the motive latexmath:[{x.\, C}], which binds the variable latexmath:[x], with an empty telescope, and whose term latexmath:[C] is in the scope extended by it: the transport carries the type and the two terms of the equality, so that the term determines its type.
+* A transport latexmath:[{\mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u)}] of the term latexmath:[u] along the proof latexmath:[t] of the equality of the terms latexmath:[t_1] and latexmath:[t_2] of the type latexmath:[A], with the motive latexmath:[{x.\, C}] of the sort latexmath:[\kappa], which binds the variable latexmath:[x], with an empty telescope, and whose term latexmath:[C] is in the scope extended by it: the transport carries the type and the two terms of the equality, so that the term determines its type, and the sort of its motive, so that the reduction reads whether the motive is a proposition.
 * A proof latexmath:[{\mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u)}] of the equality of the propositions latexmath:[A] and latexmath:[B] of the level latexmath:[l], from two terms, each over a new variable, the hypothesis, with an empty telescope: the term latexmath:[t], a proof of latexmath:[B] over a proof latexmath:[x] of latexmath:[A], and the term latexmath:[u], a proof of latexmath:[A] over a proof latexmath:[y] of latexmath:[B], each in the scope extended by its variable; the proof carries the level and the two propositions, so that the term determines its type.
 * A proof latexmath:[{\mathsf{coind}(T,\ t_1,\ t_2,\ (x_1,\ x_2).\, \bar A,\ t,\ \bar g)}] by coinduction of the equality of the terms latexmath:[t_1] and latexmath:[t_2] of the instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}] of a codata type, with the relations latexmath:[\bar A], a term for each type of the block of latexmath:[D], the first one first, as the arguments latexmath:[\bar t] are, each a proposition in the scope extended by two new variables latexmath:[x_1] and latexmath:[x_2], with empty telescopes, the two terms that it relates, the proof latexmath:[t] that the relation of latexmath:[D] relates latexmath:[t_1] and latexmath:[t_2], and the branches latexmath:[\bar g] of the destructors, one for each destructor of each type of the block, in the order of the declaration, each over two terms of the type of its destructor, the hypothesis that its relation relates them and the arguments of the destructor: the proof carries its instance and its two terms, so that the term determines its type.
 
@@ -208,8 +208,8 @@ An entry is one of three cases, the last of which, a type declaration latexmath:
 & {\mathrel{::=}} &&(\mathsf{syntax}_{\mathcal{E}}) \\
 & \quad \mathcal{E} \\
 & \quad {\mid} \\
-& \qquad f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
-& \qquad f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \\
+& \qquad f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
+& \qquad f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\
 & \qquad \mathcal{D} \\[1em]
 & {\mathrel{::=}} &&(\mathsf{syntax}_{\mathcal{D}}) \\
 & \quad \mathcal{D} \\
@@ -225,24 +225,24 @@ An entry is one of three cases, the last of which, a type declaration latexmath:
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \\
 & \qquad \qquad \quad {\mid} \\
-& \qquad \qquad \qquad d_{11} : (\Theta_{11} \vdash B_{11} \mathrel{◀} \psi_{11}) \mathrel{▶} p_{11};\ q_{11} \mathrel{◀} \varsigma_{11} \\
+& \qquad \qquad \qquad d_{11} : (\Theta_{11} \vdash B_{11} : \kappa_{B_{11}} \mathrel{◀} \psi_{11}) \mathrel{▶} p_{11};\ q_{11} \mathrel{◀} \varsigma_{11} \\
 & \qquad \qquad \qquad \dots \\
-& \qquad \qquad \qquad d_{1 n_1} : (\Theta_{1 n_1} \vdash B_{1 n_1} \mathrel{◀} \psi_{1 n_1}) \mathrel{▶} p_{1 n_1};\ q_{1 n_1} \mathrel{◀} \varsigma_{1 n_1}; \\
+& \qquad \qquad \qquad d_{1 n_1} : (\Theta_{1 n_1} \vdash B_{1 n_1} : \kappa_{B_{1 n_1}} \mathrel{◀} \psi_{1 n_1}) \mathrel{▶} p_{1 n_1};\ q_{1 n_1} \mathrel{◀} \varsigma_{1 n_1}; \\
 & \qquad \qquad \dots; \\
 & \qquad \qquad D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \\
 & \qquad \qquad \quad {\mid} \\
-& \qquad \qquad \qquad d_{k1} : (\Theta_{k1} \vdash B_{k1} \mathrel{◀} \psi_{k1}) \mathrel{▶} p_{k1};\ q_{k1} \mathrel{◀} \varsigma_{k1} \\
+& \qquad \qquad \qquad d_{k1} : (\Theta_{k1} \vdash B_{k1} : \kappa_{B_{k1}} \mathrel{◀} \psi_{k1}) \mathrel{▶} p_{k1};\ q_{k1} \mathrel{◀} \varsigma_{k1} \\
 & \qquad \qquad \qquad \dots \\
-& \qquad \qquad \qquad d_{k n_k} : (\Theta_{k n_k} \vdash B_{k n_k} \mathrel{◀} \psi_{k n_k}) \mathrel{▶} p_{k n_k};\ q_{k n_k} \mathrel{◀} \varsigma_{k n_k}
+& \qquad \qquad \qquad d_{k n_k} : (\Theta_{k n_k} \vdash B_{k n_k} : \kappa_{B_{k n_k}} \mathrel{◀} \psi_{k n_k}) \mathrel{▶} p_{k n_k};\ q_{k n_k} \mathrel{◀} \varsigma_{k n_k}
 \end{aligned}
 ++++
 
 The cases are:
 
-* A constant definition latexmath:[{f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t}], which defines the constant latexmath:[f] and has sort variables latexmath:[\bar s], level variables latexmath:[\bar l], grade variables latexmath:[\bar p], the mode latexmath:[m] in which its body is checked, the ownership latexmath:[p] of its value, which its body must have, and, for each instance of latexmath:[\bar s] and latexmath:[\bar p], a type latexmath:[A] and a body latexmath:[t] in the empty scope.
-* A constant declaration latexmath:[{f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p}], which declares the constant latexmath:[f] and has the same form without a body, whose mode latexmath:[m] is the mode of its uses, and whose ownership latexmath:[p], which no body checks, is the one of the value it stands for.
+* A constant definition latexmath:[{f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t}], which defines the constant latexmath:[f] and has sort variables latexmath:[\bar s], level variables latexmath:[\bar l], grade variables latexmath:[\bar p], the mode latexmath:[m] in which its body is checked, the ownership latexmath:[p] of its value, which its body must have, and, for each instance of latexmath:[\bar s] and latexmath:[\bar p], a type latexmath:[A], the sort latexmath:[\kappa] of this type, so that the reduction reads whether the type is a proposition, and a body latexmath:[t] in the empty scope.
+* A constant declaration latexmath:[{f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p}], which declares the constant latexmath:[f] and has the same form without a body, its sort latexmath:[\kappa] included, whose mode latexmath:[m] is the mode of its uses, and whose ownership latexmath:[p], which no body checks, is the one of the value it stands for.
 * A type declaration latexmath:[{\mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \dots;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \dots}], a block of data types declared together, which has sort, level and grade variables, the constraint latexmath:[\Phi] on the instances of its sort and grade variables, the names latexmath:[{D_1, \dots, D_k}] of its types, and, for each instance of latexmath:[\bar s] and latexmath:[\bar p] that latexmath:[\Phi] admits, the parameters latexmath:[\Delta], a context, the sort latexmath:[\kappa] of its types and their bodies: each type latexmath:[D_j] has the grades latexmath:[\zeta_j] with which it uses the parameters, a vector of grades over the scope of latexmath:[\Delta], the set latexmath:[\Pi_j] of the parameters of latexmath:[\Delta] in which it is strictly positive, the same at every instance, and its constructors latexmath:[{c_{j1}, \dots, c_{j n_j}}], in order, and each constructor latexmath:[c_{ji}] the telescope latexmath:[\Theta_{ji}] of its fields, in the scope of latexmath:[\Delta].
-* A type declaration latexmath:[{\mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \dots;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \dots}], a block of codata types declared together, which has the same form, except that each type latexmath:[D_j] has destructors latexmath:[{d_{j1}, \dots, d_{j n_j}}], in order, rather than constructors: the destructor latexmath:[{d_{ji} : (\Theta_{ji} \vdash B_{ji} \mathrel{◀} \psi_{ji}) \mathrel{▶} p_{ji};\ q_{ji} \mathrel{◀} \varsigma_{ji}}] has the telescope latexmath:[\Theta_{ji}] of its arguments and its result type latexmath:[B_{ji}], in the scope of latexmath:[\Delta] extended by the destructors before it and, for latexmath:[B_{ji}], by the variables of latexmath:[\Theta_{ji}]; its result has the ownership latexmath:[\psi_{ji}] and is used with the grade latexmath:[p_{ji}], and the destructor is used with the grade latexmath:[q_{ji}] by the types of the destructors after it, in whose scope it is a second-order variable latexmath:[{d_{ji} : (\Theta_{ji} \vdash B_{ji} \mathrel{◀} \psi_{ji})}], so that a destructor may depend on the observations before it; the destructor requires the ownership latexmath:[\varsigma_{ji}] of the value that it observes, a grade, as an entry of a telescope requires one of its argument.
+* A type declaration latexmath:[{\mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \dots;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \dots}], a block of codata types declared together, which has the same form, except that each type latexmath:[D_j] has destructors latexmath:[{d_{j1}, \dots, d_{j n_j}}], in order, rather than constructors: the destructor latexmath:[{d_{ji} : (\Theta_{ji} \vdash B_{ji} : \kappa_{B_{ji}} \mathrel{◀} \psi_{ji}) \mathrel{▶} p_{ji};\ q_{ji} \mathrel{◀} \varsigma_{ji}}] has the telescope latexmath:[\Theta_{ji}] of its arguments and its result type latexmath:[B_{ji}], in the scope of latexmath:[\Delta] extended by the destructors before it and, for latexmath:[B_{ji}], by the variables of latexmath:[\Theta_{ji}], and the sort latexmath:[\kappa_{B_{ji}}] of its result type, so that the reduction reads whether its result is a proposition; its result has the ownership latexmath:[\psi_{ji}] and is used with the grade latexmath:[p_{ji}], and the destructor is used with the grade latexmath:[q_{ji}] by the types of the destructors after it, in whose scope it is a second-order variable latexmath:[{d_{ji} : (\Theta_{ji} \vdash B_{ji} \mathrel{◀} \psi_{ji})}], so that a destructor may depend on the observations before it; the destructor requires the ownership latexmath:[\varsigma_{ji}] of the value that it observes, a grade, as an entry of a telescope requires one of its argument.
 
 A block is a block of data types or a block of codata types, never both, so that each of its types is known by its constructors or by its destructors alike.
 
@@ -252,8 +252,8 @@ The names that an entry introduces are latexmath:[{D_1, \dots, D_k}] for a type 
 [latexmath]
 ++++
 \begin{aligned}
-& \mathsf{names}(f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t) = \{f\} &&(\mathsf{names}_{\mathcal{E}}) \\
-& \mathsf{names}(f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p) = \{f\} \\[1em]
+& \mathsf{names}(f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t) = \{f\} &&(\mathsf{names}_{\mathcal{E}}) \\
+& \mathsf{names}(f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p) = \{f\} \\[1em]
 & {=} \\
 & \quad \mathsf{names}( \\
 & \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
@@ -292,16 +292,16 @@ A signature has the entries latexmath:[{\mathcal{E} \in \Sigma}] that extend it,
 \end{gathered}
 ++++
 
-A signature has a constant latexmath:[{f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p}], written latexmath:[{f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \in \Sigma}], when one of its entries is a constant definition or declaration of latexmath:[f], with these variables, the mode latexmath:[m], the ownership latexmath:[p] and the type latexmath:[A], which the rules of the defined and of the declared constants share:
+A signature has a constant latexmath:[{f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p}], written latexmath:[{f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \in \Sigma}], when one of its entries is a constant definition or declaration of latexmath:[f], with these variables, the mode latexmath:[m], the ownership latexmath:[p], the type latexmath:[A] and its sort latexmath:[\kappa], which the rules of the defined and of the declared constants share:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \text{⟺} &&(\in_f) \\
-& \quad f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \in \Sigma \\
+& \quad f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \in \Sigma \\
 & \quad \text{or} \\
-& \qquad \exists t.\ (f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t) \in \Sigma \\
-& \qquad (f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p) \in \Sigma
+& \qquad \exists t.\ (f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t) \in \Sigma \\
+& \qquad (f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p) \in \Sigma
 \end{aligned}
 ++++
 
@@ -418,7 +418,7 @@ A destructor of a codata type of a block of codata types latexmath:[\mathcal{D}]
 ++++
 \begin{aligned}
 & \mathsf{rec}_{\mathcal{D}}(\varepsilon) = () &&(\mathsf{recursive}_{\bar d}) \\
-& \mathsf{rec}_{\mathcal{D}}(d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) = (\mathsf{rec}_{\mathcal{D}}(B),\ \mathsf{rec}_{\mathcal{D}}(\bar d))
+& \mathsf{rec}_{\mathcal{D}}(d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) = (\mathsf{rec}_{\mathcal{D}}(B),\ \mathsf{rec}_{\mathcal{D}}(\bar d))
 \end{aligned}
 ++++
 
@@ -433,7 +433,7 @@ The nesting latexmath:[\mathsf{nest}_{\mathcal{D};\ \Pi}(B)] of the result of a 
 & \mathsf{nest}_{\mathcal{D};\ \Pi}(B) = \mathsf{rec}_{\mathcal{D}}(B) \text{ if } \mathsf{rec}_{\mathcal{D}}(B) \ne \bot &&(\mathsf{nest}_B) \\
 & \mathsf{nest}_{\mathcal{D};\ \Pi}(B) = \mathsf{nest}_\Pi(B) \text{ otherwise} \\[1em]
 & \mathsf{nest}_{\mathcal{D};\ \Pi}(\varepsilon) = () &&(\mathsf{nest}_{\bar d}) \\
-& \mathsf{nest}_{\mathcal{D};\ \Pi}(d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) = (\mathsf{nest}_{\mathcal{D};\ \Pi}(B),\ \mathsf{nest}_{\mathcal{D};\ \Pi}(\bar d))
+& \mathsf{nest}_{\mathcal{D};\ \Pi}(d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) = (\mathsf{nest}_{\mathcal{D};\ \Pi}(B),\ \mathsf{nest}_{\mathcal{D};\ \Pi}(\bar d))
 \end{aligned}
 ++++
 

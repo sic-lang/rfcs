@@ -125,7 +125,7 @@ The parameters latexmath:[\mathsf{parameters}_\Sigma(T.d)] of the destructor lat
 & \qquad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad \dots; \\
-& \qquad \qquad D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \dots \mid d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \dots; \\
+& \qquad \qquad D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \dots \mid d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \dots; \\
 & \qquad \qquad \dots \\
 & \qquad \quad \text{is this entry} \\[1em]
 & \mathsf{parameters}_\Sigma(T.d) = ((),\ \psi_\bot,\ {\omega\omega}^{\mathsf{p}}) \text{ if } \Sigma \text{ has no such entry}
@@ -147,7 +147,7 @@ The grades latexmath:[\mathsf{grades}_\Sigma(T.\bar g)] of the branches of a cor
 & \qquad \qquad \quad D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \bar d_k \\
 & \qquad \qquad \text{is this entry} \\
 & \qquad \quad D = D_h \\
-& \qquad \quad d_{ji} : (\Theta_{ji} \vdash B_{ji} \mathrel{◀} \psi_{ji}) \mathrel{▶} p_{ji};\ q_{ji} \mathrel{◀} \varsigma_{ji} \text{ in } \bar d_j \\[1em]
+& \qquad \quad d_{ji} : (\Theta_{ji} \vdash B_{ji} : \kappa_{B_{ji}} \mathrel{◀} \psi_{ji}) \mathrel{▶} p_{ji};\ q_{ji} \mathrel{◀} \varsigma_{ji} \text{ in } \bar d_j \\[1em]
 & \mathsf{grades}_\Sigma(T.\bar g) = () \text{ if } \Sigma \text{ has no such entry}
 \end{aligned}
 ++++
@@ -192,7 +192,10 @@ The resumed types latexmath:[\mathsf{resumed}_\Sigma(T)] of an instance latexmat
 & \mathsf{resumed}_\Sigma(T) = h_1, \dots, h_n &&(\mathsf{resumed}_d) \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
-& \qquad \quad d_1 : (\Theta_1 \vdash B_1 \mathrel{◀} \psi_1),\ \dots,\ d_n : (\Theta_n \vdash B_n \mathrel{◀} \psi_n) \text{ are the destructors of this entry} \\
+& \qquad \quad d_1 : (\Theta_1 \vdash B_1 : \kappa_{B_1} \mathrel{◀} \psi_1), \\
+& \qquad \quad \dots, \\
+& \qquad \quad d_n : (\Theta_n \vdash B_n : \kappa_{B_n} \mathrel{◀} \psi_n) \\
+& \qquad \qquad \text{are the destructors of this entry} \\
 & \qquad \quad h_i \text{ is the position of } \mathsf{rec}_{\mathcal{D}}(B_i) \text{ in the block, or } \bot \text{ when } \mathsf{rec}_{\mathcal{D}}(B_i) = \bot \\[1em]
 & \mathsf{resumed}_\Sigma(T) = () \text{ if } \Sigma \text{ has no such entry}
 \end{aligned}
@@ -236,9 +239,9 @@ The arguments latexmath:[\mathsf{arguments}_\Sigma(T.\bar g)] of the branches of
 & \mathsf{arguments}_\Sigma(T.\bar g) = (j_1,\ \bar q_1 \mathrel{◀} \bar r_1,\ \psi_1,\ \varsigma_1), \dots, (j_n,\ \bar q_n \mathrel{◀} \bar r_n,\ \psi_n,\ \varsigma_n) &&(\mathsf{arguments}_{\bar g}) \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
-& \qquad \quad d_1 : (\Theta_1 \vdash B_1 \mathrel{◀} \psi_1) \mathrel{▶} p_1;\ q_1 \mathrel{◀} \varsigma_1, \\
+& \qquad \quad d_1 : (\Theta_1 \vdash B_1 : \kappa_{B_1} \mathrel{◀} \psi_1) \mathrel{▶} p_1;\ q_1 \mathrel{◀} \varsigma_1, \\
 & \qquad \quad \dots, \\
-& \qquad \quad d_n : (\Theta_n \vdash B_n \mathrel{◀} \psi_n) \mathrel{▶} p_n;\ q_n \mathrel{◀} \varsigma_n \\
+& \qquad \quad d_n : (\Theta_n \vdash B_n : \kappa_{B_n} \mathrel{◀} \psi_n) \mathrel{▶} p_n;\ q_n \mathrel{◀} \varsigma_n \\
 & \qquad \qquad \text{are the destructors of this entry} \\
 & \qquad \quad d_i \text{ a destructor of } D_{j_i} \\
 & \qquad \quad \bar q_i \mathrel{◀} \bar r_i \text{ the parameters of } \Theta_i \\[1em]
@@ -289,7 +292,7 @@ The erasure latexmath:[{\lfloor t \rfloor_{S, p}}] of a position of grade latexm
 & \quad \mathsf{corec}\ \mathsf{from}\ \lfloor \bar t \rfloor_{S, ()}\ \mathsf{with}\ \lfloor \bar g \rfloor_{S, \mathsf{grades}_\Sigma(T.\bar g), \bar\varkappa, \bar{\bar o}} \\[1em]
 & \lfloor t \mathrel{{\sim}.\{s;\ l\}_A} u \rfloor_S = \text{↯} \\
 & \lfloor \mathsf{refl}.\{s;\ l\}_A(t) \rfloor_S = \text{↯} \\
-& \lfloor \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C,\ t,\ u) \rfloor_S = \lfloor u \rfloor_S \\
+& \lfloor \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u) \rfloor_S = \lfloor u \rfloor_S \\
 & \lfloor \mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u) \rfloor_S = \text{↯} \\
 & \lfloor \mathsf{coind}(T,\ t_1,\ t_2,\ (x_1,\ x_2).\, \bar A,\ t,\ \bar g) \rfloor_S = \text{↯} \\[1em]
 & \lfloor t \rfloor_{S, p} = \text{↯} \text{ if } p \in S \\
@@ -531,7 +534,7 @@ The erasure at run time keeps the ownership: a term checked in the mode latexmat
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
 & \qquad \vdash \Sigma \mathrel{◀} \\
-& \qquad \forall f,\ p'.\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p' \text{ is an entry of } \Sigma \implies \varphi_\Sigma(f) = \mathsf{run}(p') \\
+& \qquad \forall f,\ p'.\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p' \text{ is an entry of } \Sigma \implies \varphi_\Sigma(f) = \mathsf{run}(p') \\
 & \qquad \Sigma;\ \varphi \vdash t \mathrel{◀} p;\ {11}^{\mathsf{m}} \\
 & \quad \varphi_\Sigma;\ \mathsf{run}(\varphi) \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \mathrel{◀} \mathsf{run}(p)
 \end{aligned}

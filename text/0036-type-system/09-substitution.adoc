@@ -43,8 +43,8 @@ A substitution latexmath:[\sigma] of the first order gives a term latexmath:[\si
 & (t \mathrel{{\sim}.\{s;\ l\}_A} u)[\sigma] = t[\sigma] \mathrel{{\sim}.\{s;\ l\}_{A[\sigma]}} u[\sigma] \\
 & (\mathsf{refl}.\{s;\ l\}_A(t))[\sigma] = \mathsf{refl}.\{s;\ l\}_{A[\sigma]}(t[\sigma]) \\[1em]
 & {=} \\
-& \quad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C,\ t,\ u)[\sigma] \\
-& \quad \mathsf{transp}(A[\sigma],\ t_1[\sigma],\ t_2[\sigma],\ x.\, C[\sigma],\ t[\sigma],\ u[\sigma]) \\[1em]
+& \quad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u)[\sigma] \\
+& \quad \mathsf{transp}(A[\sigma],\ t_1[\sigma],\ t_2[\sigma],\ x.\, C[\sigma] : \kappa,\ t[\sigma],\ u[\sigma]) \\[1em]
 & {=} \\
 & \quad \mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u)[\sigma] \\
 & \quad \mathsf{propext}.\{l\}(A[\sigma],\ B[\sigma],\ x.\, t[\sigma],\ y.\, u[\sigma]) \\[1em]
@@ -121,8 +121,8 @@ A substitution latexmath:[\theta] of the second order gives each variable latexm
 & (t \mathrel{{\sim}.\{s;\ l\}_A} u)[\theta] = t[\theta] \mathrel{{\sim}.\{s;\ l\}_{A[\theta]}} u[\theta] \\
 & (\mathsf{refl}.\{s;\ l\}_A(t))[\theta] = \mathsf{refl}.\{s;\ l\}_{A[\theta]}(t[\theta]) \\[1em]
 & {=} \\
-& \quad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C,\ t,\ u)[\theta] \\
-& \quad \mathsf{transp}(A[\theta],\ t_1[\theta],\ t_2[\theta],\ x.\, C[\theta],\ t[\theta],\ u[\theta]) \\[1em]
+& \quad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u)[\theta] \\
+& \quad \mathsf{transp}(A[\theta],\ t_1[\theta],\ t_2[\theta],\ x.\, C[\theta] : \kappa,\ t[\theta],\ u[\theta]) \\[1em]
 & {=} \\
 & \quad \mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u)[\theta] \\
 & \quad \mathsf{propext}.\{l\}(A[\theta],\ B[\theta],\ x.\, t[\theta],\ y.\, u[\theta]) \\[1em]
@@ -143,8 +143,10 @@ A substitution latexmath:[\theta] of the second order gives each variable latexm
 & ((\bar x;\ \bar y;\ \bar z).\, g,\ \bar g)[\theta] = ((\bar x;\ \bar y;\ \bar z).\, g[\theta],\ \bar g[\theta]) \\[1em]
 & \varepsilon[\theta] = \varepsilon &&(\mathsf{subst}_\theta.\Theta) \\
 & (x : A \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta)[\theta] = (x : A[\theta] \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta[\theta]) \\[1em]
-& \varepsilon[\theta] = \varepsilon &&(\mathsf{subst}_\theta.\bar d) \\
-& (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d)[\theta] = (d : (\Theta[\theta] \vdash B[\theta] \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d[\theta])
+& \varepsilon[\theta] = \varepsilon &&(\mathsf{subst}_\theta.\bar d) \\[1em]
+& {=} \\
+& \quad (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d)[\theta] \\
+& \quad (d : (\Theta[\theta] \vdash B[\theta] : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d[\theta])
 \end{aligned}
 ++++
 
@@ -177,7 +179,7 @@ The telescope and the result of a destructor of a codata type are in the scope o
 \begin{aligned}
 & [\bar a / \Delta,\ t.T / \varepsilon] = [\bar a / \Delta] &&(\mathsf{obs}_\theta) \\[1em]
 & {=} \\
-& \quad [\bar a / \Delta,\ t.T / (d' : (\Theta' \vdash B' \mathrel{◀} \psi') \mathrel{▶} p';\ q' \mathrel{◀} \varsigma' \mid \bar d_1)] \\
+& \quad [\bar a / \Delta,\ t.T / (d' : (\Theta' \vdash B' : \kappa_{B'} \mathrel{◀} \psi') \mathrel{▶} p';\ q' \mathrel{◀} \varsigma' \mid \bar d_1)] \\
 & \quad [(\bar a,\ \bar x.\, t.(T.d')(\bar x)) / (\Delta,\ d' : (\Theta' \vdash B' \mathrel{◀} \psi')),\ t.T / \bar d_1]
 \end{aligned}
 ++++
@@ -280,10 +282,10 @@ It instantiates the level of a sort, and the levels of every term, argument, mot
 & \quad (\mathsf{refl}.\{s;\ l_1\}_A(t))[\bar l' / \bar l] \\
 & \quad \mathsf{refl}.\{s;\ l_1[\bar l' / \bar l]\}_{A[\bar l' / \bar l]}(t[\bar l' / \bar l]) \\[1em]
 & {=} \\
-& \quad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C,\ t,\ u)[\bar l' / \bar l] \\
+& \quad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u)[\bar l' / \bar l] \\
 & \quad \mathsf{transp}( \\
 & \qquad A[\bar l' / \bar l],\ t_1[\bar l' / \bar l],\ t_2[\bar l' / \bar l], \\
-& \qquad x.\, C[\bar l' / \bar l],\ t[\bar l' / \bar l],\ u[\bar l' / \bar l]) \\[1em]
+& \qquad x.\, C[\bar l' / \bar l] : \kappa[\bar l' / \bar l],\ t[\bar l' / \bar l],\ u[\bar l' / \bar l]) \\[1em]
 & {=} \\
 & \quad \mathsf{propext}.\{l_1\}(A,\ B,\ x.\, t,\ y.\, u)[\bar l' / \bar l] \\
 & \quad \mathsf{propext}.\{l_1[\bar l' / \bar l]\}( \\
@@ -310,8 +312,8 @@ It instantiates the level of a sort, and the levels of every term, argument, mot
 & (x : A \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta)[\bar l' / \bar l] = (x : A[\bar l' / \bar l] \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta[\bar l' / \bar l]) \\[1em]
 & \varepsilon[\bar l' / \bar l] = \varepsilon &&(\mathsf{inst}_l.\bar d) \\[1em]
 & {=} \\
-& \quad (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d)[\bar l' / \bar l] \\
-& \quad (d : (\Theta[\bar l' / \bar l] \vdash B[\bar l' / \bar l] \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d[\bar l' / \bar l]) \\[1em]
+& \quad (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d)[\bar l' / \bar l] \\
+& \quad (d : (\Theta[\bar l' / \bar l] \vdash B[\bar l' / \bar l] : \kappa_B[\bar l' / \bar l] \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d[\bar l' / \bar l]) \\[1em]
 & \varepsilon[\bar l' / \bar l] = \varepsilon &&(\mathsf{inst}_l.\Gamma) \\
 & (\Gamma,\ x : A)[\bar l' / \bar l] = \Gamma[\bar l' / \bar l],\ x : A[\bar l' / \bar l] \\
 & (\Gamma,\ X : (\Theta \vdash A \mathrel{◀} \psi))[\bar l' / \bar l] = \Gamma[\bar l' / \bar l],\ X : (\Theta[\bar l' / \bar l] \vdash A[\bar l' / \bar l] \mathrel{◀} \psi)

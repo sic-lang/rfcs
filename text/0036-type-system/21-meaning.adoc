@@ -36,7 +36,7 @@ The signature latexmath:[\iota(\Sigma)] is latexmath:[\Sigma] in which each cons
 ++++
 \begin{aligned}
 & \iota(\varnothing) = \varnothing &&(\mathsf{interpret}_\Sigma) \\
-& \iota(\Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p) = \iota(\Sigma),\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} \iota(f) \\
+& \iota(\Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p) = \iota(\Sigma),\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} \iota(f) \\
 & \iota(\Sigma,\ \mathcal{E}) = \iota(\Sigma),\ \mathcal{E} \text{ otherwise}
 \end{aligned}
 ++++
@@ -228,7 +228,7 @@ A telescope is in it when its first type, if its nesting has no position, comput
 ++++
 
 The graph latexmath:[\mathsf{ty}(s_n)[\bar R\]] relates likewise closed destructors latexmath:[\bar d] to the equality latexmath:[G] of the families latexmath:[\bar a] of closed abstractions for them, one abstraction latexmath:[a_d] for each destructor latexmath:[d], written latexmath:[{(\bar d,\ G) \in \mathsf{ty}(s_n)[\bar R\]}], where latexmath:[\bar R] gives a relation latexmath:[R] at the position of each recursive destructor, and latexmath:[\bot] at the others.
-Destructors are in it when the arguments latexmath:[\Theta] of the first one are a telescope in the universe latexmath:[U_n], whatever the quality latexmath:[s], and, if it is not recursive, its result type computes at equal arguments latexmath:[\bar t], and to types of sorts that latexmath:[s_n] bounds, with an equality latexmath:[F(\bar t)] of their terms that is the same for equal arguments, and the destructors after it are for each abstraction for it, the same for equal abstractions, two abstractions being equal when they give equal results at equal arguments; if it is recursive, its results have the relation latexmath:[R] that latexmath:[\bar R] gives it, and the destructors after it are the same for every abstraction for it, on which they do not depend:
+Destructors are in it when the arguments latexmath:[\Theta] of the first one are a telescope in the universe latexmath:[U_n], whatever the quality latexmath:[s], and, if it is not recursive, its result type computes at equal arguments latexmath:[\bar t], and to types of sorts that latexmath:[s_n] bounds, of exactly the quality of the sort latexmath:[\kappa_B] that it records, with an equality latexmath:[F(\bar t)] of their terms that is the same for equal arguments, and the destructors after it are for each abstraction for it, the same for equal abstractions, two abstractions being equal when they give equal results at equal arguments; if it is recursive, its results have the relation latexmath:[R] that latexmath:[\bar R] gives it, and the destructors after it are the same for every abstraction for it, on which they do not depend:
 
 [latexmath]
 ++++
@@ -237,19 +237,22 @@ Destructors are in it when the arguments latexmath:[\Theta] of the first one are
 & \quad (\varepsilon,\ \{(\bar a_1,\ \bar a_2) \mid \bar a_1 \text{ and } \bar a_2 \text{ are families of closed abstractions}\}) \\
 & \quad \mathsf{ty}(s_n)[\bar R] \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\bar d|}) \\
-& \quad ((d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \quad \phantom{(}\{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G(a_{1d})\}) \\
 & \quad \mathsf{ty}(s_n)[\bot,\ \bar R] \\
 & \quad \text{and} \\
 & \qquad (\Theta,\ G_\Theta) \in \mathsf{ty}(U_n) \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v.\ B[\bar t / \bar x] \Downarrow v \\
-& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v.\ B[\bar t / \bar x] \Downarrow v \implies \exists \kappa_1 \preceq s_n.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v. \\
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad B[\bar t / \bar x] \Downarrow v \\
+& \qquad \qquad \exists \kappa_1 \preceq s_n \text{ of the quality of } \kappa_B.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
 & \qquad \forall (\bar t_1,\ \bar t_2) \in G_\Theta.\ F(\bar t_1) = F(\bar t_2) \\
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
 & \qquad \forall (a,\ a) \in W.\ (\bar d[a / d],\ G(a)) \in \mathsf{ty}(s_n)[\bar R] \\
 & \qquad \forall (a_1,\ a_2) \in W.\ G(a_1) = G(a_2) \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\bar d\mathsf{rec}}) \\
-& \quad ((d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \quad \phantom{(}\{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G\}) \\
 & \quad \mathsf{ty}(s_n)[R,\ \bar R] \\
 & \quad \text{and} \\
@@ -286,7 +289,7 @@ A position is read in a sort of the quality of the sort of the instance it holds
 ++++
 
 The graph latexmath:[\mathsf{ty}(s_n)[\Lambda\]] relates likewise destructors latexmath:[\bar d], none of which is recursive, and a closed substitution latexmath:[\theta] of their variables to the equality latexmath:[G] of the families of closed abstractions for them, written latexmath:[{(\bar d,\ \theta,\ G) \in \mathsf{ty}(s_n)[\Lambda\]}], where latexmath:[\Lambda] gives their nestings to the variables of the destructors, those of the arguments of the parameters: the destructors keep their variables, since the nesting of a result is read before the substitution replaces them.
-Its clauses are those of the destructors, where the result type of a destructor is read by the graph of the nestings, at its nesting, in which no name is a type of a block: a destructor whose result has no position is read as one that is not recursive, and the destructors after a destructor whose result has a position are the same for every abstraction for it, on which they do not depend, as those after a recursive destructor.
+Its clauses are those of the destructors: a destructor whose result has no position is read as one that is not recursive, its result type computing to types of sorts of exactly the quality of the sort latexmath:[\kappa_B] that it records, and the result type of a destructor whose result has a position is read by the graph of the nestings, at its nesting, in which no name is a type of a block, as an instance of a sort of exactly the quality of latexmath:[\kappa_B], the destructors after it being the same for every abstraction for it, on which they do not depend, as those after a recursive destructor.
 The relations that a nesting holds are any relations, so that an abstraction that the equality of such a result relates to another need not be related to itself, and the destructors after it would have no equality at it:
 
 [latexmath]
@@ -297,27 +300,32 @@ The relations that a nesting holds are any relations, so that an abstraction tha
 & \quad \mathsf{ty}(s_n)[\Lambda] \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\lambda|}) \\
 & \quad ( \\
-& \qquad (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \qquad (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \qquad \theta, \\
 & \qquad \{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G(a_{1d})\}) \\
 & \quad \mathsf{ty}(s_n)[\Lambda] \\
 & \quad \text{and} \\
 & \qquad \mathsf{nest}_\Lambda(B) = \bot \\
 & \qquad (\Theta[\theta],\ G_\Theta) \in \mathsf{ty}(U_n) \\
-& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ F(\bar t)) \in \mathsf{ty}(s_n)[\bot] \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v.\ B[\theta,\ \bar t / \bar x] \Downarrow v \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v. \\
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad B[\theta,\ \bar t / \bar x] \Downarrow v \\
+& \qquad \qquad \exists \kappa_1 \preceq s_n \text{ of the quality of } \kappa_B.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
 & \qquad \forall (\bar t_1,\ \bar t_2) \in G_\Theta.\ F(\bar t_1) = F(\bar t_2) \\
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
 & \qquad \forall (a,\ a) \in W.\ (\bar d,\ (\theta,\ a / d),\ G(a)) \in \mathsf{ty}(s_n)[\Lambda] \\
 & \qquad \forall (a_1,\ a_2) \in W.\ G(a_1) = G(a_2) \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\lambda|\lambda}) \\
 & \quad ( \\
-& \qquad (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \qquad (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \qquad \theta, \\
 & \qquad \{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G\}) \\
 & \quad \mathsf{ty}(s_n)[\Lambda] \\
 & \quad \text{and} \\
 & \qquad \mathsf{nest}_\Lambda(B) \neq \bot \\
 & \qquad (\Theta[\theta],\ G_\Theta) \in \mathsf{ty}(U_n) \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \kappa[B[\theta,\ \bar t / \bar x]] \text{ is of the quality of } \kappa_B \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ F(\bar t)) \in \mathsf{ty}(s_n)[\mathsf{nest}_\Lambda(B)] \\
 & \qquad \forall (\bar t_1,\ \bar t_2) \in G_\Theta.\ F(\bar t_1) = F(\bar t_2) \\
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
@@ -500,7 +508,7 @@ A first type whose nesting latexmath:[\lambda] has a position, as that of a recu
 
 The graph latexmath:[\mathsf{rt}_D(U_n)[\bar Q\]] of the destructors of the type latexmath:[D] relates closed destructors latexmath:[\bar d] to the relation latexmath:[J] of the families latexmath:[\bar a] of closed abstractions for them to the addresses of values, written latexmath:[{(\bar d,\ J) \in \mathsf{rt}_D(U_n)[\bar Q\]}], where latexmath:[\bar Q] gives a relation latexmath:[Q] at the position of each recursive destructor, and latexmath:[\bot] at the others.
 The arguments of the first destructor are a telescope in latexmath:[U_n], with the equality latexmath:[G_\Theta], and of run time, with the relation latexmath:[J_\Theta].
-If the destructor is not recursive, its result type computes at the arguments that the equality gives, to types with the equality latexmath:[F(\bar t)] and the relation of run time latexmath:[Q(\bar t)]: its abstraction is one that the equality gives to it, related by latexmath:[(\circledR_{\bar x})] at its case when its grade latexmath:[p] has a use at run time, and the destructors after it are of run time for each abstraction that the equality gives to it.
+If the destructor is not recursive, its result type computes at the arguments that the equality gives, to types of sorts of exactly the quality of the sort latexmath:[\kappa_B] that it records, with the equality latexmath:[F(\bar t)] and the relation of run time latexmath:[Q(\bar t)]: its abstraction is one that the equality gives to it, related by latexmath:[(\circledR_{\bar x})] at its case when its grade latexmath:[p] has a use at run time, and the destructors after it are of run time for each abstraction that the equality gives to it.
 If it is recursive, its results have the relation latexmath:[Q] that latexmath:[\bar Q] gives it, and the destructors after it are the same for every abstraction for it:
 
 [latexmath]
@@ -508,7 +516,7 @@ If it is recursive, its results have the relation latexmath:[Q] that latexmath:[
 \begin{aligned}
 & (\varepsilon,\ \{(H,\ \bar a,\ \ell) \mid \bar a \text{ is a family of closed abstractions}\}) \in \mathsf{rt}_D(U_n)[\bar Q] &&(\mathsf{rt}_{\bar d\varepsilon}) \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\bar d|}) \\
-& \quad ((d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \quad \phantom{(}\{(H,\ \bar a,\ \ell) \mid \\
 & \qquad \text{and} \\
 & \qquad \quad (a_d,\ a_d) \in W \\
@@ -520,12 +528,15 @@ If it is recursive, its results have the relation latexmath:[Q] that latexmath:[
 & \qquad (\Theta,\ G_\Theta) \in \mathsf{ty}(U_n) \\
 & \qquad (\Theta,\ J_\Theta) \in \mathsf{rt}(U_n) \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v.\ B[\bar t / \bar x] \Downarrow v \\
-& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v.\ B[\bar t / \bar x] \Downarrow v \implies \exists \kappa_1 \preceq U_n.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v. \\
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad B[\bar t / \bar x] \Downarrow v \\
+& \qquad \qquad \exists \kappa_1 \preceq U_n \text{ of the quality of } \kappa_B.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v.\ B[\bar t / \bar x] \Downarrow v \implies (v,\ Q(\bar t)) \in \mathsf{rt}_\Downarrow(U_n) \\
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
 & \qquad \forall (a,\ a) \in W.\ (\bar d[a / d],\ J(a)) \in \mathsf{rt}_D(U_n)[\bar Q] \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\bar d\mathsf{rec}}) \\
-& \quad ((d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \quad \phantom{(}\{(H,\ \bar a,\ \ell) \mid \\
 & \qquad \text{and} \\
 & \qquad \quad (p \notin S^{{11}^{\mathsf{m}}} \implies (H,\ a_d,\ \ell) \in \circledR_{\bar x}(i,\ \bar q' \mathrel{◀} \bar r',\ \psi,\ \varsigma,\ J_\Theta,\ \bar t \mapsto Q)) \\
@@ -564,7 +575,7 @@ Of the four clauses that read an instance of a codata type at a nesting, of the 
 ++++
 
 The graph latexmath:[\mathsf{rt}_D(U_n)[\Lambda\]] relates likewise destructors latexmath:[\bar d] of the type latexmath:[D], none of which is recursive, and a closed substitution latexmath:[\theta] of their variables to the relation latexmath:[J] of the families of closed abstractions for them to the addresses of values, written latexmath:[{(\bar d,\ \theta,\ J) \in \mathsf{rt}_D(U_n)[\Lambda\]}], where latexmath:[\Lambda] gives their nestings to the variables of the destructors, as in the graph of the nestings of the equality.
-Its clauses are those of the destructors, where the result type of a destructor is read by the graphs of the nestings, at its nesting: a destructor whose result has no position is read as one that is not recursive, the destructors after it having the same relation for equal abstractions, as in the graph of the nestings of the equality, so that the relation reads alike the observations of a term and those of the canonical term that it computes to, and the destructors after a destructor whose result has a position are the same for every abstraction for it, as those after a recursive destructor, its abstraction being related at run time alone:
+Its clauses are those of the destructors: a destructor whose result has no position is read as one that is not recursive, its result type computing to types of sorts of exactly the quality of the sort latexmath:[\kappa_B] that it records, the destructors after it having the same relation for equal abstractions, as in the graph of the nestings of the equality, so that the relation reads alike the observations of a term and those of the canonical term that it computes to, and the result type of a destructor whose result has a position is read by the graph of the nestings of run time, at its nesting, as an instance of a sort of exactly the quality of latexmath:[\kappa_B], the destructors after it being the same for every abstraction for it, as those after a recursive destructor, its abstraction being related at run time alone:
 
 [latexmath]
 ++++
@@ -572,7 +583,7 @@ Its clauses are those of the destructors, where the result type of a destructor 
 & (\varepsilon,\ \theta,\ \{(H,\ \bar a,\ \ell) \mid \bar a \text{ is a family of closed abstractions}\}) \in \mathsf{rt}_D(U_n)[\Lambda] &&(\mathsf{rt}_{\lambda\varepsilon}) \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\lambda|}) \\
 & \quad ( \\
-& \qquad (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \qquad (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \qquad \theta, \\
 & \qquad \{(H,\ \bar a,\ \ell) \mid \\
 & \qquad \quad \text{and} \\
@@ -585,14 +596,18 @@ Its clauses are those of the destructors, where the result type of a destructor 
 & \qquad \mathsf{nest}_\Lambda(B) = \bot \\
 & \qquad (\Theta[\theta],\ G_\Theta) \in \mathsf{ty}(U_n) \\
 & \qquad (\Theta[\theta],\ J_\Theta) \in \mathsf{rt}(U_n) \\
-& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ F(\bar t)) \in \mathsf{ty}(U_n)[\bot] \\
-& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ Q(\bar t)) \in \mathsf{rt}(U_n)[\bot] \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v.\ B[\theta,\ \bar t / \bar x] \Downarrow v \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v. \\
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad B[\theta,\ \bar t / \bar x] \Downarrow v \\
+& \qquad \qquad \exists \kappa_1 \preceq U_n \text{ of the quality of } \kappa_B.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v.\ B[\theta,\ \bar t / \bar x] \Downarrow v \implies (v,\ Q(\bar t)) \in \mathsf{rt}_\Downarrow(U_n) \\
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
 & \qquad \forall (a,\ a) \in W.\ (\bar d,\ (\theta,\ a / d),\ J(a)) \in \mathsf{rt}_D(U_n)[\Lambda] \\
 & \qquad \forall (a_1,\ a_2) \in W.\ J(a_1) = J(a_2) \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\lambda|\lambda}) \\
 & \quad ( \\
-& \qquad (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \qquad (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \qquad \theta, \\
 & \qquad \{(H,\ \bar a,\ \ell) \mid \\
 & \qquad \quad \text{and} \\
@@ -604,6 +619,7 @@ Its clauses are those of the destructors, where the result type of a destructor 
 & \qquad \mathsf{nest}_\Lambda(B) \neq \bot \\
 & \qquad (\Theta[\theta],\ G_\Theta) \in \mathsf{ty}(U_n) \\
 & \qquad (\Theta[\theta],\ J_\Theta) \in \mathsf{rt}(U_n) \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \kappa[B[\theta,\ \bar t / \bar x]] \text{ is of the quality of } \kappa_B \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ Q(\bar t)) \in \mathsf{rt}(U_n)[\mathsf{nest}_\Lambda(B)] \\
 & \qquad \forall a.\ (\bar d,\ (\theta,\ a / d),\ J) \in \mathsf{rt}_D(U_n)[\Lambda]
 \end{aligned}
@@ -706,11 +722,11 @@ A constant definition is meaningful when its body is a term of its type, and a c
 ++++
 \begin{aligned}
 & \text{⟺} &&({\vDash}\mathsf{def}) \\
-& \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
+& \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
 & \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall \eta. \\
 & \qquad \Sigma \vDash t[\bar s' / \bar s,\ \bar p' / \bar p][\eta] : A[\bar s' / \bar s,\ \bar p' / \bar p][\eta] \\[1em]
 & \text{⟺} &&({\vDash}\mathsf{decl}) \\
-& \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \\
+& \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\
 & \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall \eta. \\
 & \qquad \Sigma \vDash \iota(f.\{\bar s';\ \bar p'\})[\eta] : A[\bar s' / \bar s,\ \bar p' / \bar p][\eta]
 \end{aligned}
@@ -852,7 +868,7 @@ Here latexmath:[\mathcal{D}] is at an instance latexmath:[\bar s'], latexmath:[\
 
 === Destructors of a Block
 
-The destructors of a codata type of a block latexmath:[\mathcal{D}], strictly positive in the parameters latexmath:[\Pi], whose xref:./08-syntax.adoc#destructors-of-a-block[nestings] latexmath:[\mathsf{nest}_{\mathcal{D};\ \Pi}] gives before any substitution, are equal in a sort latexmath:[\kappa] at two closed substitutions latexmath:[\theta_1] and latexmath:[\theta_2] of their scope when the premises of the rules latexmath:[(\bar d_{\kappa|})], latexmath:[(\bar d_{\kappa\lambda})] and latexmath:[(\bar d_{\kappa\mathsf{rec}})] of the xref:./15-typing.adoc#formation-of-the-destructors-of-a-block[destructors of a block] are meaningful: the arguments of the first one are equal telescopes in the universe of the level of latexmath:[\kappa]; if it is not recursive, its results at equal arguments are equal types of a sort that latexmath:[\kappa] bounds, and the destructors after it are equal for every pair of abstractions for it whose instances at equal arguments are equal terms of its result, as latexmath:[(\mathsf{eq}_X)] relates them, if the nesting of its result has no position, and for every pair of abstractions for it, on which they do not depend, otherwise; if it is recursive, its result is the instance latexmath:[T_D(\bar x_\Delta)] of the block at the parameters themselves, and the destructors after it are equal for every pair of abstractions for it, on which they do not depend.
+The destructors of a codata type of a block latexmath:[\mathcal{D}], strictly positive in the parameters latexmath:[\Pi], whose xref:./08-syntax.adoc#destructors-of-a-block[nestings] latexmath:[\mathsf{nest}_{\mathcal{D};\ \Pi}] gives before any substitution, are equal in a sort latexmath:[\kappa] at two closed substitutions latexmath:[\theta_1] and latexmath:[\theta_2] of their scope when the premises of the rules latexmath:[(\bar d_{\kappa|})], latexmath:[(\bar d_{\kappa\lambda})] and latexmath:[(\bar d_{\kappa\mathsf{rec}})] of the xref:./15-typing.adoc#formation-of-the-destructors-of-a-block[destructors of a block] are meaningful: the arguments of the first one are equal telescopes in the universe of the level of latexmath:[\kappa]; if it is not recursive, its results at equal arguments are equal types of the sort that it records, which latexmath:[\kappa] bounds, and the destructors after it are equal for every pair of abstractions for it whose instances at equal arguments are equal terms of its result, as latexmath:[(\mathsf{eq}_X)] relates them, if the nesting of its result has no position, and for every pair of abstractions for it, on which they do not depend, otherwise; if it is recursive, its result is the instance latexmath:[T_D(\bar x_\Delta)] of the block at the parameters themselves, the sort that it records is latexmath:[\kappa], and the destructors after it are equal for every pair of abstractions for it, on which they do not depend.
 Destructors live in a sort in a context when they are equal at equal closed substitutions of the context:
 
 [latexmath]
@@ -860,25 +876,28 @@ Destructors live in a sort in a context when they are equal at equal closed subs
 \begin{aligned}
 & \Sigma \vDash^{()}_{\theta_1,\ \theta_2} \varepsilon : \kappa \iff \text{the names of } \Sigma \text{ are distinct} &&({\vDash}\bar d_{\kappa\varepsilon}) \\[1em]
 & \text{⟺} &&({\vDash}\bar d_{\kappa|}) \\
-& \quad \Sigma \vDash^{(\bot,\ \bar\lambda)}_{\theta_1,\ \theta_2} (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
+& \quad \Sigma \vDash^{(\bot,\ \bar\lambda)}_{\theta_1,\ \theta_2} (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
 & \quad \text{and} \\
 & \qquad \Sigma \vDash \Theta[\theta_1] \equiv \Theta[\theta_2] : U_l \text{ where } l \text{ is the level of } \kappa \\
-& \qquad \exists \kappa_1 \preceq \kappa.\ \forall (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Theta[\theta_1]).\ \Sigma \vDash B[\theta_1,\ \sigma_1] \equiv B[\theta_2,\ \sigma_2] : \kappa_1 \\
+& \qquad \kappa_B \preceq \kappa \\
+& \qquad \forall (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Theta[\theta_1]).\ \Sigma \vDash B[\theta_1,\ \sigma_1] \equiv B[\theta_2,\ \sigma_2] : \kappa_B \\
 & \qquad \forall \bar x.\, B_1,\ \bar x.\, B_2. \\
 & \qquad \quad \text{⟹} \\
 & \qquad \qquad \forall (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Theta[\theta_1]).\ \Sigma \vDash B_1[\sigma_1] \equiv B_2[\sigma_2] : B[\theta_1,\ \sigma_1] \\
 & \qquad \qquad \Sigma \vDash^{\bar\lambda}_{(\theta_1,\ \bar x.\, B_1),\ (\theta_2,\ \bar x.\, B_2)} \bar d : \kappa \\[1em]
 & \text{⟺} \text{ if } \lambda \ne \bot \text{ and } \lambda \text{ is no type of } \mathcal{D} &&({\vDash}\bar d_{\kappa\lambda}) \\
-& \quad \Sigma \vDash^{(\lambda,\ \bar\lambda)}_{\theta_1,\ \theta_2} (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
+& \quad \Sigma \vDash^{(\lambda,\ \bar\lambda)}_{\theta_1,\ \theta_2} (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
 & \quad \text{and} \\
 & \qquad \Sigma \vDash \Theta[\theta_1] \equiv \Theta[\theta_2] : U_l \text{ where } l \text{ is the level of } \kappa \\
-& \qquad \exists \kappa_1 \preceq \kappa.\ \forall (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Theta[\theta_1]).\ \Sigma \vDash B[\theta_1,\ \sigma_1] \equiv B[\theta_2,\ \sigma_2] : \kappa_1 \\
+& \qquad \kappa_B \preceq \kappa \\
+& \qquad \forall (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Theta[\theta_1]).\ \Sigma \vDash B[\theta_1,\ \sigma_1] \equiv B[\theta_2,\ \sigma_2] : \kappa_B \\
 & \qquad \forall \bar x.\, B_1,\ \bar x.\, B_2.\ \Sigma \vDash^{\bar\lambda}_{(\theta_1,\ \bar x.\, B_1),\ (\theta_2,\ \bar x.\, B_2)} \bar d : \kappa \\[1em]
 & \text{⟺} &&({\vDash}\bar d_{\kappa\mathsf{rec}}) \\
-& \quad \Sigma \vDash^{(D,\ \bar\lambda)}_{\theta_1,\ \theta_2} (d : (\Theta \vdash B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
+& \quad \Sigma \vDash^{(D,\ \bar\lambda)}_{\theta_1,\ \theta_2} (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
 & \quad \text{and} \\
 & \qquad \Sigma \vDash \Theta[\theta_1] \equiv \Theta[\theta_2] : U_l \text{ where } l \text{ is the level of } \kappa \\
 & \qquad B = T_D(\bar x_\Delta) \\
+& \qquad \kappa_B = \kappa \\
 & \qquad \forall \bar x.\, B_1,\ \bar x.\, B_2.\ \Sigma \vDash^{\bar\lambda}_{(\theta_1,\ \bar x.\, B_1),\ (\theta_2,\ \bar x.\, B_2)} \bar d : \kappa \\[1em]
 & \text{⟺} &&({\vDash}\Gamma_{\bar d}) \\
 & \quad \Sigma;\ \Gamma \vDash_{\mathcal{D};\ \Pi} \bar d : \kappa \\
@@ -910,7 +929,7 @@ An interpretation latexmath:[\iota] interprets a signature when it gives each co
 \begin{aligned}
 & \text{⟺} &&(\mathsf{hyp}_\iota) \\
 & \quad \iota \text{ interprets } \Sigma \\
-& \quad \forall (f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p) \in \Sigma.\ \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p
+& \quad \forall (f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p) \in \Sigma.\ \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p
 \end{aligned}
 ++++
 
@@ -1056,13 +1075,13 @@ Every judgment of the typing is meaningful under an interpretation that interpre
 & \text{⟹} &&(\mathsf{sound}.\mathsf{def}) \\
 & \quad \text{and} \\
 & \qquad \iota \text{ interprets } \Sigma \\
-& \qquad \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
-& \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\[1em]
+& \qquad \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
+& \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\[1em]
 & \text{⟹} &&(\mathsf{sound}.\mathsf{decl}) \\
 & \quad \text{and} \\
-& \qquad \iota \text{ interprets } \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \\
-& \qquad \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \\
-& \quad \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \\[1em]
+& \qquad \iota \text{ interprets } \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\
+& \qquad \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\
+& \quad \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\[1em]
 & \text{⟹} &&(\mathsf{sound}.\mathsf{data}) \\
 & \quad \text{and} \\
 & \qquad \iota \text{ interprets } \Sigma \\
