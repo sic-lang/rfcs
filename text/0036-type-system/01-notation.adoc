@@ -101,6 +101,7 @@ The letter latexmath:[\varepsilon] is the empty sequence of every kind, such as 
 A subscript has one of three roles: a number marks objects of the same kind that come from different premises or from different parts of a context, as latexmath:[\gamma_1] and latexmath:[\gamma_2], which are then all numbered, while an object that a rule or a formula relates to another takes a prime instead; an index, a natural number, marks the member of a family, as latexmath:[\Theta_{ji}] and latexmath:[D_j], or the element of a sequence, as latexmath:[\pi_b] of latexmath:[\bar\pi]; and a letter of another kind marks the object of its own kind that belongs to the object of that letter, as latexmath:[\kappa_C] and latexmath:[\varphi_\Sigma].
 The number comes first, then the indices, as in latexmath:[\Theta_{1ji}], and a subscript never selects a component.
 A prime marks an object of the kind of the one without it that a rule or a formula relates to it, as the term latexmath:[t'] to which latexmath:[t] reduces in latexmath:[{\Sigma \vdash t \longrightarrow t'}] or the arguments latexmath:[\bar s'] of an instance in place of the variables latexmath:[\bar s]; a rule of equality whose objects already have their letters and their subscripts, as those of a transport, writes with a prime the object equal to each, as latexmath:[{t_1 \equiv t_1'}].
+A hat, as on latexmath:[\hat r] and latexmath:[\hat\pi], keeps the kind of its letter, as a prime does.
 
 == Names of Rules and Formulas
 
