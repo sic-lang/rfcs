@@ -325,7 +325,7 @@ The instance of an entry with the sort variables latexmath:[\bar s], the level v
 [latexmath]
 ++++
 \begin{aligned}
-& A[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] = A[\bar s' / \bar s,\ \bar p' / \bar p][\bar l' / \bar l] &&(\mathsf{inst}_e)
+& A[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] = A[\bar s' / \bar s,\ \bar p' / \bar p][\bar l' / \bar l] &&(\mathsf{inst}_{\mathcal{E}})
 \end{aligned}
 ++++
 
@@ -347,7 +347,7 @@ A substitution followed by another one is a single one, which substitutes the se
 [latexmath]
 ++++
 \begin{aligned}
-& t[\sigma][\tau] = t[\sigma'] \text{ if } \sigma'(x) = \sigma(x)[\tau] \text{ for each } x &&(\mathsf{comp}_\sigma) \\[1em]
+& t[\sigma_1][\sigma_2] = t[\sigma_3] \text{ if } \sigma_3(x) = \sigma_1(x)[\sigma_2] \text{ for each } x &&(\mathsf{comp}_\sigma) \\[1em]
 & t[\theta_1][\theta_2] = t[\theta_3] &&(\mathsf{comp}_\theta.t) \\
 & \quad \text{if}\ \theta_3(x) = \bar x.\, B[\theta_2] \text{ for each } x \text{ such that } \theta_1(x) = \bar x.\, B \\[1em]
 & \Theta[\theta_1][\theta_2] = \Theta[\theta_3] &&(\mathsf{comp}_\theta.\Theta) \\
@@ -386,7 +386,7 @@ The value of an instantiated level is the value of the level under the values of
 [latexmath]
 ++++
 \begin{aligned}
-& [\![l[\bar l' / \bar l]]\!]_\rho = [\![l]\!]_{\rho'} \text{ if } \rho'(l_i) = [\![l'_i]\!]_\rho \text{ for each } i &&(\mathsf{instance}_l) \\[1em]
+& [\![l[\bar l' / \bar l]]\!]_\eta = [\![l]\!]_{\eta'} \text{ if } \eta'(l_i) = [\![l'_i]\!]_\eta \text{ for each } i &&(\mathsf{instance}_l) \\[1em]
 & l[\bar l_1 / \bar l][\bar l_2 / \bar l'] = l[\bar l_1[\bar l_2 / \bar l'] / \bar l] &&(\mathsf{comp}_l.l) \\[1em]
 & t[\bar l_1 / \bar l][\bar l_2 / \bar l'] = t[\bar l_1[\bar l_2 / \bar l'] / \bar l] &&(\mathsf{comp}_l.t) \\[1em]
 & \Theta[\bar l_1 / \bar l][\bar l_2 / \bar l'] = \Theta[\bar l_1[\bar l_2 / \bar l'] / \bar l] &&(\mathsf{comp}_l.\Theta) \\[1em]

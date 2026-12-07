@@ -53,7 +53,7 @@ The prelude is the signature of the three declarations, in this order, and a sig
 ++++
 \begin{aligned}
 & \mathsf{prelude} = \varnothing,\ \mathsf{Unit},\ \mathsf{Pair},\ \mathsf{Step} &&(\mathsf{prelude}_\Sigma) \\[1em]
-& \Sigma \ni \mathsf{prelude} \iff \forall e \in \mathsf{prelude}.\ e \in \Sigma &&(\mathsf{prelude}_\in)
+& \Sigma \ni \mathsf{prelude} \iff \forall \mathcal{E} \in \mathsf{prelude}.\ \mathcal{E} \in \Sigma &&(\mathsf{prelude}_\in)
 \end{aligned}
 ++++
 
@@ -80,19 +80,19 @@ The level latexmath:[\mathsf{level}_{\bar\kappa}(l)] of a packing is the join of
 
 === Unpacking
 
-The unpacking latexmath:[{\mathsf{unpack}_r\ u : \langle \Theta \rangle_{\bar\kappa;\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ b}] of the term latexmath:[u] of the packing of latexmath:[\Theta] into the term latexmath:[b], over the variables of latexmath:[\Theta], is a recursor on each pair, then on the unit, each using its term with the grade latexmath:[r], with the motive latexmath:[{z.\, C}] of the sort latexmath:[\kappa], which does not depend on the term latexmath:[z] eliminated; the branch of the pair unpacks its second field into latexmath:[b], which does not use the variable latexmath:[y] of this field, and these recursors, on types without nested field, carry the ownership latexmath:[{11}^{\mathsf{p}}] twice:
+The unpacking latexmath:[{\mathsf{unpack}_r\ t : \langle \Theta \rangle_{\bar\kappa;\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ u}] of the term latexmath:[t] of the packing of latexmath:[\Theta] into the term latexmath:[u], over the variables of latexmath:[\Theta], is a recursor on each pair, then on the unit, each using its term with the grade latexmath:[r], with the motive latexmath:[{z.\, C}] of the sort latexmath:[\kappa], which does not depend on the term latexmath:[z] eliminated; the branch of the pair unpacks its second field into latexmath:[u], which does not use the variable latexmath:[y] of this field, and these recursors, on types without nested field, carry the ownership latexmath:[{11}^{\mathsf{p}}] twice:
 
 [latexmath]
 ++++
 \begin{aligned}
 & {=} &&(\mathsf{unpack}) \\
-& \quad \mathsf{unpack}_r\ u : \langle \varepsilon \rangle_{();\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ b \\
-& \quad \mathsf{rec}_{r;\ {11}^{\mathsf{p}};\ {11}^{\mathsf{p}}}\ (\mathsf{Unit}.\{;\ l;\}\ ())\ u\ \mathsf{return}\ z.\, C : \kappa\ \mathsf{with}\ \mathsf{Unit}.\mathsf{mk}() \Rightarrow b \\[1em]
+& \quad \mathsf{unpack}_r\ t : \langle \varepsilon \rangle_{();\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ u \\
+& \quad \mathsf{rec}_{r;\ {11}^{\mathsf{p}};\ {11}^{\mathsf{p}}}\ (\mathsf{Unit}.\{;\ l;\}\ ())\ t\ \mathsf{return}\ z.\, C : \kappa\ \mathsf{with}\ \mathsf{Unit}.\mathsf{mk}() \Rightarrow u \\[1em]
 & {=} \\
-& \quad \mathsf{unpack}_r\ u : \langle x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta \rangle_{(s_{l'},\ \bar\kappa);\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ b \\
-& \quad \mathsf{rec}_{r;\ {11}^{\mathsf{p}};\ {11}^{\mathsf{p}}}\ (\mathsf{Pair}.\{s;\ l', \mathsf{level}_{\bar\kappa}(l);\ p, r'\}\ (A,\ x.\, \langle \Theta \rangle_{\bar\kappa;\ l}))\ u \\
+& \quad \mathsf{unpack}_r\ t : \langle x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta \rangle_{(s_{l'},\ \bar\kappa);\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ u \\
+& \quad \mathsf{rec}_{r;\ {11}^{\mathsf{p}};\ {11}^{\mathsf{p}}}\ (\mathsf{Pair}.\{s;\ l', \mathsf{level}_{\bar\kappa}(l);\ p, r'\}\ (A,\ x.\, \langle \Theta \rangle_{\bar\kappa;\ l}))\ t \\
 & \qquad \mathsf{return}\ z.\, C : \kappa \\
-& \qquad \mathsf{with}\ \mathsf{Pair}.\mathsf{mk}(x,\ y) \Rightarrow \mathsf{unpack}_r\ y : \langle \Theta \rangle_{\bar\kappa;\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ b
+& \qquad \mathsf{with}\ \mathsf{Pair}.\mathsf{mk}(x,\ y) \Rightarrow \mathsf{unpack}_r\ y : \langle \Theta \rangle_{\bar\kappa;\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ u
 \end{aligned}
 ++++
 
@@ -120,23 +120,23 @@ In a block latexmath:[\mathcal{D}] of codata types latexmath:[{D_1, \dots, D_k}]
 \end{aligned}
 ++++
 
-The resumption latexmath:[{\mathsf{resume}_{r;\ \chi}(v,\ T : \kappa,\ \bar\Theta,\ \bar g)}] of the position latexmath:[v] of the instance latexmath:[{T = D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], of the sort latexmath:[\kappa], by the corecursor of the grade latexmath:[r] with the states latexmath:[\bar\Theta] and the branches latexmath:[\bar g], is a recursor on latexmath:[v], which carries the ownership latexmath:[{11}^{\mathsf{p}}] twice as those of the unpacking do, with the motive latexmath:[{z.\, T}], which unpacks a new state into the corecursor of latexmath:[T] from the variables latexmath:[\bar y_j] of the state latexmath:[\Theta_j] of latexmath:[D_j], of the sorts latexmath:[\bar\kappa_j] and of the join latexmath:[{l_j = \mathsf{level}_{\bar\kappa_j}(0)}] of their levels, and gives a term already built itself; the resumption latexmath:[{\mathsf{resume}_{B;\ r;\ \chi}(v,\ T : \kappa,\ \bar\Theta,\ \bar g)}] of the term latexmath:[v] of the branch of a destructor whose result is latexmath:[B], observed in a corecursor of the instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], is the resumption of latexmath:[v] by the corecursor of the type of the block that latexmath:[B] names, if the destructor is recursive, and latexmath:[v] otherwise:
+The resumption latexmath:[{\mathsf{resume}_{r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g)}] of the position latexmath:[t] of the instance latexmath:[{T = D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], of the sort latexmath:[\kappa], by the corecursor of the grade latexmath:[r] with the states latexmath:[\bar\Theta] and the branches latexmath:[\bar g], is a recursor on latexmath:[t], which carries the ownership latexmath:[{11}^{\mathsf{p}}] twice as those of the unpacking do, with the motive latexmath:[{z.\, T}], which unpacks a new state into the corecursor of latexmath:[T] from the variables latexmath:[\bar y_j] of the state latexmath:[\Theta_j] of latexmath:[D_j], of the sorts latexmath:[\bar\kappa_j] and of the join latexmath:[{l_j = \mathsf{level}_{\bar\kappa_j}(0)}] of their levels, and gives a term already built itself; the resumption latexmath:[{\mathsf{resume}_{B;\ r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g)}] of the term latexmath:[t] of the branch of a destructor whose result is latexmath:[B], observed in a corecursor of the instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], is the resumption of latexmath:[t] by the corecursor of the type of the block that latexmath:[B] names, if the destructor is recursive, and latexmath:[t] otherwise:
 
 [latexmath]
 ++++
 \begin{aligned}
 & {=} &&(\mathsf{resume}) \\
-& \quad \mathsf{resume}_{r;\ \chi}(v,\ T : \kappa,\ \bar\Theta,\ \bar g) \\
-& \quad \mathsf{rec}_{{11}^{\mathsf{p}};\ {11}^{\mathsf{p}};\ {11}^{\mathsf{p}}}\ \mathsf{pos}_{r;\ \chi}(\Theta_j : \bar\kappa_j,\ T : \kappa)\ v \\
+& \quad \mathsf{resume}_{r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g) \\
+& \quad \mathsf{rec}_{{11}^{\mathsf{p}};\ {11}^{\mathsf{p}};\ {11}^{\mathsf{p}}}\ \mathsf{pos}_{r;\ \chi}(\Theta_j : \bar\kappa_j,\ T : \kappa)\ t \\
 & \qquad \mathsf{return}\ z.\, T : \kappa \\
 & \qquad \mathsf{with} \\
 & \qquad \quad (\mathsf{Step}.\mathsf{next}(x) \Rightarrow \\
 & \qquad \qquad \phantom{(}\mathsf{unpack}_r\ x : \langle \Theta_j \rangle_{\bar\kappa_j;\ l_j}\ \mathsf{return}\ T : \kappa\ \mathsf{with}\ \mathsf{corec}_r\ T\ \mathsf{from}\ \bar y_j\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ \bar g, \\
 & \qquad \quad \phantom{(}\mathsf{Step}.\mathsf{done}(x) \Rightarrow x) \\[1em]
 & {=} \text{ if} &&(\mathsf{resume}_B) \\
-& \quad \mathsf{resume}_{B;\ r;\ \chi}(v,\ D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a : \kappa,\ \bar\Theta,\ \bar g) \\
-& \quad \mathsf{resume}_{r;\ \chi}(v,\ D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a : \kappa,\ \bar\Theta,\ \bar g) \\
+& \quad \mathsf{resume}_{B;\ r;\ \chi}(t,\ D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a : \kappa,\ \bar\Theta,\ \bar g) \\
+& \quad \mathsf{resume}_{r;\ \chi}(t,\ D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a : \kappa,\ \bar\Theta,\ \bar g) \\
 & \quad \mathsf{rec}_{\mathcal{D}}(B) = D_j \\[1em]
-& \mathsf{resume}_{B;\ r;\ \chi}(v,\ T : \kappa,\ \bar\Theta,\ \bar g) = v \text{ otherwise}
+& \mathsf{resume}_{B;\ r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g) = t \text{ otherwise}
 \end{aligned}
 ++++

@@ -198,15 +198,15 @@ The parameters themselves latexmath:[\bar x_\Delta] of a context latexmath:[\Del
 An entry of a signature has sort variables, level variables and grade variables, and an instance of its sort and grade variables gives a quality to each sort variable and a grade to each grade variable.
 The sort and grade variables are not part of the terms: since an entry is checked for each instance of them, its type, its body, its parameters and its sort are given for each instance, written with the variables as a rule is written with the variables of its fraction, so that the terms carry qualities and grades only.
 The level variables are part of the terms, since an entry is checked once with them.
-A type declaration also has a constraint latexmath:[C], any predicate on the instances of its sort and grade variables, which are finitely many, that gives the instances at which its types exist.
+A type declaration also has a constraint latexmath:[\Phi], any predicate on the instances of its sort and grade variables, which are finitely many, that gives the instances at which its types exist.
 
 An entry is one of three cases, the last of which, a type declaration latexmath:[\mathcal{D}], is a block of data types or a block of codata types:
 
 [latexmath]
 ++++
 \begin{aligned}
-& {\mathrel{::=}} &&(\mathsf{syntax}_e) \\
-& \quad e \\
+& {\mathrel{::=}} &&(\mathsf{syntax}_{\mathcal{E}}) \\
+& \quad \mathcal{E} \\
 & \quad {\mid} \\
 & \qquad f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
 & \qquad f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \\
@@ -214,14 +214,14 @@ An entry is one of three cases, the last of which, a type declaration latexmath:
 & {\mathrel{::=}} &&(\mathsf{syntax}_{\mathcal{D}}) \\
 & \quad \mathcal{D} \\
 & \quad {\mid} \\
-& \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \\
+& \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \\
 & \qquad \qquad \quad c_{11} : \Theta_{11} \mid \dots \mid c_{1 n_1} : \Theta_{1 n_1}; \\
 & \qquad \qquad \dots; \\
 & \qquad \qquad D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \\
 & \qquad \qquad \quad c_{k1} : \Theta_{k1} \mid \dots \mid c_{k n_k} : \Theta_{k n_k} \\
-& \qquad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \\
+& \qquad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \\
 & \qquad \qquad \quad {\mid} \\
@@ -241,8 +241,8 @@ The cases are:
 
 * A constant definition latexmath:[{f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t}], which defines the constant latexmath:[f] and has sort variables latexmath:[\bar s], level variables latexmath:[\bar l], grade variables latexmath:[\bar p], the mode latexmath:[m] in which its body is checked, the ownership latexmath:[p] of its value, which its body must have, and, for each instance of latexmath:[\bar s] and latexmath:[\bar p], a type latexmath:[A] and a body latexmath:[t] in the empty scope.
 * A constant declaration latexmath:[{f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p}], which declares the constant latexmath:[f] and has the same form without a body, whose mode latexmath:[m] is the mode of its uses, and whose ownership latexmath:[p], which no body checks, is the one of the value it stands for.
-* A type declaration latexmath:[{\mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \dots;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \dots}], a block of data types declared together, which has sort, level and grade variables, the constraint latexmath:[C] on the instances of its sort and grade variables, the names latexmath:[{D_1, \dots, D_k}] of its types, and, for each instance of latexmath:[\bar s] and latexmath:[\bar p] that latexmath:[C] admits, the parameters latexmath:[\Delta], a context, the sort latexmath:[\kappa] of its types and their bodies: each type latexmath:[D_j] has the grades latexmath:[\zeta_j] with which it uses the parameters, a vector of grades over the scope of latexmath:[\Delta], the set latexmath:[\Pi_j] of the parameters of latexmath:[\Delta] in which it is strictly positive, the same at every instance, and its constructors latexmath:[{c_{j1}, \dots, c_{j n_j}}], in order, and each constructor latexmath:[c_{ji}] the telescope latexmath:[\Theta_{ji}] of its fields, in the scope of latexmath:[\Delta].
-* A type declaration latexmath:[{\mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \dots;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \dots}], a block of codata types declared together, which has the same form, except that each type latexmath:[D_j] has destructors latexmath:[{d_{j1}, \dots, d_{j n_j}}], in order, rather than constructors: the destructor latexmath:[{d_{ji} : (\Theta_{ji} \vdash B_{ji} \mathrel{◀} \psi_{ji}) \mathrel{▶} p_{ji};\ q_{ji} \mathrel{◀} \varsigma_{ji}}] has the telescope latexmath:[\Theta_{ji}] of its arguments and its result type latexmath:[B_{ji}], in the scope of latexmath:[\Delta] extended by the destructors before it and, for latexmath:[B_{ji}], by the variables of latexmath:[\Theta_{ji}]; its result has the ownership latexmath:[\psi_{ji}] and is used with the grade latexmath:[p_{ji}], and the destructor is used with the grade latexmath:[q_{ji}] by the types of the destructors after it, in whose scope it is a second-order variable latexmath:[{d_{ji} : (\Theta_{ji} \vdash B_{ji} \mathrel{◀} \psi_{ji})}], so that a destructor may depend on the observations before it; the destructor requires the ownership latexmath:[\varsigma_{ji}] of the value that it observes, a grade, as an entry of a telescope requires one of its argument.
+* A type declaration latexmath:[{\mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \dots;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \dots}], a block of data types declared together, which has sort, level and grade variables, the constraint latexmath:[\Phi] on the instances of its sort and grade variables, the names latexmath:[{D_1, \dots, D_k}] of its types, and, for each instance of latexmath:[\bar s] and latexmath:[\bar p] that latexmath:[\Phi] admits, the parameters latexmath:[\Delta], a context, the sort latexmath:[\kappa] of its types and their bodies: each type latexmath:[D_j] has the grades latexmath:[\zeta_j] with which it uses the parameters, a vector of grades over the scope of latexmath:[\Delta], the set latexmath:[\Pi_j] of the parameters of latexmath:[\Delta] in which it is strictly positive, the same at every instance, and its constructors latexmath:[{c_{j1}, \dots, c_{j n_j}}], in order, and each constructor latexmath:[c_{ji}] the telescope latexmath:[\Theta_{ji}] of its fields, in the scope of latexmath:[\Delta].
+* A type declaration latexmath:[{\mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \dots;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \dots}], a block of codata types declared together, which has the same form, except that each type latexmath:[D_j] has destructors latexmath:[{d_{j1}, \dots, d_{j n_j}}], in order, rather than constructors: the destructor latexmath:[{d_{ji} : (\Theta_{ji} \vdash B_{ji} \mathrel{◀} \psi_{ji}) \mathrel{▶} p_{ji};\ q_{ji} \mathrel{◀} \varsigma_{ji}}] has the telescope latexmath:[\Theta_{ji}] of its arguments and its result type latexmath:[B_{ji}], in the scope of latexmath:[\Delta] extended by the destructors before it and, for latexmath:[B_{ji}], by the variables of latexmath:[\Theta_{ji}]; its result has the ownership latexmath:[\psi_{ji}] and is used with the grade latexmath:[p_{ji}], and the destructor is used with the grade latexmath:[q_{ji}] by the types of the destructors after it, in whose scope it is a second-order variable latexmath:[{d_{ji} : (\Theta_{ji} \vdash B_{ji} \mathrel{◀} \psi_{ji})}], so that a destructor may depend on the observations before it; the destructor requires the ownership latexmath:[\varsigma_{ji}] of the value that it observes, a grade, as an entry of a telescope requires one of its argument.
 
 A block is a block of data types or a block of codata types, never both, so that each of its types is known by its constructors or by its destructors alike.
 
@@ -252,11 +252,11 @@ The names that an entry introduces are latexmath:[{D_1, \dots, D_k}] for a type 
 [latexmath]
 ++++
 \begin{aligned}
-& \mathsf{names}(f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t) = \{f\} &&(\mathsf{names}_e) \\
+& \mathsf{names}(f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t) = \{f\} &&(\mathsf{names}_{\mathcal{E}}) \\
 & \mathsf{names}(f.\{\bar s;\ \bar l;\ \bar p\} : A \mathrel{▶} m \mathrel{◀} p) = \{f\} \\[1em]
 & {=} \\
 & \quad \mathsf{names}( \\
-& \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \\
+& \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \dots; \\
 & \qquad \qquad \dots; \\
@@ -264,7 +264,7 @@ The names that an entry introduces are latexmath:[{D_1, \dots, D_k}] for a type 
 & \quad \{D_1, \dots, D_k\} \\[1em]
 & {=} \\
 & \quad \mathsf{names}( \\
-& \qquad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \\
+& \qquad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \dots; \\
 & \qquad \qquad \dots; \\
@@ -273,22 +273,22 @@ The names that an entry introduces are latexmath:[{D_1, \dots, D_k}] for a type 
 \end{aligned}
 ++++
 
-A signature is either empty, written latexmath:[\varnothing], or a signature latexmath:[\Sigma] extended by an entry latexmath:[e], written latexmath:[{\Sigma,\ e}]:
+A signature is either empty, written latexmath:[\varnothing], or a signature latexmath:[\Sigma] extended by an entry latexmath:[\mathcal{E}], written latexmath:[{\Sigma,\ \mathcal{E}}]:
 
 [latexmath]
 ++++
 \begin{aligned}
-& \Sigma \mathrel{::=} \varnothing \mid \Sigma,\ e &&(\mathsf{syntax}_\Sigma)
+& \Sigma \mathrel{::=} \varnothing \mid \Sigma,\ \mathcal{E} &&(\mathsf{syntax}_\Sigma)
 \end{aligned}
 ++++
 
-A signature has the entries latexmath:[{e \in \Sigma}] that extend it, its last entry and those of the signature it extends:
+A signature has the entries latexmath:[{\mathcal{E} \in \Sigma}] that extend it, its last entry and those of the signature it extends:
 
 [latexmath]
 ++++
 \begin{gathered}
-\frac{}{e \in (\Sigma,\ e)}\;(\in_\Sigma.e) \\[2em]
-\frac{e_1 \in \Sigma}{e_1 \in (\Sigma,\ e_2)}\;(\in_\Sigma.e,e)
+\frac{}{\mathcal{E} \in (\Sigma,\ \mathcal{E})}\;(\in_\Sigma.\mathcal{E}) \\[2em]
+\frac{\mathcal{E}_1 \in \Sigma}{\mathcal{E}_1 \in (\Sigma,\ \mathcal{E}_2)}\;(\in_\Sigma.\mathcal{E},\mathcal{E})
 \end{gathered}
 ++++
 
@@ -305,16 +305,16 @@ A signature has a constant latexmath:[{f.\{\bar s;\ \bar l;\ \bar p\} : A \mathr
 \end{aligned}
 ++++
 
-A signature has a declared type latexmath:[{D.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \mathrel{▶} \zeta}], written latexmath:[{D.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \mathrel{▶} \zeta \in \Sigma}], when one of its entries is a block of data types or of codata types that declares latexmath:[D], with these variables, the constraint latexmath:[C], the parameters latexmath:[\Delta], the sort latexmath:[\kappa] and the grades latexmath:[\zeta] of latexmath:[D], which the rules of the instances share; the rules of the constructors and of the recursors read the block of data types itself:
+A signature has a declared type latexmath:[{D.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \mathrel{▶} \zeta}], written latexmath:[{D.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \mathrel{▶} \zeta \in \Sigma}], when one of its entries is a block of data types or of codata types that declares latexmath:[D], with these variables, the constraint latexmath:[\Phi], the parameters latexmath:[\Delta], the sort latexmath:[\kappa] and the grades latexmath:[\zeta] of latexmath:[D], which the rules of the instances share; the rules of the constructors and of the recursors read the block of data types itself:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \text{⟺} &&(\in_D) \\
-& \quad D.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \mathrel{▶} \zeta \in \Sigma \\
+& \quad D.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \mathrel{▶} \zeta \in \Sigma \\
 & \quad \text{or} \\
-& \qquad (\mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa\ \mathsf{where}\ \dots;\ D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \dots;\ \dots) \in \Sigma \\
-& \qquad (\mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa\ \mathsf{where}\ \dots;\ D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \dots;\ \dots) \in \Sigma
+& \qquad (\mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots;\ D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \dots;\ \dots) \in \Sigma \\
+& \qquad (\mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots;\ D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \dots;\ \dots) \in \Sigma
 \end{aligned}
 ++++
 
@@ -325,23 +325,23 @@ The names of a signature are distinct when each of its entries introduces distin
 \begin{aligned}
 & \text{the names of } \varnothing \text{ are distinct} &&(\mathsf{names}_\Sigma) \\[1em]
 & \text{⟺} \\
-& \quad \text{the names of } \Sigma,\ e \text{ are distinct} \\
+& \quad \text{the names of } \Sigma,\ \mathcal{E} \text{ are distinct} \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
-& \qquad e \text{ introduces each of its names once} \\
-& \qquad \forall e' \in \Sigma.\ \mathsf{names}(e) \cap \mathsf{names}(e') = \varnothing \\
-& \qquad e \text{ names the constructors or the destructors of each of its types once}
+& \qquad \mathcal{E} \text{ introduces each of its names once} \\
+& \qquad \forall \mathcal{E}' \in \Sigma.\ \mathsf{names}(\mathcal{E}) \cap \mathsf{names}(\mathcal{E}') = \varnothing \\
+& \qquad \mathcal{E} \text{ names the constructors or the destructors of each of its types once}
 \end{aligned}
 ++++
 
 === Nesting
 
-The nesting of a type gives the positions at which the types of a block occur in it, below the instances of other declared types: a nesting latexmath:[\lambda] is no position, latexmath:[\bot], a position that holds an object latexmath:[h], such as the name of a type of the block, or the nestings of the arguments of an instance:
+The nesting of a type gives the positions at which the types of a block occur in it, below the instances of other declared types: a nesting latexmath:[\lambda] is no position, latexmath:[\bot], a position that holds an object latexmath:[\mathcal{O}], such as the name of a type of the block, or the nestings of the arguments of an instance:
 
 [latexmath]
 ++++
 \begin{aligned}
-& \lambda \mathrel{::=} \bot \mid h \mid (\bar\lambda) &&(\mathsf{syntax}_\lambda)
+& \lambda \mathrel{::=} \bot \mid \mathcal{O} \mid (\bar\lambda) &&(\mathsf{syntax}_\lambda)
 \end{aligned}
 ++++
 
@@ -370,14 +370,14 @@ The nestings latexmath:[\bar\lambda] of the arguments of an instance give their 
 \end{aligned}
 ++++
 
-A nesting whose positions hold the names of the types of a block gives, for an object latexmath:[h_D] given for each type latexmath:[D] of the block, the nesting with the same positions, which hold these objects, written latexmath:[{\lambda \mapsto h_D}], and latexmath:[{\bar\lambda \mapsto h_D}] for each of several nestings:
+A nesting whose positions hold the names of the types of a block gives, for an object latexmath:[\mathcal{O}_D] given for each type latexmath:[D] of the block, the nesting with the same positions, which hold these objects, written latexmath:[{\lambda \mapsto \mathcal{O}_D}], and latexmath:[{\bar\lambda \mapsto \mathcal{O}_D}] for each of several nestings:
 
 [latexmath]
 ++++
 \begin{aligned}
-& (\bot \mapsto h_D) = \bot &&(\mathsf{map}_\lambda) \\
-& (D \mapsto h_D) = h_D \\
-& ((\bar\lambda) \mapsto h_D) = (\bar\lambda \mapsto h_D)
+& (\bot \mapsto \mathcal{O}_D) = \bot &&(\mathsf{map}_\lambda) \\
+& (D \mapsto \mathcal{O}_D) = \mathcal{O}_D \\
+& ((\bar\lambda) \mapsto \mathcal{O}_D) = (\bar\lambda \mapsto \mathcal{O}_D)
 \end{aligned}
 ++++
 
@@ -447,7 +447,7 @@ The case latexmath:[\mathsf{case}_\Sigma(D.c)] of the constructor latexmath:[c] 
 & \mathsf{case}_\Sigma(D.c) = i &&(\mathsf{case}_c) \\
 & \quad \text{if} \\
 & \qquad c_i \text{ is the constructor } c \text{ of } D \text{ in} \\
-& \qquad \quad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \\
+& \qquad \quad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \qquad \mathsf{where} \\
 & \qquad \qquad \quad D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} c_1 : \Theta_1 \mid \dots; \\
 & \qquad \qquad \quad \dots; \\
@@ -455,7 +455,7 @@ The case latexmath:[\mathsf{case}_\Sigma(D.c)] of the constructor latexmath:[c] 
 & \mathsf{case}_\Sigma(D.d) = i &&(\mathsf{case}_d) \\
 & \quad \text{if} \\
 & \qquad d_i \text{ is the destructor } d \text{ of } D \text{ in} \\
-& \qquad \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \\
+& \qquad \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \qquad \mathsf{where} \\
 & \qquad \qquad \quad D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} d_1 : \dots \mid \dots; \\
 & \qquad \qquad \quad \dots; \\
@@ -473,8 +473,8 @@ A name is introduced by one entry at most of a signature whose names are distinc
 & \text{⟹} &&(\mathsf{unique}_\Sigma) \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
-& \qquad e_1 \in \Sigma \text{ and } e_2 \in \Sigma \\
-& \qquad e_1 \text{ and } e_2 \text{ introduce the same name} \\
-& \quad e_1 = e_2
+& \qquad \mathcal{E}_1 \in \Sigma \text{ and } \mathcal{E}_2 \in \Sigma \\
+& \qquad \mathcal{E}_1 \text{ and } \mathcal{E}_2 \text{ introduce the same name} \\
+& \quad \mathcal{E}_1 = \mathcal{E}_2
 \end{aligned}
 ++++

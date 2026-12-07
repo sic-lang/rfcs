@@ -19,15 +19,15 @@ A level is not a term: it uses no variable of a context, and appears only as the
 
 == Meaning
 
-An assignment latexmath:[\rho] gives a natural number latexmath:[\rho(l)] to each level variable latexmath:[l], and the value latexmath:[[\![l\]\!\]_\rho] of a level latexmath:[l] under latexmath:[\rho] follows its syntax:
+An assignment latexmath:[\eta] gives a natural number latexmath:[\eta(l)] to each level variable latexmath:[l], and the value latexmath:[[\![l\]\!\]_\eta] of a level latexmath:[l] under latexmath:[\eta] follows its syntax:
 
 [latexmath]
 ++++
 \begin{aligned}
-& [\![0]\!]_\rho = 0 &&(\mathsf{value}_l) \\
-& [\![l + 1]\!]_\rho = [\![l]\!]_\rho + 1 \\
-& [\![l_1 \sqcup l_2]\!]_\rho = \max([\![l_1]\!]_\rho,\ [\![l_2]\!]_\rho) \\
-& [\![l]\!]_\rho = \rho(l) \text{ if } l \text{ is a level variable}
+& [\![0]\!]_\eta = 0 &&(\mathsf{value}_l) \\
+& [\![l + 1]\!]_\eta = [\![l]\!]_\eta + 1 \\
+& [\![l_1 \sqcup l_2]\!]_\eta = \max([\![l_1]\!]_\eta,\ [\![l_2]\!]_\eta) \\
+& [\![l]\!]_\eta = \eta(l) \text{ if } l \text{ is a level variable}
 \end{aligned}
 ++++
 
@@ -36,8 +36,8 @@ Two levels are equal when their values are equal whatever numbers their variable
 [latexmath]
 ++++
 \begin{aligned}
-& l_1 = l_2 \iff \forall \rho.\ [\![l_1]\!]_\rho = [\![l_2]\!]_\rho &&(=_l) \\[1em]
-& l_1 \le l_2 \iff \forall \rho.\ [\![l_1]\!]_\rho \le [\![l_2]\!]_\rho &&(\le_l)
+& l_1 = l_2 \iff \forall \eta.\ [\![l_1]\!]_\eta = [\![l_2]\!]_\eta &&(=_l) \\[1em]
+& l_1 \le l_2 \iff \forall \eta.\ [\![l_1]\!]_\eta \le [\![l_2]\!]_\eta &&(\le_l)
 \end{aligned}
 ++++
 

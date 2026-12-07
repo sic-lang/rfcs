@@ -15,14 +15,14 @@ The xref:./08-syntax.adoc#fields-of-a-block[nesting] of each field, which its de
 === Types of the Results
 
 The relation latexmath:[{\Sigma \vdash \Theta \uparrow_{\bar\lambda} = \Theta^{\uparrow} \mathrel{\triangleright} \bar\pi}] reads: the recursive results latexmath:[\Theta^{\uparrow}] are those of the fields latexmath:[\Theta], whose nestings are latexmath:[\bar\lambda], a variable latexmath:[y] with its type for each field whose nesting has a position, in order, and latexmath:[\bar\pi] are their factors, one for each result, in the same order, which multiply the uses of the scope by each use of the result.
-A field without position has no result; the result of a recursive field latexmath:[x] of the type latexmath:[E] of the block lifted has the motive of latexmath:[E] at the field, and the factor latexmath:[{11}^{\mathsf{p}}], since it runs the recursor once, on the field; the result of a nested field latexmath:[{x : A}] has the type latexmath:[A] xref:./13-liftings.adoc#types[lifted] at the field, and the factor that the lifting gives it:
+A field without position has no result; the result of a recursive field latexmath:[x] of the type latexmath:[D] of the block lifted has the motive of latexmath:[D] at the field, and the factor latexmath:[{11}^{\mathsf{p}}], since it runs the recursor once, on the field; the result of a nested field latexmath:[{x : A}] has the type latexmath:[A] xref:./13-liftings.adoc#types[lifted] at the field, and the factor that the lifting gives it:
 
 [latexmath]
 ++++
 \begin{gathered}
 \frac{}{\Sigma \vdash \varepsilon \uparrow_{()} = \varepsilon \mathrel{\triangleright} ()}\;(\uparrow_{\Theta\varepsilon}) \\[2em]
 \frac{\Sigma \vdash \Theta \uparrow_{\bar\lambda} = \Theta^{\uparrow} \mathrel{\triangleright} \bar\pi}{\Sigma \vdash (x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta) \uparrow_{(\bot,\ \bar\lambda)} = \Theta^{\uparrow} \mathrel{\triangleright} \bar\pi}\;(\uparrow_{\Theta\bot}) \\[2em]
-\frac{\begin{aligned}& E \text{ is a type of } \mathcal{B} \\[0.6em] & \Sigma \vdash \Theta \uparrow_{\bar\lambda} = \Theta^{\uparrow} \mathrel{\triangleright} \bar\pi\end{aligned}}{\Sigma \vdash (x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta) \uparrow_{(E,\ \bar\lambda)} = (y : C_E[x / z],\ \Theta^{\uparrow}) \mathrel{\triangleright} ({11}^{\mathsf{p}},\ \bar\pi)}\;(\uparrow_{\Theta T}) \\[2em]
+\frac{\begin{aligned}& D \text{ is a type of } \mathcal{B} \\[0.6em] & \Sigma \vdash \Theta \uparrow_{\bar\lambda} = \Theta^{\uparrow} \mathrel{\triangleright} \bar\pi\end{aligned}}{\Sigma \vdash (x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta) \uparrow_{(D,\ \bar\lambda)} = (y : C_D[x / z],\ \Theta^{\uparrow}) \mathrel{\triangleright} ({11}^{\mathsf{p}},\ \bar\pi)}\;(\uparrow_{\Theta T}) \\[2em]
 \frac{\begin{aligned}& \Sigma \vdash A \uparrow_{(\bar\lambda')} x = A' : (s_C)_l \mathrel{\triangleright} \pi;\ \chi' \\[0.6em] & \Sigma \vdash \Theta \uparrow_{\bar\lambda} = \Theta^{\uparrow} \mathrel{\triangleright} \bar\pi\end{aligned}}{\Sigma \vdash (x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta) \uparrow_{((\bar\lambda'),\ \bar\lambda)} = (y : A',\ \Theta^{\uparrow}) \mathrel{\triangleright} (\pi,\ \bar\pi)}\;(\uparrow_{\Theta\lambda})
 \end{gathered}
 ++++
@@ -32,32 +32,32 @@ The rule latexmath:[(\uparrow_{\Theta T})] does not read the type of the field, 
 
 === Terms of the Results
 
-The relation latexmath:[{\Sigma \vdash \mathsf{res}_{f;\ \lambda}(t : A) = t'}] reads: the term latexmath:[t'] is the recursive result of the term latexmath:[t] of the type latexmath:[A], whose nesting is latexmath:[\lambda], where latexmath:[{f(E, u)}] is the result of a term latexmath:[u] of a type latexmath:[E] of the block lifted.
-The result of a term of an instance of a type of the block, at a position that holds this type, is latexmath:[f] at it.
+The relation latexmath:[{\Sigma \vdash \mathsf{res}_{\mathcal{F};\ \lambda}(t : A) = t'}] reads: the term latexmath:[t'] is the recursive result of the term latexmath:[t] of the type latexmath:[A], whose nesting is latexmath:[\lambda], where latexmath:[{\mathcal{F}(D, u)}] is the result of a term latexmath:[u] of a type latexmath:[D] of the block lifted.
+The result of a term of an instance of a type of the block, at a position that holds this type, is latexmath:[\mathcal{F}] at it.
 The result of a term latexmath:[t] of an instance latexmath:[{T = D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a}] of a codata type whose nesting is not a position, of which an argument at least is lifted, is the corecursor of the instance of the lifting of latexmath:[D] that latexmath:[T] xref:./13-liftings.adoc#types[lifted] at latexmath:[t] is, without state, whose branch of each destructor of the lifting is the result of the observation of latexmath:[t] by the destructor of latexmath:[D] of the same name, at the variables of its arguments: the type of this observation is the result of the destructor at the arguments of the instance, the destructors before it being the xref:./09-substitution.adoc[observations] of latexmath:[t] by them, and its nesting is that of this result, where latexmath:[{\Lambda = (\Delta \mapsto \bar\lambda)}] gives the parameters the nestings of the arguments, no position to the destructors and no object to a declared type:
 
 [latexmath]
 ++++
 \begin{gathered}
-\frac{E \text{ is a type of } \mathcal{B}}{\Sigma \vdash \mathsf{res}_{f;\ E}(t : E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) = f(E, t)}\;(\mathsf{res}_T) \\[2em]
-\frac{\begin{aligned}& \lambda = \bot \text{ and each of } \bar\lambda \text{ is } \bot \text{, or } \lambda = (\bar\lambda) \\[0.6em] & \mathcal{D}' \in \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi';\ \bar l'';\ \overline{\pi'', \chi''};\ \bar a') \\[0.6em] & \Pi' \ne \varnothing \\[0.6em] & \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \in \Sigma \\[0.6em] & \bar d'' = (d_1 : \dots \mid \dots \mid d_n : \dots) \\[0.6em] & \forall i. \\ & \quad {=} \\ & \qquad \bar d[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \\ & \qquad (\bar d_{i,1} \mid d_i : (\Theta_i \vdash B_i \mathrel{◀} \psi_i) \mathrel{▶} p_i;\ q_i \mathrel{◀} \varsigma_i \mid \bar d_{i,2}) \\[0.6em] & \forall i. \\ & \quad \Sigma \\ & \quad {\vdash}\ \mathsf{res}_{f;\ \mathsf{nest}_\Lambda(B_i)}(t.(T.d_i)(\bar z_i) : B_i[\bar a / \Delta,\ t.T / \bar d_{i,1}]) \\ & \quad {=}\ g_i\end{aligned}}{\begin{aligned}& \Sigma \\ & {\vdash}\ \mathsf{res}_{f;\ \lambda}(t : D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\ & {=}\ \mathsf{corec}_r\ (D^{\Pi'}.\{\bar s', s_C;\ \bar l', \bar l'';\ \bar p', r, \varsigma, \overline{\pi'', \chi''}\}\ (\bar a',\ t)) \\ & \qquad \mathsf{from}\ () \\ & \qquad \mathsf{return}\ (\varepsilon : ()) \\ & \qquad \mathsf{with}\ (D^{\Pi'}.d_1(;\ ;\ \bar z_1) \Rightarrow g_1,\ \dots,\ D^{\Pi'}.d_n(;\ ;\ \bar z_n) \Rightarrow g_n)\end{aligned}}\;(\mathsf{res}_D)
+\frac{D \text{ is a type of } \mathcal{B}}{\Sigma \vdash \mathsf{res}_{\mathcal{F};\ D}(t : D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) = \mathcal{F}(D, t)}\;(\mathsf{res}_T) \\[2em]
+\frac{\begin{aligned}& \lambda = \bot \text{ and each of } \bar\lambda \text{ is } \bot \text{, or } \lambda = (\bar\lambda) \\[0.6em] & \mathcal{D}' \in \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi';\ \bar l'';\ \overline{\pi'', \chi''};\ \bar a') \\[0.6em] & \Pi' \ne \varnothing \\[0.6em] & \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \in \Sigma \\[0.6em] & \bar d'' = (d_1 : \dots \mid \dots \mid d_n : \dots) \\[0.6em] & \forall i. \\ & \quad {=} \\ & \qquad \bar d[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \\ & \qquad (\bar d_{i,1} \mid d_i : (\Theta_i \vdash B_i \mathrel{◀} \psi_i) \mathrel{▶} p_i;\ q_i \mathrel{◀} \varsigma_i \mid \bar d_{i,2}) \\[0.6em] & \forall i. \\ & \quad \Sigma \\ & \quad {\vdash}\ \mathsf{res}_{\mathcal{F};\ \mathsf{nest}_\Lambda(B_i)}(t.(T.d_i)(\bar z_i) : B_i[\bar a / \Delta,\ t.T / \bar d_{i,1}]) \\ & \quad {=}\ g_i\end{aligned}}{\begin{aligned}& \Sigma \\ & {\vdash}\ \mathsf{res}_{\mathcal{F};\ \lambda}(t : D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\ & {=}\ \mathsf{corec}_r\ (D^{\Pi'}.\{\bar s', s_C;\ \bar l', \bar l'';\ \bar p', r, \varsigma, \overline{\pi'', \chi''}\}\ (\bar a',\ t)) \\ & \qquad \mathsf{from}\ () \\ & \qquad \mathsf{return}\ (\varepsilon : ()) \\ & \qquad \mathsf{with}\ (D^{\Pi'}.d_1(;\ ;\ \bar z_1) \Rightarrow g_1,\ \dots,\ D^{\Pi'}.d_n(;\ ;\ \bar z_n) \Rightarrow g_n)\end{aligned}}\;(\mathsf{res}_D)
 \end{gathered}
 ++++
 
-In the rule latexmath:[(\mathsf{res}_D)], latexmath:[{\mathcal{D}' = \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa\ \mathsf{where}\ \dots}] is a block of codata types whose type latexmath:[D] has the destructors latexmath:[\bar d], latexmath:[\bar\lambda] are the nestings of the arguments, none of which has a position when the instance has none, and latexmath:[\bar z_i] are the variables of latexmath:[\Theta_i], which the branch binds.
+In the rule latexmath:[(\mathsf{res}_D)], latexmath:[{\mathcal{D}' = \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots}] is a block of codata types whose type latexmath:[D] has the destructors latexmath:[\bar d], latexmath:[\bar\lambda] are the nestings of the arguments, none of which has a position when the instance has none, and latexmath:[\bar z_i] are the variables of latexmath:[\Theta_i], which the branch binds.
 The signature declares the lifting of latexmath:[D] at latexmath:[\Pi'] with destructors latexmath:[\bar d''], whose names latexmath:[{d_1, \dots, d_n}] give the corecursor its branches: each is asked to be the name of a destructor of latexmath:[D], which the destructors of a xref:./13-liftings.adoc#signatures[lifting that a well-formed signature holds] are.
 The result of an observation follows the result of its destructor at the arguments of the instance, which is not a part of the type of the field, down to the terms of the types of the block: the terms of the results are thus a relation by rules too.
 
-The relation latexmath:[{\Sigma \vdash \mathsf{res}_{f;\ \bar\lambda}(\bar t : \Theta) = \bar t'}] reads: the terms latexmath:[\bar t'] are the recursive results of the terms latexmath:[\bar t] of the fields latexmath:[\Theta], whose nestings are latexmath:[\bar\lambda], a term for each field whose nesting has a position, in order: the terms that the variables of the xref:#types-of-the-results[types of the results] stand for.
-The term of a field without position has no result, the result of the term latexmath:[t] of a recursive field of the type latexmath:[E] is latexmath:[{f(E, t)}], and the result of the term of a nested field is its recursive result, at the type of the field, where the terms of the fields before it are substituted for their variables:
+The relation latexmath:[{\Sigma \vdash \mathsf{res}_{\mathcal{F};\ \bar\lambda}(\bar t : \Theta) = \bar t'}] reads: the terms latexmath:[\bar t'] are the recursive results of the terms latexmath:[\bar t] of the fields latexmath:[\Theta], whose nestings are latexmath:[\bar\lambda], a term for each field whose nesting has a position, in order: the terms that the variables of the xref:#types-of-the-results[types of the results] stand for.
+The term of a field without position has no result, the result of the term latexmath:[t] of a recursive field of the type latexmath:[D] is latexmath:[{\mathcal{F}(D, t)}], and the result of the term of a nested field is its recursive result, at the type of the field, where the terms of the fields before it are substituted for their variables:
 
 [latexmath]
 ++++
 \begin{gathered}
-\frac{}{\Sigma \vdash \mathsf{res}_{f;\ ()}(() : \varepsilon) = ()}\;(\mathsf{res}_{\Theta\varepsilon}) \\[2em]
-\frac{\Sigma \vdash \mathsf{res}_{f;\ \bar\lambda}(\bar t : \Theta[t / x]) = \bar t'}{\Sigma \vdash \mathsf{res}_{f;\ (\bot,\ \bar\lambda)}((t,\ \bar t) : (x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta)) = \bar t'}\;(\mathsf{res}_{\Theta\bot}) \\[2em]
-\frac{\Sigma \vdash \mathsf{res}_{f;\ \bar\lambda}(\bar t : \Theta[t / x]) = \bar t'}{\Sigma \vdash \mathsf{res}_{f;\ (E,\ \bar\lambda)}((t,\ \bar t) : (x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta)) = (f(E, t),\ \bar t')}\;(\mathsf{res}_{\Theta T}) \\[2em]
-\frac{\begin{aligned}& \Sigma \vdash \mathsf{res}_{f;\ (\bar\lambda')}(t : A) = t' \\[0.6em] & \Sigma \vdash \mathsf{res}_{f;\ \bar\lambda}(\bar t : \Theta[t / x]) = \bar t'\end{aligned}}{\Sigma \vdash \mathsf{res}_{f;\ ((\bar\lambda'),\ \bar\lambda)}((t,\ \bar t) : (x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta)) = (t',\ \bar t')}\;(\mathsf{res}_{\Theta\lambda})
+\frac{}{\Sigma \vdash \mathsf{res}_{\mathcal{F};\ ()}(() : \varepsilon) = ()}\;(\mathsf{res}_{\Theta\varepsilon}) \\[2em]
+\frac{\Sigma \vdash \mathsf{res}_{\mathcal{F};\ \bar\lambda}(\bar t : \Theta[t / x]) = \bar t'}{\Sigma \vdash \mathsf{res}_{\mathcal{F};\ (\bot,\ \bar\lambda)}((t,\ \bar t) : (x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta)) = \bar t'}\;(\mathsf{res}_{\Theta\bot}) \\[2em]
+\frac{\Sigma \vdash \mathsf{res}_{\mathcal{F};\ \bar\lambda}(\bar t : \Theta[t / x]) = \bar t'}{\Sigma \vdash \mathsf{res}_{\mathcal{F};\ (D,\ \bar\lambda)}((t,\ \bar t) : (x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta)) = (\mathcal{F}(D, t),\ \bar t')}\;(\mathsf{res}_{\Theta T}) \\[2em]
+\frac{\begin{aligned}& \Sigma \vdash \mathsf{res}_{\mathcal{F};\ (\bar\lambda')}(t : A) = t' \\[0.6em] & \Sigma \vdash \mathsf{res}_{\mathcal{F};\ \bar\lambda}(\bar t : \Theta[t / x]) = \bar t'\end{aligned}}{\Sigma \vdash \mathsf{res}_{\mathcal{F};\ ((\bar\lambda'),\ \bar\lambda)}((t,\ \bar t) : (x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta)) = (t',\ \bar t')}\;(\mathsf{res}_{\Theta\lambda})
 \end{gathered}
 ++++
 
@@ -80,7 +80,7 @@ It is built within the depth latexmath:[k] of the number of the types of the blo
 \begin{aligned}
 & \mathsf{skeleton}_\Sigma(T) = \mathsf{skeleton}^k(D) &&(\mathsf{skeleton}_D) \\
 & \quad \text{if} \\
-& \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \\
+& \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar c_1; \\
 & \qquad \qquad \dots; \\
@@ -98,7 +98,7 @@ It is built within the depth latexmath:[k] of the number of the types of the blo
 \end{aligned}
 ++++
 
-In the skeleton of a constructor latexmath:[{c : \Theta}], latexmath:[Z_l] is latexmath:[\mathsf{skeleton}^n(D')] when the element latexmath:[l] of latexmath:[\mathsf{rec}_{\mathcal{D}}(\Theta)], defined with the xref:./08-syntax.adoc#fields-of-a-block[fields of a block], is a type latexmath:[D'] of the block, and latexmath:[\square] when it is latexmath:[\bot].
+In the skeleton of a constructor latexmath:[{c : \Theta}], latexmath:[Z_b] is latexmath:[\mathsf{skeleton}^n(D')] when the element latexmath:[b] of latexmath:[\mathsf{rec}_{\mathcal{D}}(\Theta)], defined with the xref:./08-syntax.adoc#fields-of-a-block[fields of a block], is a type latexmath:[D'] of the block, and latexmath:[\square] when it is latexmath:[\bot].
 The depth is reached only on a type without closed term: along a path of a closed term, from a term to the term of one of its recursive fields, no type of the block comes twice, since each type has one constructor, so that the term would hold a term of the same form, without end.
 
 === Shapes
@@ -159,7 +159,7 @@ An argument whose nesting has a position and that has no shape gives the instanc
 [latexmath]
 ++++
 \begin{aligned}
-& \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(x[\bar t],\ \lambda) = h \text{ if } \Lambda(x) \text{ is a position that holds } h &&(\mathsf{shape}_A) \\
+& \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(x[\bar t],\ \lambda) = \mathcal{O} \text{ if } \Lambda(x) \text{ is a position that holds } \mathcal{O} &&(\mathsf{shape}_A) \\
 & \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a,\ \lambda) = \Lambda(D) \\
 & \quad \text{if } \lambda \text{ is a position and } \Lambda \text{ gives an object to } D \\
 & {=} \\
@@ -175,11 +175,11 @@ An argument whose nesting has a position and that has no shape gives the instanc
 & \mathsf{shape}^\Lambda_{\Sigma; m; \beta}((),\ ()) = () &&(\mathsf{shape}_{\bar a}) \\
 & {=} \\
 & \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}((\bar a,\ \bar x.\, B),\ (\bar\lambda,\ \lambda)) \\
-& \quad (\bar\lambda',\ h) \\
+& \quad (\bar\lambda',\ \mathcal{O}) \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
 & \qquad \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(\bar a,\ \bar\lambda) = \bar\lambda' \\
-& \qquad \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(B,\ \lambda) = h \\
+& \qquad \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(B,\ \lambda) = \mathcal{O} \\
 & {=} \\
 & \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}((\bar a,\ \bar x.\, B),\ (\bar\lambda,\ \lambda)) \\
 & \quad (\bar\lambda',\ \bot) \\
@@ -232,12 +232,12 @@ The shape is a function on the syntax, which the erasure computes in the mode la
 \begin{aligned}
 & \mathsf{shape}_{\varnothing; m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \text{ is not defined} &&(\mathsf{shape}_\Sigma) \\
 & {=} \\
-& \quad \mathsf{shape}_{(\Sigma,\ e); m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \\
+& \quad \mathsf{shape}_{(\Sigma,\ \mathcal{E}); m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \\
 & \quad \Xi;\ \pi \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
-& \qquad \quad e = \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \text{ for some } \mathcal{D}' \text{ and } \bar d'' \\
-& \qquad \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa \\
+& \qquad \quad \mathcal{E} = \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \text{ for some } \mathcal{D}' \text{ and } \bar d'' \\
+& \qquad \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \qquad \mathsf{where} \\
 & \qquad \qquad \quad \dots;\ D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \bar d;\ \dots \\
 & \qquad \quad \text{is the last entry of } \Sigma \text{ that declares a codata type } D \\
@@ -247,20 +247,20 @@ The shape is a function on the syntax, which the erasure computes in the mode la
 & \qquad \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D,\ \bar d[\bar s' / \bar s,\ \bar p' / \bar p]) = \Xi;\ \hat\pi \\
 & \qquad \quad \pi = \hat\pi \text{ when } \hat\pi \ne \bot \text{, and } \pi = {00}^{\mathsf{p}} \text{ when } \hat\pi = \bot \\
 & {=} \\
-& \quad \mathsf{shape}_{(\Sigma,\ e); m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \\
+& \quad \mathsf{shape}_{(\Sigma,\ \mathcal{E}); m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \\
 & \quad \mathsf{shape}_{\Sigma; m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \\
-& \quad \text{if } e \text{ is not a lifting of } D \text{ at } \Pi' \\
-& \mathsf{shape}_{(\Sigma,\ e); m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \text{ is not defined otherwise}
+& \quad \text{if } \mathcal{E} \text{ is not a lifting of } D \text{ at } \Pi' \\
+& \mathsf{shape}_{(\Sigma,\ \mathcal{E}); m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \text{ is not defined otherwise}
 \end{aligned}
 ++++
 
 In the rule latexmath:[(\mathsf{shape}_\Sigma)], latexmath:[\Pi'] is the set of the parameters of latexmath:[D] whose elements of latexmath:[\bar\lambda'] are positions, and latexmath:[\Pi] the parameters at which latexmath:[D] is strictly positive, which the shape does not read.
-In the rules latexmath:[(\mathsf{shape}_A)] and latexmath:[(\mathsf{shape}_{\bar a})], an element of latexmath:[\bar\lambda'] is a position that holds a shape or latexmath:[\bot], and latexmath:[h] is a shape latexmath:[{\Upsilon;\ \pi;\ \chi'}].
+In the rules latexmath:[(\mathsf{shape}_A)] and latexmath:[(\mathsf{shape}_{\bar a})], an element of latexmath:[\bar\lambda'] is a position that holds a shape or latexmath:[\bot], and latexmath:[\mathcal{O}] is a shape latexmath:[{\Upsilon;\ \pi;\ \chi'}].
 
 === Shapes of the Nested Fields
 
 The shapes of the nested fields of a constructor are those of their types, at the nestings of these types in its block, which the ownership of a recursor and its erasure read.
-The shapes latexmath:[\Lambda_\Sigma(\mathcal{D}.\{\bar s';\ \bar p'\})] of the types of a block of data types latexmath:[{\mathcal{D} = \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid C\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \dots;\ \dots;\ D_k \mathrel{▶} \dots}] at the xref:./09-substitution.adoc#instances-of-the-entries[instance] latexmath:[\bar s'], latexmath:[\bar p'] of its sort and grade variables, written latexmath:[{\mathcal{D}.\{\bar s';\ \bar p'\}}], give each type latexmath:[D_j] of the block the shape of the recursor itself, on the xref:#skeletons[skeleton] of latexmath:[D_j] at this instance, which the recursor of the multiplicity latexmath:[0] runs on, the factor latexmath:[{11}^{\mathsf{p}}] and the ownership latexmath:[\chi], as the xref:./13-liftings.adoc#types[lifting] of the block gives them, no object to the other types, and no position to the variables, since the lifting of a block lifts no variable; the skeleton reads the instance of latexmath:[D_j] by its sort and grade arguments only, and latexmath:[\bar x_\Delta] are the xref:./08-syntax.adoc#telescopes-and-contexts[parameters themselves] of latexmath:[\Delta]:
+The shapes latexmath:[\Lambda_\Sigma(\mathcal{D}.\{\bar s';\ \bar p'\})] of the types of a block of data types latexmath:[{\mathcal{D} = \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \dots;\ \dots;\ D_k \mathrel{▶} \dots}] at the xref:./09-substitution.adoc#instances-of-the-entries[instance] latexmath:[\bar s'], latexmath:[\bar p'] of its sort and grade variables, written latexmath:[{\mathcal{D}.\{\bar s';\ \bar p'\}}], give each type latexmath:[D_j] of the block the shape of the recursor itself, on the xref:#skeletons[skeleton] of latexmath:[D_j] at this instance, which the recursor of the multiplicity latexmath:[0] runs on, the factor latexmath:[{11}^{\mathsf{p}}] and the ownership latexmath:[\chi], as the xref:./13-liftings.adoc#types[lifting] of the block gives them, no object to the other types, and no position to the variables, since the lifting of a block lifts no variable; the skeleton reads the instance of latexmath:[D_j] by its sort and grade arguments only, and latexmath:[\bar x_\Delta] are the xref:./08-syntax.adoc#telescopes-and-contexts[parameters themselves] of latexmath:[\Delta]:
 
 [latexmath]
 ++++
@@ -344,7 +344,7 @@ The shape requires latexmath:[o], written latexmath:[{\Xi \text{ requires } o;\ 
 & \qquad \qquad \qquad \quad \bar o' = \mathsf{args}_\varsigma(\Upsilon,\ \bar o,\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi') \\
 & \qquad \qquad \qquad \text{and} \\
 & \qquad \qquad \qquad \quad \bar\varrho \le \bar o' \\
-& \qquad \qquad \qquad \quad \exists v.\ \psi_0[\bar o'] = v \\
+& \qquad \qquad \qquad \quad \exists \varpi.\ \psi_0[\bar o'] = \varpi \\
 & \qquad \qquad \Upsilon \text{ meets } o;\ \varsigma \\
 & \qquad \Xi \text{ meets } o;\ \varsigma \\[1em]
 & \star_Z \text{ meets } o;\ \varsigma &&(\mathsf{meets}_\Upsilon) \\[1em]
@@ -355,13 +355,13 @@ The shape requires latexmath:[o], written latexmath:[{\Xi \text{ requires } o;\ 
 & \qquad \text{⟹} \\
 & \qquad \quad \rho' \ne 0 \\
 & \qquad \quad \text{and} \\
-& \qquad \qquad \forall \bar o, \bar o', v. \\
+& \qquad \qquad \forall \bar o, \bar o', \varpi. \\
 & \qquad \qquad \quad \text{⟹} \\
 & \qquad \qquad \qquad \text{and} \\
 & \qquad \qquad \qquad \quad \bar\varrho' \le \bar o \\
 & \qquad \qquad \qquad \quad \bar o' = \mathsf{args}_\varsigma(\Upsilon,\ \bar o,\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi') \\
-& \qquad \qquad \qquad \quad \psi_0[\bar o'] = v \\
-& \qquad \qquad \qquad o \le o \cdot v \\
+& \qquad \qquad \qquad \quad \psi_0[\bar o'] = \varpi \\
+& \qquad \qquad \qquad o \le o \cdot \varpi \\
 & \qquad \qquad \Upsilon \text{ keeps } o;\ \varsigma \\
 & \qquad \Xi \text{ keeps } o;\ \varsigma \\[1em]
 & \star_Z \text{ keeps } o;\ \varsigma &&(\mathsf{keeps}_\Upsilon) \\[1em]
@@ -385,11 +385,11 @@ What the shape of a nested field gives the requirement of the recursion, latexma
 & \quad \mathsf{prefixes}_\varsigma(\pi,\ \Xi) \\
 & {=} \text{ otherwise} \\
 & \quad \mathsf{prefixes}_\varsigma(\pi,\ ((i,\ \rho',\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi' \mathrel{◀} \bar\varrho',\ \psi,\ \varsigma',\ \psi_0,\ \varsigma_0,\ \Upsilon),\ \Xi)) \\
-& \quad \{\pi \cdot v\} \cup \mathsf{prefixes}_\varsigma(\pi \cdot v,\ \Upsilon) \cup \mathsf{prefixes}_\varsigma(\pi,\ \Xi) \\
+& \quad \{\pi \cdot \varpi\} \cup \mathsf{prefixes}_\varsigma(\pi \cdot \varpi,\ \Upsilon) \cup \mathsf{prefixes}_\varsigma(\pi,\ \Xi) \\
 & \quad \text{where} \\
 & \qquad \text{and} \\
-& \qquad \quad v = \psi_0[\mathsf{args}_\varsigma(\Upsilon,\ \bar\varrho',\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi')] \text{ if it is defined} \\
-& \qquad \quad v = 1 \text{ otherwise} \\[1em]
+& \qquad \quad \varpi = \psi_0[\mathsf{args}_\varsigma(\Upsilon,\ \bar\varrho',\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi')] \text{ if it is defined} \\
+& \qquad \quad \varpi = 1 \text{ otherwise} \\[1em]
 & \mathsf{prefixes}_\varsigma(\pi,\ \star_Z) = \varnothing &&(\mathsf{prefixes}_\Upsilon) \\[1em]
 & \mathsf{recursion}_\varsigma(\Xi) = \{\varsigma\} \cup \mathsf{prefixes}_\varsigma(\varsigma,\ \Xi) &&(\mathsf{recursion}_\Xi)
 \end{aligned}
@@ -413,14 +413,14 @@ In a signature whose xref:./08-syntax.adoc[names are distinct], the fields of a 
 & \text{⟹} &&(\mathsf{unique}_{\mathsf{res}}) \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
-& \qquad \Sigma \vdash \mathsf{res}_{f;\ \lambda}(t : A) = t'_1 \\
-& \qquad \Sigma \vdash \mathsf{res}_{f;\ \lambda}(t : A) = t'_2 \\
+& \qquad \Sigma \vdash \mathsf{res}_{\mathcal{F};\ \lambda}(t : A) = t'_1 \\
+& \qquad \Sigma \vdash \mathsf{res}_{\mathcal{F};\ \lambda}(t : A) = t'_2 \\
 & \quad t'_1 = t'_2 \\[1em]
 & \text{⟹} &&(\mathsf{unique}_{\mathsf{res}\Theta}) \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
-& \qquad \Sigma \vdash \mathsf{res}_{f;\ \bar\lambda}(\bar t : \Theta) = \bar t'_1 \\
-& \qquad \Sigma \vdash \mathsf{res}_{f;\ \bar\lambda}(\bar t : \Theta) = \bar t'_2 \\
+& \qquad \Sigma \vdash \mathsf{res}_{\mathcal{F};\ \bar\lambda}(\bar t : \Theta) = \bar t'_1 \\
+& \qquad \Sigma \vdash \mathsf{res}_{\mathcal{F};\ \bar\lambda}(\bar t : \Theta) = \bar t'_2 \\
 & \quad \bar t'_1 = \bar t'_2
 \end{aligned}
 ++++

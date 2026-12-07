@@ -12,30 +12,32 @@ The letters follow the order of the annexes that define their objects, and, with
 [cols=",",options="header",]
 |===
 |Letters |Denote
-|latexmath:[{n, k}] |Natural numbers, such as numbers of uses and values of levels
+|latexmath:[{n, k, i, j, h, b}] |Natural numbers, such as numbers of uses and values of levels, latexmath:[i], latexmath:[j], latexmath:[h] and latexmath:[b] being indices of the members of a family or of the elements of a sequence
 |latexmath:[\mathcal{M}] |Modalities
 |latexmath:[\xi] |Elements of a modality
-|latexmath:[\pi] |Multiplicities, and the factors of the recursive results
-|latexmath:[S] |Sets of numbers of uses, of pairs of numbers of uses, or of grades
-|latexmath:[{p, q, r}] |Grades
+|latexmath:[\mathbb{N}] |The set of the natural numbers
+|latexmath:[{\pi, \omega}] |Multiplicities, and the factors of the recursive results, latexmath:[\omega] being the multiplicity of any number of uses
+|latexmath:[S] |Sets of numbers of uses, of pairs of numbers of uses, of grades, or of pairs of grades
+|latexmath:[{p, q, r, e}] |Grades, latexmath:[e] being the grade of a recursive result
 |latexmath:[\beta] |Axes of the grades, their projections on the run-time multiplicity or on the total multiplicity
 |latexmath:[I] |Sets of indices, which index a family of grades or the elements of a vector
 |latexmath:[m] |Modes
 |latexmath:[l] |Levels
-|latexmath:[\rho] |Assignments of the level variables
+|latexmath:[\eta] |Assignments of the level variables
 |latexmath:[s] |Qualities of the sorts, latexmath:[U] and latexmath:[\Omega], and the sort variables that stand for them
 |latexmath:[\kappa] |Sorts
 |latexmath:[{x, y, z}] |Variables
-|latexmath:[X] |Second-order variables, which bind variables
-|latexmath:[{t, u, a, g}] |Terms, latexmath:[u] being a term compared to latexmath:[t], a second term beside latexmath:[t] or a branch of a recursor, latexmath:[a] a term substituted for a variable, and latexmath:[g] a branch of a destructor, in a corecursor or in a proof by coinduction
+|latexmath:[{X, Y}] |Second-order variables, which bind variables, latexmath:[Y] being a parameter at which a declared type is lifted
+|latexmath:[{t, u, a, g}] |Terms, latexmath:[u] being a term compared to latexmath:[t], a second term beside latexmath:[t] or a branch of a recursor, latexmath:[a] a term or an abstraction substituted for a variable or a destructor, and latexmath:[g] a branch of a destructor, in a corecursor or in a proof by coinduction
 |latexmath:[{A, B}] |Types
 |latexmath:[\Theta] |Telescopes
 |latexmath:[\Gamma] |Contexts
 |latexmath:[\psi] |Ownerships of the results of the second-order variables
 |latexmath:[\chi] |Coefficients of the variables in these ownerships, and their constants latexmath:[\chi_0]
 |latexmath:[o] |Ownerships of the arguments of a second-order variable
-|latexmath:[e] |Entries of a signature
+|latexmath:[\mathcal{E}] |Entries of a signature
 |latexmath:[\Delta] |Parameters of a type declaration
+|latexmath:[\Phi] |Constraints of the type declarations, predicates on the instances of their sort and grade variables
 |latexmath:[\mathcal{D}] |Type declarations, blocks of types declared together
 |latexmath:[{D, T}] |Names of declared types, and their instances
 |latexmath:[c] |Constructors of the data types
@@ -46,29 +48,42 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[f] |Constants, defined or declared
 |latexmath:[\Sigma] |Signatures
 |latexmath:[{\lambda, \Lambda}] |Nestings of the types, and the nestings latexmath:[\Lambda] of the variables of a scope
-|latexmath:[h] |Objects that a nesting holds at its positions
+|latexmath:[\mathcal{O}] |Objects that a nesting holds at its positions
 |latexmath:[\iota] |Interpretations of the constant declarations
-|latexmath:[{\sigma, \tau}] |Substitutions of the first order
+|latexmath:[\sigma] |Substitutions of the first order
 |latexmath:[\theta] |Substitutions of the second order
 |latexmath:[\alpha] |Renamings, which give variables to variables
 |latexmath:[{\mu, \nu}] |Vectors of elements of a modality, one element per index
 |latexmath:[{\gamma, \delta, \zeta}] |Vectors of grades, one grade per variable of a scope, latexmath:[\zeta] being the grades with which a declared type uses its parameters
+|latexmath:[\mathcal{B}] |Blocks of types lifted
+|latexmath:[\mathcal{F}] |Results of the terms of the types of a block lifted, latexmath:[\mathcal{F}(D, t)] being that of the term latexmath:[t] of the type latexmath:[D]
 |latexmath:[Z] |Skeletons of the data types
-|latexmath:[\varphi] |Ownerships of the variables of a scope, one grade per variable whose telescope is empty
-|latexmath:[{M, N, P}] |Terms of the target language of the erasure, latexmath:[N] being a branch of a recursor and latexmath:[P] a branch of a corecursor
+|latexmath:[{\Xi, \Upsilon}] |Shapes of the nested fields and of their results
+|latexmath:[{\rho, \varrho, \varpi}] |Multiplicities at run time, latexmath:[\rho] being that of a recursor, latexmath:[\varrho] the requirement of an entry, and latexmath:[\varpi] the value of an ownership on an axis or the weight of the evaluation
+|latexmath:[\varphi] |Ownerships of the variables of a scope, one grade per variable whose telescope is empty, and the ownerships latexmath:[\varphi_\Sigma] of the constants of a signature
+|latexmath:[L] |Families of sets of pairs of multiplicities, one set per axis of the grades
+|latexmath:[{M, N, P}] |Terms of the target language of the erasure, latexmath:[N] being a term compared to latexmath:[M] or a branch of a recursor, and latexmath:[P] a branch of a corecursor
+|latexmath:[w] |What computes a recursive result in a branch of a recursor of the target language
+|latexmath:[\varkappa] |Resumptions of the branches of the corecursors of the target language, which tell whether a branch resumes its corecursor and from how many entries
 |latexmath:[V] |Values of the evaluation
 |latexmath:[H] |Heaps
 |latexmath:[\ell] |Addresses in a heap
 |latexmath:[E] |Environments, the address of each variable of a scope
 |latexmath:[\mathcal{P}] |Programs of the target language
-|latexmath:[{v, w}] |Canonical terms
+|latexmath:[\mathcal{T}] |Traces of the reads of a run, the addresses of the cells that it reads, in their order
+|latexmath:[\mathcal{A}] |Annotations of the heaps, which give the closure at each address the ownership and the usage of its scope
+|latexmath:[v] |Canonical terms
 |latexmath:[R] |Relations between closed terms, the equalities of the terms of the closed canonical types
-|latexmath:[b] |Truth values of the propositions
+|latexmath:[\tau] |Truth values of the propositions
 |latexmath:[F] |Equalities of the closed terms of a type, as a graph reads them from the computation of the type or at its nesting, which relate terms that need not be canonical, unlike latexmath:[R], latexmath:[F(\bar t)] being that of a result type at the arguments latexmath:[\bar t]
-|latexmath:[G] |Equalities and relations of run time of the rest of a telescope or of the destructors after the first one, latexmath:[G(a)] and latexmath:[G(f)] being those for the term latexmath:[a] of the first entry or the abstraction latexmath:[f] for the first destructor
+|latexmath:[G] |Equalities of a telescope, of the fields of a constructor or of destructors, which relate families of closed terms or of closed abstractions, latexmath:[G(a)] being that of the rest of a telescope or of the destructors after the first one, for the term latexmath:[a] of the first entry or the abstraction latexmath:[a] for the first destructor
 |latexmath:[W] |Equalities of the closed abstractions for a destructor, which relate two abstractions when their results at equal arguments are equal
 |latexmath:[Q] |Relations of run time, which relate closed terms to addresses in a heap
+|latexmath:[J] |Relations of run time of a telescope, of the fields of a constructor or of destructors, which relate families of closed terms or of closed abstractions to addresses in a heap, latexmath:[J(a)] being that of the rest of a telescope or of the destructors after the first one, for the term latexmath:[a] of the first entry or the abstraction latexmath:[a] for the first destructor
+|latexmath:[\mathcal{J}] |Judgments
 |===
+
+The letters of the ownerships, latexmath:[o], latexmath:[\varphi], latexmath:[\psi], latexmath:[\varsigma] and latexmath:[\chi], are read in the modality of their language: they are grades in the typing, and multiplicities in the target language of the erasure.
 
 No digit is double-struck: the zero and the unit of a modality, a grade, a mode or a vector of grades written with digits has plain digits and, as an exponent, the letter of its kind: latexmath:[\xi] for a modality, latexmath:[\mathsf{p}] for a grade and latexmath:[\mathsf{m}] for a mode, upright, latexmath:[\mu] for a vector and latexmath:[\gamma] for a vector of grades.
 An operation on the modes, on the vectors or on the vectors of grades carries the same exponent, as latexmath:[{\cdot^{\mathsf{m}}}], latexmath:[{\+^{\mu}}] and latexmath:[{+^{\gamma}}], so that it is told apart from the operation of the grades.
@@ -82,8 +97,11 @@ The three symbols carry no index nor exponent, so that what each states is read 
 == Sequences, Subscripts and Primes
 
 A bar marks a sequence, as the arguments latexmath:[\bar a] of an instance or the variables latexmath:[\bar x] of a telescope, and a double bar a sequence of sequences.
-A subscript numbers objects of the same kind that come from different premises or from different parts of a context, as latexmath:[\gamma_1] and latexmath:[\gamma_2]: an object alone of its kind has none, and several are all numbered; a subscript never selects a component.
+The letter latexmath:[\varepsilon] is the empty sequence of every kind, such as the empty telescope, context, heap or environment.
+A subscript has one of three roles: a number marks objects of the same kind that come from different premises or from different parts of a context, as latexmath:[\gamma_1] and latexmath:[\gamma_2], which are then all numbered, while an object that a rule or a formula relates to another takes a prime instead; an index, a natural number, marks the member of a family, as latexmath:[\Theta_{ji}] and latexmath:[D_j], or the element of a sequence, as latexmath:[\pi_b] of latexmath:[\bar\pi]; and a letter of another kind marks the object of its own kind that belongs to the object of that letter, as latexmath:[\kappa_C] and latexmath:[\varphi_\Sigma].
+The number comes first, then the indices, as in latexmath:[\Theta_{1ji}], and a subscript never selects a component.
 A prime marks an object of the kind of the one without it that a rule or a formula relates to it, as the term latexmath:[t'] to which latexmath:[t] reduces in latexmath:[{\Sigma \vdash t \longrightarrow t'}] or the arguments latexmath:[\bar s'] of an instance in place of the variables latexmath:[\bar s]; a rule of equality whose objects already have their letters and their subscripts, as those of a transport, writes with a prime the object equal to each, as latexmath:[{t_1 \equiv t_1'}].
+A hat, as on latexmath:[\hat r] and latexmath:[\hat\pi], keeps the kind of its letter, as a prime does.
 
 == Names of Rules and Formulas
 
@@ -97,9 +115,10 @@ Rules and formulas are named as follows:
 * A formula is named in its last column.
 * The laws of a group, such as the laws of a semiring or the presuppositions of the judgments, and the parts of a definition made of several, such as the operations of the multiplicities or the substitution in each kind of object, are formulas or rules of their own, each named after the group or the definition, then after the law or the part, separated by a dot, as latexmath:[{(\mathsf{semiring}_\xi.\mathsf{assoc}_{\+})}] and latexmath:[{(\mathsf{op}_\pi.{+})}].
 * A formula that defines an object is named after what it defines: latexmath:[\mathsf{syntax}] for the objects themselves, given by a grammar or by a condition, latexmath:[\mathsf{op}] for its operations and latexmath:[\mathsf{order}] for its order.
-* The name of a formula is indexed by the letter of the kind of objects it is about: latexmath:[\xi] for the elements of a modality, latexmath:[\pi] for the multiplicities, latexmath:[p] for the grades, latexmath:[m] for the modes, latexmath:[l] for the levels, latexmath:[s] for the qualities, latexmath:[\kappa] for the sorts, latexmath:[t] for the terms, latexmath:[\bar t] and latexmath:[\bar a] for the arguments of the telescopes and of the instances, latexmath:[\bar C] and latexmath:[\bar u] for the motives and the branches of the recursors, latexmath:[\bar\Theta] for the states of the corecursors, latexmath:[\bar g] for the branches of the destructors, latexmath:[\Theta] for the telescopes, latexmath:[\Gamma] for the contexts, latexmath:[\psi] for the ownerships of the results of the second-order variables, latexmath:[e] for the entries of the signatures, latexmath:[\mathcal{D}] for the type declarations, latexmath:[f] for the constants, latexmath:[c] and latexmath:[d] for the constructors and the destructors, latexmath:[D] for the declared types, latexmath:[\Sigma] for the signatures, latexmath:[\sigma] and latexmath:[\theta] for the substitutions of the first and of the second order, latexmath:[\mu] for the vectors, latexmath:[\gamma] for the vectors of grades, latexmath:[S] for the sets of grades, latexmath:[M] for the terms of the target language of the erasure, and latexmath:[\bar M], latexmath:[\bar N] and latexmath:[\bar P] for its arguments and the branches of its recursors and of its corecursors.
+* The name of a formula is indexed by the letter of the kind of objects it is about: latexmath:[\xi] for the elements of a modality, latexmath:[\pi] for the multiplicities, latexmath:[p] for the grades, latexmath:[m] for the modes, latexmath:[l] for the levels, latexmath:[s] for the qualities, latexmath:[\kappa] for the sorts, latexmath:[t] for the terms, latexmath:[\bar t] and latexmath:[\bar a] for the arguments of the telescopes and of the instances, latexmath:[\bar C] and latexmath:[\bar u] for the motives and the branches of the recursors, latexmath:[\bar\Theta] for the states of the corecursors, latexmath:[\bar g] for the branches of the destructors, latexmath:[\Theta] for the telescopes, latexmath:[\Gamma] for the contexts, latexmath:[\psi] for the ownerships of the results of the second-order variables, latexmath:[\mathcal{E}] for the entries of the signatures, latexmath:[\mathcal{D}] for the type declarations, latexmath:[f] for the constants, latexmath:[c] and latexmath:[d] for the constructors and the destructors, latexmath:[D] for the declared types, latexmath:[\Sigma] for the signatures, latexmath:[\sigma] and latexmath:[\theta] for the substitutions of the first and of the second order, latexmath:[\mu] for the vectors, latexmath:[\gamma] for the vectors of grades, latexmath:[S] for the sets of grades, latexmath:[M] for the terms of the target language of the erasure, and latexmath:[\bar M], latexmath:[\bar N] and latexmath:[\bar P] for its arguments and the branches of its recursors and of its corecursors.
 * The name of a formula of a meaning has a prefix that says what it states: latexmath:[\vDash] for the meaning of a judgment, named after the rule it interprets, and latexmath:[\mathsf{eq}] for a clause of the equality of a canonical type.
 * Every name designates one rule or one formula in all the annexes.
+* A letter that names a rule or a formula after the reduction or the fixed point that it defines, as latexmath:[\beta] in latexmath:[(\beta)], latexmath:[\eta] in latexmath:[(\eta_c)] and latexmath:[\mu] in latexmath:[(\mathsf{eq}_\mu)], names no object.
 
 == Variables of Rules and Formulas
 
