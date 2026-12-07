@@ -62,7 +62,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[{\rho, \varrho, \varpi}] |Multiplicities at run time, latexmath:[\rho] being that of a recursor, latexmath:[\varrho] the requirement of an entry, and latexmath:[\varpi] the value of an ownership on an axis or the weight of the evaluation
 |latexmath:[\varphi] |Ownerships of the variables of a scope, one grade per variable whose telescope is empty, and the ownerships latexmath:[\varphi_\Sigma] of the constants of a signature
 |latexmath:[L] |Families of sets of pairs of multiplicities, one set per axis of the grades
-|latexmath:[{M, N, P}] |Terms of the target language of the erasure, latexmath:[N] being a branch of a recursor and latexmath:[P] a branch of a corecursor
+|latexmath:[{M, N, P}] |Terms of the target language of the erasure, latexmath:[N] being a term compared to latexmath:[M] or a branch of a recursor, and latexmath:[P] a branch of a corecursor
 |latexmath:[w] |What computes a recursive result in a branch of a recursor of the target language
 |latexmath:[\varkappa] |Resumptions of the branches of the corecursors of the target language, which tell whether a branch resumes its corecursor and from how many entries
 |latexmath:[V] |Values of the evaluation
