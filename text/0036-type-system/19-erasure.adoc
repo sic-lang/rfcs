@@ -192,7 +192,10 @@ The resumed types latexmath:[\mathsf{resumed}_\Sigma(T)] of an instance latexmat
 & \mathsf{resumed}_\Sigma(T) = h_1, \dots, h_n &&(\mathsf{resumed}_d) \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
-& \qquad \quad d_1 : (\Theta_1 \vdash B_1 \mathrel{◀} \psi_1),\ \dots,\ d_n : (\Theta_n \vdash B_n \mathrel{◀} \psi_n) \text{ are the destructors of this entry} \\
+& \qquad \quad d_1 : (\Theta_1 \vdash B_1 : \kappa_{B_1} \mathrel{◀} \psi_1), \\
+& \qquad \quad \dots, \\
+& \qquad \quad d_n : (\Theta_n \vdash B_n : \kappa_{B_n} \mathrel{◀} \psi_n) \\
+& \qquad \qquad \text{are the destructors of this entry} \\
 & \qquad \quad h_i \text{ is the position of } \mathsf{rec}_{\mathcal{D}}(B_i) \text{ in the block, or } \bot \text{ when } \mathsf{rec}_{\mathcal{D}}(B_i) = \bot \\[1em]
 & \mathsf{resumed}_\Sigma(T) = () \text{ if } \Sigma \text{ has no such entry}
 \end{aligned}
