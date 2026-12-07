@@ -110,21 +110,21 @@ The canonical terms of an instance are its constructors, at any instance of its 
 \end{aligned}
 ++++
 
-The instances of the types of a block are given together, since a recursive field of one is an instance of another: given relations latexmath:[\bar X], one latexmath:[X_{D}] for each type latexmath:[D] of the block, and the equality latexmath:[S_{j'i}(\bar X)] of the terms of the fields of each constructor latexmath:[c_{j'i}] that relates its recursive fields of the type latexmath:[D] by latexmath:[X_D], the equality of the instances is the least family of relations closed under latexmath:[(\mathsf{eq}_c)], the one that every family closed under it contains, as in the fixed point theorem of https://doi.org/10.2140/pjm.1955.5.285[Tarski], and the truth of the propositions the least family of truths latexmath:[\bar\tau] closed under latexmath:[(\mathsf{true}_D)]:
+The instances of the types of a block are given together, since a recursive field of one is an instance of another: given relations latexmath:[\bar R], one latexmath:[R_{D}] for each type latexmath:[D] of the block, and the equality latexmath:[S_{j'i}(\bar R)] of the terms of the fields of each constructor latexmath:[c_{j'i}] that relates its recursive fields of the type latexmath:[D] by latexmath:[R_D], the equality of the instances is the least family of relations closed under latexmath:[(\mathsf{eq}_c)], the one that every family closed under it contains, as in the fixed point theorem of https://doi.org/10.2140/pjm.1955.5.285[Tarski], and the truth of the propositions the least family of truths latexmath:[\bar\tau] closed under latexmath:[(\mathsf{true}_D)]:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \text{⟺} &&(\mathsf{eq}_\mu) \\
 & \quad (v,\ w) \in \mathsf{eq}_\mu(D_j,\ \bar S) \\
-& \quad \forall \bar X.\ (\forall j'.\ \mathsf{eq}_c(D_{j'},\ \bar S_{j'}(\bar X)) \subseteq X_{D_{j'}}) \implies (v,\ w) \in X_{D_j} \\[1em]
+& \quad \forall \bar R.\ (\forall j'.\ \mathsf{eq}_c(D_{j'},\ \bar S_{j'}(\bar R)) \subseteq R_{D_{j'}}) \implies (v,\ w) \in R_{D_j} \\[1em]
 & \text{⟺} &&(\mathsf{true}_\mu) \\
 & \quad \mathsf{true}_\mu(D_j,\ \bar S) \\
 & \quad \forall \bar\tau.\ (\forall j'.\ \mathsf{true}(D_{j'},\ \bar S_{j'}(\bar\tau)) \implies \tau_{D_{j'}}) \implies \tau_{D_j}
 \end{aligned}
 ++++
 
-An instance in a universe is a type of it, and an instance in a universe of propositions a proposition of it, when the fields of the constructors of the types of its block, at its instance and its arguments, are telescopes in its sort, whose terms are equal by the relations latexmath:[\bar S(\bar X)], whatever the relations latexmath:[\bar X] of the recursive fields, or latexmath:[\bar S(\bar\tau)], whatever their truths latexmath:[\bar\tau]; at the positions of the xref:./08-syntax.adoc#fields-of-a-block[nestings] latexmath:[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i})] of the fields that hold the type latexmath:[D], those of the recursive fields of this type and those below the instances of the nested fields, the graph of the telescopes takes the instance latexmath:[D[T\]] of this type with the relation latexmath:[{\mathsf{eq}_\Downarrow(X_D)}], or with the relation that holds when latexmath:[\tau_D] does:
+An instance in a universe is a type of it, and an instance in a universe of propositions a proposition of it, when the fields of the constructors of the types of its block, at its instance and its arguments, are telescopes in its sort, whose terms are equal by the relations latexmath:[\bar S(\bar R)], whatever the relations latexmath:[\bar R] of the recursive fields, or latexmath:[\bar S(\bar\tau)], whatever their truths latexmath:[\bar\tau]; at the positions of the xref:./08-syntax.adoc#fields-of-a-block[nestings] latexmath:[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i})] of the fields that hold the type latexmath:[D], those of the recursive fields of this type and those below the instances of the nested fields, the graph of the telescopes takes the instance latexmath:[D[T\]] of this type with the relation latexmath:[{\mathsf{eq}_\Downarrow(R_D)}], or with the relation that holds when latexmath:[\tau_D] does:
 
 [latexmath]
 ++++
@@ -133,7 +133,7 @@ An instance in a universe is a type of it, and an instance in a universe of prop
 & \quad \text{and} \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a data type of a block } \mathcal{D} \text{ of } \Sigma \\
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
-& \qquad \forall \bar X.\ \forall j', i.\ (\Theta_{j'i}[T],\ S_{j'i}(\bar X)) \in \mathsf{ty}(U_n)[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i}) \mapsto (D[T],\ \mathsf{eq}_\Downarrow(X_D))] \\[1em]
+& \qquad \forall \bar R.\ \forall j', i.\ (\Theta_{j'i}[T],\ S_{j'i}(\bar R)) \in \mathsf{ty}(U_n)[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i}) \mapsto (D[T],\ \mathsf{eq}_\Downarrow(R_D))] \\[1em]
 & (T,\ \mathsf{true}_\mu(D_j,\ \bar S)) \in \mathsf{ty}(\Omega_n) \text{ if} &&(\mathsf{ty}_{D\Omega}) \\
 & \quad \text{and} \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a data type of a block } \mathcal{D} \text{ of } \Sigma \\
@@ -156,21 +156,21 @@ The canonical terms of an instance of a codata type are its corecursors, at any 
 \end{aligned}
 ++++
 
-The instances of the types of a block of codata types are given together, since the result of a recursive destructor of one is an instance of another: given relations latexmath:[\bar X], one latexmath:[X_D] for each type latexmath:[D] of the block, and the equality latexmath:[S_{j'}(\bar X)] of the destructors of each type latexmath:[D_{j'}] that relates the results of its recursive destructors of the type latexmath:[D] by latexmath:[X_D], the equality of the instances is the greatest family of relations consistent with latexmath:[(\mathsf{eq}_d)], the one that contains every family whose related terms latexmath:[(\mathsf{eq}_d)] relates, as in the fixed point theorem of https://doi.org/10.2140/pjm.1955.5.285[Tarski], so that two terms are equal when their observations are, as far as they are observed, and the truth of the propositions the greatest family of truths latexmath:[\bar\tau] consistent with latexmath:[(\mathsf{true}_d)]:
+The instances of the types of a block of codata types are given together, since the result of a recursive destructor of one is an instance of another: given relations latexmath:[\bar R], one latexmath:[R_D] for each type latexmath:[D] of the block, and the equality latexmath:[S_{j'}(\bar R)] of the destructors of each type latexmath:[D_{j'}] that relates the results of its recursive destructors of the type latexmath:[D] by latexmath:[R_D], the equality of the instances is the greatest family of relations consistent with latexmath:[(\mathsf{eq}_d)], the one that contains every family whose related terms latexmath:[(\mathsf{eq}_d)] relates, as in the fixed point theorem of https://doi.org/10.2140/pjm.1955.5.285[Tarski], so that two terms are equal when their observations are, as far as they are observed, and the truth of the propositions the greatest family of truths latexmath:[\bar\tau] consistent with latexmath:[(\mathsf{true}_d)]:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \text{⟺} &&(\mathsf{eq}_\nu) \\
 & \quad (v,\ w) \in \mathsf{eq}_\nu(D_j,\ \bar S) \\
-& \quad \exists \bar X.\ (\forall j'.\ X_{D_{j'}} \subseteq \mathsf{eq}_d(D_{j'},\ S_{j'}(\bar X))) \text{ and } (v,\ w) \in X_{D_j} \\[1em]
+& \quad \exists \bar R.\ (\forall j'.\ R_{D_{j'}} \subseteq \mathsf{eq}_d(D_{j'},\ S_{j'}(\bar R))) \text{ and } (v,\ w) \in R_{D_j} \\[1em]
 & \text{⟺} &&(\mathsf{true}_\nu) \\
 & \quad \mathsf{true}_\nu(D_j,\ \bar S) \\
 & \quad \exists \bar\tau.\ (\forall j'.\ \tau_{D_{j'}} \implies \mathsf{true}_d(S_{j'}(\bar\tau))) \text{ and } \tau_{D_j}
 \end{aligned}
 ++++
 
-An instance of a codata type in a universe is a type of it, and an instance in a universe of propositions a proposition of it, when the destructors of the types of its block, at its instance and its arguments, are in its sort, with the equalities latexmath:[\bar S(\bar X)] of the abstractions for them, whatever the relations latexmath:[\bar X] of the results of the recursive destructors, or latexmath:[\bar S(\bar\tau)], whatever their truths latexmath:[\bar\tau]; at the positions latexmath:[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'})] of the recursive destructors of the type latexmath:[D], the graph of the destructors takes the relation latexmath:[{\mathsf{eq}_\Downarrow(X_D)}], or the relation that holds when latexmath:[\tau_D] does:
+An instance of a codata type in a universe is a type of it, and an instance in a universe of propositions a proposition of it, when the destructors of the types of its block, at its instance and its arguments, are in its sort, with the equalities latexmath:[\bar S(\bar R)] of the abstractions for them, whatever the relations latexmath:[\bar R] of the results of the recursive destructors, or latexmath:[\bar S(\bar\tau)], whatever their truths latexmath:[\bar\tau]; at the positions latexmath:[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'})] of the recursive destructors of the type latexmath:[D], the graph of the destructors takes the relation latexmath:[{\mathsf{eq}_\Downarrow(R_D)}], or the relation that holds when latexmath:[\tau_D] does:
 
 [latexmath]
 ++++
@@ -179,7 +179,7 @@ An instance of a codata type in a universe is a type of it, and an instance in a
 & \quad \text{and} \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a codata type of a block } \mathcal{D} \text{ of } \Sigma \\
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
-& \qquad \forall \bar X.\ \forall j'.\ (\bar d_{j'}[T],\ S_{j'}(\bar X)) \in \mathsf{ty}(U_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \mathsf{eq}_\Downarrow(X_D)] \\[1em]
+& \qquad \forall \bar R.\ \forall j'.\ (\bar d_{j'}[T],\ S_{j'}(\bar R)) \in \mathsf{ty}(U_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \mathsf{eq}_\Downarrow(R_D)] \\[1em]
 & (T,\ \mathsf{true}_\nu(D_j,\ \bar S)) \in \mathsf{ty}(\Omega_n) \text{ if} &&(\mathsf{ty}_{d\Omega}) \\
 & \quad \text{and} \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a codata type of a block } \mathcal{D} \text{ of } \Sigma \\
@@ -372,14 +372,14 @@ The canonical terms of an instance of a data type are its constructors, at any i
 \end{aligned}
 ++++
 
-The relations of the instances of the types of a block are given together, as their equalities are: given relations latexmath:[\bar X], one latexmath:[X_D] for each type latexmath:[D] of the block, and the relation latexmath:[S_{j'i}(\bar X)] of the fields of each constructor latexmath:[c_{j'i}] that relates its recursive fields of the type latexmath:[D] by latexmath:[X_D], the relation of the instances is the least family of relations closed under latexmath:[(\circledR_c)]:
+The relations of the instances of the types of a block are given together, as their equalities are: given relations latexmath:[\bar Q], one latexmath:[Q_D] for each type latexmath:[D] of the block, and the relation latexmath:[S_{j'i}(\bar Q)] of the fields of each constructor latexmath:[c_{j'i}] that relates its recursive fields of the type latexmath:[D] by latexmath:[Q_D], the relation of the instances is the least family of relations closed under latexmath:[(\circledR_c)]:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \text{⟺} &&(\circledR_\mu) \\
 & \quad (H,\ v,\ \ell) \in \circledR_\mu^{\bar s';\ \bar p'}(D_j,\ \bar S) \\
-& \quad \forall \bar X.\ (\forall j'.\ \circledR_c^{\bar s';\ \bar p'}(D_{j'},\ \bar S_{j'}(\bar X)) \subseteq X_{D_{j'}}) \implies (H,\ v,\ \ell) \in X_{D_j}
+& \quad \forall \bar Q.\ (\forall j'.\ \circledR_c^{\bar s';\ \bar p'}(D_{j'},\ \bar S_{j'}(\bar Q)) \subseteq Q_{D_{j'}}) \implies (H,\ v,\ \ell) \in Q_{D_j}
 \end{aligned}
 ++++
 
@@ -394,14 +394,14 @@ The canonical terms of an instance of a codata type are its corecursors, and a c
 \end{aligned}
 ++++
 
-The relations of the instances of the types of a block of codata types are the greatest family of relations consistent with latexmath:[(\circledR_d)], given the relation latexmath:[S_{j'}(\bar X)] of the destructors of each type latexmath:[D_{j'}] that relates the results of its recursive destructors of the type latexmath:[D] by latexmath:[X_D], so that a term and a value are related as far as they are observed:
+The relations of the instances of the types of a block of codata types are the greatest family of relations consistent with latexmath:[(\circledR_d)], given the relation latexmath:[S_{j'}(\bar Q)] of the destructors of each type latexmath:[D_{j'}] that relates the results of its recursive destructors of the type latexmath:[D] by latexmath:[Q_D], so that a term and a value are related as far as they are observed:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \text{⟺} &&(\circledR_\nu) \\
 & \quad (H,\ v,\ \ell) \in \circledR_\nu(D_j,\ \bar S) \\
-& \quad \exists \bar X.\ (\forall j'.\ X_{D_{j'}} \subseteq \circledR_d(D_{j'},\ S_{j'}(\bar X))) \text{ and } (H,\ v,\ \ell) \in X_{D_j}
+& \quad \exists \bar Q.\ (\forall j'.\ Q_{D_{j'}} \subseteq \circledR_d(D_{j'},\ S_{j'}(\bar Q))) \text{ and } (H,\ v,\ \ell) \in Q_{D_j}
 \end{aligned}
 ++++
 
@@ -440,7 +440,7 @@ The type of a field, or of the result of a destructor, has the relation of the g
 \end{aligned}
 ++++
 
-An instance of a data type in a universe has the relation latexmath:[(\circledR_\mu)] when the fields of the constructors of the types of its block, at its instance and its arguments, are telescopes of run time in latexmath:[U_n], with the relations latexmath:[\bar S(\bar X)], whatever the relations latexmath:[\bar X] of the instances of the types of the block, where the nestings latexmath:[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i})] of the fields hold, at their positions that hold the type latexmath:[D], the instance latexmath:[D[T\]] of this type and the relation latexmath:[{\circledR_\Downarrow(X_D)}]; an instance of a codata type has the relation latexmath:[(\circledR_\nu)] when the destructors of the types of its block are of run time in latexmath:[U_n], with the relation latexmath:[{\circledR_\Downarrow(X_D)}] at the positions latexmath:[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'})] of the recursive destructors of the type latexmath:[D]:
+An instance of a data type in a universe has the relation latexmath:[(\circledR_\mu)] when the fields of the constructors of the types of its block, at its instance and its arguments, are telescopes of run time in latexmath:[U_n], with the relations latexmath:[\bar S(\bar Q)], whatever the relations latexmath:[\bar Q] of the instances of the types of the block, where the nestings latexmath:[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i})] of the fields hold, at their positions that hold the type latexmath:[D], the instance latexmath:[D[T\]] of this type and the relation latexmath:[{\circledR_\Downarrow(Q_D)}]; an instance of a codata type has the relation latexmath:[(\circledR_\nu)] when the destructors of the types of its block are of run time in latexmath:[U_n], with the relation latexmath:[{\circledR_\Downarrow(Q_D)}] at the positions latexmath:[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'})] of the recursive destructors of the type latexmath:[D]:
 
 [latexmath]
 ++++
@@ -449,12 +449,12 @@ An instance of a data type in a universe has the relation latexmath:[(\circledR_
 & \quad \text{and} \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a data type of a block } \mathcal{D} \text{ of } \Sigma \\
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
-& \qquad \forall \bar X.\ \forall j', i.\ (\Theta_{j'i}[T],\ S_{j'i}(\bar X)) \in \mathsf{rt}(U_n)[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i}) \mapsto (D[T],\ \circledR_\Downarrow(X_D))] \\[1em]
+& \qquad \forall \bar Q.\ \forall j', i.\ (\Theta_{j'i}[T],\ S_{j'i}(\bar Q)) \in \mathsf{rt}(U_n)[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i}) \mapsto (D[T],\ \circledR_\Downarrow(Q_D))] \\[1em]
 & (T,\ \circledR_\nu(D_j,\ \bar S)) \in \mathsf{rt}(U_n) \text{ if} &&(\mathsf{rt}_d) \\
 & \quad \text{and} \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a codata type of a block } \mathcal{D} \text{ of } \Sigma \\
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
-& \qquad \forall \bar X.\ \forall j'.\ (\bar d_{j'}[T],\ S_{j'}(\bar X)) \in \mathsf{rt}_{D_{j'}}(U_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \circledR_\Downarrow(X_D)]
+& \qquad \forall \bar Q.\ \forall j'.\ (\bar d_{j'}[T],\ S_{j'}(\bar Q)) \in \mathsf{rt}_{D_{j'}}(U_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \circledR_\Downarrow(Q_D)]
 \end{aligned}
 ++++
 
