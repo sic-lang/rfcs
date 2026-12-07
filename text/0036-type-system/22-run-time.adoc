@@ -247,10 +247,10 @@ As for the conservation of the bindings, the run is the same at every assignment
 & \qquad \Sigma;\ \varepsilon \vdash t \mathrel{◀} p;\ {11}^{\mathsf{m}} \\
 & \qquad \mathsf{run}(p) = 1 \\
 & \qquad \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
-& \quad \exists g, U. \\
+& \quad \exists g, \mu. \\
 & \qquad \text{and} \\
 & \qquad\quad \vdash_\Omega H \mathrel{◀} g \\
-& \qquad\quad H;\ g \vdash \ell \mathrel{⇝} U \\
-& \qquad\quad \forall b.\ H;\ g \vdash \ell \mathrel{⊳} b \implies U(b) \ne \omega
+& \qquad\quad H;\ g \vdash \ell \mathrel{⇝} \mu \\
+& \qquad\quad \forall b.\ H;\ g \vdash \ell \mathrel{⊳} b \implies \mu(b) \ne \omega
 \end{aligned}
 ++++
