@@ -56,7 +56,7 @@ The closed terms of a type that is not a proposition are equal when they compute
 [latexmath]
 ++++
 \begin{aligned}
-& \mathsf{eq}_\Downarrow(R) = \{(t,\ u) \mid \exists v,\ w.\ t \Downarrow v,\ u \Downarrow w \text{ and } (v,\ w) \in R\} &&(\mathsf{eq}_\Downarrow) \\[1em]
+& \mathsf{eq}_\Downarrow(R) = \{(t,\ u) \mid \exists v,\ v'.\ t \Downarrow v,\ u \Downarrow v' \text{ and } (v,\ v') \in R\} &&(\mathsf{eq}_\Downarrow) \\[1em]
 & (v,\ \mathsf{eq}_\Downarrow(R)) \in \mathsf{ty}_\Downarrow(U_n) \text{ if } (v,\ R) \in \mathsf{ty}(U_n) &&(\mathsf{ty}_\Downarrow) \\
 & (v,\ \{(t,\ u) \mid \tau\}) \in \mathsf{ty}_\Downarrow(\Omega_n) \text{ if } (v,\ \tau) \in \mathsf{ty}(\Omega_n)
 \end{aligned}
@@ -116,8 +116,8 @@ The instances of the types of a block are given together, since a recursive fiel
 ++++
 \begin{aligned}
 & \text{⟺} &&(\mathsf{eq}_\mu) \\
-& \quad (v,\ w) \in \mathsf{eq}_\mu(D_j,\ \bar G) \\
-& \quad \forall \bar R.\ (\forall j'.\ \mathsf{eq}_c(D_{j'},\ \bar G_{j'}(\bar R)) \subseteq R_{D_{j'}}) \implies (v,\ w) \in R_{D_j} \\[1em]
+& \quad (v,\ v') \in \mathsf{eq}_\mu(D_j,\ \bar G) \\
+& \quad \forall \bar R.\ (\forall j'.\ \mathsf{eq}_c(D_{j'},\ \bar G_{j'}(\bar R)) \subseteq R_{D_{j'}}) \implies (v,\ v') \in R_{D_j} \\[1em]
 & \text{⟺} &&(\mathsf{true}_\mu) \\
 & \quad \mathsf{true}_\mu(D_j,\ \bar G) \\
 & \quad \forall \bar\tau.\ (\forall j'.\ \mathsf{true}(D_{j'},\ \bar G_{j'}(\bar\tau)) \implies \tau_{D_{j'}}) \implies \tau_{D_j}
@@ -151,7 +151,7 @@ The canonical terms of an instance of a codata type are its corecursors, at any 
 \begin{aligned}
 & = &&(\mathsf{eq}_d) \\
 & \quad \mathsf{eq}_d(D_j,\ G) \\
-& \quad \{(v,\ w) \mid v \text{ and } w \text{ are corecursors of instances of } D_j \text{ and } (\mathsf{obs}(v),\ \mathsf{obs}(w)) \in G\} \\[1em]
+& \quad \{(v,\ v') \mid v \text{ and } v' \text{ are corecursors of instances of } D_j \text{ and } (\mathsf{obs}(v),\ \mathsf{obs}(v')) \in G\} \\[1em]
 & \mathsf{true}_d(G) \iff \exists \bar a.\ (\bar a,\ \bar a) \in G &&(\mathsf{true}_d)
 \end{aligned}
 ++++
@@ -162,8 +162,8 @@ The instances of the types of a block of codata types are given together, since 
 ++++
 \begin{aligned}
 & \text{⟺} &&(\mathsf{eq}_\nu) \\
-& \quad (v,\ w) \in \mathsf{eq}_\nu(D_j,\ \bar G) \\
-& \quad \exists \bar R.\ (\forall j'.\ R_{D_{j'}} \subseteq \mathsf{eq}_d(D_{j'},\ G_{j'}(\bar R))) \text{ and } (v,\ w) \in R_{D_j} \\[1em]
+& \quad (v,\ v') \in \mathsf{eq}_\nu(D_j,\ \bar G) \\
+& \quad \exists \bar R.\ (\forall j'.\ R_{D_{j'}} \subseteq \mathsf{eq}_d(D_{j'},\ G_{j'}(\bar R))) \text{ and } (v,\ v') \in R_{D_j} \\[1em]
 & \text{⟺} &&(\mathsf{true}_\nu) \\
 & \quad \mathsf{true}_\nu(D_j,\ \bar G) \\
 & \quad \exists \bar\tau.\ (\forall j'.\ \tau_{D_{j'}} \implies \mathsf{true}_d(G_{j'}(\bar\tau))) \text{ and } \tau_{D_j}
@@ -635,7 +635,7 @@ Two closed types are equal when they compute to canonical types with the same eq
 & \quad \Sigma \vDash t \equiv u : A \\
 & \quad \text{and} \\
 & \qquad \Sigma \vDash A \\
-& \qquad \exists v,\ w_1,\ w_2.\ A \Downarrow v,\ t \Downarrow w_1,\ u \Downarrow w_2 \text{ and } (w_1,\ w_2) \in \mathsf{eq}(v) \\[1em]
+& \qquad \exists v,\ v'_1,\ v'_2.\ A \Downarrow v,\ t \Downarrow v'_1,\ u \Downarrow v'_2 \text{ and } (v'_1,\ v'_2) \in \mathsf{eq}(v) \\[1em]
 & \text{⟺ if } A \text{ computes to a proposition} &&(\vDash_{\equiv\Omega}) \\
 & \quad \Sigma \vDash t \equiv u : A \\
 & \quad \text{and} \\

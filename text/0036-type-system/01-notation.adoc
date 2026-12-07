@@ -59,6 +59,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[\varphi] |Ownerships of the variables of a scope, one grade per variable whose telescope is empty, and the ownerships latexmath:[\varphi_\Sigma] of the constants of a signature
 |latexmath:[L] |Families of sets of pairs of multiplicities, one set per axis of the grades
 |latexmath:[{M, N, P}] |Terms of the target language of the erasure, latexmath:[N] being a branch of a recursor and latexmath:[P] a branch of a corecursor
+|latexmath:[w] |What computes a recursive result in a branch of a recursor of the target language
 |latexmath:[\varkappa] |Resumptions of the branches of the corecursors of the target language, which tell whether a branch resumes its corecursor and from how many entries
 |latexmath:[V] |Values of the evaluation
 |latexmath:[H] |Heaps
@@ -67,7 +68,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[\mathcal{P}] |Programs of the target language
 |latexmath:[\mathcal{T}] |Traces of the reads of a run, the addresses of the cells that it reads, in their order
 |latexmath:[\mathcal{A}] |Annotations of the heaps, which give the closure at each address the ownership and the usage of its scope
-|latexmath:[{v, w}] |Canonical terms
+|latexmath:[v] |Canonical terms
 |latexmath:[R] |Relations between closed terms, the equalities of the terms of the closed canonical types
 |latexmath:[\tau] |Truth values of the propositions
 |latexmath:[F] |Equalities of the closed terms of a type, as a graph reads them from the computation of the type or at its nesting, which relate terms that need not be canonical, unlike latexmath:[R], latexmath:[F(\bar t)] being that of a result type at the arguments latexmath:[\bar t]
