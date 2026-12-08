@@ -555,7 +555,7 @@ Every judgment in a context holds in every context in which a substitution of th
 \end{aligned}
 ++++
 
-Every judgment in a context, and the judgment of the destructors of a block, holds in every well-formed signature that has the entries of its own, since it reads its signature only by the entries that it has, its constants, its declared types and the prelude; the judgment latexmath:[{\vdash \Sigma}] checks an entry in the signature before it, which every later signature extends:
+Every judgment in a context, and the judgments of the fields and of the destructors of a block, hold in every well-formed signature that has the entries of its own, since each of them reads its signature only by the entries that it has, its constants, its declared types and the prelude; the judgment latexmath:[{\vdash \Sigma}] checks an entry in the signature before it, which every later signature extends:
 
 [latexmath]
 ++++
@@ -632,6 +632,12 @@ Every judgment in a context, and the judgment of the destructors of a block, hol
 & \qquad {}\vdash \Sigma' \\
 & \qquad \Sigma;\ \Gamma \vdash \Theta_1 \equiv \Theta_2 : \kappa \\
 & \quad \Sigma';\ \Gamma \vdash \Theta_1 \equiv \Theta_2 : \kappa \\[1em]
+& \text{⟹} &&(\mathsf{ext}_\vdash.\mathsf{fields}) \\
+& \quad \text{and} \\
+& \qquad \forall \mathcal{E}.\ \mathcal{E} \in \Sigma \implies \mathcal{E} \in \Sigma' \\
+& \qquad {}\vdash \Sigma' \\
+& \qquad \Sigma;\ \Gamma \vdash_{\mathcal{D}} \Theta : \kappa \\
+& \quad \Sigma';\ \Gamma \vdash_{\mathcal{D}} \Theta : \kappa \\[1em]
 & \text{⟹} &&(\mathsf{ext}_\vdash.\bar d) \\
 & \quad \text{and} \\
 & \qquad \forall \mathcal{E}.\ \mathcal{E} \in \Sigma \implies \mathcal{E} \in \Sigma' \\
