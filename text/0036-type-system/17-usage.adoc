@@ -166,8 +166,8 @@ Usage is stable under the xref:./09-substitution.adoc#substitutions-of-the-secon
 & \qquad \Sigma;\ \delta \bullet (\ulcorner m \odot p \urcorner \cdot p_1) \bullet \dots \bullet (\ulcorner m \odot p \urcorner \cdot p_n) \vdash u \mathrel{▶} m \odot p \\
 & \qquad \theta(x) = \bar x.\, u \\
 & \qquad \theta(y) = \mathsf{id}(y) \text{ if } y \ne x \\
-& \qquad \Sigma;\ \gamma \bullet p \vdash \bar t \mathrel{▶} \bar p;\ m \\
-& \quad \Sigma;\ \gamma +^{\gamma} (p \cdot^{\gamma} \delta) \vdash \bar t[\theta] \mathrel{▶} \bar p;\ m \\[1em]
+& \qquad \Sigma;\ \gamma \bullet p \vdash \bar t \mathrel{▶} \bar q;\ m \\
+& \quad \Sigma;\ \gamma +^{\gamma} (p \cdot^{\gamma} \delta) \vdash \bar t[\theta] \mathrel{▶} \bar q;\ m \\[1em]
 & \text{⟹} &&(\mathsf{subst}_{▶}.\bar a) \\
 & \quad \text{and} \\
 & \qquad x \text{ extends the scope of } \gamma \text{ and has the grades } p_1, \dots, p_n \\
