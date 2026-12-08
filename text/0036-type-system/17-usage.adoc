@@ -146,6 +146,46 @@ Usage is stable under the xref:./09-substitution.adoc#renamings[renamings]: rena
 \end{aligned}
 ++++
 
+Usage is stable under the xref:./09-substitution.adoc#substitutions-of-the-second-order[substitution] of an abstraction latexmath:[{\bar x.\, u}] for the variable latexmath:[x] that extends the scope, which gives each other variable itself: substituted, a term uses the other variables as it did, plus the uses of latexmath:[u] counted as many times as the grade latexmath:[p] of latexmath:[x] says, latexmath:[u] being checked as latexmath:[(\mathsf{arg}_{X▶})] checks the abstraction for a parameter of the grade latexmath:[p], and the arguments of an instance keep the grades of their parameters, which the substitution does not change:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{subst}_{▶}.t) \\
+& \quad \text{and} \\
+& \qquad x \text{ extends the scope of } \gamma \text{ and has the grades } p_1, \dots, p_n \\
+& \qquad \Sigma;\ \delta \bullet (\ulcorner m \odot p \urcorner \cdot p_1) \bullet \dots \bullet (\ulcorner m \odot p \urcorner \cdot p_n) \vdash u \mathrel{▶} m \odot p \\
+& \qquad \theta(x) = \bar x.\, u \\
+& \qquad \theta(y) = \mathsf{id}(y) \text{ if } y \ne x \\
+& \qquad \Sigma;\ \gamma \bullet p \vdash t \mathrel{▶} m \\
+& \quad \Sigma;\ \gamma +^{\gamma} (p \cdot^{\gamma} \delta) \vdash t[\theta] \mathrel{▶} m \\[1em]
+& \text{⟹} &&(\mathsf{subst}_{▶}.\bar t) \\
+& \quad \text{and} \\
+& \qquad x \text{ extends the scope of } \gamma \text{ and has the grades } p_1, \dots, p_n \\
+& \qquad \Sigma;\ \delta \bullet (\ulcorner m \odot p \urcorner \cdot p_1) \bullet \dots \bullet (\ulcorner m \odot p \urcorner \cdot p_n) \vdash u \mathrel{▶} m \odot p \\
+& \qquad \theta(x) = \bar x.\, u \\
+& \qquad \theta(y) = \mathsf{id}(y) \text{ if } y \ne x \\
+& \qquad \Sigma;\ \gamma \bullet p \vdash \bar t \mathrel{▶} \bar p;\ m \\
+& \quad \Sigma;\ \gamma +^{\gamma} (p \cdot^{\gamma} \delta) \vdash \bar t[\theta] \mathrel{▶} \bar p;\ m \\[1em]
+& \text{⟹} &&(\mathsf{subst}_{▶}.\bar a) \\
+& \quad \text{and} \\
+& \qquad x \text{ extends the scope of } \gamma \text{ and has the grades } p_1, \dots, p_n \\
+& \qquad \Sigma;\ \delta \bullet (\ulcorner m \odot p \urcorner \cdot p_1) \bullet \dots \bullet (\ulcorner m \odot p \urcorner \cdot p_n) \vdash u \mathrel{▶} m \odot p \\
+& \qquad \theta(x) = \bar x.\, u \\
+& \qquad \theta(y) = \mathsf{id}(y) \text{ if } y \ne x \\
+& \qquad \Sigma;\ \gamma \bullet p \vdash \bar a \mathrel{▶} \zeta;\ m \\
+& \quad \Sigma;\ \gamma +^{\gamma} (p \cdot^{\gamma} \delta) \vdash \bar a[\theta] \mathrel{▶} \zeta;\ m \\[1em]
+& \text{⟹} &&(\mathsf{subst}_{▶}.\Theta) \\
+& \quad \text{and} \\
+& \qquad x \text{ extends the scope of } \gamma \text{ and has the grades } p_1, \dots, p_n \\
+& \qquad \Sigma;\ \delta \bullet (\ulcorner m \odot p \urcorner \cdot p_1) \bullet \dots \bullet (\ulcorner m \odot p \urcorner \cdot p_n) \vdash u \mathrel{▶} m \odot p \\
+& \qquad \theta(x) = \bar x.\, u \\
+& \qquad \theta(y) = \mathsf{id}(y) \text{ if } y \ne x \\
+& \qquad \Sigma;\ \gamma \bullet p \vdash \Theta \mathrel{▶} m \\
+& \quad \Sigma;\ \gamma +^{\gamma} (p \cdot^{\gamma} \delta) \vdash \Theta[\theta] \mathrel{▶} m
+\end{aligned}
+++++
+
 Usage holds in every signature that has the entries of its own, since it reads its signature only by the entries that it has, its constants and its declared types; the judgment latexmath:[{\vdash \Sigma \mathrel{▶}}] checks the body of a constant definition in the signature before it, which every later signature extends:
 
 [latexmath]
