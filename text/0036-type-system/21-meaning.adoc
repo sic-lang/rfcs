@@ -700,7 +700,7 @@ A block of data types latexmath:[\mathcal{D}] is meaningful when, at each instan
 \end{aligned}
 ++++
 
-A block of codata types is meaningful likewise when, at each instance of its sort and grade variables that its constraint admits, the destructors of each of its types are xref:#destructors-of-a-block[destructors in its sort], strictly positive in the parameters in which their type declares that it is, in the context of its parameters:
+A block of codata types is meaningful likewise when, at each instance of its sort and grade variables that its constraint admits, the destructors of each of its types are xref:#destructors-of-a-block[destructors in its sort], at the parameters in which their type declares that it is strictly positive, in the context of its parameters:
 
 [latexmath]
 ++++
