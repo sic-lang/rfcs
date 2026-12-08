@@ -1067,8 +1067,8 @@ A meaningful signature has xref:./08-syntax.adoc[distinct] names, as a well-form
 ++++
 
 Every judgment of the typing is meaningful under an interpretation that interprets its signature, which is the soundness of the typing; a judgment whose objects have level variables is then meaningful at every assignment of them, by latexmath:[(\vDash_\eta)].
-A block of types is meaningful in the signature that ends with it, as latexmath:[({\vDash}\mathsf{sig})] reads each entry in a signature that holds it, so that its fields and its destructors read its types as types of the signature, at the sorts that latexmath:[(\mathsf{inst}_T)] gives them.
-This signature is well formed, so that its names are distinct, as every closed judgment requires, while the xref:./15-typing.adoc#type-declarations[formation of a block] does not require the names of its types to be distinct, which the xref:./15-typing.adoc#signatures-and-entries[formation of the signature] requires:
+The soundness of an entry states its meaning in every well-formed signature that holds it, as latexmath:[({\vDash}\mathsf{sig})] reads each entry in the whole signature, and not in the signature before the entry, in which its xref:./15-typing.adoc#signatures-and-entries[formation] checks it.
+The fields and the destructors of a block then read its types as types of the signature, at the sorts that latexmath:[(\mathsf{inst}_T)] gives them, and the names of the signature are distinct, as every closed judgment requires, since the signature is well formed:
 
 [latexmath]
 ++++
@@ -1077,25 +1077,27 @@ This signature is well formed, so that its names are distinct, as every closed j
 & \text{⟹} &&(\mathsf{sound}.\mathsf{def}) \\
 & \quad \text{and} \\
 & \qquad \iota \text{ interprets } \Sigma \\
-& \qquad \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
+& \qquad {}\vdash \Sigma \\
+& \qquad (f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t) \in \Sigma \\
 & \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\[1em]
 & \text{⟹} &&(\mathsf{sound}.\mathsf{decl}) \\
 & \quad \text{and} \\
-& \qquad \iota \text{ interprets } \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\
-& \qquad \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\
-& \quad \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\[1em]
+& \qquad \iota \text{ interprets } \Sigma \\
+& \qquad {}\vdash \Sigma \\
+& \qquad (f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p) \in \Sigma \\
+& \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\[1em]
 & \text{⟹} &&(\mathsf{sound}.\mathsf{data}) \\
 & \quad \text{and} \\
 & \qquad \iota \text{ interprets } \Sigma \\
-& \qquad \vdash \Sigma,\ \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar c_1;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \bar c_k \\
-& \quad \Sigma,\ \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar c_1;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \bar c_k \\
-& \quad {\vDash}\ \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar c_1;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \bar c_k \\[1em]
+& \qquad {}\vdash \Sigma \\
+& \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar c_1;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \bar c_k \in \Sigma \\
+& \quad \Sigma \vDash \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar c_1;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \bar c_k \\[1em]
 & \text{⟹} &&(\mathsf{sound}.\mathsf{codata}) \\
 & \quad \text{and} \\
 & \qquad \iota \text{ interprets } \Sigma \\
-& \qquad \vdash \Sigma,\ \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar d_1;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \bar d_k \\
-& \quad \Sigma,\ \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar d_1;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \bar d_k \\
-& \quad {\vDash}\ \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar d_1;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \bar d_k \\[1em]
+& \qquad {}\vdash \Sigma \\
+& \qquad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar d_1;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \bar d_k \in \Sigma \\
+& \quad \Sigma \vDash \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar d_1;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \bar d_k \\[1em]
 & \iota \text{ interprets } \Sigma \text{ and } \Sigma \vdash \Gamma \implies \Sigma \vDash \Gamma &&(\mathsf{sound}.\Gamma) \\[1em]
 & \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash A \implies \Sigma;\ \Gamma \vDash A &&(\mathsf{sound}.A) \\[1em]
 & \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash A \equiv B \implies \Sigma;\ \Gamma \vDash A \equiv B &&(\mathsf{sound}.A_\equiv) \\[1em]
