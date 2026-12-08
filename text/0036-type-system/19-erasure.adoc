@@ -511,6 +511,24 @@ A variable whose grade is in a set latexmath:[S] is absent from the erasure by l
 
 The condition on the mode is needed: the variable latexmath:[x] checked in the mode latexmath:[{01}^{\mathsf{m}}] uses itself with the grade latexmath:[{01}^{\mathsf{p}}], which is in latexmath:[S^{{11}^{\mathsf{m}}}], but latexmath:[{\lfloor x \rfloor_{S^{{11}^{\mathsf{m}}}} = x}]; Abel, Danielsson and Eriksson likewise state the absence for their mode `𝟙ᵐ` only, as https://github.com/graded-type-theory/graded-type-theory/blob/master/Graded/Erasure/Extraction/Properties/Usage.agda[`erased-hasX`].
 
+On the total axis, a variable whose grade has the total multiplicity latexmath:[0] is absent from the erasure by latexmath:[S^{{01}^{\mathsf{m}}}] of a term checked in the mode latexmath:[{01}^{\mathsf{m}}] or latexmath:[{11}^{\mathsf{m}}], in a signature whose names are distinct, as in latexmath:[(\mathsf{absent}_S)], so that a proof never uses a variable that only the specifications and the types may name.
+In the mode latexmath:[{01}^{\mathsf{m}}], it is latexmath:[(\mathsf{absent}_S)] at latexmath:[S^{{01}^{\mathsf{m}}}], whose only grade, latexmath:[{00}^{\mathsf{p}}], is the only one of total multiplicity latexmath:[0]; in the mode latexmath:[{11}^{\mathsf{m}}], latexmath:[(\mathsf{absent}_S)] does not apply, since latexmath:[S^{{01}^{\mathsf{m}}}] keeps the grade latexmath:[{01}^{\mathsf{p}}], whose positions this mode checks in the mode latexmath:[{01}^{\mathsf{m}}], so that it does not erase only what this mode does not count:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{absent}_{\mathsf{total}}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \\
+& \qquad m \ne {00}^{\mathsf{m}} \\
+& \qquad \mathsf{total}(\gamma(x)) = 0 \\
+& \quad x \text{ does not occur in } \lfloor t \rfloor_{S^{{01}^{\mathsf{m}}}}
+\end{aligned}
+++++
+
+The condition on the mode is needed: the variable latexmath:[x] checked in the mode latexmath:[{00}^{\mathsf{m}}] uses itself with the grade latexmath:[{00}^{\mathsf{p}}], of total multiplicity latexmath:[0], but latexmath:[{\lfloor x \rfloor_{S^{{01}^{\mathsf{m}}}} = x}].
+
 The erasure at run time keeps the usage: a term checked in the mode latexmath:[{11}^{\mathsf{m}}] in a signature whose names are distinct, so that the usage and the erasure read the grades of the fields, of the arguments and of the branches in the same entry, and that xref:./13-liftings.adoc#signatures[declares its liftings in order], so that the factor of the shape that the erasure gives a nested result is the factor of the lifting that the usage reads, has an erasure that reads its variables as the run-time multiplicities of their grades allow:
 
 [latexmath]
