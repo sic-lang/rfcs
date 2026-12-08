@@ -152,6 +152,18 @@ The projection on the run-time multiplicity is sound for the first components of
 \end{aligned}
 ++++
 
+The projection on the total multiplicity is sound for the second components of the pairs, but not exact either: latexmath:[{1\omega}^{\mathsf{p}}] allows any number of uses in total except latexmath:[0], since its one use at run time is among them, and latexmath:[\omega] allows latexmath:[0]:
+
+[latexmath]
+++++
+\begin{aligned}
+& \{n_2 \mid (n_1, n_2) \in \mathsf{uses}(p)\} \subseteq \mathsf{uses}(\mathsf{total}(p)) &&(\mathsf{sound}_{\mathsf{total}}) \\[1em]
+& \text{and} &&(\mathsf{inexact}_{\mathsf{total}}) \\
+& \quad 0 \in \mathsf{uses}(\mathsf{total}({1\omega}^{\mathsf{p}})) \\
+& \quad 0 \notin \{n_2 \mid (n_1, n_2) \in \mathsf{uses}({1\omega}^{\mathsf{p}})\}
+\end{aligned}
+++++
+
 == Properties
 
 The seven grades form a xref:./02-modalities.adoc[modality], as the multiplicities do, whose laws and properties they have:
