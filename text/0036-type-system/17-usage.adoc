@@ -14,6 +14,7 @@ The judgment latexmath:[{\vdash \Sigma \mathrel{▶}}] reads: the entries of the
 
 Usage is defined on the term and the signature alone, without a context: the scope gives each variable the grades of its telescope, with which an application uses its arguments, and the signature gives each constant its mode.
 The signature also gives each declared type the grades latexmath:[\zeta] with which it uses its parameters, each constructor the grades of its fields, which the usage of the constructors and of the recursors reads at their xref:./09-substitution.adoc#instances-of-the-entries[instance], and each destructor its grade and the grades of its arguments, which the usage of the observations reads at their instance.
+The grades latexmath:[\zeta] of a type bound the uses that its constructors or its destructors make of its parameters, which latexmath:[(\mathsf{sig}_{\mathsf{data}▶})] and latexmath:[(\mathsf{sig}_{\mathsf{codata}▶})] check, and the usage of a term reads them only in the check of the arguments of an instance, in the mode latexmath:[{00}^{\mathsf{m}}], where they scale no use, since the instance uses no variable.
 
 An application latexmath:[x[\bar t\]] uses latexmath:[x] with the grade of the mode, and each argument latexmath:[t_j] with the grade latexmath:[p_j] of its entry, checked in the mode latexmath:[{m \odot p_j}]; a variable with an empty telescope uses itself only:
 
