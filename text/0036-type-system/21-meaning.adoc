@@ -1109,7 +1109,12 @@ The fields and the destructors of a block then read its types as types of the si
 & \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash \bar a_1 \equiv \bar a_2 : \Delta \implies \Sigma;\ \Gamma \vDash \bar a_1 \equiv \bar a_2 : \Delta &&(\mathsf{sound}.\bar a_\equiv) \\[1em]
 & \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash \Theta : \kappa \implies \Sigma;\ \Gamma \vDash \Theta : \kappa &&(\mathsf{sound}.\Theta) \\[1em]
 & \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash \Theta_1 \equiv \Theta_2 : \kappa \implies \Sigma;\ \Gamma \vDash \Theta_1 \equiv \Theta_2 : \kappa &&(\mathsf{sound}.\Theta_\equiv) \\[1em]
-& \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash_{\mathcal{D}} \Theta : \kappa \implies \Sigma;\ \Gamma \vDash_{\mathcal{D}} \Theta : \kappa &&(\mathsf{sound}.\mathsf{fields}) \\[1em]
+& \text{⟹} &&(\mathsf{sound}.\mathsf{fields}) \\
+& \quad \text{and} \\
+& \qquad \iota \text{ interprets } \Sigma \\
+& \qquad \mathcal{D} \text{ is a block of } \Sigma \text{ at an instance of its sort and grade variables} \\
+& \qquad \Sigma;\ \Gamma \vdash_{\mathcal{D}} \Theta : \kappa \\
+& \quad \Sigma;\ \Gamma \vDash_{\mathcal{D}} \Theta : \kappa \\[1em]
 & \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash_{\mathcal{D};\ \Pi} \bar d : \kappa \implies \Sigma;\ \Gamma \vDash_{\mathcal{D};\ \Pi} \bar d : \kappa &&(\mathsf{sound}.\bar d)
 \end{aligned}
 ++++
