@@ -1067,7 +1067,7 @@ A meaningful signature has xref:./08-syntax.adoc[distinct] names, as a well-form
 ++++
 
 Every judgment of the typing is meaningful under an interpretation that interprets its signature, which is the soundness of the typing; a judgment whose objects have level variables is then meaningful at every assignment of them, by latexmath:[(\vDash_\eta)].
-A block of types is meaningful in the signature that it extends, which holds it, as latexmath:[({\vDash}\mathsf{sig})] reads each entry in a signature that holds it, so that its fields and its destructors read its types as types of the signature, at the sorts that latexmath:[(\mathsf{inst}_T)] gives them.
+A block of types is meaningful in the signature that ends with it, as latexmath:[({\vDash}\mathsf{sig})] reads each entry in a signature that holds it, so that its fields and its destructors read its types as types of the signature, at the sorts that latexmath:[(\mathsf{inst}_T)] gives them.
 This signature is well formed, so that its names are distinct, as every closed judgment requires, while the xref:./15-typing.adoc#type-declarations[formation of a block] does not require the names of its types to be distinct, which the xref:./15-typing.adoc#signatures-and-entries[formation of the signature] requires:
 
 [latexmath]
