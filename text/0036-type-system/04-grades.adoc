@@ -6,8 +6,8 @@ It builds on the xref:./02-modalities.adoc[modalities] and the xref:./03-multipl
 
 == Definitions
 
-A grade is a pair latexmath:[{\langle \pi_1, \pi_2 \rangle}] of multiplicities, whose first multiplicity counts the uses at run time and the second all the uses, erased or not.
-The uses at run time are among all the uses, so a pair whose second multiplicity is latexmath:[0] has latexmath:[0] as its first multiplicity too: of the nine pairs, the seven others are the grades:
+A grade is a pair latexmath:[{\langle \pi_1, \pi_2 \rangle}] of multiplicities, whose first multiplicity counts the uses at run time and the second the uses in total, those that the code or a proof performs, at run time or not, so that the parts that every erasure removes, the specifications, the instances of the declared types, the motives of the recursors and the states of the corecursors, count none.
+The uses at run time are among the uses in total, so a pair whose second multiplicity is latexmath:[0] has latexmath:[0] as its first multiplicity too: of the nine pairs, the seven others are the grades:
 
 [latexmath]
 ++++
@@ -77,7 +77,7 @@ The run-time multiplicity of a grade is its projection:
 \end{aligned}
 ++++
 
-The total multiplicity of a grade, which counts all its uses, is its other projection, and an axis latexmath:[\beta] of the grades is one of the two projections, which reads each grade on one of its multiplicities, so that a definition on the multiplicities is given on each axis:
+The total multiplicity of a grade, which counts its uses in total, is its other projection, and an axis latexmath:[\beta] of the grades is one of the two projections, which reads each grade on one of its multiplicities, so that a definition on the multiplicities is given on each axis:
 
 [latexmath]
 ++++
@@ -89,7 +89,7 @@ The total multiplicity of a grade, which counts all its uses, is its other proje
 
 == Meaning
 
-A pair of multiplicities stands for the pairs of numbers of uses it allows, at run time and in total, the uses at run time being among all the uses, so that a grade is an abstract interpretation of these pairs, as a multiplicity is of the numbers of uses:
+A pair of multiplicities stands for the pairs of numbers of uses it allows, at run time and in total, the uses at run time being among the uses in total, so that a grade is an abstract interpretation of these pairs, as a multiplicity is of the numbers of uses:
 
 [latexmath]
 ++++
