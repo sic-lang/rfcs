@@ -6,7 +6,7 @@ It builds on the xref:./02-modalities.adoc[modalities] and the xref:./03-multipl
 
 == Definitions
 
-A grade is a pair latexmath:[{\langle \pi_1, \pi_2 \rangle}] of multiplicities, whose first multiplicity counts the uses at run time and the second the uses in total, those that the code or a proof performs, at run time or not, so that the parts that every erasure removes, the specifications, the instances of the declared types, the motives of the recursors and the states of the corecursors, count none.
+A grade is a pair latexmath:[{\langle \pi_1, \pi_2 \rangle}] of multiplicities, whose first multiplicity counts the uses at run time and the second the uses in total, those that the code or a proof performs, at run time or not, so that the parts that every erasure removes, the instances of the declared types, the motives of the recursors and the states of the corecursors, count none.
 The uses at run time are among the uses in total, so a pair whose second multiplicity is latexmath:[0] has latexmath:[0] as its first multiplicity too: of the nine pairs, the seven others are the grades:
 
 [latexmath]
