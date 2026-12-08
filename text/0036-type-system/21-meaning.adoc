@@ -1069,7 +1069,9 @@ A meaningful signature has xref:./08-syntax.adoc[distinct] names, as a well-form
 Every judgment of the typing is meaningful under an interpretation that interprets its signature, which is the soundness of the typing; a judgment whose objects have level variables is then meaningful at every assignment of them, by latexmath:[(\vDash_\eta)].
 The soundness of an entry states its meaning in every well-formed signature that holds it, as latexmath:[({\vDash}\mathsf{sig})] reads each entry in the whole signature, and not in the signature before the entry, in which its xref:./15-typing.adoc#signatures-and-entries[formation] checks it.
 The fields and the destructors of a block then read its types as types of the signature, at the sorts that latexmath:[(\mathsf{inst}_T)] gives them, and the names of the signature are distinct, as every closed judgment requires, since the signature is well formed.
-The fields are in the sort of their block at its instance, as latexmath:[({\vDash}\mathsf{data})] reads them, since their meaning reads the instances of the types of the block as types of the sort of the judgment, which the typing of the fields does not tie to the sort of the block:
+The fields are in the sort of their block at its instance, as latexmath:[({\vDash}\mathsf{data})] reads them, since their meaning reads the instances of the types of the block as types of the sort of the judgment, which the typing of the fields does not tie to the sort of the block.
+The fields are typed in the signature before their block, as the formation of the block types them, and mean in the whole signature, since in a signature that holds the block a field may name a type of the block as a declared type, which their meaning reads only at the positions of their nestings.
+The whole signature is well formed, which their typing in the signature before the block does not ensure:
 
 [latexmath]
 ++++
@@ -1113,9 +1115,11 @@ The fields are in the sort of their block at its instance, as latexmath:[({\vDas
 & \text{⟹} &&(\mathsf{sound}.\mathsf{fields}) \\
 & \quad \text{and} \\
 & \qquad \iota \text{ interprets } \Sigma \\
+& \qquad {}\vdash \Sigma \\
 & \qquad \mathcal{D} \text{ is a block of } \Sigma \text{ at an instance of its sort and grade variables} \\
 & \qquad \kappa \text{ is the sort of } \mathcal{D} \text{ at this instance} \\
-& \qquad \Sigma;\ \Gamma \vdash_{\mathcal{D}} \Theta : \kappa \\
+& \qquad \Sigma_0 \text{ is the signature before } \mathcal{D} \text{ in } \Sigma \\
+& \qquad \Sigma_0;\ \Gamma \vdash_{\mathcal{D}} \Theta : \kappa \\
 & \quad \Sigma;\ \Gamma \vDash_{\mathcal{D}} \Theta : \kappa \\[1em]
 & \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash_{\mathcal{D};\ \Pi} \bar d : \kappa \implies \Sigma;\ \Gamma \vDash_{\mathcal{D};\ \Pi} \bar d : \kappa &&(\mathsf{sound}.\bar d)
 \end{aligned}
