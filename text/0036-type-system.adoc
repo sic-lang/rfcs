@@ -484,6 +484,7 @@ These questions remain open:
 * The annexes are written as the system is settled, subject by subject, so that the list above grows with them.
 * How does a program use and own an equality, its proofs and its transport?
 The equality has as yet no rule of usage nor of ownership, so that the guarantees of the run time say nothing of a term that holds one; they are expected to follow the rules that exist, the equality being used as an instance of a declared type is, and its proofs being erased.
+The preservation of the usage by the reduction waits on these rules, since the step of a transport discards its motive and its proof.
 * Can a proof by coinduction cover the codata types whose destructors depend on earlier ones?
 Its premises would then transport the observations along the proofs of the earlier ones, or compare terms of two types.
 * How do the parameters of a declared type vary, as the indices of an inductive family do, with the equality to state them?
