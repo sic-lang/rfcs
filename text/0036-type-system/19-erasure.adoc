@@ -108,7 +108,7 @@ The parameters latexmath:[\mathsf{parameters}_\Sigma(T.c)] of the fields of the 
 & \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad \dots; \\
-& \qquad \qquad D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \dots \mid c : \Theta \mid \dots; \\
+& \qquad \qquad D \oplus \Pi \mathrel{≔} \dots \mid c : \Theta \mid \dots; \\
 & \qquad \qquad \dots \\
 & \qquad \quad \text{is this entry} \\[1em]
 & \mathsf{parameters}_\Sigma(T.c) = () \text{ if } \Sigma \text{ has no such entry}
@@ -125,7 +125,7 @@ The parameters latexmath:[\mathsf{parameters}_\Sigma(T.d)] of the destructor lat
 & \qquad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad \dots; \\
-& \qquad \qquad D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \dots \mid d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \dots; \\
+& \qquad \qquad D \oplus \Pi \mathrel{≔} \dots \mid d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \dots; \\
 & \qquad \qquad \dots \\
 & \qquad \quad \text{is this entry} \\[1em]
 & \mathsf{parameters}_\Sigma(T.d) = ((),\ \psi_\bot,\ {\omega\omega}^{\mathsf{p}}) \text{ if } \Sigma \text{ has no such entry}
@@ -142,9 +142,9 @@ The grades latexmath:[\mathsf{grades}_\Sigma(T.\bar g)] of the branches of a cor
 & \qquad \text{and} \\
 & \qquad \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \qquad \mathsf{where} \\
-& \qquad \qquad \quad D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar d_1; \\
+& \qquad \qquad \quad D_1 \oplus \Pi_1 \mathrel{≔} \bar d_1; \\
 & \qquad \qquad \quad \dots; \\
-& \qquad \qquad \quad D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \bar d_k \\
+& \qquad \qquad \quad D_k \oplus \Pi_k \mathrel{≔} \bar d_k \\
 & \qquad \qquad \text{is this entry} \\
 & \qquad \quad D = D_h \\
 & \qquad \quad d_{ji} : (\Theta_{ji} \vdash B_{ji} : \kappa_{B_{ji}} \mathrel{◀} \psi_{ji}) \mathrel{▶} p_{ji};\ q_{ji} \mathrel{◀} \varsigma_{ji} \text{ in } \bar d_j \\[1em]
@@ -152,7 +152,7 @@ The grades latexmath:[\mathsf{grades}_\Sigma(T.\bar g)] of the branches of a cor
 \end{aligned}
 ++++
 
-The position latexmath:[\mathsf{position}_\Sigma(D)] of the declared type latexmath:[D] is its index latexmath:[h] in the last entry of latexmath:[\Sigma] that declares it, latexmath:[{D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \dots;\ \dots;\ D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \dots}] with latexmath:[{D = D_h}], and none when latexmath:[\Sigma] has no such entry:
+The position latexmath:[\mathsf{position}_\Sigma(D)] of the declared type latexmath:[D] is its index latexmath:[h] in the last entry of latexmath:[\Sigma] that declares it, latexmath:[{D_1 \oplus \Pi_1 \mathrel{≔} \dots;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \dots}] with latexmath:[{D = D_h}], and none when latexmath:[\Sigma] has no such entry:
 
 [latexmath]
 ++++

@@ -82,9 +82,9 @@ It is built within the depth latexmath:[k] of the number of the types of the blo
 & \quad \text{if} \\
 & \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \quad \mathsf{where} \\
-& \qquad \qquad D_1 \mathrel{▶} \zeta_1 \oplus \Pi_1 \mathrel{≔} \bar c_1; \\
+& \qquad \qquad D_1 \oplus \Pi_1 \mathrel{≔} \bar c_1; \\
 & \qquad \qquad \dots; \\
-& \qquad \qquad D_k \mathrel{▶} \zeta_k \oplus \Pi_k \mathrel{≔} \bar c_k \\
+& \qquad \qquad D_k \oplus \Pi_k \mathrel{≔} \bar c_k \\
 & \qquad \quad \text{is this entry} \\[1em]
 & \mathsf{skeleton}_\Sigma(T) = \square \text{ if } \Sigma \text{ has no such entry} \\[1em]
 & \mathsf{skeleton}^0(D_j) = \square \\[1em]
@@ -239,7 +239,7 @@ The shape is a function on the syntax, which the erasure computes in the mode la
 & \qquad \quad \mathcal{E} = \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \text{ for some } \mathcal{D}' \text{ and } \bar d'' \\
 & \qquad \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \qquad \mathsf{where} \\
-& \qquad \qquad \quad \dots;\ D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \bar d;\ \dots \\
+& \qquad \qquad \quad \dots;\ D \oplus \Pi \mathrel{≔} \bar d;\ \dots \\
 & \qquad \quad \text{is the last entry of } \Sigma \text{ that declares a codata type } D \\
 & \qquad \quad \text{and as many sort and grade variables as } \bar s' \text{ and } \bar p' \\
 & \qquad \quad \Lambda \text{ gives each parameter } x_j \text{ of } \Delta \text{ the element } \lambda'_j \\

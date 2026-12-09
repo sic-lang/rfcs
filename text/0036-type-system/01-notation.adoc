@@ -54,7 +54,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[\theta] |Substitutions of the second order
 |latexmath:[\alpha] |Renamings, which give variables to variables
 |latexmath:[{\mu, \nu}] |Vectors of elements of a modality, one element per index
-|latexmath:[{\gamma, \delta, \zeta}] |Vectors of grades, one grade per variable of a scope, latexmath:[\zeta] being the grades with which a declared type uses its parameters
+|latexmath:[{\gamma, \delta}] |Vectors of grades, one grade per variable of a scope
 |latexmath:[\mathcal{B}] |Blocks of types lifted
 |latexmath:[\mathcal{F}] |Results of the terms of the types of a block lifted, latexmath:[\mathcal{F}(D, t)] being that of the term latexmath:[t] of the type latexmath:[D]
 |latexmath:[Z] |Skeletons of the data types
