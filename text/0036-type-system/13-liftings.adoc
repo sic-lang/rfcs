@@ -79,7 +79,7 @@ In the fourth case, latexmath:[\bar x] are the variables of latexmath:[\Theta].
 === Declaration
 
 The lifting latexmath:[{\mathsf{lifting}_\Pi(\mathcal{D},\ D,\ \bar d')}] of the type latexmath:[D] of the block latexmath:[\mathcal{D}], whose sort is latexmath:[{\kappa = s_l}], at the parameters latexmath:[\Pi], with the destructors latexmath:[\bar d'], is a block of one codata type, since the types of a block share their parameters while each lifting has a term of its own type.
-It has the constraint of the block, the parameters lifted followed by the term latexmath:[y] of the type latexmath:[D] at its xref:./08-syntax.adoc#telescopes-and-contexts[parameters themselves] latexmath:[\bar x_\Delta], and the sort of the quality latexmath:[s_C] and of the level of the block joined to the levels of the motives; it uses its parameters with the grades latexmath:[\zeta] that give each of them the least grade latexmath:[{\omega\omega}^{\mathsf{p}}], which states nothing, and declares no parameter in which it is strictly positive:
+It has the constraint of the block, the parameters lifted followed by the term latexmath:[y] of the type latexmath:[D] at its xref:./08-syntax.adoc#telescopes-and-contexts[parameters themselves] latexmath:[\bar x_\Delta], and the sort of the quality latexmath:[s_C] and of the level of the block joined to the levels of the motives; it declares no parameter in which it is strictly positive:
 
 [latexmath]
 ++++
@@ -89,7 +89,7 @@ It has the constraint of the block, the parameters lifted followed by the term l
 & \quad \mathsf{codata}.\{\bar s, s_C;\ \bar l, \bar l_\Pi;\ \bar p, r, \varsigma, \overline{\pi, \chi}_\Pi \mid \Phi_{\mathcal{D}}\} \\
 & \qquad (\Delta \uparrow,\ y : D.\{\bar s;\ \bar l;\ \bar p\}\ \bar x_\Delta) : (s_C)_{l \sqcup \bigsqcup \bar l_\Pi} \\
 & \qquad \mathsf{where} \\
-& \qquad \quad D^\Pi \mathrel{▶} \zeta \oplus \varnothing \mathrel{≔} \bar d'
+& \qquad \quad D^\Pi \oplus \varnothing \mathrel{≔} \bar d'
 \end{aligned}
 ++++
 
@@ -103,7 +103,7 @@ A parameter lifted, applied to arguments in which no parameter lifted occurs, wi
 \begin{gathered}
 \frac{\begin{aligned}& Y \in \Pi \\[0.6em] & \text{no parameter of } \Pi \text{ occurs in } \bar t\end{aligned}}{\Sigma \vdash Y[\bar t] \uparrow_\bot u = C_Y[\bar t,\ u] : (s_C)_{l_Y} \mathrel{\triangleright} \pi_Y;\ \chi_Y}\;(\uparrow_X) \\[2em]
 \frac{D \text{ is a type of } \mathcal{B}}{\Sigma \vdash D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \uparrow_D u = C_D[u / z] : (s_C)_{l_D} \mathrel{\triangleright} {11}^{\mathsf{p}};\ \chi}\;(\uparrow_T) \\[2em]
-\frac{\begin{aligned}& \lambda = \bot \text{ and each of } \bar\lambda \text{ is } \bot \text{, or } \lambda = (\bar\lambda) \\[0.6em] & D.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : s_l \mathrel{▶} \zeta \in \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi';\ \bar l'';\ \overline{\pi'', \chi''};\ \bar a') \\[0.6em] & \Pi' \ne \varnothing \\[0.6em] & \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \in \Sigma \\[0.6em] & A' = D^{\Pi'}.\{\bar s', s_C;\ \bar l', \bar l'';\ \bar p', r, \varsigma, \overline{\pi'', \chi''}\}\ (\bar a',\ u) \\[0.6em] & \Sigma \vdash \mathsf{factor}_{\bar\pi_\Pi}(A') = \pi\end{aligned}}{\begin{aligned}& \Sigma \\ & {\vdash}\ D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \uparrow_\lambda u = A' \\ & {:}\ (s_C)_{l[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \sqcup \bigsqcup \bar l''} \\ & {\triangleright}\ \pi;\ {11}^{\mathsf{p}}\end{aligned}}\;(\uparrow_D)
+\frac{\begin{aligned}& \lambda = \bot \text{ and each of } \bar\lambda \text{ is } \bot \text{, or } \lambda = (\bar\lambda) \\[0.6em] & D.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : s_l \in \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi';\ \bar l'';\ \overline{\pi'', \chi''};\ \bar a') \\[0.6em] & \Pi' \ne \varnothing \\[0.6em] & \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \in \Sigma \\[0.6em] & A' = D^{\Pi'}.\{\bar s', s_C;\ \bar l', \bar l'';\ \bar p', r, \varsigma, \overline{\pi'', \chi''}\}\ (\bar a',\ u) \\[0.6em] & \Sigma \vdash \mathsf{factor}_{\bar\pi_\Pi}(A') = \pi\end{aligned}}{\begin{aligned}& \Sigma \\ & {\vdash}\ D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \uparrow_\lambda u = A' \\ & {:}\ (s_C)_{l[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \sqcup \bigsqcup \bar l''} \\ & {\triangleright}\ \pi;\ {11}^{\mathsf{p}}\end{aligned}}\;(\uparrow_D)
 \end{gathered}
 ++++
 
