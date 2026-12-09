@@ -8,13 +8,12 @@ It builds on the xref:./05-modes.adoc[modes], the xref:./08-syntax.adoc[syntax],
 
 The judgment latexmath:[{\Sigma;\ \gamma \vdash t \mathrel{▶} m}] reads: checked in the mode latexmath:[m], the term latexmath:[t] uses each variable of its scope as the grade that the vector latexmath:[\gamma], over this scope, gives it allows.
 The judgment latexmath:[{\Sigma;\ \gamma \vdash \bar t \mathrel{▶} \bar p;\ m}] reads: checked in the mode latexmath:[m], the arguments latexmath:[\bar t] of a telescope whose grades are latexmath:[\bar p] use the variables of their scope as latexmath:[\gamma] allows.
-The judgment latexmath:[{\Sigma;\ \gamma \vdash \bar a \mathrel{▶} \zeta;\ m}] reads: checked in the mode latexmath:[m], the arguments latexmath:[\bar a] of an instance whose type uses its parameters with the grades latexmath:[\zeta] use the variables of their scope as latexmath:[\gamma] allows.
+The judgment latexmath:[{\Sigma;\ \gamma \vdash \bar a \mathrel{▶} m}] reads: checked in the mode latexmath:[m], the arguments latexmath:[\bar a] of an instance use the variables of their scope as latexmath:[\gamma] allows.
 The judgment latexmath:[{\Sigma;\ \gamma \vdash \Theta \mathrel{▶} m}] reads: checked in the mode latexmath:[m], the types of the telescope latexmath:[\Theta] use the variables of its scope as latexmath:[\gamma] allows, the judgment latexmath:[{\Sigma;\ \gamma \vdash \bar c \mathrel{▶} m}] likewise for the telescopes of the fields of the constructors latexmath:[\bar c] of a data type, and the judgment latexmath:[{\Sigma;\ \gamma \vdash \bar d \mathrel{▶} m}] likewise for the arguments and the results of the destructors latexmath:[\bar d] of a codata type, which the usage of the type declarations reads.
 The judgment latexmath:[{\vdash \Sigma \mathrel{▶}}] reads: the entries of the signature latexmath:[\Sigma] use the variables as their grades allow.
 
 Usage is defined on the term and the signature alone, without a context: the scope gives each variable the grades of its telescope, with which an application uses its arguments, and the signature gives each constant its mode.
-The signature also gives each declared type the grades latexmath:[\zeta] with which it uses its parameters, each constructor the grades of its fields, which the usage of the constructors and of the recursors reads at their xref:./09-substitution.adoc#instances-of-the-entries[instance], and each destructor its grade and the grades of its arguments, which the usage of the observations reads at their instance.
-The grades latexmath:[\zeta] of a type bound the uses that its constructors or its destructors make of its parameters, which latexmath:[(\mathsf{sig}_{\mathsf{data}▶})] and latexmath:[(\mathsf{sig}_{\mathsf{codata}▶})] check, and the usage of a term reads them only in the check of the arguments of an instance, in the mode latexmath:[{00}^{\mathsf{m}}], where they scale no use, since the instance uses no variable.
+The signature also gives each declared type its parameters, which the usage of the arguments of its instances reads, each constructor the grades of its fields, which the usage of the constructors and of the recursors reads at their xref:./09-substitution.adoc#instances-of-the-entries[instance], and each destructor its grade and the grades of its arguments, which the usage of the observations reads at their instance.
 
 An application latexmath:[x[\bar t\]] uses latexmath:[x] with the grade of the mode, and each argument latexmath:[t_j] with the grade latexmath:[p_j] of its entry, checked in the mode latexmath:[{m \odot p_j}]; a variable with an empty telescope uses itself only:
 
@@ -43,11 +42,11 @@ An instance of a declared type uses no variable, in every mode: its arguments ar
 [latexmath]
 ++++
 \begin{gathered}
-\frac{\begin{aligned}& D.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \mathrel{▶} \zeta \in \Sigma \\[0.6em] & \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash \bar a \mathrel{▶} \zeta[\bar s' / \bar s,\ \bar p' / \bar p];\ {00}^{\mathsf{m}}\end{aligned}}{\Sigma;\ {00}^{\gamma} \vdash D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \mathrel{▶} m}\;(D_{▶}) \\[2em]
+\frac{\begin{aligned}& D.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \mathrel{▶} \zeta \in \Sigma \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash \bar a \mathrel{▶} {00}^{\mathsf{m}}\end{aligned}}{\Sigma;\ {00}^{\gamma} \vdash D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \mathrel{▶} m}\;(D_{▶}) \\[2em]
 \frac{\begin{aligned}& {\in} \\ & \quad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\ & \qquad \mathsf{where} \\ & \qquad \quad \dots; \\ & \qquad \quad D \mathrel{▶} \zeta \oplus \Pi \mathrel{≔} \dots \mid c : \Theta \mid \dots; \\ & \qquad \quad \dots \\ & \quad \Sigma \\[0.6em] & \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p \\[0.6em] & \Theta[\bar s' / \bar s,\ \bar p' / \bar p] \text{ has the grades } \bar q \\[0.6em] & \Sigma;\ \gamma \vdash \bar t \mathrel{▶} \bar q;\ m\end{aligned}}{\Sigma;\ \gamma \vdash (D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a).c(\bar t) \mathrel{▶} m}\;(c_{▶}) \\[2em]
-\frac{}{\Sigma;\ {00}^{\gamma} \vdash () \mathrel{▶} \zeta;\ m}\;(\mathsf{arg}_{\varepsilon▶}) \\[2em]
-\frac{\begin{aligned}& \Sigma;\ \gamma \vdash \bar a \mathrel{▶} \zeta;\ m \\[0.6em] & \Sigma;\ \delta \vdash a \mathrel{▶} m \odot p\end{aligned}}{\Sigma;\ \gamma +^{\gamma} (p \cdot^{\gamma} \delta) \vdash (\bar a,\ a) \mathrel{▶} \zeta \bullet p;\ m}\;(\mathsf{arg}_{x▶}) \\[2em]
-\frac{\begin{aligned}& \Sigma;\ \gamma \vdash \bar a \mathrel{▶} \zeta;\ m \\[0.6em] & X \text{, the parameter of } \bar x.\, B \text{, has the grades } p_1, \dots, p_n \\[0.6em] & \Sigma;\ \delta \bullet (\ulcorner m \odot p \urcorner \cdot p_1) \bullet \dots \bullet (\ulcorner m \odot p \urcorner \cdot p_n) \vdash B \mathrel{▶} m \odot p\end{aligned}}{\Sigma;\ \gamma +^{\gamma} (p \cdot^{\gamma} \delta) \vdash (\bar a,\ \bar x.\, B) \mathrel{▶} \zeta \bullet p;\ m}\;(\mathsf{arg}_{X▶})
+\frac{}{\Sigma;\ {00}^{\gamma} \vdash () \mathrel{▶} m}\;(\mathsf{arg}_{\varepsilon▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ \gamma \vdash \bar a \mathrel{▶} m \\[0.6em] & \Sigma;\ \delta \vdash a \mathrel{▶} m\end{aligned}}{\Sigma;\ \gamma +^{\gamma} \delta \vdash (\bar a,\ a) \mathrel{▶} m}\;(\mathsf{arg}_{x▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ \gamma \vdash \bar a \mathrel{▶} m \\[0.6em] & X \text{, the parameter of } \bar x.\, B \text{, has the grades } p_1, \dots, p_n \\[0.6em] & \Sigma;\ \delta \bullet (\ulcorner m \urcorner \cdot p_1) \bullet \dots \bullet (\ulcorner m \urcorner \cdot p_n) \vdash B \mathrel{▶} m\end{aligned}}{\Sigma;\ \gamma +^{\gamma} \delta \vdash (\bar a,\ \bar x.\, B) \mathrel{▶} m}\;(\mathsf{arg}_{X▶})
 \end{gathered}
 ++++
 
@@ -138,14 +137,14 @@ The xref:./13-liftings.adoc#declaration[lifting] of a type of a block of the sig
 
 == Properties
 
-Usage is stable under the xref:./09-substitution.adoc#renamings[renamings]: renamed, a term uses the variables as the xref:./10-grade-vectors.adoc[vector renamed] allows, and the arguments of an instance keep the grades of their parameters, which the renaming does not change:
+Usage is stable under the xref:./09-substitution.adoc#renamings[renamings]: renamed, a term uses the variables as the xref:./10-grade-vectors.adoc[vector renamed] allows:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \Sigma;\ \gamma \vdash t \mathrel{▶} m \implies \Sigma;\ \gamma[\alpha] \vdash t[\alpha] \mathrel{▶} m &&(\mathsf{ren}_{▶}.t) \\[1em]
 & \Sigma;\ \gamma \vdash \bar t \mathrel{▶} \bar p;\ m \implies \Sigma;\ \gamma[\alpha] \vdash \bar t[\alpha] \mathrel{▶} \bar p;\ m &&(\mathsf{ren}_{▶}.\bar t) \\[1em]
-& \Sigma;\ \gamma \vdash \bar a \mathrel{▶} \zeta;\ m \implies \Sigma;\ \gamma[\alpha] \vdash \bar a[\alpha] \mathrel{▶} \zeta;\ m &&(\mathsf{ren}_{▶}.\bar a) \\[1em]
+& \Sigma;\ \gamma \vdash \bar a \mathrel{▶} m \implies \Sigma;\ \gamma[\alpha] \vdash \bar a[\alpha] \mathrel{▶} m &&(\mathsf{ren}_{▶}.\bar a) \\[1em]
 & \Sigma;\ \gamma \vdash \Theta \mathrel{▶} m \implies \Sigma;\ \gamma[\alpha] \vdash \Theta[\alpha] \mathrel{▶} m &&(\mathsf{ren}_{▶}.\Theta)
 \end{aligned}
 ++++
@@ -157,12 +156,12 @@ The vector of a term checked in a mode lies in the image of the mode, so that th
 \begin{aligned}
 & \Sigma;\ \gamma \vdash t \mathrel{▶} m \implies \gamma \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \gamma &&(\mathsf{image}_{▶}.t) \\[1em]
 & \Sigma;\ \gamma \vdash \bar t \mathrel{▶} \bar p;\ m \implies \gamma \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \gamma &&(\mathsf{image}_{▶}.\bar t) \\[1em]
-& \Sigma;\ \gamma \vdash \bar a \mathrel{▶} \zeta;\ m \implies \gamma \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \gamma &&(\mathsf{image}_{▶}.\bar a) \\[1em]
+& \Sigma;\ \gamma \vdash \bar a \mathrel{▶} m \implies \gamma \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \gamma &&(\mathsf{image}_{▶}.\bar a) \\[1em]
 & \Sigma;\ \gamma \vdash \Theta \mathrel{▶} m \implies \gamma \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \gamma &&(\mathsf{image}_{▶}.\Theta)
 \end{aligned}
 ++++
 
-Usage is stable under the xref:./09-substitution.adoc#substitutions-of-the-second-order[substitution] of an abstraction latexmath:[{\bar x.\, u}] for the variable latexmath:[x] that extends the scope, which gives each other variable itself: substituted, a term uses the other variables as it did, plus the uses of latexmath:[u] counted as many times as the grade latexmath:[p] of latexmath:[x] says, latexmath:[u] being checked as latexmath:[(\mathsf{arg}_{X▶})] checks the abstraction for a parameter of the grade latexmath:[p], and the arguments of an instance keep the grades of their parameters, which the substitution does not change:
+Usage is stable under the xref:./09-substitution.adoc#substitutions-of-the-second-order[substitution] of an abstraction latexmath:[{\bar x.\, u}] for the variable latexmath:[x] that extends the scope, which gives each other variable itself: substituted, a term uses the other variables as it did, plus the uses of latexmath:[u] counted as many times as the grade latexmath:[p] of latexmath:[x] says, latexmath:[u] being checked as latexmath:[(\mathsf{arg}_{X▶})] checks the abstraction in the mode latexmath:[{m \odot p}]:
 
 [latexmath]
 ++++
@@ -189,8 +188,8 @@ Usage is stable under the xref:./09-substitution.adoc#substitutions-of-the-secon
 & \qquad \Sigma;\ \delta \bullet (\ulcorner m \odot p \urcorner \cdot p_1) \bullet \dots \bullet (\ulcorner m \odot p \urcorner \cdot p_n) \vdash u \mathrel{▶} m \odot p \\
 & \qquad \theta(x) = \bar x.\, u \\
 & \qquad \theta(y) = \mathsf{id}(y) \text{ if } y \ne x \\
-& \qquad \Sigma;\ \gamma \bullet p \vdash \bar a \mathrel{▶} \zeta;\ m \\
-& \quad \Sigma;\ \gamma +^{\gamma} (p \cdot^{\gamma} \delta) \vdash \bar a[\theta] \mathrel{▶} \zeta;\ m \\[1em]
+& \qquad \Sigma;\ \gamma \bullet p \vdash \bar a \mathrel{▶} m \\
+& \quad \Sigma;\ \gamma +^{\gamma} (p \cdot^{\gamma} \delta) \vdash \bar a[\theta] \mathrel{▶} m \\[1em]
 & \text{⟹} &&(\mathsf{subst}_{▶}.\Theta) \\
 & \quad \text{and} \\
 & \qquad x \text{ extends the scope of } \gamma \text{ and has the grades } p_1, \dots, p_n \\
@@ -220,8 +219,8 @@ Usage holds in every signature that has the entries of its own, since it reads i
 & \text{⟹} &&(\mathsf{ext}_{▶}.\bar a) \\
 & \quad \text{and} \\
 & \qquad \forall \mathcal{E}.\ \mathcal{E} \in \Sigma \implies \mathcal{E} \in \Sigma' \\
-& \qquad \Sigma;\ \gamma \vdash \bar a \mathrel{▶} \zeta;\ m \\
-& \quad \Sigma';\ \gamma \vdash \bar a \mathrel{▶} \zeta;\ m \\[1em]
+& \qquad \Sigma;\ \gamma \vdash \bar a \mathrel{▶} m \\
+& \quad \Sigma';\ \gamma \vdash \bar a \mathrel{▶} m \\[1em]
 & \text{⟹} &&(\mathsf{ext}_{▶}.\Theta) \\
 & \quad \text{and} \\
 & \qquad \forall \mathcal{E}.\ \mathcal{E} \in \Sigma \implies \mathcal{E} \in \Sigma' \\
