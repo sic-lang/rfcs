@@ -350,7 +350,7 @@ The term latexmath:[{f.\{\bar s;\ \bar p\}}] of the target language thus names t
 
 A term checked in the mode latexmath:[m] does not count the uses of the positions that it checks in a more erased mode, whose grades form the xref:./11-grade-sets.adoc#definitions[set] latexmath:[S^m].
 
-The erasure latexmath:[\lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}}] is thus the extraction latexmath:[t^\bullet] of https://doi.org/10.1145/3607862[Abel&#44; Danielsson and Eriksson], which removes what has no use at run time, and latexmath:[\lfloor t \rfloor_{S^{{01}^{\mathsf{m}}}}] keeps the proofs, the specifications and the permissions that the extraction removes, as the ghost code of https://doi.org/10.1145/3586037[Verus] is checked but never run.
+The erasure latexmath:[\lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}}] is thus the extraction latexmath:[t^\bullet] of https://doi.org/10.1145/3607862[Abel&#44; Danielsson and Eriksson], which removes what has no use at run time, and latexmath:[\lfloor t \rfloor_{S^{{01}^{\mathsf{m}}}}] keeps the proofs, the ghost terms and the permissions that the extraction removes, as the ghost code of https://doi.org/10.1145/3586037[Verus] is checked but never run.
 
 A variable occurs in a term of the target language when the term is the variable, or when the variable occurs in one of its subterms, a field of a constructor, the term or a branch of a recursor, the term or an argument of an observation, the state or a branch of a corecursor; it occurs in arguments or in branches when it occurs in one of them:
 
@@ -511,6 +511,24 @@ A variable whose grade is in a set latexmath:[S] is absent from the erasure by l
 
 The condition on the mode is needed: the variable latexmath:[x] checked in the mode latexmath:[{01}^{\mathsf{m}}] uses itself with the grade latexmath:[{01}^{\mathsf{p}}], which is in latexmath:[S^{{11}^{\mathsf{m}}}], but latexmath:[{\lfloor x \rfloor_{S^{{11}^{\mathsf{m}}}} = x}]; Abel, Danielsson and Eriksson likewise state the absence for their mode `𝟙ᵐ` only, as https://github.com/graded-type-theory/graded-type-theory/blob/master/Graded/Erasure/Extraction/Properties/Usage.agda[`erased-hasX`].
 
+On the total axis, a variable whose grade has the total multiplicity latexmath:[0] is absent from the erasure by latexmath:[S^{{01}^{\mathsf{m}}}] of a term checked in the mode latexmath:[{01}^{\mathsf{m}}] or latexmath:[{11}^{\mathsf{m}}], in a signature whose names are distinct, as in latexmath:[(\mathsf{absent}_S)], so that a proof never uses a variable that only the specifications and the types may name.
+In the mode latexmath:[{01}^{\mathsf{m}}], it is latexmath:[(\mathsf{absent}_S)] at latexmath:[S^{{01}^{\mathsf{m}}}], whose only grade, latexmath:[{00}^{\mathsf{p}}], is the only one of total multiplicity latexmath:[0]; in the mode latexmath:[{11}^{\mathsf{m}}], latexmath:[(\mathsf{absent}_S)] does not apply, since latexmath:[S^{{01}^{\mathsf{m}}}] keeps the grade latexmath:[{01}^{\mathsf{p}}], whose positions this mode checks in the mode latexmath:[{01}^{\mathsf{m}}], so that it does not erase only what this mode does not count:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{absent}_{\mathsf{total}}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \\
+& \qquad m \ne {00}^{\mathsf{m}} \\
+& \qquad \mathsf{total}(\gamma(x)) = 0 \\
+& \quad x \text{ does not occur in } \lfloor t \rfloor_{S^{{01}^{\mathsf{m}}}}
+\end{aligned}
+++++
+
+The condition on the mode is needed: the variable latexmath:[x] checked in the mode latexmath:[{00}^{\mathsf{m}}] uses itself with the grade latexmath:[{00}^{\mathsf{p}}], of total multiplicity latexmath:[0], but latexmath:[{\lfloor x \rfloor_{S^{{01}^{\mathsf{m}}}} = x}].
+
 The erasure at run time keeps the usage: a term checked in the mode latexmath:[{11}^{\mathsf{m}}] in a signature whose names are distinct, so that the usage and the erasure read the grades of the fields, of the arguments and of the branches in the same entry, and that xref:./13-liftings.adoc#signatures[declares its liftings in order], so that the factor of the shape that the erasure gives a nested result is the factor of the lifting that the usage reads, has an erasure that reads its variables as the run-time multiplicities of their grades allow:
 
 [latexmath]
@@ -544,6 +562,6 @@ The erasure keeps the positions that the mode latexmath:[{11}^{\mathsf{m}}] chec
 The term of a recursor whose grade has no use at run time becomes the term of the skeleton of the type of this term, of the ownership latexmath:[1], and the variables of its fields have the ownership latexmath:[0], whatever the ownership of the term and the requirement of the recursion.
 
 The erasure removes the positions whose grade has no use at run time, which the usage counts latexmath:[0] times at run time, replacing them by latexmath:[\text{↯}], and the term of a recursor of such a grade by the term of the skeleton of the type of this term, and keeps the others, which a term checked in the mode latexmath:[{11}^{\mathsf{m}}] checks in this mode again, at grades whose run-time multiplicity is latexmath:[1] or latexmath:[\omega], below latexmath:[1]; it gives each binder the multiplicity that the usage gives its variable at run time, except the variable of a field of a branch of a recursor, whose multiplicity is the least that the bound on its grade allows, below this grade.
-An instance, which the erasure replaces by latexmath:[\text{↯}], needs its xref:./17-usage.adoc#definitions[usage] as a position of the grade latexmath:[{01}^{\mathsf{p}}], which uses no variable at run time, and a branch of a corecursor of a destructor without use at run time, whose term is latexmath:[\text{↯}], needs the multiplicity latexmath:[0] of its variables, while the usage already bounds the uses of the scope by none at run time, latexmath:[{\delta \le p \cdot \delta_i}] with latexmath:[\mathsf{run}(p) = 0].
+An instance, which the erasure replaces by latexmath:[\text{↯}], needs its xref:./17-usage.adoc#definitions[usage], which uses no variable, and a branch of a corecursor of a destructor without use at run time, whose term is latexmath:[\text{↯}], needs the multiplicity latexmath:[0] of its variables, while the usage already bounds the uses of the scope by none at run time, latexmath:[{\delta \le p \cdot \delta_i}] with latexmath:[\mathsf{run}(p) = 0].
 
 The erasure decides what it removes by the grades of the usage alone, which the ownership reads without deciding what is erased; it keeps at run time the requirements of the positions, the coefficients and the requirements of the binders and the ownerships of the results of the destructors, which the evaluation checks against the values that it stores, and which the ownership of the target language reads, latexmath:[(\mathsf{erase}_{◀})]; what the ownership of a term guarantees of its erasure, the uses of a value during a run, needs the evaluation of the target language.

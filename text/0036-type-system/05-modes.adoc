@@ -24,8 +24,8 @@ Each mode counts the uses as follows:
 |===
 |Mode |Grade |Counts
 |latexmath:[{00}^{\mathsf{m}}] |latexmath:[{00}^{\mathsf{p}}] |no use
-|latexmath:[{01}^{\mathsf{m}}] |latexmath:[{01}^{\mathsf{p}}] |all the uses, none at run time
-|latexmath:[{11}^{\mathsf{m}}] |latexmath:[{11}^{\mathsf{p}}] |all the uses and the uses at run time
+|latexmath:[{01}^{\mathsf{m}}] |latexmath:[{01}^{\mathsf{p}}] |the uses in total, none at run time
+|latexmath:[{11}^{\mathsf{m}}] |latexmath:[{11}^{\mathsf{p}}] |the uses in total and the uses at run time
 |===
 
 A term used with the grade latexmath:[p] is checked in the mode latexmath:[\llcorner p \lrcorner] of this grade:
