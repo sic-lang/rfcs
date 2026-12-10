@@ -146,7 +146,7 @@ None of these rules checks the parts that every erasure removes, as the rule of 
 ++++
 \begin{gathered}
 \frac{}{\Sigma;\ \varphi \vdash t \mathrel{{\sim}.\{s;\ l\}_A} u \mathrel{◀} {\omega\omega}^{\mathsf{p}};\ m}\;(\sim_{◀}) \\[2em]
-\frac{}{\Sigma;\ \varphi \vdash \mathsf{refl}.\{s;\ l\}_A(t) \mathrel{◀} {11}^{\mathsf{p}};\ m}\;(\mathsf{refl}_{◀}) \\[2em]
+\frac{}{\Sigma;\ \varphi \vdash \mathsf{refl}.\{s;\ l\}_A(t) \mathrel{◀} {11}^{\mathsf{p}};\ m}\;(\mathsf{refl}_{\sim◀}) \\[2em]
 \frac{\Sigma;\ \varphi \vdash u \mathrel{◀} p;\ m}{\Sigma;\ \varphi \vdash \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u) \mathrel{◀} p;\ m}\;(\mathsf{transp}_{◀}) \\[2em]
 \frac{}{\Sigma;\ \varphi \vdash \mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u) \mathrel{◀} {11}^{\mathsf{p}};\ m}\;(\mathsf{propext}_{◀}) \\[2em]
 \frac{}{\Sigma;\ \varphi \vdash \mathsf{coind}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a,\ t_1,\ t_2,\ (x_1,\ x_2).\, \bar A,\ t,\ \bar g) \mathrel{◀} {11}^{\mathsf{p}};\ m}\;(\mathsf{coind}_{◀})
