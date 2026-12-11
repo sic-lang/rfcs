@@ -170,7 +170,7 @@ The fields read the family on the support of latexmath:[\mathcal{I}] only, and h
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
 & \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
-& \qquad \quad \in \\
+& \qquad \quad {\in} \\
 & \qquad \qquad (\Theta_{j'i}[T'],\ G_{j'i}(\bar R,\ T')) \\
 & \qquad \qquad \mathsf{ty}(U_n)[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i}) \mapsto \mathsf{eq}_\Downarrow(\bar R)] \\
 & \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
@@ -187,7 +187,7 @@ The fields read the family on the support of latexmath:[\mathcal{I}] only, and h
 & \qquad \kappa[T] = \Omega_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
 & \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
-& \qquad \quad \in \\
+& \qquad \quad {\in} \\
 & \qquad \qquad (\Theta_{j'i}[T'],\ G_{j'i}(\bar\tau,\ T')) \\
 & \qquad \qquad \mathsf{ty}(\Omega_n)[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i}) \mapsto \{(t,\ u) \mid \bar\tau\}] \\
 & \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
@@ -248,7 +248,7 @@ The destructors read the family on the support of latexmath:[\mathcal{I}] only, 
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
 & \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
-& \qquad \quad \in \\
+& \qquad \quad {\in} \\
 & \qquad \qquad (\bar d_{j'}[T'],\ G_{j'}(\bar R,\ T')) \\
 & \qquad \qquad \mathsf{ty}(U_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \mathsf{eq}_\Downarrow(\bar R)] \\
 & \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
@@ -265,7 +265,7 @@ The destructors read the family on the support of latexmath:[\mathcal{I}] only, 
 & \qquad \kappa[T] = \Omega_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
 & \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
-& \qquad \quad \in \\
+& \qquad \quad {\in} \\
 & \qquad \qquad (\bar d_{j'}[T'],\ G_{j'}(\bar\tau,\ T')) \\
 & \qquad \qquad \mathsf{ty}(\Omega_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \{(t,\ u) \mid \bar\tau\}] \\
 & \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
@@ -562,7 +562,7 @@ The datum is that of the clause, and not that of the equality, which the relatio
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
 & \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
-& \qquad \quad \in \\
+& \qquad \quad {\in} \\
 & \qquad \qquad (\Theta_{j'i}[T'],\ J_{j'i}(\bar Q,\ T')) \\
 & \qquad \qquad \mathsf{rt}(U_n)[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i}) \mapsto \circledR_\Downarrow(\bar Q)] \\
 & \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
@@ -579,7 +579,7 @@ The datum is that of the clause, and not that of the equality, which the relatio
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
 & \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
-& \qquad \quad \in \\
+& \qquad \quad {\in} \\
 & \qquad \qquad (\bar d_{j'}[T'],\ J_{j'}(\bar Q,\ T')) \\
 & \qquad \qquad \mathsf{rt}_{D_{j'}}(U_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \circledR_\Downarrow(\bar Q)] \\
 & \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
@@ -1028,12 +1028,12 @@ Fields live in a sort in a context latexmath:[\Gamma] of the parameters latexmat
 & \quad \text{and} \\
 & \qquad \Sigma \vDash \Gamma \\
 & \qquad \forall (\theta_1,\ \theta_2) \in \mathsf{eq}(\Gamma).\ \Sigma \vDash^{\mathsf{nest}_{\mathcal{D}}(\Theta)}_{\mathcal{I}_\Delta,\ \mathcal{I}_\Delta(\theta_1,\ \theta_2)} \Theta[\theta_1] \equiv \Theta[\theta_2] : \kappa \\[1em]
-& = &&(\mathcal{I}_\Delta) \\
+& {=} &&(\mathcal{I}_\Delta) \\
 & \quad \mathcal{I}_\Delta(D) \\
 & \quad \{(B_1,\ B_2) \mid \\
 & \qquad \exists (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Delta).\ \forall i. \\
 & \qquad \quad B_i \text{ is } T_D(\bar x_\Delta)[\sigma_i] \text{ at levels of the same values}\} \\[1em]
-& = &&(\mathcal{I}_{\Delta\theta}) \\
+& {=} &&(\mathcal{I}_{\Delta\theta}) \\
 & \quad \mathcal{I}_\Delta(\theta_1,\ \theta_2)(D) \\
 & \quad \{(B_1,\ B_2) \in \mathcal{I}_\Delta(D) \mid \\
 & \qquad \forall i. \\
