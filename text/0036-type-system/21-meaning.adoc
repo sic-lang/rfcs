@@ -758,7 +758,7 @@ An entry is not made meaningful in the signature before it alone: a type declara
 \end{aligned}
 ++++
 
-A block of data types latexmath:[\mathcal{D}] is meaningful when, at each instance of its sort and grade variables that its constraint latexmath:[\Phi] admits, the fields of each of its constructors are xref:#fields-of-a-block[fields in its sort], in the context of its parameters, the constructors of each of its types having distinct names when the xref:./08-syntax.adoc[names of the signature] are; the parameters need no meaning of their own, since that of the fields holds it, and an instance reads the meaning of its arguments only:
+A block of data types latexmath:[\mathcal{D}] is meaningful when, at each instance of its sort and grade variables that its constraint latexmath:[\Phi] admits, the fields of each of its constructors are xref:#fields-of-a-block[fields in its sort], in the context of its parameters, the constructors of each of its types having distinct names when the xref:./08-syntax.adoc[names of the signature] are, and its parameters are a meaningful context, since the relation latexmath:[\mathcal{I}_\Delta] between the instances of the block that the meaning of the fields reads over equal substitutions of the parameters needs it to be a partial equivalence relation, even for a block without constructor:
 
 [latexmath]
 ++++
@@ -768,13 +768,14 @@ A block of data types latexmath:[\mathcal{D}] is meaningful when, at each instan
 & \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\
 & \qquad \text{⟹} \\
 & \qquad \quad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad \quad \forall \eta.\ \Sigma \vDash \Delta[\bar s' / \bar s,\ \bar p' / \bar p][\eta] \\
 & \qquad \quad \forall j, i. \\
 & \qquad \qquad \Sigma;\ \Delta[\bar s' / \bar s,\ \bar p' / \bar p] \\
 & \qquad \qquad {\vDash_{\mathcal{D}[\bar s' / \bar s,\ \bar p' / \bar p]}}\ \Theta_{ji}[\bar s' / \bar s,\ \bar p' / \bar p] : \kappa[\bar s' / \bar s,\ \bar p' / \bar p]
 \end{aligned}
 ++++
 
-A block of codata types is meaningful likewise when, at each instance of its sort and grade variables that its constraint admits, the destructors of each of its types are xref:#destructors-of-a-block[destructors in its sort], at the parameters in which their type declares that it is strictly positive, in the context of its parameters:
+A block of codata types is meaningful likewise when, at each instance of its sort and grade variables that its constraint admits, the destructors of each of its types are xref:#destructors-of-a-block[destructors in its sort], at the parameters in which their type declares that it is strictly positive, in the context of its parameters, which is meaningful:
 
 [latexmath]
 ++++
@@ -784,6 +785,7 @@ A block of codata types is meaningful likewise when, at each instance of its sor
 & \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\
 & \qquad \text{⟹} \\
 & \qquad \quad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad \quad \forall \eta.\ \Sigma \vDash \Delta[\bar s' / \bar s,\ \bar p' / \bar p][\eta] \\
 & \qquad \quad \forall j. \\
 & \qquad \qquad \Sigma;\ \Delta[\bar s' / \bar s,\ \bar p' / \bar p] \\
 & \qquad \qquad {\vDash_{\mathcal{D}[\bar s' / \bar s,\ \bar p' / \bar p];\ \Pi_j}}\ \bar d_j[\bar s' / \bar s,\ \bar p' / \bar p] : \kappa[\bar s' / \bar s,\ \bar p' / \bar p]
