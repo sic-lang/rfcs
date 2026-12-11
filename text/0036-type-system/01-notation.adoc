@@ -36,7 +36,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[\chi] |Coefficients of the variables in these ownerships, and their constants latexmath:[\chi_0]
 |latexmath:[o] |Ownerships of the arguments of a second-order variable
 |latexmath:[\mathcal{E}] |Entries of a signature
-|latexmath:[\Delta] |Parameters of a type declaration
+|latexmath:[\Delta] |Parameters of a type declaration, latexmath:[\Delta_{\mathsf{u}}] being the uniform ones and latexmath:[\Delta_{\mathsf{nu}}] those that vary
 |latexmath:[\Phi] |Constraints of the type declarations, predicates on the instances of their sort and grade variables
 |latexmath:[\mathcal{D}] |Type declarations, blocks of types declared together
 |latexmath:[{D, T}] |Names of declared types, and their instances
@@ -56,7 +56,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[{\mu, \nu}] |Vectors of elements of a modality, one element per index
 |latexmath:[{\gamma, \delta}] |Vectors of grades, one grade per variable of a scope
 |latexmath:[\mathcal{B}] |Blocks of types lifted
-|latexmath:[\mathcal{F}] |Results of the terms of the types of a block lifted, latexmath:[\mathcal{F}(D, t)] being that of the term latexmath:[t] of the type latexmath:[D]
+|latexmath:[\mathcal{F}] |Results of the terms of the types of a block lifted, latexmath:[\mathcal{F}(T, t)] being that of the term latexmath:[t] of the instance latexmath:[T]
 |latexmath:[Z] |Skeletons of the data types
 |latexmath:[{\Xi, \Upsilon}] |Shapes of the nested fields and of their results
 |latexmath:[{\rho, \varrho, \varpi}] |Multiplicities at run time, latexmath:[\rho] being that of a recursor, latexmath:[\varrho] the requirement of an entry, and latexmath:[\varpi] the value of an ownership on an axis or the weight of the evaluation
@@ -73,7 +73,8 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[\mathcal{T}] |Traces of the reads of a run, the addresses of the cells that it reads, in their order
 |latexmath:[\mathcal{A}] |Annotations of the heaps, which give the closure at each address the ownership and the usage of its scope
 |latexmath:[v] |Canonical terms
-|latexmath:[R] |Relations between closed terms, the equalities of the terms of the closed canonical types
+|latexmath:[R] |Relations between closed terms, the equalities of the terms of the closed canonical types, and the families latexmath:[\bar R] of relations of a block, latexmath:[R(T)] being that of its closed instance latexmath:[T]
+|latexmath:[\mathcal{I}] |Relations between the closed instances of the types of a block, latexmath:[\mathcal{I}(D)] being that of the type latexmath:[D]
 |latexmath:[\tau] |Truth values of the propositions
 |latexmath:[F] |Equalities of the closed terms of a type, as a graph reads them from the computation of the type or at its nesting, which relate terms that need not be canonical, unlike latexmath:[R], latexmath:[F(\bar t)] being that of a result type at the arguments latexmath:[\bar t]
 |latexmath:[G] |Equalities of a telescope, of the fields of a constructor or of destructors, which relate families of closed terms or of closed abstractions, latexmath:[G(a)] being that of the rest of a telescope or of the destructors after the first one, for the term latexmath:[a] of the first entry or the abstraction latexmath:[a] for the first destructor
@@ -98,7 +99,7 @@ The three symbols carry no index nor exponent, so that what each states is read 
 
 A bar marks a sequence, as the arguments latexmath:[\bar a] of an instance or the variables latexmath:[\bar x] of a telescope, and a double bar a sequence of sequences.
 The letter latexmath:[\varepsilon] is the empty sequence of every kind, such as the empty telescope, context, heap or environment.
-A subscript has one of three roles: a number marks objects of the same kind that come from different premises or from different parts of a context, as latexmath:[\gamma_1] and latexmath:[\gamma_2], which are then all numbered, while an object that a rule or a formula relates to another takes a prime instead; an index, a natural number, marks the member of a family, as latexmath:[\Theta_{ji}] and latexmath:[D_j], or the element of a sequence, as latexmath:[\pi_b] of latexmath:[\bar\pi]; and a letter of another kind marks the object of its own kind that belongs to the object of that letter, as latexmath:[\kappa_C] and latexmath:[\varphi_\Sigma].
+A subscript has one of four roles: a number marks objects of the same kind that come from different premises or from different parts of a context, as latexmath:[\gamma_1] and latexmath:[\gamma_2], which are then all numbered, while an object that a rule or a formula relates to another takes a prime instead; an index, a natural number, marks the member of a family, as latexmath:[\Theta_{ji}] and latexmath:[D_j], or the element of a sequence, as latexmath:[\pi_b] of latexmath:[\bar\pi]; a letter of another kind marks the object of its own kind that belongs to the object of that letter, as latexmath:[\kappa_C] and latexmath:[\varphi_\Sigma]; and the upright marks latexmath:[\mathsf{u}] and latexmath:[\mathsf{nu}] tell apart the uniform parameters of a type declaration and those that vary, with their arguments, as latexmath:[\Delta_{\mathsf{u}}] and latexmath:[\bar a_{\mathsf{nu}}].
 The number comes first, then the indices, as in latexmath:[\Theta_{1ji}], and a subscript never selects a component.
 A prime marks an object of the kind of the one without it that a rule or a formula relates to it, as the term latexmath:[t'] to which latexmath:[t] reduces in latexmath:[{\Sigma \vdash t \longrightarrow t'}] or the arguments latexmath:[\bar s'] of an instance in place of the variables latexmath:[\bar s]; a rule of equality whose objects already have their letters and their subscripts, as those of a transport, writes with a prime the object equal to each, as latexmath:[{t_1 \equiv t_1'}].
 A hat, as on latexmath:[\hat r] and latexmath:[\hat\pi], keeps the kind of its letter, as a prime does.
