@@ -79,7 +79,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[F] |Equalities of the closed terms of a type, as a graph reads them from the computation of the type or at its nesting, which relate terms that need not be canonical, unlike latexmath:[R], latexmath:[F(\bar t)] being that of a result type at the arguments latexmath:[\bar t]
 |latexmath:[G] |Equalities of a telescope, of the fields of a constructor or of destructors, which relate families of closed terms or of closed abstractions, latexmath:[G(a)] being that of the rest of a telescope or of the destructors after the first one, for the term latexmath:[a] of the first entry or the abstraction latexmath:[a] for the first destructor
 |latexmath:[W] |Equalities of the closed abstractions for a destructor, which relate two abstractions when their results at equal arguments are equal
-|latexmath:[Q] |Relations of run time, which relate closed terms to addresses in a heap
+|latexmath:[Q] |Relations of run time, which relate closed terms to addresses in a heap, and the families latexmath:[\bar Q] of relations of run time of a block, latexmath:[Q(T)] being that of its closed instance latexmath:[T]
 |latexmath:[J] |Relations of run time of a telescope, of the fields of a constructor or of destructors, which relate families of closed terms or of closed abstractions to addresses in a heap, latexmath:[J(a)] being that of the rest of a telescope or of the destructors after the first one, for the term latexmath:[a] of the first entry or the abstraction latexmath:[a] for the first destructor
 |latexmath:[\mathcal{J}] |Judgments
 |===
