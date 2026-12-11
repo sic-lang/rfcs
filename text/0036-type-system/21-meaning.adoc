@@ -117,7 +117,11 @@ The instances that the family is given at are those of a datum latexmath:[\mathc
 ++++
 \begin{aligned}
 & \forall D \text{ of } \mathcal{D}.\ \mathcal{I}(D) \text{ is a partial equivalence relation} &&(\mathsf{idx}.\mathsf{per}) \\[1em]
-& \forall D \text{ of } \mathcal{D}.\ \forall (T,\ T) \in \mathcal{I}(D).\ \exists \bar l'',\ \bar a.\ T = D.\{\bar s';\ \bar l'';\ \bar p'\}\ \bar a \text{ and } [\![\bar l'']\!] = [\![\bar l']\!] &&(\mathsf{idx}.\mathsf{support}) \\[1em]
+& \forall D \text{ of } \mathcal{D}.\ \forall (T,\ T) \in \mathcal{I}(D). &&(\mathsf{idx}.\mathsf{support}) \\
+& \quad \exists \bar l'',\ \bar a. \\
+& \qquad \text{and} \\
+& \qquad \quad T = D.\{\bar s';\ \bar l'';\ \bar p'\}\ \bar a \\
+& \qquad \quad [\![\bar l'']\!] = [\![\bar l']\!] \\[1em]
 & \text{⟹} &&(\mathsf{idx}.\mathsf{levels}) \\
 & \quad \text{and} \\
 & \qquad (T_1,\ T_2) \in \mathcal{I}(D) \\
@@ -144,7 +148,10 @@ Given the equality latexmath:[G_{j'i}(\bar R,\ T')] of the terms of the fields o
 \begin{aligned}
 & \text{⟺} &&(\mathsf{eq}_\mu) \\
 & \quad (v,\ v') \in \mathsf{eq}_\mu(\mathcal{I},\ \bar G)(T) \\
-& \quad \forall \bar R \text{ respecting } \mathcal{I}.\ (\forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ \mathsf{eq}_c(D_{j'},\ \bar G_{j'}(\bar R,\ T')) \subseteq R(T')) \implies (v,\ v') \in R(T) \\[1em]
+& \quad \forall \bar R \text{ respecting } \mathcal{I}. \\
+& \qquad \text{⟹} \\
+& \qquad \quad \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ \mathsf{eq}_c(D_{j'},\ \bar G_{j'}(\bar R,\ T')) \subseteq R(T') \\
+& \qquad \quad (v,\ v') \in R(T) \\[1em]
 & \text{⟺} &&(\mathsf{true}_\mu) \\
 & \quad \mathsf{true}_\mu(\mathcal{I},\ \bar G)(T) \\
 & \quad \forall \bar\tau \text{ respecting } \mathcal{I}.\ (\forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ \mathsf{true}(D_{j'},\ \bar G_{j'}(\bar\tau,\ T')) \implies \tau(T')) \implies \tau(T)
@@ -162,9 +169,14 @@ The fields read the family on the support of latexmath:[\mathcal{I}] only, and h
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a data type of a block } \mathcal{D} \text{ of } \Sigma \\
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
-& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ (\Theta_{j'i}[T'],\ G_{j'i}(\bar R,\ T')) \in \mathsf{ty}(U_n)[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i}) \mapsto \mathsf{eq}_\Downarrow(\bar R)] \\
-& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ G_{j'i}(\bar R,\ T') = G_{j'i}(\bar R|_{\mathcal{I}},\ T') \\
-& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}).\ G_{j'i}(\bar R,\ T'_1) = G_{j'i}(\bar R,\ T'_2) \\
+& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad \in \\
+& \qquad \qquad (\Theta_{j'i}[T'],\ G_{j'i}(\bar R,\ T')) \\
+& \qquad \qquad \mathsf{ty}(U_n)[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i}) \mapsto \mathsf{eq}_\Downarrow(\bar R)] \\
+& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad G_{j'i}(\bar R,\ T') = G_{j'i}(\bar R|_{\mathcal{I}},\ T') \\
+& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad G_{j'i}(\bar R,\ T'_1) = G_{j'i}(\bar R,\ T'_2) \\
 & \qquad \forall \bar R,\ \bar R' \text{ respecting } \mathcal{I}. \\
 & \qquad \quad \text{⟹} \\
 & \qquad \qquad \forall D \text{ of } \mathcal{D}.\ \forall (T',\ T') \in \mathcal{I}(D).\ R(T') \subseteq R'(T') \\
@@ -174,9 +186,14 @@ The fields read the family on the support of latexmath:[\mathcal{I}] only, and h
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a data type of a block } \mathcal{D} \text{ of } \Sigma \\
 & \qquad \kappa[T] = \Omega_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
-& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ (\Theta_{j'i}[T'],\ G_{j'i}(\bar\tau,\ T')) \in \mathsf{ty}(\Omega_n)[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i}) \mapsto \{(t,\ u) \mid \bar\tau\}] \\
-& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ G_{j'i}(\bar\tau,\ T') = G_{j'i}(\bar\tau|_{\mathcal{I}},\ T') \\
-& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}).\ G_{j'i}(\bar\tau,\ T'_1) = G_{j'i}(\bar\tau,\ T'_2) \\
+& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad \in \\
+& \qquad \qquad (\Theta_{j'i}[T'],\ G_{j'i}(\bar\tau,\ T')) \\
+& \qquad \qquad \mathsf{ty}(\Omega_n)[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i}) \mapsto \{(t,\ u) \mid \bar\tau\}] \\
+& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad G_{j'i}(\bar\tau,\ T') = G_{j'i}(\bar\tau|_{\mathcal{I}},\ T') \\
+& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad G_{j'i}(\bar\tau,\ T'_1) = G_{j'i}(\bar\tau,\ T'_2) \\
 & \qquad \forall \bar\tau,\ \bar\tau' \text{ respecting } \mathcal{I}. \\
 & \qquad \quad \text{⟹} \\
 & \qquad \qquad \forall D \text{ of } \mathcal{D}.\ \forall (T',\ T') \in \mathcal{I}(D).\ \tau(T') \implies \tau'(T') \\
@@ -209,7 +226,10 @@ The instances of the types of a block of codata types are given together, since 
 \begin{aligned}
 & \text{⟺} &&(\mathsf{eq}_\nu) \\
 & \quad (v,\ v') \in \mathsf{eq}_\nu(\mathcal{I},\ \bar G)(T) \\
-& \quad \exists \bar R \text{ respecting } \mathcal{I}.\ (\forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ R(T') \subseteq \mathsf{eq}_d(D_{j'},\ G_{j'}(\bar R,\ T'))) \text{ and } (v,\ v') \in R(T) \\[1em]
+& \quad \exists \bar R \text{ respecting } \mathcal{I}. \\
+& \qquad \text{and} \\
+& \qquad \quad \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ R(T') \subseteq \mathsf{eq}_d(D_{j'},\ G_{j'}(\bar R,\ T')) \\
+& \qquad \quad (v,\ v') \in R(T) \\[1em]
 & \text{⟺} &&(\mathsf{true}_\nu) \\
 & \quad \mathsf{true}_\nu(\mathcal{I},\ \bar G)(T) \\
 & \quad \exists \bar\tau \text{ respecting } \mathcal{I}.\ (\forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ \tau(T') \implies \mathsf{true}_d(G_{j'}(\bar\tau,\ T'))) \text{ and } \tau(T)
@@ -227,9 +247,14 @@ The destructors read the family on the support of latexmath:[\mathcal{I}] only, 
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a codata type of a block } \mathcal{D} \text{ of } \Sigma \\
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
-& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ (\bar d_{j'}[T'],\ G_{j'}(\bar R,\ T')) \in \mathsf{ty}(U_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \mathsf{eq}_\Downarrow(\bar R)] \\
-& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ G_{j'}(\bar R,\ T') = G_{j'}(\bar R|_{\mathcal{I}},\ T') \\
-& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}).\ G_{j'}(\bar R,\ T'_1) = G_{j'}(\bar R,\ T'_2) \\
+& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad \in \\
+& \qquad \qquad (\bar d_{j'}[T'],\ G_{j'}(\bar R,\ T')) \\
+& \qquad \qquad \mathsf{ty}(U_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \mathsf{eq}_\Downarrow(\bar R)] \\
+& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad G_{j'}(\bar R,\ T') = G_{j'}(\bar R|_{\mathcal{I}},\ T') \\
+& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad G_{j'}(\bar R,\ T'_1) = G_{j'}(\bar R,\ T'_2) \\
 & \qquad \forall \bar R,\ \bar R' \text{ respecting } \mathcal{I}. \\
 & \qquad \quad \text{⟹} \\
 & \qquad \qquad \forall D \text{ of } \mathcal{D}.\ \forall (T',\ T') \in \mathcal{I}(D).\ R(T') \subseteq R'(T') \\
@@ -239,9 +264,14 @@ The destructors read the family on the support of latexmath:[\mathcal{I}] only, 
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a codata type of a block } \mathcal{D} \text{ of } \Sigma \\
 & \qquad \kappa[T] = \Omega_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
-& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ (\bar d_{j'}[T'],\ G_{j'}(\bar\tau,\ T')) \in \mathsf{ty}(\Omega_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \{(t,\ u) \mid \bar\tau\}] \\
-& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ G_{j'}(\bar\tau,\ T') = G_{j'}(\bar\tau|_{\mathcal{I}},\ T') \\
-& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}).\ G_{j'}(\bar\tau,\ T'_1) = G_{j'}(\bar\tau,\ T'_2) \\
+& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad \in \\
+& \qquad \qquad (\bar d_{j'}[T'],\ G_{j'}(\bar\tau,\ T')) \\
+& \qquad \qquad \mathsf{ty}(\Omega_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \{(t,\ u) \mid \bar\tau\}] \\
+& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad G_{j'}(\bar\tau,\ T') = G_{j'}(\bar\tau|_{\mathcal{I}},\ T') \\
+& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad G_{j'}(\bar\tau,\ T'_1) = G_{j'}(\bar\tau,\ T'_2) \\
 & \qquad \forall \bar\tau,\ \bar\tau' \text{ respecting } \mathcal{I}. \\
 & \qquad \quad \text{⟹} \\
 & \qquad \qquad \forall D \text{ of } \mathcal{D}.\ \forall (T',\ T') \in \mathcal{I}(D).\ \tau(T') \implies \tau'(T') \\
@@ -453,7 +483,10 @@ The relations of the instances of the types of a block are given together, as th
 \begin{aligned}
 & \text{⟺} &&(\circledR_\mu) \\
 & \quad (H,\ v,\ \ell) \in \circledR_\mu^{\bar s';\ \bar p'}(\mathcal{I},\ \bar J)(T) \\
-& \quad \forall \bar Q \text{ respecting } \mathcal{I}.\ (\forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ \circledR_c^{\bar s';\ \bar p'}(D_{j'},\ \bar J_{j'}(\bar Q,\ T')) \subseteq Q(T')) \implies (H,\ v,\ \ell) \in Q(T)
+& \quad \forall \bar Q \text{ respecting } \mathcal{I}. \\
+& \qquad \text{⟹} \\
+& \qquad \quad \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ \circledR_c^{\bar s';\ \bar p'}(D_{j'},\ \bar J_{j'}(\bar Q,\ T')) \subseteq Q(T') \\
+& \qquad \quad (H,\ v,\ \ell) \in Q(T)
 \end{aligned}
 ++++
 
@@ -475,7 +508,10 @@ The relations of the instances of the types of a block of codata types are the g
 \begin{aligned}
 & \text{⟺} &&(\circledR_\nu) \\
 & \quad (H,\ v,\ \ell) \in \circledR_\nu(\mathcal{I},\ \bar J)(T) \\
-& \quad \exists \bar Q \text{ respecting } \mathcal{I}.\ (\forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ Q(T') \subseteq \circledR_d(D_{j'},\ J_{j'}(\bar Q,\ T'))) \text{ and } (H,\ v,\ \ell) \in Q(T)
+& \quad \exists \bar Q \text{ respecting } \mathcal{I}. \\
+& \qquad \text{and} \\
+& \qquad \quad \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ Q(T') \subseteq \circledR_d(D_{j'},\ J_{j'}(\bar Q,\ T')) \\
+& \qquad \quad (H,\ v,\ \ell) \in Q(T)
 \end{aligned}
 ++++
 
@@ -525,9 +561,14 @@ The datum is that of the clause, and not that of the equality, which the relatio
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a data type of a block } \mathcal{D} \text{ of } \Sigma \\
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
-& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ (\Theta_{j'i}[T'],\ J_{j'i}(\bar Q,\ T')) \in \mathsf{rt}(U_n)[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i}) \mapsto \circledR_\Downarrow(\bar Q)] \\
-& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ J_{j'i}(\bar Q,\ T') = J_{j'i}(\bar Q|_{\mathcal{I}},\ T') \\
-& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}).\ J_{j'i}(\bar Q,\ T'_1) = J_{j'i}(\bar Q,\ T'_2) \\
+& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad \in \\
+& \qquad \qquad (\Theta_{j'i}[T'],\ J_{j'i}(\bar Q,\ T')) \\
+& \qquad \qquad \mathsf{rt}(U_n)[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i}) \mapsto \circledR_\Downarrow(\bar Q)] \\
+& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad J_{j'i}(\bar Q,\ T') = J_{j'i}(\bar Q|_{\mathcal{I}},\ T') \\
+& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad J_{j'i}(\bar Q,\ T'_1) = J_{j'i}(\bar Q,\ T'_2) \\
 & \qquad \forall \bar Q,\ \bar Q' \text{ respecting } \mathcal{I}. \\
 & \qquad \quad \text{⟹} \\
 & \qquad \qquad \forall D \text{ of } \mathcal{D}.\ \forall (T',\ T') \in \mathcal{I}(D).\ Q(T') \subseteq Q'(T') \\
@@ -537,9 +578,14 @@ The datum is that of the clause, and not that of the equality, which the relatio
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a codata type of a block } \mathcal{D} \text{ of } \Sigma \\
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
-& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ (\bar d_{j'}[T'],\ J_{j'}(\bar Q,\ T')) \in \mathsf{rt}_{D_{j'}}(U_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \circledR_\Downarrow(\bar Q)] \\
-& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ J_{j'}(\bar Q,\ T') = J_{j'}(\bar Q|_{\mathcal{I}},\ T') \\
-& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}).\ J_{j'}(\bar Q,\ T'_1) = J_{j'}(\bar Q,\ T'_2) \\
+& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad \in \\
+& \qquad \qquad (\bar d_{j'}[T'],\ J_{j'}(\bar Q,\ T')) \\
+& \qquad \qquad \mathsf{rt}_{D_{j'}}(U_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \circledR_\Downarrow(\bar Q)] \\
+& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad J_{j'}(\bar Q,\ T') = J_{j'}(\bar Q|_{\mathcal{I}},\ T') \\
+& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad J_{j'}(\bar Q,\ T'_1) = J_{j'}(\bar Q,\ T'_2) \\
 & \qquad \forall \bar Q,\ \bar Q' \text{ respecting } \mathcal{I}. \\
 & \qquad \quad \text{⟹} \\
 & \qquad \qquad \forall D \text{ of } \mathcal{D}.\ \forall (T',\ T') \in \mathcal{I}(D).\ Q(T') \subseteq Q'(T') \\
@@ -907,7 +953,9 @@ The destructors are read at two closed substitutions latexmath:[\theta_1] and la
 & (A_1,\ A_2) \in \mathsf{held}(\mathcal{I})[D,\ D] \text{ if } (A_1,\ A_2) \in \mathcal{I}(D) &&(\mathsf{held}_T) \\[1em]
 & (T_1,\ T_2) \in \mathsf{held}(\mathcal{I})[(\bar\lambda_1),\ (\bar\lambda_2)] \text{ if} &&(\mathsf{held}_D) \\
 & \quad \text{and} \\
-& \qquad T_1 = D.\{\bar s';\ \bar l_1;\ \bar p'\}\ \bar a_1 \text{ and } T_2 = D.\{\bar s';\ \bar l_2;\ \bar p'\}\ \bar a_2 \text{ are closed instances of a codata type } D \text{ of } \Sigma \\
+& \qquad T_1 = D.\{\bar s';\ \bar l_1;\ \bar p'\}\ \bar a_1 \\
+& \qquad T_2 = D.\{\bar s';\ \bar l_2;\ \bar p'\}\ \bar a_2 \\
+& \qquad T_1 \text{ and } T_2 \text{ are closed instances of a codata type } D \text{ of } \Sigma \\
 & \qquad [\![\bar l_1]\!] = [\![\bar l_2]\!] \\
 & \qquad \bar d \text{ are the destructors of } D \\
 & \qquad (\bar d[\bar s' / \bar s,\ \bar l_1 / \bar l,\ \bar p' / \bar p],\ \bar a_1,\ \bar a_2) \in \mathsf{held}(\mathcal{I})[\Delta \mapsto \bar\lambda_1,\ \Delta \mapsto \bar\lambda_2] \\[1em]
@@ -982,10 +1030,15 @@ Fields live in a sort in a context latexmath:[\Gamma] of the parameters latexmat
 & \qquad \forall (\theta_1,\ \theta_2) \in \mathsf{eq}(\Gamma).\ \Sigma \vDash^{\mathsf{nest}_{\mathcal{D}}(\Theta)}_{\mathcal{I}_\Delta,\ \mathcal{I}_\Delta(\theta_1,\ \theta_2)} \Theta[\theta_1] \equiv \Theta[\theta_2] : \kappa \\[1em]
 & = &&(\mathcal{I}_\Delta) \\
 & \quad \mathcal{I}_\Delta(D) \\
-& \quad \{(B_1,\ B_2) \mid \exists (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Delta).\ \forall i.\ B_i \text{ is } T_D(\bar x_\Delta)[\sigma_i] \text{ at levels of the same values}\} \\[1em]
+& \quad \{(B_1,\ B_2) \mid \\
+& \qquad \exists (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Delta).\ \forall i. \\
+& \qquad \quad B_i \text{ is } T_D(\bar x_\Delta)[\sigma_i] \text{ at levels of the same values}\} \\[1em]
 & = &&(\mathcal{I}_{\Delta\theta}) \\
 & \quad \mathcal{I}_\Delta(\theta_1,\ \theta_2)(D) \\
-& \quad \{(B_1,\ B_2) \in \mathcal{I}_\Delta(D) \mid \forall i.\ \text{the uniform arguments of } B_i \text{ are } \bar x_{\Delta_{\mathsf{u}}}[\theta_i] \text{ at levels of the same values}\}
+& \quad \{(B_1,\ B_2) \in \mathcal{I}_\Delta(D) \mid \\
+& \qquad \forall i. \\
+& \qquad \quad \text{the uniform arguments of } B_i \text{ are } \bar x_{\Delta_{\mathsf{u}}}[\theta_i] \\
+& \qquad \quad \text{at levels of the same values}\}
 \end{aligned}
 ++++
 
@@ -1146,7 +1199,8 @@ The graph of the nestings of run time has these properties at the families that 
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
 & \qquad (A,\ Q) \in \mathsf{rt}(U_n)[\lambda] \\
-& \qquad \forall \bar Q \text{ that } \lambda \text{ holds}.\ \forall T,\ H_1 \sqsubseteq H_2,\ t',\ \ell'.\ (H_1,\ t',\ \ell') \in Q(T) \implies (H_2,\ t',\ \ell') \in Q(T) \\
+& \qquad \forall \bar Q \text{ that } \lambda \text{ holds}.\ \forall T,\ H_1 \sqsubseteq H_2,\ t',\ \ell'. \\
+& \qquad \quad (H_1,\ t',\ \ell') \in Q(T) \implies (H_2,\ t',\ \ell') \in Q(T) \\
 & \qquad H \sqsubseteq H' \\
 & \qquad (H,\ t,\ \ell) \in Q \\
 & \quad (H',\ t,\ \ell) \in Q

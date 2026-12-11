@@ -132,7 +132,9 @@ The resumption latexmath:[{\mathsf{resume}_{r;\ \chi}(t,\ T : \kappa,\ \bar\Thet
 & \qquad \mathsf{return}\ z.\, T : \kappa \\
 & \qquad \mathsf{with} \\
 & \qquad \quad (\mathsf{Step}.\mathsf{next}(x) \Rightarrow \\
-& \qquad \qquad \phantom{(}\mathsf{unpack}_r\ x : \langle \Theta_j[\bar a_{\mathsf{nu}} / \bar x] \rangle_{\bar\kappa_j;\ l_j}\ \mathsf{return}\ T : \kappa\ \mathsf{with}\ \mathsf{corec}_r\ T\ \mathsf{from}\ \bar y_j\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ \bar g, \\
+& \qquad \qquad \phantom{(}\mathsf{unpack}_r\ x : \langle \Theta_j[\bar a_{\mathsf{nu}} / \bar x] \rangle_{\bar\kappa_j;\ l_j} \\
+& \qquad \qquad \phantom{(}\mathsf{return}\ T : \kappa \\
+& \qquad \qquad \phantom{(}\mathsf{with}\ \mathsf{corec}_r\ T\ \mathsf{from}\ \bar y_j\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ \bar g, \\
 & \qquad \quad \phantom{(}\mathsf{Step}.\mathsf{done}(x) \Rightarrow x) \\[1em]
 & {=} \text{ if} &&(\mathsf{resume}_B) \\
 & \quad \mathsf{resume}_{B;\ r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g) \\

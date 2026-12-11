@@ -199,7 +199,11 @@ The telescope latexmath:[\Theta_\Delta] of a context latexmath:[\Delta] of varia
 [latexmath]
 ++++
 \begin{aligned}
-& \Theta_{(x_1 : A_1,\ \dots,\ x_n : A_n)} = (x_1 : A_1 \mathrel{▶} {00}^{\mathsf{p}};\ {00}^{\mathsf{p}} \mathrel{◀} {00}^{\mathsf{p}},\ \dots,\ (x_n : A_n \mathrel{▶} {00}^{\mathsf{p}};\ {00}^{\mathsf{p}} \mathrel{◀} {00}^{\mathsf{p}},\ \varepsilon)) &&(\mathsf{telescope}_\Delta)
+& = &&(\mathsf{telescope}_\Delta) \\
+& \quad \Theta_{(x_1 : A_1,\ \dots,\ x_n : A_n)} \\
+& \quad (x_1 : A_1 \mathrel{▶} {00}^{\mathsf{p}};\ {00}^{\mathsf{p}} \mathrel{◀} {00}^{\mathsf{p}}, \\
+& \quad \phantom{(}\dots, \\
+& \quad \phantom{(}(x_n : A_n \mathrel{▶} {00}^{\mathsf{p}};\ {00}^{\mathsf{p}} \mathrel{◀} {00}^{\mathsf{p}},\ \varepsilon))
 \end{aligned}
 ++++
 
