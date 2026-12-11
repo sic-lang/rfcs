@@ -110,32 +110,33 @@ The grade latexmath:[q_s] of a term already built, of the quality latexmath:[s],
 \end{aligned}
 ++++
 
-In a block latexmath:[\mathcal{D}] of codata types latexmath:[{D_1, \dots, D_k}], whose states are latexmath:[{\bar\Theta = (\Theta_1 : \bar\kappa_1,\ \dots,\ \Theta_k : \bar\kappa_k)}], the type latexmath:[{\mathsf{pos}_{\bar\Theta;\ r;\ \chi}(B,\ T : \kappa)}] of the branch of a destructor whose result is latexmath:[B], in a corecursor, at the type latexmath:[T] of this result, is the type of the positions of the state of the type of the block that latexmath:[B] names, if the destructor is recursive, and latexmath:[T] otherwise:
+In a block latexmath:[\mathcal{D}] of codata types latexmath:[{D_1, \dots, D_k}], whose states are latexmath:[{\bar\Theta = (\bar x.\, \Theta_1 : \bar\kappa_1,\ \dots,\ \bar x.\, \Theta_k : \bar\kappa_k)}], the type latexmath:[{\mathsf{pos}_{\bar\Theta;\ r;\ \chi}(B,\ T : \kappa)}] of the branch of a destructor whose result is latexmath:[B], in a corecursor, at the type latexmath:[T] of this result, is the type of the positions of the state of the type of the block that latexmath:[B] names, at the arguments that vary of latexmath:[T], an instance of this type, if the destructor is recursive, and latexmath:[T] otherwise:
 
 [latexmath]
 ++++
 \begin{aligned}
-& \mathsf{pos}_{\bar\Theta;\ r;\ \chi}(B,\ T : \kappa) = \mathsf{pos}_{r;\ \chi}(\Theta_j : \bar\kappa_j,\ T : \kappa) \text{ if } \mathsf{rec}_{\mathcal{D}}(B) = D_j &&(\mathsf{pos}_{\bar\Theta}) \\
+& \mathsf{pos}_{\bar\Theta;\ r;\ \chi}(B,\ T : \kappa) = \mathsf{pos}_{r;\ \chi}(\Theta_j[\bar a_{\mathsf{nu}} / \bar x] : \bar\kappa_j,\ T : \kappa) &&(\mathsf{pos}_{\bar\Theta}) \\
+& \quad \text{if } \mathsf{rec}_{\mathcal{D}}(B) = D_j \text{ and } T = D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a \\
 & \mathsf{pos}_{\bar\Theta;\ r;\ \chi}(B,\ T : \kappa) = T \text{ otherwise}
 \end{aligned}
 ++++
 
-The resumption latexmath:[{\mathsf{resume}_{r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g)}] of the position latexmath:[t] of the instance latexmath:[{T = D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], of the sort latexmath:[\kappa], by the corecursor of the grade latexmath:[r] with the states latexmath:[\bar\Theta] and the branches latexmath:[\bar g], is a recursor on latexmath:[t], which carries the ownership latexmath:[{11}^{\mathsf{p}}] twice as those of the unpacking do, with the motive latexmath:[{z.\, T}], which unpacks a new state into the corecursor of latexmath:[T] from the variables latexmath:[\bar y_j] of the state latexmath:[\Theta_j] of latexmath:[D_j], of the sorts latexmath:[\bar\kappa_j] and of the join latexmath:[{l_j = \mathsf{level}_{\bar\kappa_j}(0)}] of their levels, and gives a term already built itself; the resumption latexmath:[{\mathsf{resume}_{B;\ r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g)}] of the term latexmath:[t] of the branch of a destructor whose result is latexmath:[B], observed in a corecursor of the instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], is the resumption of latexmath:[t] by the corecursor of the type of the block that latexmath:[B] names, if the destructor is recursive, and latexmath:[t] otherwise:
+The resumption latexmath:[{\mathsf{resume}_{r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g)}] of the position latexmath:[t] of the instance latexmath:[{T = D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], of the sort latexmath:[\kappa], by the corecursor of the grade latexmath:[r] with the states latexmath:[\bar\Theta] and the branches latexmath:[\bar g], is a recursor on latexmath:[t], which carries the ownership latexmath:[{11}^{\mathsf{p}}] twice as those of the unpacking do, with the motive latexmath:[{z.\, T}], which unpacks a new state into the corecursor of latexmath:[T] from the variables latexmath:[\bar y_j] of the state latexmath:[\Theta_j] of latexmath:[D_j] at the arguments that vary of latexmath:[T], of the sorts latexmath:[\bar\kappa_j] and of the join latexmath:[{l_j = \mathsf{level}_{\bar\kappa_j}(0)}] of their levels, and gives a term already built itself; the resumption latexmath:[{\mathsf{resume}_{B;\ r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g)}] of the term latexmath:[t] of the branch of a destructor whose result is latexmath:[B], observed in a corecursor, at the type latexmath:[T] of this result, is the resumption of latexmath:[t] at latexmath:[T], an instance of the type of the block that latexmath:[B] names, if the destructor is recursive, and latexmath:[t] otherwise:
 
 [latexmath]
 ++++
 \begin{aligned}
 & {=} &&(\mathsf{resume}) \\
 & \quad \mathsf{resume}_{r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g) \\
-& \quad \mathsf{rec}_{{11}^{\mathsf{p}};\ {11}^{\mathsf{p}};\ {11}^{\mathsf{p}}}\ \mathsf{pos}_{r;\ \chi}(\Theta_j : \bar\kappa_j,\ T : \kappa)\ t \\
+& \quad \mathsf{rec}_{{11}^{\mathsf{p}};\ {11}^{\mathsf{p}};\ {11}^{\mathsf{p}}}\ \mathsf{pos}_{r;\ \chi}(\Theta_j[\bar a_{\mathsf{nu}} / \bar x] : \bar\kappa_j,\ T : \kappa)\ t \\
 & \qquad \mathsf{return}\ z.\, T : \kappa \\
 & \qquad \mathsf{with} \\
 & \qquad \quad (\mathsf{Step}.\mathsf{next}(x) \Rightarrow \\
-& \qquad \qquad \phantom{(}\mathsf{unpack}_r\ x : \langle \Theta_j \rangle_{\bar\kappa_j;\ l_j}\ \mathsf{return}\ T : \kappa\ \mathsf{with}\ \mathsf{corec}_r\ T\ \mathsf{from}\ \bar y_j\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ \bar g, \\
+& \qquad \qquad \phantom{(}\mathsf{unpack}_r\ x : \langle \Theta_j[\bar a_{\mathsf{nu}} / \bar x] \rangle_{\bar\kappa_j;\ l_j}\ \mathsf{return}\ T : \kappa\ \mathsf{with}\ \mathsf{corec}_r\ T\ \mathsf{from}\ \bar y_j\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ \bar g, \\
 & \qquad \quad \phantom{(}\mathsf{Step}.\mathsf{done}(x) \Rightarrow x) \\[1em]
 & {=} \text{ if} &&(\mathsf{resume}_B) \\
-& \quad \mathsf{resume}_{B;\ r;\ \chi}(t,\ D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a : \kappa,\ \bar\Theta,\ \bar g) \\
-& \quad \mathsf{resume}_{r;\ \chi}(t,\ D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a : \kappa,\ \bar\Theta,\ \bar g) \\
+& \quad \mathsf{resume}_{B;\ r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g) \\
+& \quad \mathsf{resume}_{r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g) \\
 & \quad \mathsf{rec}_{\mathcal{D}}(B) = D_j \\[1em]
 & \mathsf{resume}_{B;\ r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g) = t \text{ otherwise}
 \end{aligned}
