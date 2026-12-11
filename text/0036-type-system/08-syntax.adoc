@@ -38,7 +38,7 @@ A term in a scope is one of thirteen cases:
 & \qquad \mathsf{refl}.\{s;\ l\}_A(t) \\
 & \qquad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u) \\
 & \qquad \mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u) \\
-& \qquad \mathsf{coind}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a,\ t_1,\ t_2,\ (x_1,\ x_2).\, \bar A,\ t,\ \bar g)
+& \qquad \mathsf{coind}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a,\ t_1,\ t_2,\ (\bar x;\ x_1,\ x_2).\, \bar A,\ t,\ \bar g)
 \end{aligned}
 ++++
 
@@ -56,7 +56,7 @@ The cases are:
 * A proof latexmath:[{\mathsf{refl}.\{s;\ l\}_A(t)}] of the equality of the term latexmath:[t] of the type latexmath:[A] with itself, which carries the type of its term and the quality and the level of the sort of this type, as the equality does, so that the term determines its type.
 * A transport latexmath:[{\mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u)}] of the term latexmath:[u] along the proof latexmath:[t] of the equality of the terms latexmath:[t_1] and latexmath:[t_2] of the type latexmath:[A], with the motive latexmath:[{x.\, C}] of the sort latexmath:[\kappa], which binds the variable latexmath:[x], with an empty telescope, and whose term latexmath:[C] is in the scope extended by it: the transport carries the type and the two terms of the equality, so that the term determines its type, and the sort of its motive, so that the reduction reads whether the motive is a proposition.
 * A proof latexmath:[{\mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u)}] of the equality of the propositions latexmath:[A] and latexmath:[B] of the level latexmath:[l], from two terms, each over a new variable, the hypothesis, with an empty telescope: the term latexmath:[t], a proof of latexmath:[B] over a proof latexmath:[x] of latexmath:[A], and the term latexmath:[u], a proof of latexmath:[A] over a proof latexmath:[y] of latexmath:[B], each in the scope extended by its variable; the proof carries the level and the two propositions, so that the term determines its type.
-* A proof latexmath:[{\mathsf{coind}(T,\ t_1,\ t_2,\ (x_1,\ x_2).\, \bar A,\ t,\ \bar g)}] by coinduction of the equality of the terms latexmath:[t_1] and latexmath:[t_2] of the instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}] of a codata type, with the relations latexmath:[\bar A], a term for each type of the block of latexmath:[D], the first one first, as the arguments latexmath:[\bar t] are, each a proposition in the scope extended by two new variables latexmath:[x_1] and latexmath:[x_2], with empty telescopes, the two terms that it relates, the proof latexmath:[t] that the relation of latexmath:[D] relates latexmath:[t_1] and latexmath:[t_2], and the branches latexmath:[\bar g] of the destructors, one for each destructor of each type of the block, in the order of the declaration, each over two terms of the type of its destructor, the hypothesis that its relation relates them and the arguments of the destructor at the first term, then, when its telescope differs at the two terms, its arguments at the second term and the hypotheses that the two telescopes and the arguments at the two terms are equal, and, when its result differs, the hypothesis that the two results are equal types: the proof carries its instance and its two terms, so that the term determines its type.
+* A proof latexmath:[{\mathsf{coind}(T,\ t_1,\ t_2,\ (\bar x;\ x_1,\ x_2).\, \bar A,\ t,\ \bar g)}] by coinduction of the equality of the terms latexmath:[t_1] and latexmath:[t_2] of the instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}] of a codata type, with the relations latexmath:[\bar A], a term for each type of the block of latexmath:[D], the first one first, as the arguments latexmath:[\bar t] are, each a proposition in the scope extended by the variables latexmath:[\bar x], one for each parameter that varies of its type, and by two new variables latexmath:[x_1] and latexmath:[x_2], the two terms that it relates, all with empty telescopes, the proof latexmath:[t] that the relation of latexmath:[D] relates latexmath:[t_1] and latexmath:[t_2], and the branches latexmath:[\bar g] of the destructors, one for each destructor of each type of the block, in the order of the declaration, each over two terms of the type of its destructor, the hypothesis that its relation relates them and the arguments of the destructor at the first term, then, when its telescope differs at the two terms, its arguments at the second term and the hypotheses that the two telescopes and the arguments at the two terms are equal, and, when its result differs, the hypothesis that the two results are equal types: the proof carries its instance and its two terms, so that the term determines its type.
 
 The levels of a term use only the level variables of the entry of the signature in which it appears, and none when it appears in no entry.
 
@@ -89,18 +89,18 @@ The motives latexmath:[\bar C] of a recursor are a motive for each type of the b
 \end{aligned}
 ++++
 
-The motive of a type binds the variables latexmath:[\bar x], one for each non-uniform parameter of the type, and the variable latexmath:[z], the term eliminated, each with an empty telescope, and its term latexmath:[C] is in the scope extended by them.
+The motive of a type binds the variables latexmath:[\bar x], one for each xref:#entries-and-signatures[parameter that varies] of the type, and the variable latexmath:[z], the term eliminated, each with an empty telescope, and its term latexmath:[C] is in the scope extended by them.
 
-The branches latexmath:[\bar u] of a recursor are a branch for each constructor, the first one first: they are either empty, written latexmath:[()], or a branch latexmath:[{(\bar x;\ \bar y \mathrel{▶} \bar e).\, u}] followed by branches latexmath:[\bar u], written latexmath:[{((\bar x;\ \bar y \mathrel{▶} \bar e).\, u,\ \bar u)}]:
+The branches latexmath:[\bar u] of a recursor are a branch for each constructor, the first one first: they are either empty, written latexmath:[()], or a branch latexmath:[{(\bar x;\ \bar y;\ \bar z \mathrel{▶} \bar e).\, u}] followed by branches latexmath:[\bar u], written latexmath:[{((\bar x;\ \bar y;\ \bar z \mathrel{▶} \bar e).\, u,\ \bar u)}]:
 
 [latexmath]
 ++++
 \begin{aligned}
-& \bar u \mathrel{::=} () \mid ((\bar x;\ \bar y \mathrel{▶} \bar e).\, u,\ \bar u) &&(\mathsf{syntax}_{\bar u})
+& \bar u \mathrel{::=} () \mid ((\bar x;\ \bar y;\ \bar z \mathrel{▶} \bar e).\, u,\ \bar u) &&(\mathsf{syntax}_{\bar u})
 \end{aligned}
 ++++
 
-The branch of a constructor binds the variables latexmath:[\bar x], one for each field of the constructor, then the variables latexmath:[\bar y], one for each recursive result, each with an empty telescope and with the grade latexmath:[e] of latexmath:[\bar e] with which the branch uses it, times the grade of the xref:./05-modes.adoc[mode] in which the recursor is checked, written latexmath:[{y_1 \mathrel{▶} e_1, \dots, y_n \mathrel{▶} e_n}], and its term latexmath:[u] is in the scope extended by them; the branch of the constructor latexmath:[c] of the type latexmath:[D] is written latexmath:[{D.c(\bar x;\ \bar y \mathrel{▶} \bar e) \Rightarrow u}], without the semicolon when it binds no recursive result.
+The branch of a constructor binds the variables latexmath:[\bar x], one for each parameter that varies of the type of the constructor, then the variables latexmath:[\bar y], one for each field of the constructor, then the variables latexmath:[\bar z], one for each recursive result, each with an empty telescope and, for a recursive result, with the grade latexmath:[e] of latexmath:[\bar e] with which the branch uses it, times the grade of the xref:./05-modes.adoc[mode] in which the recursor is checked, written latexmath:[{z_1 \mathrel{▶} e_1, \dots, z_n \mathrel{▶} e_n}], and its term latexmath:[u] is in the scope extended by them; the branch of the constructor latexmath:[c] of the type latexmath:[D] is written latexmath:[{D.c(\bar x;\ \bar y;\ \bar z \mathrel{▶} \bar e) \Rightarrow u}], without the last semicolon when it binds no recursive result.
 The branch carries the grades of its recursive results, as a telescope carries the grades of its entries, so that the usage and the ownership read them.
 
 The states latexmath:[\bar\Theta] of a corecursor are a state for each type of the block, the first one first: they are either empty, written latexmath:[()], or a state latexmath:[{\bar x.\, \Theta : \bar\kappa}] followed by states latexmath:[\bar\Theta], written latexmath:[{(\bar x.\, \Theta : \bar\kappa,\ \bar\Theta)}]:
@@ -112,7 +112,7 @@ The states latexmath:[\bar\Theta] of a corecursor are a state for each type of t
 \end{aligned}
 ++++
 
-The state of a type binds the variables latexmath:[\bar x], one for each non-uniform parameter of the type, each with an empty telescope, and its telescope latexmath:[\Theta] is in the scope extended by them; it carries the sorts latexmath:[\bar\kappa] of the entries of latexmath:[\Theta], one for each entry, which the packing of the state needs and the telescope does not give.
+The state of a type binds the variables latexmath:[\bar x], one for each parameter that varies of the type, each with an empty telescope, and its telescope latexmath:[\Theta] is in the scope extended by them; it carries the sorts latexmath:[\bar\kappa] of the entries of latexmath:[\Theta], one for each entry, which the packing of the state needs and the telescope does not give.
 
 The branches latexmath:[\bar g] of the destructors, those of a corecursor or of a proof by coinduction, are a branch for each destructor of each type of a block, the first one first: they are either empty, written latexmath:[()], or a branch latexmath:[{(\bar x;\ \bar y;\ \bar z).\, g}] followed by branches latexmath:[\bar g], written latexmath:[{((\bar x;\ \bar y;\ \bar z).\, g,\ \bar g)}]:
 
@@ -124,8 +124,8 @@ The branches latexmath:[\bar g] of the destructors, those of a corecursor or of 
 ++++
 
 The branch of a destructor binds the variables latexmath:[\bar x], then the variables latexmath:[\bar y], then the variables latexmath:[\bar z], each with an empty telescope, and its term latexmath:[g] is in the scope extended by them; the branch of the destructor latexmath:[d] of the type latexmath:[D] is written latexmath:[{D.d(\bar x;\ \bar y;\ \bar z) \Rightarrow g}].
-In a corecursor, latexmath:[\bar x] are a variable for each non-uniform parameter of the type of the destructor, latexmath:[\bar y] a variable for each entry of the state of this type and latexmath:[\bar z] a variable for each argument of the destructor, and latexmath:[g] is the result of the observation.
-In a proof by coinduction, latexmath:[\bar x] is empty, latexmath:[\bar y] are a variable for each of two terms of the type of the destructor and a variable for the hypothesis that the relation of this type relates them, latexmath:[\bar z] a variable for each argument of the destructor at the first term, then, when its telescope differs at the observations of the two terms by the destructors before it, a variable for each of its arguments at the second term and two variables for the hypotheses that the two telescopes and the arguments at the two terms are equal, and, when its result differs at the two terms and their arguments, a variable for the hypothesis that the two results are equal types, and latexmath:[g] is the proof that the observations of the two terms by the destructor are equal, the first one transported along this last hypothesis when the branch has it, or that the relation of the type of its result relates them if the destructor is recursive.
+In a corecursor, latexmath:[\bar x] are a variable for each parameter that varies of the type of the destructor, latexmath:[\bar y] a variable for each entry of the state of this type and latexmath:[\bar z] a variable for each argument of the destructor, and latexmath:[g] is the result of the observation.
+In a proof by coinduction, latexmath:[\bar x] are a variable for each parameter that varies of the type of the destructor, latexmath:[\bar y] a variable for each of two terms of the type of the destructor and a variable for the hypothesis that the relation of this type relates them, latexmath:[\bar z] a variable for each argument of the destructor at the first term, then, when its telescope differs at the observations of the two terms by the destructors before it, a variable for each of its arguments at the second term and two variables for the hypotheses that the two telescopes and the arguments at the two terms are equal, and, when its result differs at the two terms and their arguments, a variable for the hypothesis that the two results are equal types, and latexmath:[g] is the proof that the observations of the two terms by the destructor are equal, the first one transported along this last hypothesis when the branch has it, or that the relation of the type of its result relates them if the destructor is recursive.
 
 === Telescopes and Contexts
 
@@ -193,6 +193,16 @@ The parameters themselves latexmath:[\bar x_\Delta] of a context latexmath:[\Del
 \end{aligned}
 ++++
 
+The arguments latexmath:[\bar a] of an instance of a declared type are split as the parameters of its type declaration are, latexmath:[{\bar a = (\bar a_{\mathsf{u}},\ \bar a_{\mathsf{nu}})}]: the arguments latexmath:[\bar a_{\mathsf{u}}], one for each uniform parameter, then the arguments latexmath:[\bar a_{\mathsf{nu}}], one for each parameter that varies.
+The telescope latexmath:[\Theta_\Delta] of a context latexmath:[\Delta] of variables, such as the parameters that vary, has an entry for each of its variables, in order, which is used with the grade latexmath:[{00}^{\mathsf{p}}] and requires the ownership latexmath:[{00}^{\mathsf{p}}], since only the types of the motives, the states, the branches and the relations that bind the parameters that vary read them:
+
+[latexmath]
+++++
+\begin{aligned}
+& \Theta_{(x_1 : A_1,\ \dots,\ x_n : A_n)} = (x_1 : A_1 \mathrel{▶} {00}^{\mathsf{p}};\ {00}^{\mathsf{p}} \mathrel{◀} {00}^{\mathsf{p}},\ \dots,\ (x_n : A_n \mathrel{▶} {00}^{\mathsf{p}};\ {00}^{\mathsf{p}} \mathrel{◀} {00}^{\mathsf{p}},\ \varepsilon)) &&(\mathsf{telescope}_\Delta)
+\end{aligned}
+++++
+
 === Entries and Signatures
 
 An entry of a signature has sort variables, level variables and grade variables, and an instance of its sort and grade variables gives a quality to each sort variable and a grade to each grade variable.
@@ -214,14 +224,14 @@ An entry is one of three cases, the last of which, a type declaration latexmath:
 & {\mathrel{::=}} &&(\mathsf{syntax}_{\mathcal{D}}) \\
 & \quad \mathcal{D} \\
 & \quad {\mid} \\
-& \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
+& \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta_{\mathsf{u}} \mid \Delta_{\mathsf{nu}} : \kappa \\
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad D_1 \oplus \Pi_1 \mathrel{≔} \\
 & \qquad \qquad \quad c_{11} : \Theta_{11} \mid \dots \mid c_{1 n_1} : \Theta_{1 n_1}; \\
 & \qquad \qquad \dots; \\
 & \qquad \qquad D_k \oplus \Pi_k \mathrel{≔} \\
 & \qquad \qquad \quad c_{k1} : \Theta_{k1} \mid \dots \mid c_{k n_k} : \Theta_{k n_k} \\
-& \qquad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
+& \qquad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta_{\mathsf{u}} \mid \Delta_{\mathsf{nu}} : \kappa \\
 & \qquad \quad \mathsf{where} \\
 & \qquad \qquad D_1 \oplus \Pi_1 \mathrel{≔} \\
 & \qquad \qquad \quad {\mid} \\
@@ -241,8 +251,17 @@ The cases are:
 
 * A constant definition latexmath:[{f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t}], which defines the constant latexmath:[f] and has sort variables latexmath:[\bar s], level variables latexmath:[\bar l], grade variables latexmath:[\bar p], the mode latexmath:[m] in which its body is checked, the ownership latexmath:[p] of its value, which its body must have, and, for each instance of latexmath:[\bar s] and latexmath:[\bar p], a type latexmath:[A], the sort latexmath:[\kappa] of this type, so that the reduction reads whether the type is a proposition, and a body latexmath:[t] in the empty scope.
 * A constant declaration latexmath:[{f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p}], which declares the constant latexmath:[f] and has the same form without a body, its sort latexmath:[\kappa] included, whose mode latexmath:[m] is the mode of its uses, and whose ownership latexmath:[p], which no body checks, is the one of the value it stands for.
-* A type declaration latexmath:[{\mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \oplus \Pi_1 \mathrel{≔} \dots;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \dots}], a block of data types declared together, which has sort, level and grade variables, the constraint latexmath:[\Phi] on the instances of its sort and grade variables, the names latexmath:[{D_1, \dots, D_k}] of its types, and, for each instance of latexmath:[\bar s] and latexmath:[\bar p] that latexmath:[\Phi] admits, the parameters latexmath:[\Delta], a context, the sort latexmath:[\kappa] of its types and their bodies: each type latexmath:[D_j] has the set latexmath:[\Pi_j] of the parameters of latexmath:[\Delta] in which it is strictly positive, the same at every instance, and its constructors latexmath:[{c_{j1}, \dots, c_{j n_j}}], in order, and each constructor latexmath:[c_{ji}] the telescope latexmath:[\Theta_{ji}] of its fields, in the scope of latexmath:[\Delta].
-* A type declaration latexmath:[{\mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \oplus \Pi_1 \mathrel{≔} \dots;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \dots}], a block of codata types declared together, which has the same form, except that each type latexmath:[D_j] has destructors latexmath:[{d_{j1}, \dots, d_{j n_j}}], in order, rather than constructors: the destructor latexmath:[{d_{ji} : (\Theta_{ji} \vdash B_{ji} : \kappa_{B_{ji}} \mathrel{◀} \psi_{ji}) \mathrel{▶} p_{ji};\ q_{ji} \mathrel{◀} \varsigma_{ji}}] has the telescope latexmath:[\Theta_{ji}] of its arguments and its result type latexmath:[B_{ji}], in the scope of latexmath:[\Delta] extended by the destructors before it and, for latexmath:[B_{ji}], by the variables of latexmath:[\Theta_{ji}], and the sort latexmath:[\kappa_{B_{ji}}] of its result type, so that the reduction reads whether its result is a proposition; its result has the ownership latexmath:[\psi_{ji}] and is used with the grade latexmath:[p_{ji}], and the destructor is used with the grade latexmath:[q_{ji}] by the types of the destructors after it, in whose scope it is a second-order variable latexmath:[{d_{ji} : (\Theta_{ji} \vdash B_{ji} \mathrel{◀} \psi_{ji})}], so that a destructor may depend on the observations before it; the destructor requires the ownership latexmath:[\varsigma_{ji}] of the value that it observes, a grade, as an entry of a telescope requires one of its argument.
+* A type declaration latexmath:[{\mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta_{\mathsf{u}} \mid \Delta_{\mathsf{nu}} : \kappa\ \mathsf{where}\ D_1 \oplus \Pi_1 \mathrel{≔} \dots;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \dots}], a block of data types declared together, which has sort, level and grade variables, the constraint latexmath:[\Phi] on the instances of its sort and grade variables, the names latexmath:[{D_1, \dots, D_k}] of its types, and, for each instance of latexmath:[\bar s] and latexmath:[\bar p] that latexmath:[\Phi] admits, the parameters latexmath:[{\Delta = \Delta_{\mathsf{u}},\ \Delta_{\mathsf{nu}}}], a context, the sort latexmath:[\kappa] of its types and their bodies; the uniform parameters latexmath:[\Delta_{\mathsf{u}}] come first, and each type of the block occurs in the bodies at them, while the parameters that vary latexmath:[\Delta_{\mathsf{nu}}], variables only, may take other arguments there: each type latexmath:[D_j] has the set latexmath:[\Pi_j] of the parameters of latexmath:[\Delta] in which it is strictly positive, the same at every instance, and its constructors latexmath:[{c_{j1}, \dots, c_{j n_j}}], in order, and each constructor latexmath:[c_{ji}] the telescope latexmath:[\Theta_{ji}] of its fields, in the scope of latexmath:[\Delta].
+* A type declaration latexmath:[{\mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta_{\mathsf{u}} \mid \Delta_{\mathsf{nu}} : \kappa\ \mathsf{where}\ D_1 \oplus \Pi_1 \mathrel{≔} \dots;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \dots}], a block of codata types declared together, which has the same form, except that each type latexmath:[D_j] has destructors latexmath:[{d_{j1}, \dots, d_{j n_j}}], in order, rather than constructors: the destructor latexmath:[{d_{ji} : (\Theta_{ji} \vdash B_{ji} : \kappa_{B_{ji}} \mathrel{◀} \psi_{ji}) \mathrel{▶} p_{ji};\ q_{ji} \mathrel{◀} \varsigma_{ji}}] has the telescope latexmath:[\Theta_{ji}] of its arguments and its result type latexmath:[B_{ji}], in the scope of latexmath:[\Delta] extended by the destructors before it and, for latexmath:[B_{ji}], by the variables of latexmath:[\Theta_{ji}], and the sort latexmath:[\kappa_{B_{ji}}] of its result type, so that the reduction reads whether its result is a proposition; its result has the ownership latexmath:[\psi_{ji}] and is used with the grade latexmath:[p_{ji}], and the destructor is used with the grade latexmath:[q_{ji}] by the types of the destructors after it, in whose scope it is a second-order variable latexmath:[{d_{ji} : (\Theta_{ji} \vdash B_{ji} \mathrel{◀} \psi_{ji})}], so that a destructor may depend on the observations before it; the destructor requires the ownership latexmath:[\varsigma_{ji}] of the value that it observes, a grade, as an entry of a telescope requires one of its argument.
+
+The parameters that vary are a context of variables, without second-order variable, since the motives, the states and the branches bind them as variables with empty telescopes; the rules that do not tell the two parts apart write the parameters latexmath:[\Delta]:
+
+[latexmath]
+++++
+\begin{aligned}
+& \Delta_{\mathsf{nu}} \mathrel{::=} \varepsilon \mid \Delta_{\mathsf{nu}},\ x : A &&(\mathsf{syntax}_{\Delta_{\mathsf{nu}}})
+\end{aligned}
+++++
 
 A block is a block of data types or a block of codata types, never both, so that each of its types is known by its constructors or by its destructors alike.
 
