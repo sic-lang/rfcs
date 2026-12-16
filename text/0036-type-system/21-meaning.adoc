@@ -680,10 +680,11 @@ A first type whose nesting latexmath:[\lambda] has a position, as that of a recu
 \end{aligned}
 ++++
 
-The graph latexmath:[\mathsf{rt}_D(U_n)[\bar{\mathcal{O}}\]] of the destructors of the type latexmath:[D] relates closed destructors latexmath:[\bar d] to the relation latexmath:[J] of the families latexmath:[\bar a] of closed abstractions for them to the addresses of values, written latexmath:[{(\bar d,\ J) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}\]}], where latexmath:[\bar{\mathcal{O}}] gives a family latexmath:[\bar Q] of relations of run time at the position of each recursive destructor, and latexmath:[\bot] at the others.
+The graph latexmath:[\mathsf{rt}_D(U_n)[\bar{\mathcal{O}}\]] of the destructors of the type latexmath:[D] relates closed destructors latexmath:[\bar d] to the relation latexmath:[J] of the families latexmath:[\bar a] of closed abstractions for them to the addresses of values, written latexmath:[{(\bar d,\ J) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}\]}], where latexmath:[\bar{\mathcal{O}}] gives a family latexmath:[\bar Q] of relations of run time at the position of each recursive destructor, a nesting latexmath:[\lambda] that holds such a family at each of its positions at the position of each nested destructor, and latexmath:[\bot] at the others.
 The arguments of the first destructor are a telescope in latexmath:[U_n], with the equality latexmath:[G_\Theta], and of run time, with the relation latexmath:[J_\Theta].
-If the destructor is not recursive, its result type computes at the arguments that the equality gives, to types of sorts of exactly the quality of the sort latexmath:[\kappa_B] that it records, with the equality latexmath:[F(\bar t)] and the relation of run time latexmath:[Q(\bar t)]: its abstraction is one that the equality gives to it, related by latexmath:[(\circledR_{\bar x})] at its case when its grade latexmath:[p] has a use at run time, and the destructors after it are of run time for each abstraction that the equality gives to it.
-If it is recursive, its results at the arguments latexmath:[\bar t] have the relation that the family latexmath:[\bar Q] at its position gives their instance latexmath:[B[\bar t / \bar x\]], which latexmath:[(\circledR_{\bar x})] reads only at the arguments that latexmath:[J_\Theta] relates to addresses, and the destructors after it are the same for every abstraction for it:
+If the destructor is neither recursive nor nested, its result type computes at the arguments that the equality gives, to types of sorts of exactly the quality of the sort latexmath:[\kappa_B] that it records, with the equality latexmath:[F(\bar t)] and the relation of run time latexmath:[Q(\bar t)]: its abstraction is one that the equality gives to it, related by latexmath:[(\circledR_{\bar x})] at its case when its grade latexmath:[p] has a use at run time, and the destructors after it are of run time for each abstraction that the equality gives to it.
+If it is recursive, its results at the arguments latexmath:[\bar t] have the relation that the family latexmath:[\bar Q] at its position gives their instance latexmath:[B[\bar t / \bar x\]], which latexmath:[(\circledR_{\bar x})] reads only at the arguments that latexmath:[J_\Theta] relates to addresses, and the destructors after it are the same for every abstraction for it.
+If it is nested, its results at these arguments latexmath:[\bar t] have the relation latexmath:[Q(\bar t)] that the graph latexmath:[\mathsf{rt}(U_n)[\lambda\]] of the nestings, below, gives their type at the nesting latexmath:[\lambda] at its position, and the destructors after it are the same for every abstraction for it:
 
 [latexmath]
 ++++
@@ -720,6 +721,19 @@ If it is recursive, its results at the arguments latexmath:[\bar t] have the rel
 & \quad \text{and} \\
 & \qquad i = \mathsf{case}_\Sigma(D.d) \text{ and } \bar q' \mathrel{◀} \bar r' \text{ the parameters of } \Theta \\
 & \qquad (\Theta,\ J_\Theta) \in \mathsf{rt}(U_n) \\
+& \qquad \forall a.\ (\bar d[a / d],\ J) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}] \\[1em]
+& \in \text{ if} &&(\mathsf{rt}_{\bar d\lambda}) \\
+& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad \phantom{(}\{(H,\ \bar a,\ \ell) \mid \\
+& \qquad \text{and} \\
+& \qquad \quad (p \notin S^{{11}^{\mathsf{m}}} \implies (H,\ a_d,\ \ell) \in \circledR_{\bar x}(i,\ \bar q' \mathrel{◀} \bar r',\ \psi,\ \varsigma,\ J_\Theta,\ Q)) \\
+& \qquad \quad (H,\ \bar a,\ \ell) \in J\}) \\
+& \quad \mathsf{rt}_D(U_n)[\lambda,\ \bar{\mathcal{O}}] \\
+& \quad \text{and} \\
+& \qquad \lambda \text{ is the nesting of an instance} \\
+& \qquad i = \mathsf{case}_\Sigma(D.d) \text{ and } \bar q' \mathrel{◀} \bar r' \text{ the parameters of } \Theta \\
+& \qquad (\Theta,\ J_\Theta) \in \mathsf{rt}(U_n) \\
+& \qquad \forall (H,\ \bar t,\ \bar\ell) \in J_\Theta.\ (B[\bar t / \bar x],\ Q(\bar t)) \in \mathsf{rt}(U_n)[\lambda] \\
 & \qquad \forall a.\ (\bar d[a / d],\ J) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}]
 \end{aligned}
 ++++
