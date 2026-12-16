@@ -884,7 +884,7 @@ A block of data types latexmath:[\mathcal{D}] is meaningful when, at each instan
 & \qquad \quad \forall \eta.\ \Sigma \vDash \Delta[\bar s' / \bar s,\ \bar p' / \bar p][\eta] \\
 & \qquad \quad \forall j, i. \\
 & \qquad \qquad \Sigma;\ \Delta[\bar s' / \bar s,\ \bar p' / \bar p] \\
-& \qquad \qquad {\vDash_{\mathcal{D}[\bar s' / \bar s,\ \bar p' / \bar p]}}\ \Theta_{ji}[\bar s' / \bar s,\ \bar p' / \bar p] : \kappa[\bar s' / \bar s,\ \bar p' / \bar p]
+& \qquad \qquad {\vDash_{\mathcal{D}[\bar s' / \bar s,\ \bar p' / \bar p];\ \Pi_j}}\ \Theta_{ji}[\bar s' / \bar s,\ \bar p' / \bar p] : \kappa[\bar s' / \bar s,\ \bar p' / \bar p]
 \end{aligned}
 ++++
 
