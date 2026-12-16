@@ -1024,7 +1024,7 @@ Fields live in a sort in a context latexmath:[\Gamma] of the parameters latexmat
 & \qquad \quad \exists \kappa_1 \preceq \kappa.\ \Sigma \vDash A_1 \equiv A_2 : \kappa_1 \\
 & \qquad \forall a_1,\ a_2.\ \Sigma \vDash^{\bar\lambda}_{\mathcal{I},\ \mathcal{I}'} \Theta_1[a_1 / x] \equiv \Theta_2[a_2 / x] : \kappa \\[1em]
 & \text{⟺} &&({\vDash}\Gamma_{\mathsf{fields}}) \\
-& \quad \Sigma;\ \Gamma \vDash_{\mathcal{D}} \Theta : \kappa \\
+& \quad \Sigma;\ \Gamma \vDash_{\mathcal{D};\ \Pi} \Theta : \kappa \\
 & \quad \text{and} \\
 & \qquad \Sigma \vDash \Gamma \\
 & \qquad \forall (\theta_1,\ \theta_2) \in \mathsf{eq}(\Gamma).\ \Sigma \vDash^{\mathsf{nest}_{\mathcal{D}}(\Theta)}_{\mathcal{I}_\Delta,\ \mathcal{I}_\Delta(\theta_1,\ \theta_2)} \Theta[\theta_1] \equiv \Theta[\theta_2] : \kappa \\[1em]
@@ -1299,8 +1299,8 @@ The whole signature is well formed, which their typing in the signature before t
 & \qquad \mathcal{D} \text{ is a block of } \Sigma \text{ at an instance of its sort and grade variables} \\
 & \qquad \kappa \text{ is the sort of } \mathcal{D} \text{ at this instance} \\
 & \qquad \Sigma_0 \text{ is the signature before } \mathcal{D} \text{ in } \Sigma \\
-& \qquad \Sigma_0;\ \Gamma \vdash_{\mathcal{D}} \Theta : \kappa \\
-& \quad \Sigma;\ \Gamma \vDash_{\mathcal{D}} \Theta : \kappa \\[1em]
+& \qquad \Sigma_0;\ \Gamma \vdash_{\mathcal{D};\ \Pi} \Theta : \kappa \\
+& \quad \Sigma;\ \Gamma \vDash_{\mathcal{D};\ \Pi} \Theta : \kappa \\[1em]
 & \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash_{\mathcal{D};\ \Pi} \bar d : \kappa \implies \Sigma;\ \Gamma \vDash_{\mathcal{D};\ \Pi} \bar d : \kappa &&(\mathsf{sound}.\bar d)
 \end{aligned}
 ++++
