@@ -20,7 +20,14 @@ A value is latexmath:[\text{↯}], the constructor of a case applied to the addr
 [latexmath]
 ++++
 \begin{aligned}
-& V \mathrel{::=} \text{↯} \mid c_i(\bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho) \mid \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \mid \langle E;\ \bar P \rangle \circlearrowleft_{(\bar\varkappa \mathrel{▶} \bar\rho)} \ell \mid \mathsf{bind}_\pi(\ell) &&(\mathsf{syntax}_V)
+& {\mathrel{::=}} &&(\mathsf{syntax}_V) \\
+& \quad V \\
+& \quad {\mid} \\
+& \qquad \text{↯} \\
+& \qquad c_i(\bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho) \\
+& \qquad \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \\
+& \qquad \langle E;\ \bar P \rangle \circlearrowleft_{(\bar\varkappa \mathrel{▶} \bar\rho)} \ell \\
+& \qquad \mathsf{bind}_\pi(\ell)
 \end{aligned}
 ++++
 

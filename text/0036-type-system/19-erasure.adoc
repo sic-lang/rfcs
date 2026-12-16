@@ -230,7 +230,7 @@ The resumed types latexmath:[\mathsf{resumed}_\Sigma(T)] of an instance latexmat
 & \quad \text{and} \\
 & \qquad E \text{ is the type at the position } j \text{ of a block } \mathcal{D}' \text{ of data types of } \Sigma \\
 & \qquad \bar\jmath \text{ gives each constructor of } \mathcal{D}' \text{ the position of its type in } \mathcal{D}' \\
-& \qquad \bar{\bar\rho} \text{ gives each field } b \text{ of the grade } p_b \text{ of each constructor of } \mathcal{D}' \text{ the multiplicity } \mathsf{run}(p_b) \\
+& \qquad \bar{\bar\rho} \text{ gives each field } b \text{ of the grade } p_b \text{ the multiplicity } \mathsf{run}(p_b) \\
 & \qquad \bar{\bar\varkappa} \text{ gives each field } b \text{ of the grade } p_b \text{ and the type } A_b \text{ of each constructor of } \mathcal{D}' \\
 & \qquad \quad \bot \text{ if } \mathsf{run}(p_b) = 0 \\
 & \qquad \quad \circlearrowleft_{j'} \text{ if } \mathsf{rec}_{\mathcal{D}'}(A_b) \text{ is the type at the position } j' \text{ of } \mathcal{D}' \text{ and } \mathsf{nest}_{\mathcal{D}}(\bar a) \ne \bot \\

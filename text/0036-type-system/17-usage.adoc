@@ -92,7 +92,7 @@ The factor of an instance of a codata type is the meet of the grades of its dest
 & \quad \textstyle\bigwedge_c \sum_b p_b \cdot \mathsf{factor}^{N \cup N_E}_{\Sigma;\ \mathcal{D}}(A_b[\bar a / \bar x_\Delta]) \\
 & \quad \text{and} \\
 & \qquad E \text{ is a data type of } \Sigma \text{ whose block has the types } N_E \\
-& \qquad \text{its constructors } c \text{ have the fields } b \text{ of the grades } p_b \text{ and the types } A_b \text{ at the instance}
+& \qquad \text{its constructors } c \text{ have fields } b \text{ of grades } p_b \text{ and types } A_b \text{ at the instance}
 \end{aligned}
 ++++
 The bound latexmath:[\delta] lies in the image of the mode, latexmath:[{\delta \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \delta}], which latexmath:[(\mathsf{image}_{▶})] states of the vector of every term, so that the corecursor gives no variable a use that the xref:./05-modes.adoc#definitions[mode] does not count; the bounds by the uses of the branches do not give it on a block without destructor, whose corecursor has no branch, and in the mode latexmath:[{11}^{\mathsf{m}}], whose grade is latexmath:[{11}^{\mathsf{p}}], every vector lies in this image.
