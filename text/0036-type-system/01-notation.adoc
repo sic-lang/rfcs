@@ -65,7 +65,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[L] |Families of sets of pairs of multiplicities, one set per axis of the grades
 |latexmath:[{M, N, P}] |Terms of the target language of the erasure, latexmath:[N] being a term compared to latexmath:[M] or a branch of a recursor, and latexmath:[P] a branch of a corecursor
 |latexmath:[w] |What computes a recursive result in a branch of a recursor of the target language
-|latexmath:[\varkappa] |Resumptions of the branches of the corecursors of the target language, which tell whether a branch resumes its corecursor and from how many entries
+|latexmath:[\varkappa] |Resumptions of the branches of the corecursors of the target language, which tell whether a branch resumes its corecursor, from how many entries, and through which maps
 |latexmath:[V] |Values of the evaluation
 |latexmath:[H] |Heaps
 |latexmath:[\ell] |Addresses in a heap
