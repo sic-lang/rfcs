@@ -98,6 +98,8 @@ A codata type latexmath:[D_j] of a type declaration latexmath:[{\mathsf{codata}.
 \end{aligned}
 ++++
 
+The meaning of an instance reads its arguments only through the fields or the destructors that it substitutes, and does not carry the validity of these arguments, which the typing of the instance checks: an instance whose arguments a nesting relates at its positions to any relations is read at these relations alone.
+
 The canonical terms of an instance are its constructors, at any instance of its type, since the instance that a constructor carries only determines the type of the term, and two of them are equal when they are the same constructor with fields that the equality latexmath:[G_i] of the terms of the fields of the constructor latexmath:[c_{ji}] relates; a proposition declared as a data type is true when one of its constructors has terms for its fields:
 
 [latexmath]
@@ -236,7 +238,7 @@ The instances of the types of a block of codata types are given together, since 
 \end{aligned}
 ++++
 
-An instance of a codata type in a universe is a type of it, and an instance in a universe of propositions a proposition of it, when a datum latexmath:[\mathcal{I}] of the instances of its block at its sorts, its levels and its grades holds it in its support, and the destructors of the types of the block, at each instance latexmath:[T'] of this support, are in its sort, with the equalities latexmath:[\bar G(\bar R,\ T')] of the abstractions for them, whatever the family latexmath:[\bar R] that respects latexmath:[\mathcal{I}], or latexmath:[\bar G(\bar\tau,\ T')], whatever the family of truths latexmath:[\bar\tau] that respects it; at the positions latexmath:[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'})] of the recursive destructors, the graph of the destructors takes the family latexmath:[\mathsf{eq}_\Downarrow(\bar R)], or the family latexmath:[\{(t,\ u) \mid \bar\tau\}].
+An instance of a codata type in a universe is a type of it, and an instance in a universe of propositions a proposition of it, when a datum latexmath:[\mathcal{I}] of the instances of its block at its sorts, its levels and its grades holds it in its support, and the destructors of the types of the block, at each instance latexmath:[T'] of this support, are in its sort, with the equalities latexmath:[\bar G(\bar R,\ T')] of the abstractions for them, whatever the family latexmath:[\bar R] that respects latexmath:[\mathcal{I}], or latexmath:[\bar G(\bar\tau,\ T')], whatever the family of truths latexmath:[\bar\tau] that respects it; at the positions latexmath:[\mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d_{j'})] of the types of the block in the results of the recursive and the xref:./08-syntax.adoc#destructors-of-a-block[nested] destructors, the graph of the destructors takes the family latexmath:[\mathsf{eq}_\Downarrow(\bar R)], or the family latexmath:[\{(t,\ u) \mid \bar\tau\}].
 The destructors read the family on the support of latexmath:[\mathcal{I}] only, have the same equalities at two instances that latexmath:[\mathcal{I}] relates, and the step latexmath:[(\mathsf{eq}_d)] grows with the family on this support, as for the data types:
 
 [latexmath]
@@ -250,7 +252,7 @@ The destructors read the family on the support of latexmath:[\mathcal{I}] only, 
 & \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
 & \qquad \quad {\in} \\
 & \qquad \qquad (\bar d_{j'}[T'],\ G_{j'}(\bar R,\ T')) \\
-& \qquad \qquad \mathsf{ty}(U_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \mathsf{eq}_\Downarrow(\bar R)] \\
+& \qquad \qquad \mathsf{ty}(U_n)[\mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d_{j'}) \mapsto \mathsf{eq}_\Downarrow(\bar R)] \\
 & \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
 & \qquad \quad G_{j'}(\bar R,\ T') = G_{j'}(\bar R|_{\mathcal{I}},\ T') \\
 & \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}). \\
@@ -267,7 +269,7 @@ The destructors read the family on the support of latexmath:[\mathcal{I}] only, 
 & \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
 & \qquad \quad {\in} \\
 & \qquad \qquad (\bar d_{j'}[T'],\ G_{j'}(\bar\tau,\ T')) \\
-& \qquad \qquad \mathsf{ty}(\Omega_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \{(t,\ u) \mid \bar\tau\}] \\
+& \qquad \qquad \mathsf{ty}(\Omega_n)[\mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d_{j'}) \mapsto \{(t,\ u) \mid \bar\tau\}] \\
 & \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
 & \qquad \quad G_{j'}(\bar\tau,\ T') = G_{j'}(\bar\tau|_{\mathcal{I}},\ T') \\
 & \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}). \\
@@ -315,8 +317,8 @@ A telescope is in it when its first type, if its nesting has no position, comput
 \end{aligned}
 ++++
 
-The graph latexmath:[\mathsf{ty}(s_n)[\bar{\mathcal{O}}\]] relates likewise closed destructors latexmath:[\bar d] to the equality latexmath:[G] of the families latexmath:[\bar a] of closed abstractions for them, one abstraction latexmath:[a_d] for each destructor latexmath:[d], written latexmath:[{(\bar d,\ G) \in \mathsf{ty}(s_n)[\bar{\mathcal{O}}\]}], where latexmath:[\bar{\mathcal{O}}] gives a family latexmath:[\bar R] of relations at the position of each recursive destructor, and latexmath:[\bot] at the others.
-Destructors are in it when the arguments latexmath:[\Theta] of the first one are a telescope in the universe latexmath:[U_n], whatever the quality latexmath:[s], and, if it is not recursive, its result type computes at equal arguments latexmath:[\bar t], and to types of sorts that latexmath:[s_n] bounds, of exactly the quality of the sort latexmath:[\kappa_B] that it records, with an equality latexmath:[F(\bar t)] of their terms that is the same for equal arguments, and the destructors after it are for each abstraction for it, the same for equal abstractions, two abstractions being equal when they give equal results at equal arguments; if it is recursive, its results at equal arguments latexmath:[\bar t] have the relation that the family latexmath:[\bar R] at its position gives their instance latexmath:[B[\bar t / \bar x\]], the same at equal arguments, and the destructors after it are the same for every abstraction for it, on which they do not depend:
+The graph latexmath:[\mathsf{ty}(s_n)[\bar{\mathcal{O}}\]] relates likewise closed destructors latexmath:[\bar d] to the equality latexmath:[G] of the families latexmath:[\bar a] of closed abstractions for them, one abstraction latexmath:[a_d] for each destructor latexmath:[d], written latexmath:[{(\bar d,\ G) \in \mathsf{ty}(s_n)[\bar{\mathcal{O}}\]}], where latexmath:[\bar{\mathcal{O}}] gives a family latexmath:[\bar R] of relations at the position of each recursive destructor, a xref:./08-syntax.adoc#nesting[nesting] latexmath:[\lambda] that holds such a family at each of its positions at the position of each nested destructor, and latexmath:[\bot] at the others.
+Destructors are in it when the arguments latexmath:[\Theta] of the first one are a telescope in the universe latexmath:[U_n], whatever the quality latexmath:[s], and, if it is neither recursive nor nested, its result type computes at equal arguments latexmath:[\bar t], and to types of sorts that latexmath:[s_n] bounds, of exactly the quality of the sort latexmath:[\kappa_B] that it records, with an equality latexmath:[F(\bar t)] of their terms that is the same for equal arguments, and the destructors after it are for each abstraction for it, the same for equal abstractions, two abstractions being equal when they give equal results at equal arguments; if it is recursive, its results at equal arguments latexmath:[\bar t] have the relation that the family latexmath:[\bar R] at its position gives their instance latexmath:[B[\bar t / \bar x\]], the same at equal arguments, and the destructors after it are the same for every abstraction for it, on which they do not depend; if it is nested, its results at equal arguments have the equality latexmath:[F(\bar t)] that the graph latexmath:[\mathsf{ty}(s_n)[\lambda\]] of the nestings, below, gives their type at the nesting latexmath:[\lambda] at its position, the same at equal arguments, and the destructors after it are the same for every abstraction for it, on which they do not depend:
 
 [latexmath]
 ++++
@@ -347,12 +349,24 @@ Destructors are in it when the arguments latexmath:[\Theta] of the first one are
 & \qquad (\Theta,\ G_\Theta) \in \mathsf{ty}(U_n) \\
 & \qquad \forall (\bar t_1,\ \bar t_2) \in G_\Theta.\ R(B[\bar t_1 / \bar x]) = R(B[\bar t_2 / \bar x]) \\
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in R(B[\bar t / \bar x])\} \\
+& \qquad \forall a.\ (\bar d[a / d],\ G) \in \mathsf{ty}(s_n)[\bar{\mathcal{O}}] \\[1em]
+& \in \text{ if} &&(\mathsf{ty}_{\bar d\lambda}) \\
+& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad \phantom{(}\{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G\}) \\
+& \quad \mathsf{ty}(s_n)[\lambda,\ \bar{\mathcal{O}}] \\
+& \quad \text{and} \\
+& \qquad \lambda \text{ is the nesting of an instance} \\
+& \qquad (\Theta,\ G_\Theta) \in \mathsf{ty}(U_n) \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\bar t / \bar x],\ F(\bar t)) \in \mathsf{ty}(s_n)[\lambda] \\
+& \qquad \forall (\bar t_1,\ \bar t_2) \in G_\Theta.\ F(\bar t_1) = F(\bar t_2) \\
+& \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
 & \qquad \forall a.\ (\bar d[a / d],\ G) \in \mathsf{ty}(s_n)[\bar{\mathcal{O}}]
 \end{aligned}
 ++++
 
 A type below which the types of a block are nested, such as a type of functions to a type of the block, has no equality before the block does, and the graph latexmath:[\mathsf{ty}(s_n)[\lambda\]] of the nestings gives it one from the relations given for these types: it relates a closed type latexmath:[A] to the equality latexmath:[F] of its closed terms, written latexmath:[{(A,\ F) \in \mathsf{ty}(s_n)[\lambda\]}], where the xref:./08-syntax.adoc#nesting[nesting] latexmath:[\lambda] of latexmath:[A] holds, at each of its positions, a family latexmath:[\bar R] of relations given for the terms of the closed instances of the types of the block.
-A type without position computes to a type of a sort that latexmath:[s_n] bounds, a type at a position is a closed instance of a type of the block, of a sort of the quality latexmath:[s], with the relation that the family at the position gives it, the same instance being written with any levels that are xref:./06-levels.adoc[equal], and a type whose nesting is that of an instance is an instance of a codata type none of whose destructors is recursive, in a universe latexmath:[U_l] or latexmath:[\Omega_l] whose level latexmath:[n] bounds, whose destructors are read at the nestings latexmath:[\bar\lambda] of its arguments, with the equality latexmath:[\mathsf{eq}_d] or the truth latexmath:[\mathsf{true}_d] of the equality latexmath:[G] of its destructors, which no relation of its block changes.
+A type without position computes to a type of a sort that latexmath:[s_n] bounds, a type at a position is a closed instance of a type of the block, of a sort of the quality latexmath:[s], with the relation that the family at the position gives it, the same instance being written with any levels that are xref:./06-levels.adoc[equal], and a type whose nesting is that of an instance is an instance of a codata type none of whose destructors is recursive or nested, which the constraint of its block admits, in a universe latexmath:[U_l] or latexmath:[\Omega_l] whose level latexmath:[n] bounds, whose destructors are read at the nestings latexmath:[\bar\lambda] of its arguments, with the equality latexmath:[\mathsf{eq}_d] or the truth latexmath:[\mathsf{true}_d] of the equality latexmath:[G] of its destructors, which no relation of its block changes.
+A type whose nesting is that of an instance may also be a closed instance of a data type, which the constraint of its block admits, in a sort whose level latexmath:[n] bounds, whose terms are equal by latexmath:[(\mathsf{eq}_\mu)], or true by latexmath:[(\mathsf{true}_\mu)], as latexmath:[(\mathsf{ty}_D)] and latexmath:[(\mathsf{ty}_{D\Omega})] give them, with the fields of the constructors of its block read at the nesting latexmath:[\mathsf{nest}_{\mathcal{D};\ \bar\lambda}(\Theta)], whose positions of the types of the block hold the family of the block, and whose positions of the parameters are the nestings latexmath:[\bar\lambda] of their arguments: the datum relates the two instances of a recursive field whose arguments of the parameters of the block are equal, so that the positions of the parameters are read at the arguments of the instance alone, and a nested field is read at the positions of both.
 The instance may live below the level latexmath:[n], when no result of its destructors holds the parameters whose arguments have positions, since the sort of a type does not bound the sorts of its parameters: its destructors are then read at the level latexmath:[n], whose sorts bound what the sorts of its own level bound.
 The clause reads the destructors of the type alone, and not those of the other types of its block, which need not be xref:./15-typing.adoc#strict-positivity[strictly positive] in the parameters whose arguments have positions.
 A position is read in a sort of the quality of the sort of the instance it holds, so that no type of a universe is at a position below a proposition, whose destructors have propositions for results:
@@ -365,15 +379,53 @@ A position is read in a sort of the quality of the sort of the instance it holds
 & (T,\ \mathsf{eq}_\Downarrow(\mathsf{eq}_d(D_j,\ G))) \in \mathsf{ty}(U_n)[(\bar\lambda)] \text{ if} &&(\mathsf{ty}_{\lambda D}) \\
 & \quad \text{and} \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a codata type of a block } \mathcal{D} \text{ of } \Sigma \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] \le n \\
-& \qquad \mathsf{rec}_{\mathcal{D}}(\bar d_j) = (\bot,\ \dots,\ \bot) \\
+& \qquad \mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d_j) = (\bot,\ \dots,\ \bot) \\
 & \qquad (\bar d_j[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p],\ \bar a,\ G) \in \mathsf{ty}(U_n)[\Delta \mapsto \bar\lambda] \\[1em]
 & (T,\ \{(t,\ u) \mid \mathsf{true}_d(G)\}) \in \mathsf{ty}(s_n)[(\bar\lambda)] \text{ if} &&(\mathsf{ty}_{\lambda D\Omega}) \\
 & \quad \text{and} \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a codata type of a block } \mathcal{D} \text{ of } \Sigma \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
 & \qquad \kappa[T] = \Omega_l \text{ and } [\![l]\!] \le n \\
-& \qquad \mathsf{rec}_{\mathcal{D}}(\bar d_j) = (\bot,\ \dots,\ \bot) \\
-& \qquad (\bar d_j[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p],\ \bar a,\ G) \in \mathsf{ty}(\Omega_n)[\Delta \mapsto \bar\lambda]
+& \qquad \mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d_j) = (\bot,\ \dots,\ \bot) \\
+& \qquad (\bar d_j[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p],\ \bar a,\ G) \in \mathsf{ty}(\Omega_n)[\Delta \mapsto \bar\lambda] \\[1em]
+& (T,\ \mathsf{eq}_\Downarrow(\mathsf{eq}_\mu(\mathcal{I},\ \bar G)(T))) \in \mathsf{ty}(U_n)[(\bar\lambda)] \text{ if} &&(\mathsf{ty}_{\lambda\mu}) \\
+& \quad \text{and} \\
+& \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a data type of a block } \mathcal{D} \text{ of } \Sigma \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad \kappa[T] = U_l \text{ and } [\![l]\!] \le n \\
+& \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
+& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad {\in} \\
+& \qquad \qquad (\Theta_{j'i}[T'],\ G_{j'i}(\bar R,\ T')) \\
+& \qquad \qquad \mathsf{ty}(U_n)[\mathsf{nest}_{\mathcal{D};\ \bar\lambda}(\Theta_{j'i}) \mapsto \mathsf{eq}_\Downarrow(\bar R)] \\
+& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad G_{j'i}(\bar R,\ T') = G_{j'i}(\bar R|_{\mathcal{I}},\ T') \\
+& \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad G_{j'i}(\bar R,\ T'_1) = G_{j'i}(\bar R,\ T'_2) \\
+& \qquad \forall \bar R,\ \bar R' \text{ respecting } \mathcal{I}. \\
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad \forall D \text{ of } \mathcal{D}.\ \forall (T',\ T') \in \mathcal{I}(D).\ R(T') \subseteq R'(T') \\
+& \qquad \qquad \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ \mathsf{eq}_c(D_{j'},\ \bar G_{j'}(\bar R,\ T')) \subseteq \mathsf{eq}_c(D_{j'},\ \bar G_{j'}(\bar R',\ T'))  \\[1em]
+& (T,\ \{(t,\ u) \mid \mathsf{true}_\mu(\mathcal{I},\ \bar G)(T)\}) \in \mathsf{ty}(s_n)[(\bar\lambda)] \text{ if} &&(\mathsf{ty}_{\lambda\mu\Omega}) \\
+& \quad \text{and} \\
+& \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a data type of a block } \mathcal{D} \text{ of } \Sigma \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad \kappa[T] = \Omega_l \text{ and } [\![l]\!] \le n \\
+& \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
+& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad {\in} \\
+& \qquad \qquad (\Theta_{j'i}[T'],\ G_{j'i}(\bar\tau,\ T')) \\
+& \qquad \qquad \mathsf{ty}(\Omega_n)[\mathsf{nest}_{\mathcal{D};\ \bar\lambda}(\Theta_{j'i}) \mapsto \{(t,\ u) \mid \bar\tau\}] \\
+& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad G_{j'i}(\bar\tau,\ T') = G_{j'i}(\bar\tau|_{\mathcal{I}},\ T') \\
+& \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad G_{j'i}(\bar\tau,\ T'_1) = G_{j'i}(\bar\tau,\ T'_2) \\
+& \qquad \forall \bar\tau,\ \bar\tau' \text{ respecting } \mathcal{I}. \\
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad \forall D \text{ of } \mathcal{D}.\ \forall (T',\ T') \in \mathcal{I}(D).\ \tau(T') \implies \tau'(T') \\
+& \qquad \qquad \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ \mathsf{true}(D_{j'},\ \bar G_{j'}(\bar\tau,\ T')) \implies \mathsf{true}(D_{j'},\ \bar G_{j'}(\bar\tau',\ T'))
 \end{aligned}
 ++++
 
@@ -423,7 +475,7 @@ The relations that a nesting holds are any relations, so that an abstraction tha
 ++++
 
 At each level latexmath:[n], the relations latexmath:[\mathsf{ty}(U_n)], latexmath:[\mathsf{ty}(\Omega_n)], latexmath:[\mathsf{ty}(s_n)[\bar\lambda\]], of the telescopes, latexmath:[\mathsf{ty}(s_n)[\bar{\mathcal{O}}\]], of the destructors, and latexmath:[\mathsf{ty}(s_n)[\lambda\]] and latexmath:[\mathsf{ty}(s_n)[\Lambda\]], of the nestings, where latexmath:[\mathsf{ty}(s_n)] is the graph without position, are the least relations with these clauses, given the relations of the levels below latexmath:[n], which the clauses read for the universes of these levels and for the fields and the results of destructors whose types are of a sort below latexmath:[s_n], while latexmath:[(\mathsf{ty}_\sim)] reads the type of an equality in latexmath:[\mathsf{ty}(U_n)] or latexmath:[\mathsf{ty}(\Omega_n)], at its own level, with which it is defined, as a proposition declared as a codata type reads its destructors; the levels are defined one after the other, and at each level a least relation defines the equality of the terms of each type it gives together with the types themselves.
-The fields of an instance whose nesting has no position and the destructors of an instance that are not recursive are of types given before its block, its recursive fields and the results of its recursive destructors have the relations that the clauses latexmath:[(\mathsf{ty}_D)] and latexmath:[(\mathsf{ty}_d)] give them, and its nested fields are instances of codata types given before its block, which the graph of the nestings reads at these relations, so that its relations are not circular.
+The fields of an instance whose nesting has no position and the results of its destructors whose nesting has none are of types given before its block, its recursive fields and the results of its recursive destructors have the relations that the clauses latexmath:[(\mathsf{ty}_D)] and latexmath:[(\mathsf{ty}_d)] give them, and its nested fields and the results of its nested destructors are instances of declared types given before its block, which the graph of the nestings reads at these relations, so that its relations are not circular.
 
 A closed canonical type has the equality that a universe gives it, and a proposition the equality of its proofs: all the closed terms when it is true, and none when it is false; a closed canonical type is a proposition when a universe of propositions gives it, and a closed type computes to a proposition when its canonical form is one:
 
@@ -550,7 +602,7 @@ The type of a field, or of the result of a destructor, has the relation of the g
 \end{aligned}
 ++++
 
-An instance of a data type in a universe has the relation latexmath:[(\circledR_\mu)] when a datum latexmath:[\mathcal{I}] of the instances of its block holds it in its support, and the fields of the constructors of the types of the block, at each instance latexmath:[T'] of this support, are telescopes of run time in latexmath:[U_n], with the relations latexmath:[\bar J(\bar Q,\ T')], whatever the family latexmath:[\bar Q] that respects latexmath:[\mathcal{I}], where the nestings latexmath:[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i})] of the fields hold, at their positions that hold a type of the block, the family latexmath:[\circledR_\Downarrow(\bar Q)], which gives each instance latexmath:[T''] the relation latexmath:[\circledR_\Downarrow(Q(T''))]; an instance of a codata type has the relation latexmath:[(\circledR_\nu)] when the destructors of the types of its block are likewise of run time in latexmath:[U_n], with the family latexmath:[\circledR_\Downarrow(\bar Q)] at the positions latexmath:[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'})] of the recursive destructors.
+An instance of a data type in a universe has the relation latexmath:[(\circledR_\mu)] when a datum latexmath:[\mathcal{I}] of the instances of its block holds it in its support, and the fields of the constructors of the types of the block, at each instance latexmath:[T'] of this support, are telescopes of run time in latexmath:[U_n], with the relations latexmath:[\bar J(\bar Q,\ T')], whatever the family latexmath:[\bar Q] that respects latexmath:[\mathcal{I}], where the nestings latexmath:[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i})] of the fields hold, at their positions that hold a type of the block, the family latexmath:[\circledR_\Downarrow(\bar Q)], which gives each instance latexmath:[T''] the relation latexmath:[\circledR_\Downarrow(Q(T''))]; an instance of a codata type has the relation latexmath:[(\circledR_\nu)] when the destructors of the types of its block are likewise of run time in latexmath:[U_n], with the family latexmath:[\circledR_\Downarrow(\bar Q)] at the positions latexmath:[\mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d_{j'})] of the types of the block in the results of the recursive and the nested destructors.
 The datum is that of the clause, and not that of the equality, which the relation of run time does not read; the premises on the family are those of latexmath:[(\mathsf{ty}_D)] and latexmath:[(\mathsf{ty}_d)]:
 
 [latexmath]
@@ -581,7 +633,7 @@ The datum is that of the clause, and not that of the equality, which the relatio
 & \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
 & \qquad \quad {\in} \\
 & \qquad \qquad (\bar d_{j'}[T'],\ J_{j'}(\bar Q,\ T')) \\
-& \qquad \qquad \mathsf{rt}_{D_{j'}}(U_n)[\mathsf{rec}_{\mathcal{D}}(\bar d_{j'}) \mapsto \circledR_\Downarrow(\bar Q)] \\
+& \qquad \qquad \mathsf{rt}_{D_{j'}}(U_n)[\mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d_{j'}) \mapsto \circledR_\Downarrow(\bar Q)] \\
 & \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
 & \qquad \quad J_{j'}(\bar Q,\ T') = J_{j'}(\bar Q|_{\mathcal{I}},\ T') \\
 & \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}). \\
@@ -611,6 +663,7 @@ A first type whose nesting latexmath:[\lambda] has a position, as that of a recu
 & \quad \mathsf{rt}(U_n)[\bot,\ \bar\lambda] \\
 & \quad \text{and} \\
 & \qquad \exists v,\ \kappa_1.\ A \Downarrow v,\ \kappa_1 \preceq U_n,\ (v,\ F) \in \mathsf{ty}_\Downarrow(\kappa_1) \text{ and } (v,\ Q) \in \mathsf{rt}_\Downarrow(U_n) \\
+& \qquad \mathsf{run}(p) \ne 0 \implies \text{the sort of } A \text{ is a universe} \\
 & \qquad \forall (a,\ a) \in F.\ (\Theta[a / x],\ J(a)) \in \mathsf{rt}(U_n)[\bar\lambda] \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\Theta\lambda}) \\
 & \quad ((x : A \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta), \\
@@ -621,15 +674,17 @@ A first type whose nesting latexmath:[\lambda] has a position, as that of a recu
 & \quad \mathsf{rt}(U_n)[\lambda,\ \bar\lambda] \\
 & \quad \text{and} \\
 & \qquad \lambda \ne \bot \\
+& \qquad \mathsf{run}(p) \ne 0 \implies \exists l.\ \kappa[A] = U_l \\
 & \qquad (A,\ Q) \in \mathsf{rt}(U_n)[\lambda] \\
 & \qquad \forall a.\ (\Theta[a / x],\ J) \in \mathsf{rt}(U_n)[\bar\lambda]
 \end{aligned}
 ++++
 
-The graph latexmath:[\mathsf{rt}_D(U_n)[\bar{\mathcal{O}}\]] of the destructors of the type latexmath:[D] relates closed destructors latexmath:[\bar d] to the relation latexmath:[J] of the families latexmath:[\bar a] of closed abstractions for them to the addresses of values, written latexmath:[{(\bar d,\ J) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}\]}], where latexmath:[\bar{\mathcal{O}}] gives a family latexmath:[\bar Q] of relations of run time at the position of each recursive destructor, and latexmath:[\bot] at the others.
+The graph latexmath:[\mathsf{rt}_D(U_n)[\bar{\mathcal{O}}\]] of the destructors of the type latexmath:[D] relates closed destructors latexmath:[\bar d] to the relation latexmath:[J] of the families latexmath:[\bar a] of closed abstractions for them to the addresses of values, written latexmath:[{(\bar d,\ J) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}\]}], where latexmath:[\bar{\mathcal{O}}] gives a family latexmath:[\bar Q] of relations of run time at the position of each recursive destructor, a nesting latexmath:[\lambda] that holds such a family at each of its positions at the position of each nested destructor, and latexmath:[\bot] at the others.
 The arguments of the first destructor are a telescope in latexmath:[U_n], with the equality latexmath:[G_\Theta], and of run time, with the relation latexmath:[J_\Theta].
-If the destructor is not recursive, its result type computes at the arguments that the equality gives, to types of sorts of exactly the quality of the sort latexmath:[\kappa_B] that it records, with the equality latexmath:[F(\bar t)] and the relation of run time latexmath:[Q(\bar t)]: its abstraction is one that the equality gives to it, related by latexmath:[(\circledR_{\bar x})] at its case when its grade latexmath:[p] has a use at run time, and the destructors after it are of run time for each abstraction that the equality gives to it.
-If it is recursive, its results at the arguments latexmath:[\bar t] have the relation that the family latexmath:[\bar Q] at its position gives their instance latexmath:[B[\bar t / \bar x\]], which latexmath:[(\circledR_{\bar x})] reads only at the arguments that latexmath:[J_\Theta] relates to addresses, and the destructors after it are the same for every abstraction for it:
+If the destructor is neither recursive nor nested, its result type computes at the arguments that the equality gives, to types of sorts of exactly the quality of the sort latexmath:[\kappa_B] that it records, with the equality latexmath:[F(\bar t)] and the relation of run time latexmath:[Q(\bar t)]: its abstraction is one that the equality gives to it, related by latexmath:[(\circledR_{\bar x})] at its case when its grade latexmath:[p] has a use at run time, and the destructors after it are of run time for each abstraction that the equality gives to it.
+If it is recursive, its results at the arguments latexmath:[\bar t] have the relation that the family latexmath:[\bar Q] at its position gives their instance latexmath:[B[\bar t / \bar x\]], which latexmath:[(\circledR_{\bar x})] reads only at the arguments that latexmath:[J_\Theta] relates to addresses, and the destructors after it are the same for every abstraction for it.
+If it is nested, its results at these arguments latexmath:[\bar t] have the relation latexmath:[Q(\bar t)] that the graph latexmath:[\mathsf{rt}(U_n)[\lambda\]] of the nestings, below, gives their type at the nesting latexmath:[\lambda] at its position, and the destructors after it are the same for every abstraction for it:
 
 [latexmath]
 ++++
@@ -654,7 +709,8 @@ If it is recursive, its results at the arguments latexmath:[\bar t] have the rel
 & \qquad \qquad \exists \kappa_1 \preceq U_n \text{ of the quality of } \kappa_B.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v.\ B[\bar t / \bar x] \Downarrow v \implies (v,\ Q(\bar t)) \in \mathsf{rt}_\Downarrow(U_n) \\
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
-& \qquad \forall (a,\ a) \in W.\ (\bar d[a / d],\ J(a)) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}] \\[1em]
+& \qquad \forall (a,\ a) \in W.\ (\bar d[a / d],\ J(a)) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}] \\
+& \qquad \forall (a_1,\ a_2) \in W.\ J(a_1) = J(a_2) \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\bar d\mathsf{rec}}) \\
 & \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \quad \phantom{(}\{(H,\ \bar a,\ \ell) \mid \\
@@ -665,13 +721,27 @@ If it is recursive, its results at the arguments latexmath:[\bar t] have the rel
 & \quad \text{and} \\
 & \qquad i = \mathsf{case}_\Sigma(D.d) \text{ and } \bar q' \mathrel{◀} \bar r' \text{ the parameters of } \Theta \\
 & \qquad (\Theta,\ J_\Theta) \in \mathsf{rt}(U_n) \\
+& \qquad \forall a.\ (\bar d[a / d],\ J) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}] \\[1em]
+& \in \text{ if} &&(\mathsf{rt}_{\bar d\lambda}) \\
+& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad \phantom{(}\{(H,\ \bar a,\ \ell) \mid \\
+& \qquad \text{and} \\
+& \qquad \quad (p \notin S^{{11}^{\mathsf{m}}} \implies (H,\ a_d,\ \ell) \in \circledR_{\bar x}(i,\ \bar q' \mathrel{◀} \bar r',\ \psi,\ \varsigma,\ J_\Theta,\ Q)) \\
+& \qquad \quad (H,\ \bar a,\ \ell) \in J\}) \\
+& \quad \mathsf{rt}_D(U_n)[\lambda,\ \bar{\mathcal{O}}] \\
+& \quad \text{and} \\
+& \qquad \lambda \text{ is the nesting of an instance} \\
+& \qquad i = \mathsf{case}_\Sigma(D.d) \text{ and } \bar q' \mathrel{◀} \bar r' \text{ the parameters of } \Theta \\
+& \qquad (\Theta,\ J_\Theta) \in \mathsf{rt}(U_n) \\
+& \qquad \forall (H,\ \bar t,\ \bar\ell) \in J_\Theta.\ (B[\bar t / \bar x],\ Q(\bar t)) \in \mathsf{rt}(U_n)[\lambda] \\
 & \qquad \forall a.\ (\bar d[a / d],\ J) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}]
 \end{aligned}
 ++++
 
 A type below which the types of a block are nested has no relation of run time before the block does, as it has no equality, and the graph latexmath:[\mathsf{rt}(U_n)[\lambda\]] of the nestings gives it one from the relations given for these types: it relates a closed type latexmath:[A] to the relation latexmath:[Q] of its closed terms to the addresses of their values, written latexmath:[{(A,\ Q) \in \mathsf{rt}(U_n)[\lambda\]}], where the xref:./08-syntax.adoc#nesting[nesting] latexmath:[\lambda] of latexmath:[A] holds, at each of its positions, a family latexmath:[\bar Q] of relations of run time given for the terms of the closed instances of the types of the block.
 A position holds no equality: the relations of run time read the equality of a field or of an abstraction for what depends on it, and nothing depends on a field or on a result whose nesting has a position.
-A type without position computes to a type of a sort that latexmath:[U_n] bounds, a type at a position is a closed instance of a type of the block, with the relation that the family at the position gives it, the same instance being written with any levels that are xref:./06-levels.adoc[equal], and a type whose nesting is that of an instance is an instance of a codata type none of whose destructors is recursive, in a universe whose level latexmath:[n] bounds, as for the equality: in latexmath:[U_l], its destructors, alone in its block, are read at the nestings latexmath:[\bar\lambda] of its arguments, with the relation latexmath:[\circledR_d] of the relation latexmath:[J] of its destructors, which no relation of its block changes; in latexmath:[\Omega_l], its terms, proofs, are erased, and the clause reads neither its destructors nor its truth, which the relation does not depend on, but it requires its instance to be one that the constraint latexmath:[\Phi] of its block admits.
+A type without position computes to a type of a sort that latexmath:[U_n] bounds, a type at a position is a closed instance of a type of the block, with the relation that the family at the position gives it, the same instance being written with any levels that are xref:./06-levels.adoc[equal], and a type whose nesting is that of an instance is an instance of a codata type none of whose destructors is recursive or nested, which the constraint of its block admits, in a universe whose level latexmath:[n] bounds, as for the equality: in latexmath:[U_l], its destructors, alone in its block, are read at the nestings latexmath:[\bar\lambda] of its arguments, with the relation latexmath:[\circledR_d] of the relation latexmath:[J] of its destructors, which no relation of its block changes; in latexmath:[\Omega_l], its terms, proofs, are erased, and the clause reads neither its destructors nor its truth, which the relation does not depend on, but it requires its instance to be one that the constraint latexmath:[\Phi] of its block admits.
+A closed instance of a data type is read likewise at a nesting by latexmath:[(\mathsf{rt}_{\lambda\mu})] and latexmath:[(\mathsf{rt}_{\lambda\mu\Omega})], with the relations of run time of latexmath:[(\mathsf{rt}_D)] and the fields read at the nesting latexmath:[\mathsf{nest}_{\mathcal{D};\ \bar\lambda}(\Theta)].
 Of the four clauses that read an instance of a codata type at a nesting, of the equality and of run time, this one alone requires it, since it alone reads no destructor of the instance, and relating its terms to every address holds only when none of them is used at run time: a well-formed xref:./15-typing.adoc#type-declarations[type declaration] ensures it only at the instances that its constraint admits, at which the destructors of a proposition have propositions for results, at grades without use at run time:
 
 [latexmath]
@@ -682,15 +752,39 @@ Of the four clauses that read an instance of a codata type at a nesting, of the 
 & (T,\ \circledR_\Downarrow(\circledR_d(D_j,\ J))) \in \mathsf{rt}(U_n)[(\bar\lambda)] \text{ if} &&(\mathsf{rt}_{\lambda D}) \\
 & \quad \text{and} \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a codata type of a block } \mathcal{D} \text{ of } \Sigma \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] \le n \\
-& \qquad \mathsf{rec}_{\mathcal{D}}(\bar d_j) = (\bot,\ \dots,\ \bot) \\
+& \qquad \mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d_j) = (\bot,\ \dots,\ \bot) \\
 & \qquad (\bar d_j[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p],\ \bar a,\ J) \in \mathsf{rt}_{D_j}(U_n)[\Delta \mapsto \bar\lambda] \\[1em]
 & (T,\ \{(H,\ t,\ \ell) \mid t \text{ is a closed term}\}) \in \mathsf{rt}(U_n)[(\bar\lambda)] \text{ if} &&(\mathsf{rt}_{\lambda D\Omega}) \\
 & \quad \text{and} \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a codata type of a block } \mathcal{D} \text{ of } \Sigma \\
 & \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
 & \qquad \kappa[T] = \Omega_l \text{ and } [\![l]\!] \le n \\
-& \qquad \mathsf{rec}_{\mathcal{D}}(\bar d_j) = (\bot,\ \dots,\ \bot)
+& \qquad \mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d_j) = (\bot,\ \dots,\ \bot) \\[1em]
+& (T,\ \circledR_\Downarrow(\circledR_\mu^{\bar s';\ \bar p'}(\mathcal{I},\ \bar J)(T))) \in \mathsf{rt}(U_n)[(\bar\lambda)] \text{ if} &&(\mathsf{rt}_{\lambda\mu}) \\
+& \quad \text{and} \\
+& \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a data type of a block } \mathcal{D} \text{ of } \Sigma \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad \kappa[T] = U_l \text{ and } [\![l]\!] \le n \\
+& \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
+& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad {\in} \\
+& \qquad \qquad (\Theta_{j'i}[T'],\ J_{j'i}(\bar Q,\ T')) \\
+& \qquad \qquad \mathsf{rt}(U_n)[\mathsf{nest}_{\mathcal{D};\ \bar\lambda}(\Theta_{j'i}) \mapsto \circledR_\Downarrow(\bar Q)] \\
+& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad J_{j'i}(\bar Q,\ T') = J_{j'i}(\bar Q|_{\mathcal{I}},\ T') \\
+& \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T'_1,\ T'_2) \in \mathcal{I}(D_{j'}). \\
+& \qquad \quad J_{j'i}(\bar Q,\ T'_1) = J_{j'i}(\bar Q,\ T'_2) \\
+& \qquad \forall \bar Q,\ \bar Q' \text{ respecting } \mathcal{I}. \\
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad \forall D \text{ of } \mathcal{D}.\ \forall (T',\ T') \in \mathcal{I}(D).\ Q(T') \subseteq Q'(T') \\
+& \qquad \qquad \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}).\ \circledR_c^{\bar s';\ \bar p'}(D_{j'},\ \bar J_{j'}(\bar Q,\ T')) \subseteq \circledR_c^{\bar s';\ \bar p'}(D_{j'},\ \bar J_{j'}(\bar Q',\ T'))  \\[1em]
+& (T,\ \{(H,\ t,\ \ell) \mid t \text{ is a closed term}\}) \in \mathsf{rt}(U_n)[(\bar\lambda)] \text{ if} &&(\mathsf{rt}_{\lambda\mu\Omega}) \\
+& \quad \text{and} \\
+& \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a data type of a block } \mathcal{D} \text{ of } \Sigma \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad \kappa[T] = \Omega_l \text{ and } [\![l]\!] \le n
 \end{aligned}
 ++++
 
@@ -817,7 +911,7 @@ A block of data types latexmath:[\mathcal{D}] is meaningful when, at each instan
 & \qquad \quad \forall \eta.\ \Sigma \vDash \Delta[\bar s' / \bar s,\ \bar p' / \bar p][\eta] \\
 & \qquad \quad \forall j, i. \\
 & \qquad \qquad \Sigma;\ \Delta[\bar s' / \bar s,\ \bar p' / \bar p] \\
-& \qquad \qquad {\vDash_{\mathcal{D}[\bar s' / \bar s,\ \bar p' / \bar p]}}\ \Theta_{ji}[\bar s' / \bar s,\ \bar p' / \bar p] : \kappa[\bar s' / \bar s,\ \bar p' / \bar p]
+& \qquad \qquad {\vDash_{\mathcal{D}[\bar s' / \bar s,\ \bar p' / \bar p];\ \Pi_j}}\ \Theta_{ji}[\bar s' / \bar s,\ \bar p' / \bar p] : \kappa[\bar s' / \bar s,\ \bar p' / \bar p]
 \end{aligned}
 ++++
 
@@ -979,8 +1073,9 @@ The destructors are read at two closed substitutions latexmath:[\theta_1] and la
 ++++
 
 The fields of a constructor of a block latexmath:[\mathcal{D}], whose xref:./08-syntax.adoc#fields-of-a-block[nestings] latexmath:[\mathsf{nest}_{\mathcal{D}}] gives before any substitution, are equal in a sort latexmath:[\kappa], given a relation latexmath:[\mathcal{I}] between the closed instances of the types of the block, those of the block over its parameters, and a relation latexmath:[\mathcal{I}'] between those at the positions of the fields, written latexmath:[{\Sigma \vDash^{\bar\lambda}_{\mathcal{I},\ \mathcal{I}'} \Theta_1 \equiv \Theta_2 : \kappa}], as their telescopes are for the fields whose nesting has no position, and their recursive fields of the type latexmath:[D], whose nesting is latexmath:[D], are instances of latexmath:[D] that latexmath:[\mathcal{I}'(D)] relates, as the rules latexmath:[{(\mathsf{fields}_{,})}] and latexmath:[(\mathsf{fields}_{\mathsf{rec}})] of the xref:./15-typing.adoc#formation-of-the-fields-of-a-block[fields of a block] check.
-A nested field, whose nesting latexmath:[(\bar\lambda')] is that of an instance, is no type before the types of the block are, which occur in it, so that its meaning is what the clauses of the instances of the block read of it: the graph of the nestings of the sort latexmath:[\kappa] gives the two types one equality of their terms, whatever the families latexmath:[\bar R_1] and latexmath:[\bar R_2] given at their positions, one at each side, that give the same relation to two instances that latexmath:[\mathcal{I}] relates, the graph of run time gives them one relation in each program, whatever the families latexmath:[\bar Q_1] and latexmath:[\bar Q_2] given likewise, if latexmath:[\kappa] is a universe, the two types hold at their positions instances that latexmath:[\mathcal{I}'] relates, by latexmath:[\mathsf{held}(\mathcal{I}')], and they are equal types of a sort that latexmath:[\kappa] bounds once the instances that latexmath:[\mathcal{I}'] relates are equal types of latexmath:[\kappa].
+A nested field, whose nesting latexmath:[(\bar\lambda')] is that of an instance, is no type before the types of the block are, which occur in it, so that its meaning is what the clauses of the instances of the block read of it: the graph of the nestings of the sort latexmath:[\kappa] gives the two types one equality of their terms, whatever the families latexmath:[\bar R_1] and latexmath:[\bar R_2] given at their positions, one at each side, that give the same relation to two instances that latexmath:[\mathcal{I}] relates and, each, the same relation to an instance written with equal levels, the graph of run time gives them one relation in each program, whatever the families latexmath:[\bar Q_1] and latexmath:[\bar Q_2] given likewise, if latexmath:[\kappa] is a universe, the two types hold at their positions instances that latexmath:[\mathcal{I}'] relates, by latexmath:[\mathsf{held}(\mathcal{I}')], and they are equal types of a sort that latexmath:[\kappa] bounds once the instances that latexmath:[\mathcal{I}'] relates are equal types of latexmath:[\kappa], a sort that is a universe when the field is used at run time, as for a field without position.
 The families need not be the same at both sides, so that one of them may be empty off the support of latexmath:[\mathcal{I}], as the restriction of a family that the clauses of the instances read.
+Each family gives the same relation to an instance written with any equal levels, which the families that the clauses of the instances build do, so that the clauses of the data instances at a nesting, which read the fields at every instance of their support, written with any equal levels, read them at one writing.
 The rest is equal for every pair of equal terms of a field whose nesting has no position, and for every pair of terms of the other fields, on which it does not depend.
 Fields live in a sort in a context latexmath:[\Gamma] of the parameters latexmath:[\Delta] and of the fields before them when their instances by equal closed substitutions latexmath:[\theta_1] and latexmath:[\theta_2] of the context are equal in it, at the relation latexmath:[\mathcal{I}_\Delta] between the instances of the block at equal substitutions of its parameters, and at the relation latexmath:[\mathcal{I}_\Delta(\theta_1,\ \theta_2)] between those of them whose uniform arguments are the uniform parameters substituted by latexmath:[\theta_1] at the first side and by latexmath:[\theta_2] at the second, since a recursive or a nested field passes the uniform parameters unchanged:
 
@@ -991,7 +1086,7 @@ Fields live in a sort in a context latexmath:[\Gamma] of the parameters latexmat
 & \text{⟺} &&({\vDash}\mathsf{fields}_{,}) \\
 & \quad \Sigma \vDash^{(\bot,\ \bar\lambda)}_{\mathcal{I},\ \mathcal{I}'} (x : A_1 \mathrel{▶} p_1;\ q_1 \mathrel{◀} r_1,\ \Theta_1) \equiv (x : A_2 \mathrel{▶} p_2;\ q_2 \mathrel{◀} r_2,\ \Theta_2) : \kappa \\
 & \quad \text{and} \\
-& \qquad \exists \kappa_1 \preceq \kappa.\ \Sigma \vDash A_1 \equiv A_2 : \kappa_1 \\
+& \qquad \exists \kappa_1 \preceq \kappa.\ \Sigma \vDash A_1 \equiv A_2 : \kappa_1 \text{ and } (\mathsf{run}(p_1) \ne 0 \implies \kappa_1 \text{ is a universe}) \\
 & \qquad \forall a_1,\ a_2.\ \Sigma \vDash a_1 \equiv a_2 : A_1 \implies \Sigma \vDash^{\bar\lambda}_{\mathcal{I},\ \mathcal{I}'} \Theta_1[a_1 / x] \equiv \Theta_2[a_2 / x] : \kappa \\[1em]
 & \text{⟺} &&({\vDash}\mathsf{fields}_{\mathsf{rec}}) \\
 & \quad \Sigma \vDash^{(D,\ \bar\lambda)}_{\mathcal{I},\ \mathcal{I}'} (x : A_1 \mathrel{▶} p_1;\ q_1 \mathrel{◀} r_1,\ \Theta_1) \equiv (x : A_2 \mathrel{▶} p_2;\ q_2 \mathrel{◀} r_2,\ \Theta_2) : \kappa \\
@@ -1005,6 +1100,10 @@ Fields live in a sort in a context latexmath:[\Gamma] of the parameters latexmat
 & \qquad \forall \bar R_1,\ \bar R_2. \\
 & \qquad \quad \text{⟹} \\
 & \qquad \qquad \forall D \text{ of } \mathcal{D}.\ \forall (B_1,\ B_2) \in \mathcal{I}(D).\ R_1(B_1) = R_2(B_2) \\
+& \qquad \qquad \forall i,\ T,\ T'. \\
+& \qquad \qquad \quad \text{⟹} \\
+& \qquad \qquad \qquad T \text{ and } T' \text{ differ only in the writing of their levels} \\
+& \qquad \qquad \qquad R_i(T) = R_i(T') \\
 & \qquad \qquad \exists F. \\
 & \qquad \qquad \quad \text{and} \\
 & \qquad \qquad \qquad (A_1,\ F) \in \mathsf{ty}(s_n)[(\bar\lambda') \mapsto \bar R_1] \\
@@ -1014,6 +1113,10 @@ Fields live in a sort in a context latexmath:[\Gamma] of the parameters latexmat
 & \qquad \quad \forall \mathcal{P},\ \bar Q_1,\ \bar Q_2. \\
 & \qquad \qquad \text{⟹} \\
 & \qquad \qquad \quad \forall D \text{ of } \mathcal{D}.\ \forall (B_1,\ B_2) \in \mathcal{I}(D).\ Q_1(B_1) = Q_2(B_2) \\
+& \qquad \qquad \quad \forall i,\ T,\ T'. \\
+& \qquad \qquad \quad \quad \text{⟹} \\
+& \qquad \qquad \quad \qquad T \text{ and } T' \text{ differ only in the writing of their levels} \\
+& \qquad \qquad \quad \qquad Q_i(T) = Q_i(T') \\
 & \qquad \qquad \quad \exists Q. \\
 & \qquad \qquad \qquad \text{and} \\
 & \qquad \qquad \qquad \quad (A_1,\ Q) \in \mathsf{rt}_{\mathcal{P}}(U_n)[(\bar\lambda') \mapsto \bar Q_1] \\
@@ -1021,10 +1124,13 @@ Fields live in a sort in a context latexmath:[\Gamma] of the parameters latexmat
 & \qquad (A_1,\ A_2) \in \mathsf{held}(\mathcal{I}')[(\bar\lambda'),\ (\bar\lambda')] \\
 & \qquad \text{⟹} \\
 & \qquad \quad \forall D \text{ of } \mathcal{D}.\ \forall (B_1,\ B_2) \in \mathcal{I}'(D).\ \Sigma \vDash B_1 \equiv B_2 : \kappa \\
-& \qquad \quad \exists \kappa_1 \preceq \kappa.\ \Sigma \vDash A_1 \equiv A_2 : \kappa_1 \\
+& \qquad \quad \exists \kappa_1 \preceq \kappa. \\
+& \qquad \qquad \text{and} \\
+& \qquad \qquad \quad \Sigma \vDash A_1 \equiv A_2 : \kappa_1 \\
+& \qquad \qquad \quad \mathsf{run}(p_1) \ne 0 \implies \kappa_1 \text{ is a universe} \\
 & \qquad \forall a_1,\ a_2.\ \Sigma \vDash^{\bar\lambda}_{\mathcal{I},\ \mathcal{I}'} \Theta_1[a_1 / x] \equiv \Theta_2[a_2 / x] : \kappa \\[1em]
 & \text{⟺} &&({\vDash}\Gamma_{\mathsf{fields}}) \\
-& \quad \Sigma;\ \Gamma \vDash_{\mathcal{D}} \Theta : \kappa \\
+& \quad \Sigma;\ \Gamma \vDash_{\mathcal{D};\ \Pi} \Theta : \kappa \\
 & \quad \text{and} \\
 & \qquad \Sigma \vDash \Gamma \\
 & \qquad \forall (\theta_1,\ \theta_2) \in \mathsf{eq}(\Gamma).\ \Sigma \vDash^{\mathsf{nest}_{\mathcal{D}}(\Theta)}_{\mathcal{I}_\Delta,\ \mathcal{I}_\Delta(\theta_1,\ \theta_2)} \Theta[\theta_1] \equiv \Theta[\theta_2] : \kappa \\[1em]
@@ -1047,7 +1153,7 @@ The relation latexmath:[\mathcal{I}_\Delta] relates the instances at equal argum
 
 === Destructors of a Block
 
-The destructors of a codata type of a block latexmath:[\mathcal{D}], strictly positive in the parameters latexmath:[\Pi], whose xref:./08-syntax.adoc#destructors-of-a-block[nestings] latexmath:[\mathsf{nest}_{\mathcal{D};\ \Pi}] gives before any substitution, are equal in a sort latexmath:[\kappa] at two closed substitutions latexmath:[\theta_1] and latexmath:[\theta_2] of their scope, given a relation latexmath:[\mathcal{I}] between the closed instances of the types of the block at the results of the recursive destructors, written latexmath:[{\Sigma \vDash^{\bar\lambda}_{\mathcal{I};\ \theta_1,\ \theta_2} \bar d : \kappa}], when the premises of the rules latexmath:[(\bar d_{\kappa|})], latexmath:[(\bar d_{\kappa\lambda})] and latexmath:[(\bar d_{\kappa\mathsf{rec}})] of the xref:./15-typing.adoc#formation-of-the-destructors-of-a-block[destructors of a block] are meaningful: the arguments of the first one are equal telescopes in the universe of the level of latexmath:[\kappa]; if it is not recursive, its results at equal arguments are equal types of the sort that it records, which latexmath:[\kappa] bounds, and the destructors after it are equal for every pair of abstractions for it whose instances at equal arguments are equal terms of its result, as latexmath:[(\mathsf{eq}_X)] relates them, if the nesting of its result has no position, and for every pair of abstractions for it, on which they do not depend, otherwise; if it is recursive, its results at equal arguments are instances of the type latexmath:[D] of the block that latexmath:[\mathcal{I}(D)] relates, the sort that it records is latexmath:[\kappa], and the destructors after it are equal for every pair of abstractions for it, on which they do not depend.
+The destructors of a codata type of a block latexmath:[\mathcal{D}], strictly positive in the parameters latexmath:[\Pi], whose xref:./08-syntax.adoc#destructors-of-a-block[nestings] latexmath:[\mathsf{nest}_{\mathcal{D};\ \Pi}] gives before any substitution, are equal in a sort latexmath:[\kappa] at two closed substitutions latexmath:[\theta_1] and latexmath:[\theta_2] of their scope, given a relation latexmath:[\mathcal{I}] between the closed instances of the types of the block at the results of the recursive destructors, written latexmath:[{\Sigma \vDash^{\bar\lambda}_{\mathcal{I};\ \theta_1,\ \theta_2} \bar d : \kappa}], when the premises of the rules latexmath:[(\bar d_{\kappa|})], latexmath:[(\bar d_{\kappa\lambda})], latexmath:[(\bar d_{\kappa\lambda\mathcal{D}})] and latexmath:[(\bar d_{\kappa\mathsf{rec}})] of the xref:./15-typing.adoc#formation-of-the-destructors-of-a-block[destructors of a block] are meaningful: the arguments of the first one are equal telescopes in the universe of the level of latexmath:[\kappa]; if it is not recursive, its results at equal arguments are equal types of the sort that it records, which latexmath:[\kappa] bounds, and the destructors after it are equal for every pair of abstractions for it whose instances at equal arguments are equal terms of its result, as latexmath:[(\mathsf{eq}_X)] relates them, if the nesting of its result has no position, and for every pair of abstractions for it, on which they do not depend, otherwise; if it is nested, its results at equal arguments are equal types of the sort that it records once the instances that latexmath:[\mathcal{I}] relates are equal types of latexmath:[\kappa], and are read as a xref:#fields-of-a-block[nested field] is, the graph of the nestings giving them one equality of their terms, and the graph of run time one relation in each program, whatever the families given at the positions of their nesting that give the same relation to two instances that latexmath:[\mathcal{I}] relates and, each, the same relation to an instance written with equal levels, and they hold at these positions instances that latexmath:[\mathcal{I}] relates, by latexmath:[\mathsf{held}(\mathcal{I})], the destructors after it being equal for every pair of abstractions for it, on which they do not depend; if it is recursive, its results at equal arguments are instances of the type latexmath:[D] of the block that latexmath:[\mathcal{I}(D)] relates, the sort that it records is latexmath:[\kappa], and the destructors after it are equal for every pair of abstractions for it, on which they do not depend.
 Destructors live in a sort in a context when they are equal at equal closed substitutions of the context, at the relation latexmath:[\mathcal{I}_\Delta(\theta_1,\ \theta_2)] of the fields:
 
 [latexmath]
@@ -1064,12 +1170,57 @@ Destructors live in a sort in a context when they are equal at equal closed subs
 & \qquad \quad \text{⟹} \\
 & \qquad \qquad \forall (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Theta[\theta_1]).\ \Sigma \vDash B_1[\sigma_1] \equiv B_2[\sigma_2] : B[\theta_1,\ \sigma_1] \\
 & \qquad \qquad \Sigma \vDash^{\bar\lambda}_{\mathcal{I};\ (\theta_1,\ \bar x.\, B_1),\ (\theta_2,\ \bar x.\, B_2)} \bar d : \kappa \\[1em]
-& \text{⟺} \text{ if } \lambda \ne \bot \text{ and } \lambda \text{ is no type of } \mathcal{D} &&({\vDash}\bar d_{\kappa\lambda}) \\
+& \text{⟺} \text{ if } \lambda \ne \bot \text{, } \lambda \text{ is no type of } \mathcal{D} \text{ and holds none at a position} &&({\vDash}\bar d_{\kappa\lambda}) \\
 & \quad \Sigma \vDash^{(\lambda,\ \bar\lambda)}_{\mathcal{I};\ \theta_1,\ \theta_2} (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
 & \quad \text{and} \\
 & \qquad \Sigma \vDash \Theta[\theta_1] \equiv \Theta[\theta_2] : U_l \text{ where } l \text{ is the level of } \kappa \\
 & \qquad \kappa_B \preceq \kappa \\
 & \qquad \forall (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Theta[\theta_1]).\ \Sigma \vDash B[\theta_1,\ \sigma_1] \equiv B[\theta_2,\ \sigma_2] : \kappa_B \\
+& \qquad \forall \bar x.\, B_1,\ \bar x.\, B_2.\ \Sigma \vDash^{\bar\lambda}_{\mathcal{I};\ (\theta_1,\ \bar x.\, B_1),\ (\theta_2,\ \bar x.\, B_2)} \bar d : \kappa
+\end{aligned}
+++++
+
+A nested destructor is read as a xref:#fields-of-a-block[nested field] is, at the positions of the types of the block in its result, and a recursive destructor by the relation latexmath:[\mathcal{I}]:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟺} \text{ if } \lambda \text{ is no type of } \mathcal{D} \text{ and holds one at a position} &&({\vDash}\bar d_{\kappa\lambda\mathcal{D}}) \\
+& \quad \Sigma \vDash^{(\lambda,\ \bar\lambda)}_{\mathcal{I};\ \theta_1,\ \theta_2} (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
+& \quad \text{and} \\
+& \qquad \Sigma \vDash \Theta[\theta_1] \equiv \Theta[\theta_2] : U_l \text{ where } l \text{ is the level of } \kappa \\
+& \qquad \kappa_B \preceq \kappa \\
+& \qquad \kappa = s_l \text{ and } [\![l]\!] = n \\
+& \qquad \forall (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Theta[\theta_1]). \\
+& \qquad \quad \text{and} \\
+& \qquad \qquad \forall \bar R_1,\ \bar R_2. \\
+& \qquad \qquad \quad \text{⟹} \\
+& \qquad \qquad \qquad \forall D \text{ of } \mathcal{D}.\ \forall (T_1,\ T_2) \in \mathcal{I}(D).\ R_1(T_1) = R_2(T_2) \\
+& \qquad \qquad \qquad \forall i,\ T,\ T'. \\
+& \qquad \qquad \qquad \quad \text{⟹} \\
+& \qquad \qquad \qquad \qquad T \text{ and } T' \text{ differ only in the writing of their levels} \\
+& \qquad \qquad \qquad \qquad R_i(T) = R_i(T') \\
+& \qquad \qquad \qquad \exists F. \\
+& \qquad \qquad \qquad \quad \text{and} \\
+& \qquad \qquad \qquad \qquad (B[\theta_1,\ \sigma_1],\ F) \in \mathsf{ty}(s_n)[\mathsf{nest}_{\mathcal{D}}(B) \mapsto \bar R_1] \\
+& \qquad \qquad \qquad \qquad (B[\theta_2,\ \sigma_2],\ F) \in \mathsf{ty}(s_n)[\mathsf{nest}_{\mathcal{D}}(B) \mapsto \bar R_2] \\
+& \qquad \qquad \text{⟹} \\
+& \qquad \qquad \quad s = U \\
+& \qquad \qquad \quad \forall \mathcal{P},\ \bar Q_1,\ \bar Q_2. \\
+& \qquad \qquad \qquad \text{⟹} \\
+& \qquad \qquad \qquad \quad \forall D \text{ of } \mathcal{D}.\ \forall (T_1,\ T_2) \in \mathcal{I}(D).\ Q_1(T_1) = Q_2(T_2) \\
+& \qquad \qquad \qquad \quad \forall i,\ T,\ T'. \\
+& \qquad \qquad \qquad \quad \quad \text{⟹} \\
+& \qquad \qquad \qquad \quad \qquad T \text{ and } T' \text{ differ only in the writing of their levels} \\
+& \qquad \qquad \qquad \quad \qquad Q_i(T) = Q_i(T') \\
+& \qquad \qquad \qquad \quad \exists Q. \\
+& \qquad \qquad \qquad \qquad \text{and} \\
+& \qquad \qquad \qquad \qquad \quad (B[\theta_1,\ \sigma_1],\ Q) \in \mathsf{rt}_{\mathcal{P}}(U_n)[\mathsf{nest}_{\mathcal{D}}(B) \mapsto \bar Q_1] \\
+& \qquad \qquad \qquad \qquad \quad (B[\theta_2,\ \sigma_2],\ Q) \in \mathsf{rt}_{\mathcal{P}}(U_n)[\mathsf{nest}_{\mathcal{D}}(B) \mapsto \bar Q_2] \\
+& \qquad \qquad (B[\theta_1,\ \sigma_1],\ B[\theta_2,\ \sigma_2]) \in \mathsf{held}(\mathcal{I})[\mathsf{nest}_{\mathcal{D}}(B),\ \mathsf{nest}_{\mathcal{D}}(B)] \\
+& \qquad \qquad \text{⟹} \\
+& \qquad \qquad \quad \forall D \text{ of } \mathcal{D}.\ \forall (T_1,\ T_2) \in \mathcal{I}(D).\ \Sigma \vDash T_1 \equiv T_2 : \kappa \\
+& \qquad \qquad \quad \Sigma \vDash B[\theta_1,\ \sigma_1] \equiv B[\theta_2,\ \sigma_2] : \kappa_B \\
 & \qquad \forall \bar x.\, B_1,\ \bar x.\, B_2.\ \Sigma \vDash^{\bar\lambda}_{\mathcal{I};\ (\theta_1,\ \bar x.\, B_1),\ (\theta_2,\ \bar x.\, B_2)} \bar d : \kappa \\[1em]
 & \text{⟺} &&({\vDash}\bar d_{\kappa\mathsf{rec}}) \\
 & \quad \Sigma \vDash^{(D,\ \bar\lambda)}_{\mathcal{I};\ \theta_1,\ \theta_2} (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
@@ -1249,8 +1400,8 @@ A meaningful signature has xref:./08-syntax.adoc[distinct] names, as a well-form
 Every judgment of the typing is meaningful under an interpretation that interprets its signature, which is the soundness of the typing; a judgment whose objects have level variables is then meaningful at every assignment of them, by latexmath:[(\vDash_\eta)].
 The soundness of an entry states its meaning in every well-formed signature that holds it, as latexmath:[({\vDash}\mathsf{sig})] reads each entry in the whole signature, and not in the signature before the entry, in which its xref:./15-typing.adoc#signatures-and-entries[formation] checks it.
 The fields and the destructors of a block then read its types as types of the signature, at the sorts that latexmath:[(\mathsf{inst}_T)] gives them, and the names of the signature are distinct, as every closed judgment requires, since the signature is well formed.
-The fields are in the sort of their block at its instance, as latexmath:[({\vDash}\mathsf{data})] reads them, since their meaning reads the instances of the types of the block as types of the sort of the judgment, which the typing of the fields does not tie to the sort of the block.
-The fields are typed in the signature before their block, as the formation of the block types them, and mean in the whole signature, since in a signature that holds the block a field may name a type of the block as a declared type, which their meaning reads only at the positions of their nestings.
+The fields and the destructors are in the sort of their block at its instance, as latexmath:[({\vDash}\mathsf{data})] and latexmath:[({\vDash}\mathsf{codata})] read them, since the meaning of a nested field or a nested destructor reads the instances of the types of the block as types of the sort of the judgment, which their typing does not tie to the sort of the block.
+The fields and the destructors are typed in the signature before their block, as the formation of the block types them, and mean in the whole signature, since in a signature that holds the block a field or a destructor may name a type of the block as a declared type, which their meaning reads only at the positions of their nestings.
 The whole signature is well formed, which their typing in the signature before the block does not ensure:
 
 [latexmath]
@@ -1299,9 +1450,17 @@ The whole signature is well formed, which their typing in the signature before t
 & \qquad \mathcal{D} \text{ is a block of } \Sigma \text{ at an instance of its sort and grade variables} \\
 & \qquad \kappa \text{ is the sort of } \mathcal{D} \text{ at this instance} \\
 & \qquad \Sigma_0 \text{ is the signature before } \mathcal{D} \text{ in } \Sigma \\
-& \qquad \Sigma_0;\ \Gamma \vdash_{\mathcal{D}} \Theta : \kappa \\
-& \quad \Sigma;\ \Gamma \vDash_{\mathcal{D}} \Theta : \kappa \\[1em]
-& \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash_{\mathcal{D};\ \Pi} \bar d : \kappa \implies \Sigma;\ \Gamma \vDash_{\mathcal{D};\ \Pi} \bar d : \kappa &&(\mathsf{sound}.\bar d)
+& \qquad \Sigma_0;\ \Gamma \vdash_{\mathcal{D};\ \Pi} \Theta : \kappa \\
+& \quad \Sigma;\ \Gamma \vDash_{\mathcal{D};\ \Pi} \Theta : \kappa \\[1em]
+& \text{⟹} &&(\mathsf{sound}.\bar d) \\
+& \quad \text{and} \\
+& \qquad \iota \text{ interprets } \Sigma \\
+& \qquad {}\vdash \Sigma \\
+& \qquad \mathcal{D} \text{ is a block of } \Sigma \text{ at an instance of its sort and grade variables} \\
+& \qquad \kappa \text{ is the sort of } \mathcal{D} \text{ at this instance} \\
+& \qquad \Sigma_0 \text{ is the signature before } \mathcal{D} \text{ in } \Sigma \\
+& \qquad \Sigma_0;\ \Gamma \vdash_{\mathcal{D};\ \Pi} \bar d : \kappa \\
+& \quad \Sigma;\ \Gamma \vDash_{\mathcal{D};\ \Pi} \bar d : \kappa
 \end{aligned}
 ++++
 
