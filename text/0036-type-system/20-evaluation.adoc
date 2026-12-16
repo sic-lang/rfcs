@@ -162,7 +162,7 @@ The value latexmath:[\text{↯}] reads no cell, a constructor passes on the read
 \end{gathered}
 ++++
 
-The cells that a run allocates, latexmath:[\mathsf{new}_H(H,\ H')], give each address of a cell of latexmath:[H'] beyond latexmath:[H] the multiplicity of the cell, and every other address latexmath:[0]; a program reads its variables as its usage allows, latexmath:[{\vdash \mathcal{P} \mathrel{▶}}], when each of its bodies, a closed term, does so for the vector latexmath:[0^{\nu}] of no variable; a value holds no closure, latexmath:[{H \vdash \mathsf{data}(\ell)}], when it is latexmath:[\text{↯}] or a constructor whose fields hold no closure:
+The cells that a run allocates, latexmath:[\mathsf{new}_H(H,\ H')], give each address of a cell of latexmath:[H'] beyond latexmath:[H] the multiplicity of the cell, and every other address latexmath:[0]; a program reads its variables as its usage allows, latexmath:[{\vdash \mathcal{P} \mathrel{▶}}], when each of its bodies, a closed term, does so for the vector latexmath:[0^{\nu}] of no variable; a value holds no closure, latexmath:[{H \vdash \mathsf{data}(\ell)}], when it is latexmath:[\text{↯}] or a constructor whose fields hold no closure, a resumed value holding the closure of its resumption:
 
 [latexmath]
 ++++
