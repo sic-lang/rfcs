@@ -455,7 +455,7 @@ The fields of a type in a universe of propositions are propositions, by the rule
 ++++
 
 A block of codata types is well formed likewise, with the destructors latexmath:[\bar d_j] of each type latexmath:[D_j] in place of its constructors: its constraint admits an instance and, at each instance it admits, its parameters form a context, the destructors of each type live in its sort, at the parameters in which the type declares that it is strictly positive, and they are strictly positive in each parameter in which their type declares that it is, a uniform parameter, as for the data types; the destructors of each type have distinct names, and no entry of the signature introduces the name of one of its types.
-The arguments of the destructors and the results of those that are not recursive are checked in the signature latexmath:[\Sigma], which the block does not extend, so that the types of the block occur only as the results of the recursive destructors, at its uniform parameters:
+The arguments of the destructors and the results of those that are not recursive are checked in the signature latexmath:[\Sigma], which the block does not extend, so that the types of the block occur only as the results of the recursive destructors and at the positions of the results of the nested destructors, at its uniform parameters:
 
 [latexmath]
 ++++
