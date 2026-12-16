@@ -81,6 +81,17 @@ The factor latexmath:[\mathsf{factor}(\varkappa)] of a resumption is the multipl
 
 The meets are latexmath:[0] when they range over no case, and latexmath:[\varkappa_{ib}] and latexmath:[\rho_{ib}] are the resumption and the multiplicity of the field latexmath:[b] of the constructor latexmath:[i].
 
+A resumption is well formed, latexmath:[{\vdash \varkappa}], when, through a map, the resumption of each case is well formed, the factor of the map of a codata type is below the factor of the resumption of each destructor of its type, and a field of the multiplicity latexmath:[0], which the run never reads, resumes nothing; the conservation and the uniqueness at run time read these bounds:
+
+[latexmath]
+++++
+\begin{gathered}
+\frac{\varkappa \text{ is } \bot,\ n,\ \text{↯}_n \text{ or } \circlearrowleft_j}{\vdash \varkappa}\;(\mathsf{wf}_\varkappa.\mathsf{leaf}) \\[2em]
+\frac{\forall i.\ \rho_i \ne \bot \implies {\vdash \varkappa_i} \text{ and } \mathsf{factor}((\bar\varkappa \mathrel{▶} \bar\rho)) \le \mathsf{factor}(\varkappa_i)}{\vdash (\bar\varkappa \mathrel{▶} \bar\rho)}\;(\mathsf{wf}_\varkappa.\nu) \\[2em]
+\frac{\forall i, b.\ {\vdash \varkappa_{ib}} \text{ and } (\rho_{ib} = 0 \implies \varkappa_{ib} = \bot)}{\vdash \mu_j(\bar\jmath;\ \bar{\bar\varkappa} \mathrel{▶} \bar{\bar\rho})}\;(\mathsf{wf}_\varkappa.\mu)
+\end{gathered}
+++++
+
 The branches latexmath:[\mathsf{branches}_{\rho, \varrho}(\Xi,\ M,\ \bar N)] built from the shape latexmath:[\Xi], for the recursor of the multiplicity latexmath:[\rho], of the requirement latexmath:[\varrho] of its recursion and of the branches latexmath:[\bar N], on the observations of the term latexmath:[M], the path from the field, are a branch for each destructor of the shape, without state, which binds new variables latexmath:[\bar z] for its arguments, observes latexmath:[M] by the destructor that it lifts at these arguments, each at the multiplicity and at the requirement of its argument in the observation, or latexmath:[\text{↯}] at the multiplicity latexmath:[0], since an argument of this multiplicity is never read and its term must be data, and gives the result latexmath:[\mathsf{body}_{\rho, \varrho}(\Upsilon,\ M',\ \bar N)] of this observation latexmath:[M'], or latexmath:[\text{↯}] when the destructor is never observed at run time.
 This result is the recursor on the observation, for latexmath:[\star_Z], or the recursor of the multiplicity latexmath:[0] on the term of the skeleton latexmath:[Z] of the motive when latexmath:[\rho] is latexmath:[0], as the erasure of a recursor on an erased term, and the corecursor without state of the next lifting, whose branches observe latexmath:[M'] in turn, for a shape latexmath:[\Xi].
 The term latexmath:[\mathsf{nested}_{\rho, \varrho}(x,\ \Xi,\ \bar N)] of a nested result, at run time, is the corecursor without state of its shape, whose branches observe the field, the variable latexmath:[x], so that its scope is the scope of the recursor with latexmath:[x]:
@@ -478,7 +489,7 @@ In the rules, latexmath:[{\nu \bullet \bar\pi \bullet \bar\pi'}] extends latexma
 \frac{}{\rho;\ \nu \vdash () \mathrel{▶}}\;(\mathsf{usage}_{\bar N}.\varepsilon) \\[2em]
 \frac{\begin{aligned}& \nu' \bullet \bar\pi \bullet \bar\pi' \vdash N \mathrel{▶} \\[0.6em] & \nu \le^{\nu} \nu' +^{\nu} (\sum_j \pi'_j \cdot \mathsf{factor}(w_j)) \cdot^{\nu} \nu \\[0.6em] & \forall j.\ w_j \ne \bot \implies \pi'_j \ne 0 \\[0.6em] & \forall j.\ w_j = b.\Xi \implies \Xi \text{ fits } \rho \\[0.6em] & \rho;\ \nu \vdash \bar N \mathrel{▶}\end{aligned}}{\rho;\ \nu \vdash ((\bar x \mathrel{▶} \bar\pi \mathrel{◀} \bar\chi;\ \bar y \mathrel{▶} \bar\pi' \leftarrow \bar w).\, N,\ \bar N) \mathrel{▶}}\;(\mathsf{usage}_{\bar N}.{,}) \\[2em]
 \frac{}{\nu \vdash () \mathrel{▶}}\;(\mathsf{usage}_{\bar P}.\varepsilon) \\[2em]
-\frac{\begin{aligned}& \nu_i \bullet \bar\pi \bullet \bar\pi' \vdash P \mathrel{▶} \\[0.6em] & \nu \le^{\nu} \nu_i \\[0.6em] & \nu \le^{\nu} \nu_i +^{\nu} \mathsf{factor}(\varkappa) \cdot^{\nu} \nu \\[0.6em] & \nu \vdash \bar P \mathrel{▶}\end{aligned}}{\nu \vdash ((\bar y \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho;\ \bar z \mathrel{▶} \bar\pi' \mathrel{◀} \bar\varrho' \circlearrowleft \varkappa \mathrel{◀} \psi \mathrel{◀} \varsigma).\, P,\ \bar P) \mathrel{▶}}\;(\mathsf{usage}_{\bar P}.{,})
+\frac{\begin{aligned}& \nu_i \bullet \bar\pi \bullet \bar\pi' \vdash P \mathrel{▶} \\[0.6em] & \nu \le^{\nu} \nu_i \\[0.6em] & \nu \le^{\nu} \nu_i +^{\nu} \mathsf{factor}(\varkappa) \cdot^{\nu} \nu \\[0.6em] & \vdash \varkappa \\[0.6em] & \nu \vdash \bar P \mathrel{▶}\end{aligned}}{\nu \vdash ((\bar y \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho;\ \bar z \mathrel{▶} \bar\pi' \mathrel{◀} \bar\varrho' \circlearrowleft \varkappa \mathrel{◀} \psi \mathrel{◀} \varsigma).\, P,\ \bar P) \mathrel{▶}}\;(\mathsf{usage}_{\bar P}.{,})
 \end{gathered}
 ++++
 
