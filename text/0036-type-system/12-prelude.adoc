@@ -110,14 +110,24 @@ The grade latexmath:[q_s] of a term already built, of the quality latexmath:[s],
 \end{aligned}
 ++++
 
-In a block latexmath:[\mathcal{D}] of codata types latexmath:[{D_1, \dots, D_k}], whose states are latexmath:[{\bar\Theta = (\bar x.\, \Theta_1 : \bar\kappa_1,\ \dots,\ \bar x.\, \Theta_k : \bar\kappa_k)}], the type latexmath:[{\mathsf{pos}_{\bar\Theta;\ r;\ \chi}(B,\ T : \kappa)}] of the branch of a destructor whose result is latexmath:[B], in a corecursor, at the type latexmath:[T] of this result, is the type of the positions of the state of the type of the block that latexmath:[B] names, at the arguments that vary of latexmath:[T], an instance of this type, if the destructor is recursive, and latexmath:[T] otherwise:
+In a block latexmath:[\mathcal{D}] of codata types latexmath:[{D_1, \dots, D_k}], whose states are latexmath:[{\bar\Theta = (\bar x.\, \Theta_1 : \bar\kappa_1,\ \dots,\ \bar x.\, \Theta_k : \bar\kappa_k)}], the type latexmath:[{\mathsf{pos}_{\bar\Theta;\ r;\ \chi}(B,\ T : \kappa)}] of the branch of a destructor whose result is latexmath:[B], in a corecursor, at the type latexmath:[T] of this result, is the type of the positions of the state of the type of the block that latexmath:[B] names, at the arguments that vary of latexmath:[T], an instance of this type, if the destructor is recursive, latexmath:[T] whose instances at the positions of its xref:./08-syntax.adoc#destructors-of-a-block[nesting] latexmath:[\lambda] are replaced by the types of the positions of their states, if the destructor is nested, and latexmath:[T] otherwise.
+The positions of a nested destructor require the ownership latexmath:[{11}^{\mathsf{p}}] of a new value, whatever the ownership latexmath:[\chi] of the destructor that observes the corecursor: a position below an instance of another declared type is resumed through the map of this type, whose own destructors claim an ownership that nothing relates to latexmath:[\chi], and the branch of a nested destructor has the ownership of a new value.
+The type latexmath:[{\mathsf{pos}^\lambda_{\bar\Theta;\ r}(A : \kappa)}] replaces in the type latexmath:[A] each instance of a type of the block at a position of the nesting latexmath:[\lambda], of the sort latexmath:[\kappa] of the block, by the type of the positions of its state, under the variables that the abstractions of the arguments bind, and latexmath:[{\mathsf{pos}^{\bar\lambda}_{\bar\Theta;\ r}(\bar a : \kappa)}] does so for each argument of latexmath:[\bar a]:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \mathsf{pos}_{\bar\Theta;\ r;\ \chi}(B,\ T : \kappa) = \mathsf{pos}_{r;\ \chi}(\Theta_j[\bar a_{\mathsf{nu}} / \bar x] : \bar\kappa_j,\ T : \kappa) &&(\mathsf{pos}_{\bar\Theta}) \\
 & \quad \text{if } \mathsf{rec}_{\mathcal{D}}(B) = D_j \text{ and } T = D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a \\
-& \mathsf{pos}_{\bar\Theta;\ r;\ \chi}(B,\ T : \kappa) = T \text{ otherwise}
+& \mathsf{pos}_{\bar\Theta;\ r;\ \chi}(B,\ T : \kappa) = \mathsf{pos}^\lambda_{\bar\Theta;\ r}(T : \kappa) \\
+& \quad \text{if } \mathsf{rec}_{\mathcal{D}}(B) = \bot \text{ and } \lambda = \mathsf{nest}_{\mathcal{D}}(B) \ne \bot \\
+& \mathsf{pos}_{\bar\Theta;\ r;\ \chi}(B,\ T : \kappa) = T \text{ otherwise} \\[1em]
+& \mathsf{pos}^{D_j}_{\bar\Theta;\ r}(T : \kappa) = \mathsf{pos}_{r;\ {11}^{\mathsf{p}}}(\Theta_j[\bar a_{\mathsf{nu}} / \bar x] : \bar\kappa_j,\ T : \kappa) &&(\mathsf{pos}_\lambda) \\
+& \quad \text{if } T = D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a \\
+& \mathsf{pos}^{(\bar\lambda)}_{\bar\Theta;\ r}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a : \kappa) = D.\{\bar s;\ \bar l;\ \bar p\}\ \mathsf{pos}^{\bar\lambda}_{\bar\Theta;\ r}(\bar a : \kappa) \\
+& \mathsf{pos}^\bot_{\bar\Theta;\ r}(A : \kappa) = A \\[1em]
+& \mathsf{pos}^{()}_{\bar\Theta;\ r}(() : \kappa) = () &&(\mathsf{pos}_{\bar\lambda}) \\
+& \mathsf{pos}^{(\bar\lambda,\ \lambda)}_{\bar\Theta;\ r}((\bar a,\ \bar x.\, B) : \kappa) = (\mathsf{pos}^{\bar\lambda}_{\bar\Theta;\ r}(\bar a : \kappa),\ \bar x.\, \mathsf{pos}^\lambda_{\bar\Theta;\ r}(B : \kappa))
 \end{aligned}
 ++++
 
