@@ -418,23 +418,6 @@ A position is read in a sort of the quality of the sort of the instance it holds
 \end{aligned}
 ++++
 
-Here latexmath:[\Theta_{j'i}[T'\]] is the fields of the constructor latexmath:[c_{j'i}] at the instance and the arguments of latexmath:[T'], by latexmath:[(\mathsf{inst}_T)].
-The clause takes the datum as given, rather than from the meaning of the parameters that vary: the meaning of a parameter whose type lives at the level of the block or above is not defined when the relations of this level are, so that a relation read from it would make the graph of the level refer to itself; the datum that the meaning of the xref:#fields-of-a-block[fields of a block] gives relates the instances at equal arguments.
-
-The canonical terms of an instance of a codata type are its corecursors, at any instance of its type, as for the constructors, and two of them are equal when their observations are related by the equality latexmath:[G] of the destructors of the type: the observations latexmath:[\mathsf{obs}(v)] of a corecursor latexmath:[v] of the instance latexmath:[T_v] it carries are the closed abstractions latexmath:[{\bar x.\, v.(T_v.d)(\bar x)}], one for each destructor latexmath:[d], over the variables of its arguments, so that two corecursors are equal when their observations at equal arguments are equal, as the partial equivalence relations of the types of functions relate them; a proposition declared as a codata type is true when latexmath:[G] relates some abstractions to themselves, so that each of its destructors has a result at all its arguments:
-
-[latexmath]
-++++
-\begin{aligned}
-& = &&(\mathsf{eq}_d) \\
-& \quad \mathsf{eq}_d(D_j,\ G) \\
-& \quad \{(v,\ v') \mid \\
-& \qquad \text{and} \\
-& \qquad \quad v \text{ and } v' \text{ are corecursors of instances of } D_j \\
-& \qquad \quad (\mathsf{obs}(v),\ \mathsf{obs}(v')) \in G\} 
-\end{aligned}
-++++
-
 The graph latexmath:[\mathsf{ty}(s_n)[\Lambda\]] relates likewise destructors latexmath:[\bar d], none of which is recursive, and a closed substitution latexmath:[\theta] of their variables to the equality latexmath:[G] of the families of closed abstractions for them, written latexmath:[{(\bar d,\ \theta,\ G) \in \mathsf{ty}(s_n)[\Lambda\]}], where latexmath:[\Lambda] gives their nestings to the variables of the destructors, those of the arguments of the parameters: the destructors keep their variables, since the nesting of a result is read before the substitution replaces them.
 Its clauses are those of the destructors: a destructor whose result has no position is read as one that is not recursive, its result type computing to types of sorts of exactly the quality of the sort latexmath:[\kappa_B] that it records, and the result type of a destructor whose result has a position is read by the graph of the nestings, at its nesting, in which no name is a type of a block, as an instance of a sort of exactly the quality of latexmath:[\kappa_B], the destructors after it being the same for every abstraction for it, on which they do not depend, as those after a recursive destructor.
 The relations that a nesting holds are any relations, so that an abstraction that the equality of such a result relates to another need not be related to itself, and the destructors after it would have no equality at it:
