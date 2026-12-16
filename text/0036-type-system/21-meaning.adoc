@@ -656,7 +656,8 @@ If it is recursive, its results at the arguments latexmath:[\bar t] have the rel
 & \qquad \qquad \exists \kappa_1 \preceq U_n \text{ of the quality of } \kappa_B.\ (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v.\ B[\bar t / \bar x] \Downarrow v \implies (v,\ Q(\bar t)) \in \mathsf{rt}_\Downarrow(U_n) \\
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
-& \qquad \forall (a,\ a) \in W.\ (\bar d[a / d],\ J(a)) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}] \\[1em]
+& \qquad \forall (a,\ a) \in W.\ (\bar d[a / d],\ J(a)) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}] \\
+& \qquad \forall (a_1,\ a_2) \in W.\ J(a_1) = J(a_2) \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\bar d\mathsf{rec}}) \\
 & \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \quad \phantom{(}\{(H,\ \bar a,\ \ell) \mid \\
