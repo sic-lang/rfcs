@@ -44,6 +44,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[d] |Destructors of the codata types
 |latexmath:[\varsigma] |Ownerships that the destructors require of the values that they observe
 |latexmath:[\Pi] |Sets of parameters of a declared type: those in which it is strictly positive, and those at which it is lifted
+|latexmath:[\mathcal{K}] |Marks of the strict positivity, latexmath:[\mathsf{lifts}] or latexmath:[\mathsf{maps}], the declared types of a signature through which a type is read strictly positive in a parameter
 |latexmath:[C] |Motives of the recursors and of the transports
 |latexmath:[f] |Constants, defined or declared
 |latexmath:[\Sigma] |Signatures
