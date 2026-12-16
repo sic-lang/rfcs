@@ -652,6 +652,7 @@ A first type whose nesting latexmath:[\lambda] has a position, as that of a recu
 & \quad \mathsf{rt}(U_n)[\bot,\ \bar\lambda] \\
 & \quad \text{and} \\
 & \qquad \exists v,\ \kappa_1.\ A \Downarrow v,\ \kappa_1 \preceq U_n,\ (v,\ F) \in \mathsf{ty}_\Downarrow(\kappa_1) \text{ and } (v,\ Q) \in \mathsf{rt}_\Downarrow(U_n) \\
+& \qquad \mathsf{run}(p) \ne 0 \implies \text{the sort of } A \text{ is a universe} \\
 & \qquad \forall (a,\ a) \in F.\ (\Theta[a / x],\ J(a)) \in \mathsf{rt}(U_n)[\bar\lambda] \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\Theta\lambda}) \\
 & \quad ((x : A \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta), \\
@@ -662,6 +663,7 @@ A first type whose nesting latexmath:[\lambda] has a position, as that of a recu
 & \quad \mathsf{rt}(U_n)[\lambda,\ \bar\lambda] \\
 & \quad \text{and} \\
 & \qquad \lambda \ne \bot \\
+& \qquad \mathsf{run}(p) \ne 0 \implies \exists l.\ \kappa[A] = U_l \\
 & \qquad (A,\ Q) \in \mathsf{rt}(U_n)[\lambda] \\
 & \qquad \forall a.\ (\Theta[a / x],\ J) \in \mathsf{rt}(U_n)[\bar\lambda]
 \end{aligned}
@@ -996,7 +998,7 @@ Two closed telescopes are equal in a sort latexmath:[\kappa] when their first ty
 & \text{⟺} &&({\vDash}\mathsf{tel}_{\kappa,}) \\
 & \quad \Sigma \vDash (x : A_1 \mathrel{▶} p_1;\ q_1 \mathrel{◀} r_1,\ \Theta_1) \equiv (x : A_2 \mathrel{▶} p_2;\ q_2 \mathrel{◀} r_2,\ \Theta_2) : \kappa \\
 & \quad \text{and} \\
-& \qquad \exists \kappa_1 \preceq \kappa.\ \Sigma \vDash A_1 \equiv A_2 : \kappa_1 \\
+& \qquad \exists \kappa_1 \preceq \kappa.\ \Sigma \vDash A_1 \equiv A_2 : \kappa_1 \text{ and } (\mathsf{run}(p_1) \ne 0 \implies \kappa_1 \text{ is a universe}) \\
 & \qquad \forall a_1,\ a_2.\ \Sigma \vDash a_1 \equiv a_2 : A_1 \implies \Sigma \vDash \Theta_1[a_1 / x] \equiv \Theta_2[a_2 / x] : \kappa \\[1em]
 & \text{⟺} &&({\vDash}\Gamma_{\mathsf{tel}\kappa\equiv}) \\
 & \quad \Sigma;\ \Gamma \vDash \Theta_1 \equiv \Theta_2 : \kappa \\
