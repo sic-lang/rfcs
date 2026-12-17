@@ -1465,3 +1465,26 @@ The whole signature is well formed, which their typing in the signature before t
 ++++
 
 The soundness of a constant declaration rests on the interpretation alone: its typing checks its type but gives it no term, so that a well-formed constant declaration is meaningful only by an interpretation, as latexmath:[f : \Omega_0] shows, which is well formed while the core gives latexmath:[\Omega_0] no proposition, hence no term.
+
+Under an interpretation that interprets its signature, a term in the empty context computes, at every assignment of its level variables, to a constructor when its type computes to an instance of a data type in a universe, and to no constructor when its type computes to a sort:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{canon}_D) \\
+& \quad \text{and} \\
+& \qquad \iota \text{ interprets } \Sigma \\
+& \qquad \Sigma;\ \varepsilon \vdash t : A \\
+& \qquad (\mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots;\ D \oplus \Pi \mathrel{≔} \dots;\ \dots) \in \Sigma \\
+& \qquad A[\eta] \Downarrow T \\
+& \qquad T = D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \\
+& \qquad \text{the quality of } \kappa[T] \text{ is } U \\
+& \quad \exists T',\ c,\ \bar t.\ t[\eta] \Downarrow T'.c(\bar t) \\[1em]
+& \text{⟹} &&(\mathsf{canon}_\kappa) \\
+& \quad \text{and} \\
+& \qquad \iota \text{ interprets } \Sigma \\
+& \qquad \Sigma;\ \varepsilon \vdash t : A \\
+& \qquad A[\eta] \Downarrow \kappa \\
+& \quad \text{not } t[\eta] \Downarrow T.c(\bar t)
+\end{aligned}
+++++
