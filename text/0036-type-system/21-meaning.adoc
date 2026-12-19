@@ -79,7 +79,7 @@ A universe is a type of the universe above its level, whose terms are the types 
 \end{aligned}
 ++++
 
-A data type latexmath:[D_j] of a type declaration latexmath:[{\mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots}] of the signature, whose constructors are latexmath:[c_{j1} : \Theta_{j1} \mid \dots \mid c_{j n_j} : \Theta_{j n_j}], has, at a closed instance latexmath:[{T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a}], the sort and the fields of its declaration at the xref:./09-substitution.adoc#instances-of-the-entries[instance] of its variables and at the arguments of its parameters:
+A data type latexmath:[D_j] of a type declaration latexmath:[{\mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots}] of the signature, whose constructors are latexmath:[c_{j1} : \Theta_{j1} : \bar\kappa_{j1} \mid \dots \mid c_{j n_j} : \Theta_{j n_j} : \bar\kappa_{j n_j}], has, at a closed instance latexmath:[{T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a}], the sort and the fields of its declaration at the xref:./09-substitution.adoc#instances-of-the-entries[instance] of its variables and at the arguments of its parameters:
 
 [latexmath]
 ++++
@@ -327,7 +327,7 @@ Destructors are in it when the arguments latexmath:[\Theta] of the first one are
 & \quad (\varepsilon,\ \{(\bar a_1,\ \bar a_2) \mid \bar a_1 \text{ and } \bar a_2 \text{ are families of closed abstractions}\}) \\
 & \quad \mathsf{ty}(s_n)[\bar{\mathcal{O}}] \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\bar d|}) \\
-& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad ((d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \quad \phantom{(}\{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G(a_{1d})\}) \\
 & \quad \mathsf{ty}(s_n)[\bot,\ \bar{\mathcal{O}}] \\
 & \quad \text{and} \\
@@ -342,7 +342,7 @@ Destructors are in it when the arguments latexmath:[\Theta] of the first one are
 & \qquad \forall (a,\ a) \in W.\ (\bar d[a / d],\ G(a)) \in \mathsf{ty}(s_n)[\bar{\mathcal{O}}] \\
 & \qquad \forall (a_1,\ a_2) \in W.\ G(a_1) = G(a_2) \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\bar d\mathsf{rec}}) \\
-& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad ((d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \quad \phantom{(}\{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G\}) \\
 & \quad \mathsf{ty}(s_n)[\bar R,\ \bar{\mathcal{O}}] \\
 & \quad \text{and} \\
@@ -351,7 +351,7 @@ Destructors are in it when the arguments latexmath:[\Theta] of the first one are
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in R(B[\bar t / \bar x])\} \\
 & \qquad \forall a.\ (\bar d[a / d],\ G) \in \mathsf{ty}(s_n)[\bar{\mathcal{O}}] \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\bar d\lambda}) \\
-& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad ((d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \quad \phantom{(}\{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G\}) \\
 & \quad \mathsf{ty}(s_n)[\lambda,\ \bar{\mathcal{O}}] \\
 & \quad \text{and} \\
@@ -441,7 +441,7 @@ The relations that a nesting holds are any relations, so that an abstraction tha
 & \quad \mathsf{ty}(s_n)[\Lambda] \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\lambda|}) \\
 & \quad ( \\
-& \qquad (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \qquad (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \qquad \theta, \\
 & \qquad \{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G(a_{1d})\}) \\
 & \quad \mathsf{ty}(s_n)[\Lambda] \\
@@ -459,7 +459,7 @@ The relations that a nesting holds are any relations, so that an abstraction tha
 & \qquad \forall (a_1,\ a_2) \in W.\ G(a_1) = G(a_2) \\[1em]
 & \in \text{ if} &&(\mathsf{ty}_{\lambda|\lambda}) \\
 & \quad ( \\
-& \qquad (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \qquad (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \qquad \theta, \\
 & \qquad \{(\bar a_1,\ \bar a_2) \mid (a_{1d},\ a_{2d}) \in W \text{ and } (\bar a_1,\ \bar a_2) \in G\}) \\
 & \quad \mathsf{ty}(s_n)[\Lambda] \\
@@ -691,7 +691,7 @@ If it is nested, its results at these arguments latexmath:[\bar t] have the rela
 \begin{aligned}
 & (\varepsilon,\ \{(H,\ \bar a,\ \ell) \mid \bar a \text{ is a family of closed abstractions}\}) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}] &&(\mathsf{rt}_{\bar d\varepsilon}) \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\bar d|}) \\
-& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad ((d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \quad \phantom{(}\{(H,\ \bar a,\ \ell) \mid \\
 & \qquad \text{and} \\
 & \qquad \quad (a_d,\ a_d) \in W \\
@@ -712,7 +712,7 @@ If it is nested, its results at these arguments latexmath:[\bar t] have the rela
 & \qquad \forall (a,\ a) \in W.\ (\bar d[a / d],\ J(a)) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}] \\
 & \qquad \forall (a_1,\ a_2) \in W.\ J(a_1) = J(a_2) \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\bar d\mathsf{rec}}) \\
-& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad ((d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \quad \phantom{(}\{(H,\ \bar a,\ \ell) \mid \\
 & \qquad \text{and} \\
 & \qquad \quad (p \notin S^{{11}^{\mathsf{m}}} \implies (H,\ a_d,\ \ell) \in \circledR_{\bar x}(i,\ \bar q' \mathrel{◀} \bar r',\ \psi,\ \varsigma,\ J_\Theta,\ \bar t \mapsto Q(B[\bar t / \bar x]))) \\
@@ -723,7 +723,7 @@ If it is nested, its results at these arguments latexmath:[\bar t] have the rela
 & \qquad (\Theta,\ J_\Theta) \in \mathsf{rt}(U_n) \\
 & \qquad \forall a.\ (\bar d[a / d],\ J) \in \mathsf{rt}_D(U_n)[\bar{\mathcal{O}}] \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\bar d\lambda}) \\
-& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \quad ((d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \quad \phantom{(}\{(H,\ \bar a,\ \ell) \mid \\
 & \qquad \text{and} \\
 & \qquad \quad (p \notin S^{{11}^{\mathsf{m}}} \implies (H,\ a_d,\ \ell) \in \circledR_{\bar x}(i,\ \bar q' \mathrel{◀} \bar r',\ \psi,\ \varsigma,\ J_\Theta,\ Q)) \\
@@ -797,7 +797,7 @@ Its clauses are those of the destructors: a destructor whose result has no posit
 & (\varepsilon,\ \theta,\ \{(H,\ \bar a,\ \ell) \mid \bar a \text{ is a family of closed abstractions}\}) \in \mathsf{rt}_D(U_n)[\Lambda] &&(\mathsf{rt}_{\lambda\varepsilon}) \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\lambda|}) \\
 & \quad ( \\
-& \qquad (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \qquad (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \qquad \theta, \\
 & \qquad \{(H,\ \bar a,\ \ell) \mid \\
 & \qquad \quad \text{and} \\
@@ -821,7 +821,7 @@ Its clauses are those of the destructors: a destructor whose result has no posit
 & \qquad \forall (a_1,\ a_2) \in W.\ J(a_1) = J(a_2) \\[1em]
 & \in \text{ if} &&(\mathsf{rt}_{\lambda|\lambda}) \\
 & \quad ( \\
-& \qquad (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
+& \qquad (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d), \\
 & \qquad \theta, \\
 & \qquad \{(H,\ \bar a,\ \ell) \mid \\
 & \qquad \quad \text{and} \\
@@ -1055,7 +1055,7 @@ The destructors are read at two closed substitutions latexmath:[\theta_1] and la
 & \qquad (\bar d[\bar s' / \bar s,\ \bar l_1 / \bar l,\ \bar p' / \bar p],\ \bar a_1,\ \bar a_2) \in \mathsf{held}(\mathcal{I})[\Delta \mapsto \bar\lambda_1,\ \Delta \mapsto \bar\lambda_2] \\[1em]
 & (\varepsilon,\ \theta_1,\ \theta_2) \in \mathsf{held}(\mathcal{I})[\Lambda_1,\ \Lambda_2] &&(\mathsf{held}_\varepsilon) \\[1em]
 & \in \text{ if} &&(\mathsf{held}_|) \\
-& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d),\ \theta_1,\ \theta_2) \\
+& \quad ((d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d),\ \theta_1,\ \theta_2) \\
 & \quad \mathsf{held}(\mathcal{I})[\Lambda_1,\ \Lambda_2] \\
 & \quad \text{and} \\
 & \qquad \mathsf{nest}_{\Lambda_1}(B) = \bot \text{ and } \mathsf{nest}_{\Lambda_2}(B) = \bot \\
@@ -1064,7 +1064,7 @@ The destructors are read at two closed substitutions latexmath:[\theta_1] and la
 & \qquad \qquad \forall (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Theta[\theta_1]).\ \Sigma \vDash a_1[\sigma_1] \equiv a_2[\sigma_2] : B[\theta_1,\ \sigma_1] \\
 & \qquad \qquad (\bar d,\ (\theta_1,\ a_1 / d),\ (\theta_2,\ a_2 / d)) \in \mathsf{held}(\mathcal{I})[\Lambda_1,\ \Lambda_2] \\[1em]
 & \in \text{ if} &&(\mathsf{held}_\lambda) \\
-& \quad ((d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d),\ \theta_1,\ \theta_2) \\
+& \quad ((d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d),\ \theta_1,\ \theta_2) \\
 & \quad \mathsf{held}(\mathcal{I})[\Lambda_1,\ \Lambda_2] \\
 & \quad \text{and} \\
 & \qquad \forall (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Theta[\theta_1]).\ (B[\theta_1,\ \sigma_1],\ B[\theta_2,\ \sigma_2]) \in \mathsf{held}(\mathcal{I})[\mathsf{nest}_{\Lambda_1}(B),\ \mathsf{nest}_{\Lambda_2}(B)] \\
@@ -1161,7 +1161,7 @@ Destructors live in a sort in a context when they are equal at equal closed subs
 \begin{aligned}
 & \Sigma \vDash^{()}_{\mathcal{I};\ \theta_1,\ \theta_2} \varepsilon : \kappa \iff \text{the names of } \Sigma \text{ are distinct} &&({\vDash}\bar d_{\kappa\varepsilon}) \\[1em]
 & \text{⟺} &&({\vDash}\bar d_{\kappa|}) \\
-& \quad \Sigma \vDash^{(\bot,\ \bar\lambda)}_{\mathcal{I};\ \theta_1,\ \theta_2} (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
+& \quad \Sigma \vDash^{(\bot,\ \bar\lambda)}_{\mathcal{I};\ \theta_1,\ \theta_2} (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
 & \quad \text{and} \\
 & \qquad \Sigma \vDash \Theta[\theta_1] \equiv \Theta[\theta_2] : U_l \text{ where } l \text{ is the level of } \kappa \\
 & \qquad \kappa_B \preceq \kappa \\
@@ -1171,7 +1171,7 @@ Destructors live in a sort in a context when they are equal at equal closed subs
 & \qquad \qquad \forall (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Theta[\theta_1]).\ \Sigma \vDash B_1[\sigma_1] \equiv B_2[\sigma_2] : B[\theta_1,\ \sigma_1] \\
 & \qquad \qquad \Sigma \vDash^{\bar\lambda}_{\mathcal{I};\ (\theta_1,\ \bar x.\, B_1),\ (\theta_2,\ \bar x.\, B_2)} \bar d : \kappa \\[1em]
 & \text{⟺} \text{ if } \lambda \ne \bot \text{, } \lambda \text{ is no type of } \mathcal{D} \text{ and holds none at a position} &&({\vDash}\bar d_{\kappa\lambda}) \\
-& \quad \Sigma \vDash^{(\lambda,\ \bar\lambda)}_{\mathcal{I};\ \theta_1,\ \theta_2} (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
+& \quad \Sigma \vDash^{(\lambda,\ \bar\lambda)}_{\mathcal{I};\ \theta_1,\ \theta_2} (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
 & \quad \text{and} \\
 & \qquad \Sigma \vDash \Theta[\theta_1] \equiv \Theta[\theta_2] : U_l \text{ where } l \text{ is the level of } \kappa \\
 & \qquad \kappa_B \preceq \kappa \\
@@ -1186,7 +1186,7 @@ A nested destructor is read as a xref:#fields-of-a-block[nested field] is, at th
 ++++
 \begin{aligned}
 & \text{⟺} \text{ if } \lambda \text{ is no type of } \mathcal{D} \text{ and holds one at a position} &&({\vDash}\bar d_{\kappa\lambda\mathcal{D}}) \\
-& \quad \Sigma \vDash^{(\lambda,\ \bar\lambda)}_{\mathcal{I};\ \theta_1,\ \theta_2} (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
+& \quad \Sigma \vDash^{(\lambda,\ \bar\lambda)}_{\mathcal{I};\ \theta_1,\ \theta_2} (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
 & \quad \text{and} \\
 & \qquad \Sigma \vDash \Theta[\theta_1] \equiv \Theta[\theta_2] : U_l \text{ where } l \text{ is the level of } \kappa \\
 & \qquad \kappa_B \preceq \kappa \\
@@ -1223,7 +1223,7 @@ A nested destructor is read as a xref:#fields-of-a-block[nested field] is, at th
 & \qquad \qquad \quad \Sigma \vDash B[\theta_1,\ \sigma_1] \equiv B[\theta_2,\ \sigma_2] : \kappa_B \\
 & \qquad \forall \bar x.\, B_1,\ \bar x.\, B_2.\ \Sigma \vDash^{\bar\lambda}_{\mathcal{I};\ (\theta_1,\ \bar x.\, B_1),\ (\theta_2,\ \bar x.\, B_2)} \bar d : \kappa \\[1em]
 & \text{⟺} &&({\vDash}\bar d_{\kappa\mathsf{rec}}) \\
-& \quad \Sigma \vDash^{(D,\ \bar\lambda)}_{\mathcal{I};\ \theta_1,\ \theta_2} (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
+& \quad \Sigma \vDash^{(D,\ \bar\lambda)}_{\mathcal{I};\ \theta_1,\ \theta_2} (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
 & \quad \text{and} \\
 & \qquad \Sigma \vDash \Theta[\theta_1] \equiv \Theta[\theta_2] : U_l \text{ where } l \text{ is the level of } \kappa \\
 & \qquad \kappa_B = \kappa \\
@@ -1450,7 +1450,7 @@ The whole signature is well formed, which their typing in the signature before t
 & \qquad \mathcal{D} \text{ is a block of } \Sigma \text{ at an instance of its sort and grade variables} \\
 & \qquad \kappa \text{ is the sort of } \mathcal{D} \text{ at this instance} \\
 & \qquad \Sigma_0 \text{ is the signature before } \mathcal{D} \text{ in } \Sigma \\
-& \qquad \Sigma_0;\ \Gamma \vdash_{\mathcal{D};\ \Pi} \Theta : \kappa \\
+& \qquad \Sigma_0;\ \Gamma \vdash_{\mathcal{D};\ \Pi} \Theta : \bar\kappa \preceq \kappa \\
 & \quad \Sigma;\ \Gamma \vDash_{\mathcal{D};\ \Pi} \Theta : \kappa \\[1em]
 & \text{⟹} &&(\mathsf{sound}.\bar d) \\
 & \quad \text{and} \\

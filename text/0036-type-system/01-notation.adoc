@@ -42,6 +42,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[{D, T}] |Names of declared types, and their instances
 |latexmath:[c] |Constructors of the data types
 |latexmath:[d] |Destructors of the codata types
+|latexmath:[\zeta] |Positions of the projections of the equality of two instances of a declared type: a field, an argument or the result of a destructor
 |latexmath:[\varsigma] |Ownerships that the destructors require of the values that they observe
 |latexmath:[\Pi] |Sets of parameters of a declared type: those in which it is strictly positive, and those at which it is lifted
 |latexmath:[C] |Motives of the recursors and of the transports

@@ -40,7 +40,7 @@ The result of a term latexmath:[t] of an instance latexmath:[{T = D.\{\bar s';\ 
 ++++
 \begin{gathered}
 \frac{D \text{ is a type of } \mathcal{B}}{\Sigma \vdash \mathsf{res}_{\mathcal{F};\ D}(t : D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) = \mathcal{F}(D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a,\ t)}\;(\mathsf{res}_T) \\[2em]
-\frac{\begin{aligned}& \lambda = \bot \text{ and each of } \bar\lambda \text{ is } \bot \text{, or } \lambda = (\bar\lambda) \\[0.6em] & \mathcal{D}' \in \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi';\ \bar l'';\ \overline{\pi'', \chi''};\ \bar a') \\[0.6em] & \Pi' \ne \varnothing \\[0.6em] & \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \in \Sigma \\[0.6em] & \bar d'' = (d_1 : \dots \mid \dots \mid d_n : \dots) \\[0.6em] & \forall i. \\ & \quad {=} \\ & \qquad \bar d[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \\ & \qquad (\bar d_{i,1} \mid d_i : (\Theta_i \vdash B_i : \kappa_{B_i} \mathrel{◀} \psi_i) \mathrel{▶} p_i;\ q_i \mathrel{◀} \varsigma_i \mid \bar d_{i,2}) \\[0.6em] & \forall i. \\ & \quad \Sigma \\ & \quad {\vdash}\ \mathsf{res}_{\mathcal{F};\ \mathsf{nest}_\Lambda(B_i)}(t.(T.d_i)(\bar z_i) : B_i[\bar a / \Delta,\ t.T / \bar d_{i,1}]) \\ & \quad {=}\ g_i\end{aligned}}{\begin{aligned}& \Sigma \\ & {\vdash}\ \mathsf{res}_{\mathcal{F};\ \lambda}(t : D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\ & {=}\ \mathsf{corec}_r\ (D^{\Pi'}.\{\bar s', s_C;\ \bar l', \bar l'';\ \bar p', r, \varsigma, \overline{\pi'', \chi''}\}\ (\bar a',\ t)) \\ & \qquad \mathsf{from}\ () \\ & \qquad \mathsf{return}\ (\varepsilon : ()) \\ & \qquad \mathsf{with}\ (D^{\Pi'}.d_1(;\ ;\ \bar z_1) \Rightarrow g_1,\ \dots,\ D^{\Pi'}.d_n(;\ ;\ \bar z_n) \Rightarrow g_n)\end{aligned}}\;(\mathsf{res}_D)
+\frac{\begin{aligned}& \lambda = \bot \text{ and each of } \bar\lambda \text{ is } \bot \text{, or } \lambda = (\bar\lambda) \\[0.6em] & \mathcal{D}' \in \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi';\ \bar l'';\ \overline{\pi'', \chi''};\ \bar a') \\[0.6em] & \Pi' \ne \varnothing \\[0.6em] & \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \in \Sigma \\[0.6em] & \bar d'' = (d_1 : \dots \mid \dots \mid d_n : \dots) \\[0.6em] & \forall i. \\ & \quad {=} \\ & \qquad \bar d[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \\ & \qquad (\bar d_{i,1} \mid d_i : (\Theta_i : \bar\kappa_i \vdash B_i : \kappa_{B_i} \mathrel{◀} \psi_i) \mathrel{▶} p_i;\ q_i \mathrel{◀} \varsigma_i \mid \bar d_{i,2}) \\[0.6em] & \forall i. \\ & \quad \Sigma \\ & \quad {\vdash}\ \mathsf{res}_{\mathcal{F};\ \mathsf{nest}_\Lambda(B_i)}(t.(T.d_i)(\bar z_i) : B_i[\bar a / \Delta,\ t.T / \bar d_{i,1}]) \\ & \quad {=}\ g_i\end{aligned}}{\begin{aligned}& \Sigma \\ & {\vdash}\ \mathsf{res}_{\mathcal{F};\ \lambda}(t : D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\ & {=}\ \mathsf{corec}_r\ (D^{\Pi'}.\{\bar s', s_C;\ \bar l', \bar l'';\ \bar p', r, \varsigma, \overline{\pi'', \chi''}\}\ (\bar a',\ t)) \\ & \qquad \mathsf{from}\ () \\ & \qquad \mathsf{return}\ (\varepsilon : ()) \\ & \qquad \mathsf{with}\ (D^{\Pi'}.d_1(;\ ;\ \bar z_1) \Rightarrow g_1,\ \dots,\ D^{\Pi'}.d_n(;\ ;\ \bar z_n) \Rightarrow g_n)\end{aligned}}\;(\mathsf{res}_D)
 \end{gathered}
 ++++
 
@@ -91,14 +91,14 @@ It is built within the depth latexmath:[k] of the number of the types of the blo
 & \mathsf{skeleton}^{n + 1}(D_j) = c_i\langle Z_1, \dots, Z_a \rangle \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
-& \qquad \quad \bar c_j = (c : \Theta) \\
+& \qquad \quad \bar c_j = (c : \Theta : \bar\kappa) \\
 & \qquad \quad i = \mathsf{case}_\Sigma(D_j.c) \\
 & \qquad \quad \Theta \text{ has } a \text{ entries} \\[1em]
 & \mathsf{skeleton}^{n + 1}(D_j) = \square \text{ otherwise}
 \end{aligned}
 ++++
 
-In the skeleton of a constructor latexmath:[{c : \Theta}], latexmath:[Z_b] is latexmath:[\mathsf{skeleton}^n(D')] when the element latexmath:[b] of latexmath:[\mathsf{rec}_{\mathcal{D}}(\Theta)], defined with the xref:./08-syntax.adoc#fields-of-a-block[fields of a block], is a type latexmath:[D'] of the block, and latexmath:[\square] when it is latexmath:[\bot].
+In the skeleton of a constructor latexmath:[{c : \Theta : \bar\kappa}], latexmath:[Z_b] is latexmath:[\mathsf{skeleton}^n(D')] when the element latexmath:[b] of latexmath:[\mathsf{rec}_{\mathcal{D}}(\Theta)], defined with the xref:./08-syntax.adoc#fields-of-a-block[fields of a block], is a type latexmath:[D'] of the block, and latexmath:[\square] when it is latexmath:[\bot].
 The depth is reached only on a type without closed term: along a path of a closed term, from a term to the term of one of its recursive fields, no type of the block comes twice, since each type has one constructor, so that the term would hold a term of the same form, without end.
 
 === Shapes
@@ -200,7 +200,7 @@ The element of a destructor is read from the destructor that the lifting lifts, 
 \begin{aligned}
 & \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D,\ \varepsilon) = ();\ \bot &&(\mathsf{shape}_{\bar d}) \\
 & {=} \\
-& \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D,\ (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi') \mathrel{▶} p;\ q \mathrel{◀} \varsigma' \mid \bar d)) \\
+& \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D,\ (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi') \mathrel{▶} p;\ q \mathrel{◀} \varsigma' \mid \bar d)) \\
 & \quad ((i,\ \rho,\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi' \mathrel{◀} \bar\varrho,\ \psi,\ \beta(\varsigma),\ \psi_0,\ \varsigma_0,\ \Upsilon),\ \Xi);\ (p' \cdot \pi) \wedge \hat\pi \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
@@ -217,7 +217,7 @@ The element of a destructor is read from the destructor that the lifting lifts, 
 & \qquad \quad \varsigma_0 = \beta(\varsigma') \\
 & \qquad \quad i = \mathsf{case}_\Sigma(D.d) \text{ if it is defined, and } i = 0 \text{ otherwise} \\
 & {=} \\
-& \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D,\ (d : (\Theta \vdash B : \kappa_B \mathrel{◀} \psi') \mathrel{▶} p;\ q \mathrel{◀} \varsigma' \mid \bar d)) \\
+& \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D,\ (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi') \mathrel{▶} p;\ q \mathrel{◀} \varsigma' \mid \bar d)) \\
 & \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D,\ \bar d) \\
 & \quad \text{if } \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(B,\ \bot) \text{ is not defined}
 \end{aligned}
@@ -288,7 +288,7 @@ The shapes latexmath:[{\mathsf{shapes}^\Lambda_{\Sigma; m; \beta}(\Theta,\ \bar\
 \end{aligned}
 ++++
 
-The shapes latexmath:[{\mathsf{shapes}_{\Sigma; m; \beta}(\mathcal{D}.\{\bar s';\ \bar p'\},\ \Theta)}] of the nested fields of a constructor latexmath:[{c : \Theta}] of the block latexmath:[\mathcal{D}] at the instance latexmath:[\bar s'], latexmath:[\bar p'] are those of its fields at this instance, at their xref:./08-syntax.adoc#fields-of-a-block[nestings] latexmath:[\mathsf{nest}_{\mathcal{D}}(\Theta)], where the types of the block have their shapes latexmath:[\Lambda_\Sigma(\mathcal{D}.\{\bar s';\ \bar p'\})]:
+The shapes latexmath:[{\mathsf{shapes}_{\Sigma; m; \beta}(\mathcal{D}.\{\bar s';\ \bar p'\},\ \Theta)}] of the nested fields of a constructor latexmath:[{c : \Theta : \bar\kappa}] of the block latexmath:[\mathcal{D}] at the instance latexmath:[\bar s'], latexmath:[\bar p'] are those of its fields at this instance, at their xref:./08-syntax.adoc#fields-of-a-block[nestings] latexmath:[\mathsf{nest}_{\mathcal{D}}(\Theta)], where the types of the block have their shapes latexmath:[\Lambda_\Sigma(\mathcal{D}.\{\bar s';\ \bar p'\})]:
 
 [latexmath]
 ++++
@@ -417,7 +417,7 @@ The nesting latexmath:[\lambda_b] of the field latexmath:[b] of the type latexma
 & \quad \mathsf{corec}_{{11}^{\mathsf{p}}}\ T\ \mathsf{from}\ ()\ \mathsf{return}\ \bar\Theta_\varepsilon\ \mathsf{with}\ \bar g' \\
 & \quad \text{and} \\
 & \qquad T = E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is an instance of a codata type of } \Sigma \\
-& \qquad \bar g' \text{ gives each destructor } e : (\Theta_e \vdash B_e : \kappa_e \mathrel{◀} \psi_e) \text{ of } E \text{ the branch} \\
+& \qquad \bar g' \text{ gives each destructor } e : (\Theta_e : \bar\kappa_e \vdash B_e : \kappa_e \mathrel{◀} \psi_e) \text{ of } E \text{ the branch} \\
 & \qquad \quad (\bar x;\ ;\ \bar z).\, \mathsf{resume}^{\lambda_e}_r(t_e,\ B_e[\bar a / \bar x_\Delta,\ \bar z / \bar x_e] : \kappa,\ \bar\Theta,\ \bar g) \\
 & \qquad \quad \text{where} \\
 & \qquad \qquad t_e = t.((\mathsf{pos}^{(\bar\lambda)}_{\bar\Theta;\ r}(T : \kappa)).e)(\bar z) \\
@@ -434,7 +434,7 @@ The nesting latexmath:[\lambda_b] of the field latexmath:[b] of the type latexma
 & \qquad \bar C \text{ gives each type } E' \text{ of the block of } E \text{ the motive} \\
 & \qquad \quad (\bar x,\ z).\, E'.\{\bar s';\ \bar l';\ \bar p'\}\ (\bar a_{\mathsf{u}},\ \bar x) \text{ if } E' \text{ is of the first kind} \\
 & \qquad \quad (\bar x,\ z).\, \mathsf{Unit} \text{ otherwise} \\
-& \qquad \bar u \text{ gives each constructor } c : \Theta_c \text{ of a type } E' \text{ of the first kind the branch} \\
+& \qquad \bar u \text{ gives each constructor } c : \Theta_c : \bar\kappa_c \text{ of a type } E' \text{ of the first kind the branch} \\
 & \qquad \quad (\bar x;\ \bar y;\ \bar z \mathrel{▶} \bar e).\, (E'.\{\bar s';\ \bar l';\ \bar p'\}\ (\bar a_{\mathsf{u}},\ \bar x)).c(\bar w) \\
 & \qquad \quad \text{where} \\
 & \qquad \qquad \bar e \text{ are the grades of the recursive and the nested fields of } \Theta_c \\
