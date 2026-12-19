@@ -1,7 +1,7 @@
-= RFC 0000: Surface Language
+= RFC 0165: Surface Language
 :stem: latexmath
 
-Pull request: https://github.com/sic-lang/rfcs/pull/0[sic-lang/rfcs++#++0]
+Pull request: https://github.com/sic-lang/rfcs/pull/165[sic-lang/rfcs++#++165]
 
 == Summary
 
@@ -72,7 +72,7 @@ The language has neither a keyword nor an operator of the user today, and the fo
 
 The grammar is written in the https://www.rfc-editor.org/rfc/rfc5234[Augmented Backus–Naur Form] of RFC 5234, over the bytes of a source file, and each later construct extends it with rules of the same form.
 The layout is part of the grammar: there is one way to lay out each file, which the grammar states byte by byte.
-The xref:0000-surface-language/01-syntax.adoc[annex Syntax] gives the grammar, the abstract syntax of the files and their text, and states that the grammar is unambiguous.
+The xref:0165-surface-language/01-syntax.adoc[annex Syntax] gives the grammar, the abstract syntax of the files and their text, and states that the grammar is unambiguous.
 
 ==== Scope of Names
 
@@ -81,13 +81,13 @@ A starting scope has a well-formed, well-used and well-owned signature, terms wi
 This RFC states acceptance for every starting scope that meets these conditions, and does not decide where a starting scope comes from, a prelude of the language, the imports of the file or its modules, which the section xref:#unresolved-questions[Unresolved Questions] lists.
 
 The names in scope at a definition are the names of the starting scope and the names that the definitions above it define.
-The xref:0000-surface-language/02-scope.adoc[annex Scope] defines the starting scopes, the names in scope and the well-scoped files.
+The xref:0165-surface-language/02-scope.adoc[annex Scope] defines the starting scopes, the names in scope and the well-scoped files.
 
 ==== Translation into the Core
 
 The semantics of the language is given by its translation into the core: a file translates into a signature of the core, the signature of its starting scope extended by the entries of its constructs, and the file is accepted exactly when its names are well scoped and this signature is well formed, well used and well owned, by the judgments of RFC 0036.
 The meaning of an accepted file is the meaning that RFC 0036 gives to its signature.
-The xref:0000-surface-language/03-translation.adoc[annex Translation] defines the translation of a file, the files and the source files that the language accepts, and their properties.
+The xref:0165-surface-language/03-translation.adoc[annex Translation] defines the translation of a file, the files and the source files that the language accepts, and their properties.
 
 Every claim on the language that a front end has to satisfy is a named definition or a named formula of the annexes, so that a front end relates to this RFC through these names: the source files, their grammar and their text, the starting scopes, the well-scoped files, the translation, and the acceptance of a file and of a source file.
 
@@ -134,9 +134,9 @@ The first file has two spaces after `primary`, and the second writes `=` in plac
 Each annex states one subject, with its definitions and its properties, names the annexes on which it builds, all of them before it, and holds no example.
 Its file name starts with a number on two digits, which gives the order of the annexes:
 
-* xref:0000-surface-language/01-syntax.adoc[Syntax]: the letters and the conventions of the formulas, the source files, their lexical structure, their grammar, the abstract syntax of the files, their text, and the properties that relate the text to the grammar.
-* xref:0000-surface-language/02-scope.adoc[Scope]: the starting scopes and their conditions, the names in scope after a file, and the well-scoped files.
-* xref:0000-surface-language/03-translation.adoc[Translation]: the terms of the core that the names in scope stand for, the translation of a file into a signature of the core, the acceptance of a file and of a source file, the acceptance of the empty file and that of the files without their last definition.
+* xref:0165-surface-language/01-syntax.adoc[Syntax]: the letters and the conventions of the formulas, the source files, their lexical structure, their grammar, the abstract syntax of the files, their text, and the properties that relate the text to the grammar.
+* xref:0165-surface-language/02-scope.adoc[Scope]: the starting scopes and their conditions, the names in scope after a file, and the well-scoped files.
+* xref:0165-surface-language/03-translation.adoc[Translation]: the terms of the core that the names in scope stand for, the translation of a file into a signature of the core, the acceptance of a file and of a source file, the acceptance of the empty file and that of the files without their last definition.
 
 == Drawbacks
 
