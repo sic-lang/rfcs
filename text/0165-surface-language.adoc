@@ -14,7 +14,7 @@ It states the frame of the language, which each later construct extends, and its
 The core of RFC 0036 is made to be checked and given a meaning, not to be written: each of its entries carries sorts, levels, grades, a mode and an ownership, and each of its terms the instance of its type, so that a program written in it would state at every step what a translation can supply.
 A programmer, a human or an AI agent, needs a language that states what they decide, and leaves the rest to a translation that a checker of the core verifies.
 
-Sic has two compilers: one that bootstraps the language, and one written in Sic.
+Sic is to have two compilers: one that bootstraps the language, and one written in Sic, which is planned.
 They agree on what a program is only if a definition independent of both states the language, precisely enough that a front end can be proved to accept exactly the files that it defines.
 
 The language grows one construct at a time, each added once a compiler accepts it.
@@ -27,7 +27,7 @@ The formal definitions are in the annexes, which the section xref:#annexes[Annex
 
 === Scope
 
-This RFC defines the surface language of Sic, its syntax and its semantics, for every compiler of Sic: the compiler that bootstraps the language and the compiler written in Sic accept exactly the source files that it accepts, with the meaning that it gives them.
+This RFC defines the surface language of Sic, its syntax and its semantics, for every compiler of Sic: the compiler that bootstraps the language, and the compiler written in Sic once it exists, accept exactly the source files that it accepts, with the meaning that it gives them.
 It does not describe the interface of a compiler, such as its options, its messages of refusal, its exit statuses or the name of its executable.
 
 The language grows construct by construct: each construct is added with its grammar, its translation into the core and its reasons once a compiler accepts it, and the frame that the section xref:#how-the-language-is-defined[How the Language Is Defined] states stays the same.
