@@ -23,7 +23,7 @@ A frame fixed with the first construct keeps the later ones consistent: how a so
 == Proposal
 
 The proposal states the scope of the RFC, the constraints that every construct of the language meets, how the language is defined, and its first construct, the definition of constants.
-The formal definitions are in the annexes, which the xref:#annexes[last section] lists.
+The formal definitions are in the annexes, which the section xref:#annexes[Annexes] lists.
 
 === Scope
 
