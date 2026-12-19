@@ -6,7 +6,7 @@ Pull request: https://github.com/sic-lang/rfcs/pull/0[sic-lang/rfcs++#++0]
 == Summary
 
 This RFC states the surface language of Sic, the language in which programs are written: its syntax, and its semantics, which a translation into the core of https://github.com/sic-lang/rfcs/pull/36[RFC 0036] gives.
-Every compiler of Sic accepts exactly the language that it defines.
+Every compiler of Sic accepts exactly the language that this RFC defines.
 It states the frame of the language, which each later construct extends, and its first construct, the definition of constants: a source file is a sequence of definitions `x : A := t`, one per line, each checked in the names that the file starts with and the definitions above it, and translated into a constant definition of the core.
 
 == Motivation
@@ -47,7 +47,7 @@ The text alone tells a keyword of the language from a name of the user, and a sy
 . *No comments yet.*
 The syntax has no comments for now: their form, their place and what the tools read of them are decided with them.
 . *The core stays hidden.*
-No construct names an entity of the core: each construct is defined by this RFC and translated into the core, so that the core may change without changing the language, and the names of the core, among them those of the prelude of the core, are never names of the surface language.
+No construct names an entity of the core: each construct is defined by this RFC and translated into the core, so that the core may change without changing the language, and a name of a file stands only for what its starting scope or a construct of the file gives it, never for an entity of the core by its name in the core, such as a declaration of the prelude of the core.
 
 === How the Language Is Defined
 
