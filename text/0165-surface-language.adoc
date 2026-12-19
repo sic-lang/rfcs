@@ -1,0 +1,336 @@
+= RFC 0165: Surface Language
+:stem: latexmath
+
+Pull request: https://github.com/sic-lang/rfcs/pull/165[sic-lang/rfcs++#++165]
+
+== Summary
+
+This RFC states the surface language of Sic, the language in which programs are written: its syntax, and its semantics, which a translation into the core of https://github.com/sic-lang/rfcs/pull/36[RFC 0036] gives.
+Every compiler of Sic accepts exactly the language that this RFC defines.
+It states the frame of the language, which each later construct extends, and its first construct, the definition of constants: a source file is a sequence of definitions `x : A := t`, one per line, each checked in the names that the file starts with and the definitions above it, and translated into a constant definition of the core.
+
+== Motivation
+
+The core of RFC 0036 is made to be checked and given a meaning, not to be written: each of its entries carries sorts, levels, grades, a mode and an ownership, and each of its terms the instance of its type, so that a program written in it would state at every step what a translation can supply.
+A programmer, a human or an AI agent, needs a language that states what they decide, and leaves the rest to a translation that a checker of the core verifies.
+
+Sic is to have two compilers: one that bootstraps the language, and one written in Sic.
+They agree on what a program is only if a definition independent of both states the language, precisely enough that a front end can be proved to accept exactly the files that it defines.
+
+The language grows one construct at a time, each added once a compiler accepts it.
+A frame fixed with the first construct keeps the later ones consistent: how a source file is encoded, how its grammar is written, how a name is resolved, and how the meaning of a file is given.
+
+== Proposal
+
+The proposal states the scope of the RFC, the constraints that every construct of the language meets, how the language is defined, and its first construct, the definition of constants.
+The formal definitions are in the annexes, which the section xref:#annexes[Annexes] lists.
+
+=== Scope
+
+This RFC defines the surface language of Sic, its syntax and its semantics, for every compiler of Sic: the compiler that bootstraps the language, and the compiler written in Sic once it exists, accept exactly the source files that it accepts, with the meaning that it gives them.
+It does not describe the interface of a compiler, such as its options, its messages of refusal, its exit statuses or the name of its executable.
+
+The language grows construct by construct: each construct is added with its grammar, its translation into the core and its reasons once a compiler accepts it, and the frame that the section xref:#how-the-language-is-defined[How the Language Is Defined] states stays the same.
+This version holds the frame and the definition of constants, the first construct, and the section xref:#unresolved-questions[Unresolved Questions] lists what later constructs decide.
+
+=== Constraints
+
+Every construct of the language meets five constraints, which the alternatives of the section xref:#rationale-and-alternatives[Rationale and Alternatives] are weighed against:
+
+. *Few constructs, one way.*
+The language has few constructs, each of which covers much, and one way to write each thing, so that a reader never has to tell apart two spellings of the same program.
+. *The core is reachable.*
+The language expresses at least every program that the core accepts.
+The definition of constants reaches part of the core, the constant definitions of the programs, without sort, level or grade variables, whose type and body are names; the other constructs reach the rest.
+. *No reserved names.*
+The text alone tells a keyword of the language from a name of the user, and a symbol of the language from an operator of the user, so that every word is available as a name and no name has to be escaped.
+. *No comments yet.*
+The syntax has no comments for now: their form, their place and what the tools read of them are decided with them.
+. *The core stays hidden.*
+No construct names an entity of the core: each construct is defined by this RFC and translated into the core, so that the core may change without changing the language, and a name of a file stands only for what its starting scope or a construct of the file gives it, never for an entity of the core by its name in the core, such as a declaration of the prelude of the core.
+
+=== How the Language Is Defined
+
+The language is defined by its source files, its lexical structure, its grammar, the scope of its names and its translation into the core, each in an annex, with named definitions and formulas.
+
+==== Source Files
+
+A source file is a sequence of bytes, which encodes a text in UTF-8 without a byte order mark.
+The names are written in ASCII, and a source file holds today only the bytes that its grammar uses: the printable ASCII characters that its rules name, and the line feed.
+A later construct that needs other characters, such as a literal of a string, adds them to its grammar, and every source file accepted before stays accepted.
+
+==== Lexical Structure
+
+A source file is made of names, symbols of the language, spaces and line feeds.
+A name is an ASCII letter followed by ASCII letters, digits and underscores, the longest such run, and two names are the same when they have the same bytes.
+
+Keywords and operators of the user follow one rule, which makes the kind of a word or of a symbol a matter of its text alone: a word without a mark is always a name, and a keyword of the language carries a mark; a symbol without a mark is always a symbol of the language, and an operator of the user carries a mark.
+In each class the rarer kind carries the mark: the names of the user are more frequent than the keywords, and the symbols of the language, such as `:` in every definition, more frequent than the operators of the user.
+The language has neither a keyword nor an operator of the user today, and the form of each mark is chosen with the first keyword and the first operator; no name holds a byte other than a letter, a digit or an underscore, so that every other printable byte remains available for a mark.
+
+==== Grammar
+
+The grammar is written in the https://www.rfc-editor.org/rfc/rfc5234[Augmented Backus–Naur Form] of RFC 5234, over the bytes of a source file, and each later construct extends it with rules of the same form.
+The layout is part of the grammar: there is one way to lay out each file, which the grammar states byte by byte.
+The xref:0165-surface-language/01-syntax.adoc[annex Syntax] gives the grammar, the abstract syntax of the files and their text, and states that the grammar is unambiguous.
+
+==== Scope of Names
+
+A file is read in a starting scope, which gives the names that the file starts with and what they stand for in the core: a signature of the core, its names, the term of the core that each of them stands for, and the name of the core that a constant defined under each name takes.
+A well-formed starting scope has a well-formed, well-used and well-owned signature, terms without variables, distinct names of the core for distinct names, and no entry that takes the name of the core of a name that it does not give, so that every name that it does not give is free for the file.
+This RFC states acceptance for every starting scope, and its properties for every well-formed one.
+It does not decide where a starting scope comes from, a prelude of the language, the imports of the file or its modules, which the section xref:#unresolved-questions[Unresolved Questions] lists.
+
+The names in scope at a definition are the names of the starting scope and the names that the definitions above it define.
+The xref:0165-surface-language/02-scope.adoc[annex Scope] defines the starting scopes, the names in scope and the well-scoped files.
+
+==== Translation into the Core
+
+The semantics of the language is given by its translation into the core: a file translates into a signature of the core, the signature of its starting scope extended by the entries of its constructs, and the file is accepted exactly when its names are well scoped and this signature is well formed, well used and well owned, by the judgments of RFC 0036.
+The meaning of an accepted file is the meaning that RFC 0036 gives to its signature.
+The xref:0165-surface-language/03-translation.adoc[annex Translation] defines the translation of a file, the files and the source files that the language accepts, and their properties.
+
+Every claim on the language that a front end has to satisfy is a named definition or a named formula of the annexes, so that a front end relates to this RFC through these names: the source files, their grammar and their text, the starting scopes, the well-scoped files, the translation, and the acceptance of a file and of a source file.
+
+=== Definition of Constants
+
+A definition `x : A := t` defines the name `x`, of the type `A`, by the body `t`, where `A` and `t` are terms, which are names in this version.
+A source file is a sequence of definitions, each on a line of its own, ended by a line feed, with exactly one space on each side of `:` and of `:=`, and no other space, no other whitespace and no empty line; the empty file is a source file of no definition.
+
+The type of a definition is always written.
+The name that a definition defines is not in scope at it, whether the starting scope gives it or a definition above defines it, so that a name is neither shadowed nor defined again, and has one meaning in a file.
+The type and the body name only names in scope at the definition, so that a definition refers to the definitions above it, and never to itself nor to a definition below it.
+
+A definition translates into a constant definition of the core, which the signature of the definitions above it extends: the constant takes the name of the core that the starting scope gives its name, it has no sort, level or grade variable, its mode is latexmath:[{11}^{\mathsf{m}}], the mode of the programs, used anywhere, and its type and its body are the terms of the core that the names `A` and `t` stand for.
+The definition writes neither the mode nor the ownership of the constant, nor the sort of its type, which the core records: the mode is fixed, and a file is accepted when some sort of the type and some ownership of the value of each definition make its signature well formed, well used and well owned.
+Which sort and which ownership the signature of an accepted file records, among those that accept it, is a question that the section xref:#unresolved-questions[Unresolved Questions] lists; the acceptance of a file does not depend on its answer.
+
+The examples below assume a starting scope whose signature declares a type of the core with two values, which the names `Color`, `red` and `green` stand for, the type and its two values.
+This file is accepted, the second definition naming the constant that the first one defines:
+
+.An accepted file
+[source]
+----
+primary : Color := red
+favorite : Color := primary
+----
+
+These files, each of one line, are refused, the first two because they are not source files, and the others because their names are not well scoped or their translation is not well typed:
+
+.Refused files
+[source]
+----
+primary  : Color := red
+primary : Color = red
+favorite : Color := primary
+primary : Color := primary
+red : Color := green
+primary : red := red
+----
+
+The first file has two spaces after `primary`, and the second writes `=` in place of `:=`; in the third, `primary` is not in scope, since no definition above defines it; in the fourth, the definition names itself; in the fifth, `red` is already in scope; in the sixth, the type `red` stands for a value, not for a type.
+
+=== Annexes
+
+Each annex states one subject, with its definitions and its properties, names the annexes on which it builds, all of them before it, and holds no example.
+Its file name starts with a number on two digits, which gives the order of the annexes:
+
+* xref:0165-surface-language/01-syntax.adoc[Syntax]: the letters and the conventions of the formulas, the source files, their lexical structure, their grammar, the abstract syntax of the files, their text, and the properties that relate the text to the grammar.
+* xref:0165-surface-language/02-scope.adoc[Scope]: the starting scopes, the well-formed starting scopes, the names in scope after a file, and the well-scoped files.
+* xref:0165-surface-language/03-translation.adoc[Translation]: the terms of the core that the names in scope stand for, the translation of a file into a signature of the core, the acceptance of a file and of a source file, the acceptance of the empty file and that of the files without their last definition.
+
+== Drawbacks
+
+The design has these drawbacks:
+
+* The canonical layout refuses a file that differs from it by a space, and allows no empty line to group definitions, although empty lines are a common means of grouping.
+* The names are ASCII: a name in another script or a mathematical symbol cannot be written.
+* The type of a definition is written even where its body determines it.
+* A name of the starting scope cannot be defined again by a file, nor a name of a file shadowed, so that a file cannot reuse a name that its starting scope gives.
+* The definition of constants reaches a small part of the core: the constant definitions of the mode latexmath:[{11}^{\mathsf{m}}], without sort, level or grade variable, whose type and body are names.
+* The file does not show the ownership of a constant, which acceptance only requires to exist.
+* What a file means depends on its starting scope, which this RFC does not fix.
+
+== Rationale and Alternatives
+
+This section gives the reasons of each decision and the alternatives that were weighed, in the order of the proposal.
+If nothing is done, no definition states the language that the compilers accept, which each compiler would then define by its own behavior.
+
+=== Semantics by Translation into the Core
+
+The semantics of the language is given by a translation into the core, rather than by rules of its own:
+
+* *A translation into the core*, chosen: a file means the signature that it translates into, and is accepted when the core accepts this signature.
+The judgments, the meaning and the guarantees of the core apply to every accepted file without being stated again, a construct is defined by its translation alone, and a front end is correct when it accepts exactly the files whose translation the core accepts.
+The cost is that a reader learns what a construct means by reading the core; and a construct whose translation needs an inference, such as of an ownership or of an argument, makes the translation a relation, which the definition of acceptance quantifies, as it does for the sorts and the ownerships of the constants.
+* *A type system of its own*, with its own judgments and rules, related to the core by a theorem that the translation preserves them.
+It states the language without the core, but it states each rule twice, once on the surface and once in the core, and adds a theorem of preservation for each construct.
+* *An elaboration algorithm*, whose output the core checks, with no declarative definition of the accepted files.
+It is how several systems work, but the language would then be the behavior of an algorithm, which two compilers can only share by sharing its code.
+
+=== Source Files and Characters
+
+A source file is a sequence of bytes encoded in UTF-8 without a byte order mark, its names are ASCII, and today it holds only printable ASCII and the line feed:
+
+* *ASCII only for the names and the symbols*, chosen: every accepted file has one representation, with no normalization, no confusable character, and no bidirectional or invisible character, and a byte is a character and a column.
+Every file accepted now stays accepted when a later construct admits other characters, since such a construct only adds bytes.
+* *Identifiers of Unicode*, by the properties `XID_Start` and `XID_Continue` of https://www.unicode.org/reports/tr31/[UAX #31], with a normalization.
+Names in every script, at the cost of the tables of Unicode in the front end, a normalization, a policy on the confusable characters, and a column that is no longer a byte.
+* *ASCII names and a chosen subset of mathematical symbols.*
+Symbols such as `→`, but no construct of this version needs one, so that the subset would be chosen without a use, and a symbol beside an ASCII spelling would be a second way to write it.
+
+A name is a letter followed by letters, digits and underscores, compared byte by byte: words as names help readers, and this version needs no other form.
+The forms that later constructs may need are left out on purpose, a leading digit for the numerals, a lone or leading underscore for a hole or a pattern that matches anything, a prime, and every punctuation, among which the marks of the keywords and of the operators; admitting one of them later only adds texts, so that every file accepted before stays accepted.
+
+UTF-8 is declared now, although no byte of a source file needs it yet, so that a later literal of a string can hold every character of Unicode, with its names still in ASCII; a byte order mark has no use in UTF-8 and is refused.
+
+=== Keywords, Names, Symbols and Operators
+
+The kind of a word and of a symbol is told by its text alone, the rarer kind carrying a mark, as the section xref:#lexical-structure[Lexical Structure] states:
+
+* *Marked keywords and marked operators*, chosen: the names, the most frequent words, keep the form of words that readers know, the symbols of the language, present in every definition, stay plain, and a lexer decides the kind of a token from its text, without a list of reserved words nor the knowledge of the imports.
+Every keyword and every operator of the user carries a mark, whose cost to readers no study measures.
+* *Marked names*, a sigil on each name, with every bare word a keyword: every name changes form, for the benefit of the keywords, which are few.
+* *The case of the letters*, with keywords in one case and names in another: it restricts the names, so that some words cannot be names, against the constraint of no reserved names.
+* *Marked symbols of the language*, with bare operators of the user: the operators of the user read as in mathematics, but every definition writes its symbols with a mark.
+* *Reserved words with an escape*, the practice of most languages: a reserved word becomes a name through an escape, which is a second spelling of the same name.
+
+=== Layout
+
+The layout is canonical and part of the grammar: one definition per line, one space on each side of each symbol, and nothing else:
+
+* *One canonical layout*, chosen: one way to write each file, so that the grammar is also the check of the format, and a difference between two files is a difference of content.
+Every rule of this layout can be relaxed later without refusing an accepted file, while a free layout cannot be made canonical later without refusing some.
+A line that starts with a space is refused now, so that a later construct may give it the meaning of a continuation of the line above.
+* *A free layout*, any number of spaces between tokens and empty lines between definitions: the habit of most languages, and a slip of spacing is accepted, but each file has several spellings, and the grammar needs a lexer that drops the spaces.
+* *Significant indentation now*, continuation lines indented under their definition: no term of this version spans two lines, so that the rule would be designed without a use.
+
+=== Grammar Notation
+
+The grammar is written in the Augmented Backus–Naur Form of RFC 5234:
+
+* *ABNF*, chosen: a standard notation, whose core rules name the bytes, the letters, the digits and the line feed, whose quoted strings stand for their bytes, and whose rules state the bytes of a file, its spaces included, so that the layout is stated by the grammar.
+* *A grammar over tokens*, such as the Backus–Naur form that the annexes of RFC 0036 use for the syntax of the core: it fits an abstract syntax, but a grammar over tokens leaves the bytes of a file and their spacing to a separate lexical definition.
+
+=== Form of a Definition
+
+A definition reads `x : A := t`, with its type always written:
+
+* *The symbol `:=`*, chosen: it leaves `=` free for an equality of the surface language, which will need a symbol, and it separates the definition from its type without ambiguity.
+* *The symbol `=`*: one character, the form of the functional languages, but an equality would then need another symbol.
+
+The type is always written:
+
+* *Always written*, chosen: one way to write a definition, the checking of the body against a known type, which the functions of later constructs need, and a type that a reader sees in the text.
+* *Inferred, never written*: shorter, but the functions of later constructs need a known type, against which a bidirectional checker checks a function rather than inferring its type, as the https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/Definition/Typechecking.agda#L255-L349[type checker of graded-type-theory] does, so that a later construct would add a written type as a second way.
+* *Optional*: two ways to write the same definition.
+
+=== Names in Scope
+
+A name already in scope cannot be defined, a definition refers only to the definitions above it, and the starting scope is a parameter of acceptance:
+
+* *No shadowing and no redefinition*, chosen: a name has one meaning in a file, which a reader never has to track, and the core refuses two entries of the same name, so that the translation keeps the names.
+A later construct of namespaces may relax it without refusing an accepted file.
+* *Shadowing*, a definition hiding a name above it: a name means different things in different parts of a file, and the translation needs distinct names of the core for distinct definitions of one name.
+* *Separate spaces of names* for the starting scope and for the file: a way to tell the two spaces apart in the text, a qualification or a mark, which is a construct of its own.
+
+A definition refers to the definitions above it only, which is the order in which the core checks the entries of a signature, each in the entries before it; definitions that refer to each other need a construct of their own.
+
+The starting scope is a parameter of acceptance, rather than a fixed set of names of this RFC: the names that a file starts with come from the constructs that later versions decide, a prelude, imports or modules, and a fixed set would be a prelude decided without them.
+A starting scope gives the names of the core that the constants of a file take, so that its signature may hold entries whose names are reserved to it, such as those of the prelude of the core, while every name that it does not give remains free for the file.
+
+=== Mode, Sort and Ownership
+
+The definition writes neither the mode nor the ownership of its constant, nor the sort of its type:
+
+* *Fixed or quantified by the translation*, chosen: no syntax of the modes and of the grades of the ownership, which no construct of this version needs, and no inference.
+The mode is latexmath:[{11}^{\mathsf{m}}], since the constants of a program run; the sort and the ownership are those that make the signature well formed and well owned, which acceptance requires to exist.
+* *Written on each definition*: a constant of another mode, such as a specification, becomes writable, but the language binds every later construct to a syntax of the modes and of the grades now, and every definition of this version writes the same mode.
+
+Acceptance quantifies over the ownerships of the definitions, rather than fixing them:
+
+* *Some ownership of each definition*, chosen: acceptance does not depend on which ownership a translation records, so that neither the least ownership nor an inferred one changes the files that the language accepts.
+* *The least ownership*: no quantifier, but acceptance would name one choice of the translation, which a later construct that reads the ownership of a constant has to change.
+* *The ownership that a translation infers*: a reader would check the inference to trust acceptance, and a wrong inference would refuse a well-typed file.
+
+This RFC does not fix which ownership the signature of an accepted file records: the least ownership loses the ownership of a new value, which a constructor gives, and an inferred ownership is an elaboration that no construct of this version needs; the first construct that reads the ownership of a constant decides it.
+
+== Prior Art
+
+This section gives how established languages and proof assistants solve the questions of this RFC.
+
+=== Definitions of Constants
+
+The proof assistants and the functional languages define a constant with a name, a type and a body:
+
+* https://lean-lang.org/doc/reference/latest/Definitions/Definitions/[Lean] writes `def f : A := t`, lets the type be left out when the elaborator can reconstruct it, and allows references to later definitions only in a https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/[`mutual` block].
+* https://agda.readthedocs.io/en/latest/language/function-definitions.html[Agda] declares the type of a function, then its clauses, and https://agda.readthedocs.io/en/latest/language/mutual-recursion.html[requires] the signature of a function before its clauses.
+* https://rocq-prover.org/doc/master/refman/language/core/definitions.html[Rocq] writes `Definition f : A := t.`, with an optional type, and its definitions extend the global environment once well typed.
+* https://idris2.readthedocs.io/en/latest/tutorial/typesfuns.html[Idris 2] requires the type of every function, and requires functions and data types to be defined before use, except in a `mutual` block, since dependent types may place functions inside types.
+* The https://www.haskell.org/onlinereport/haskell2010/haskellch4.html[Haskell 2010 Report] makes type signatures optional and the order of the declarations irrelevant, a dependency analysis grouping the bindings.
+
+=== Elaboration into a Core
+
+Each of these systems translates its surface language into a smaller core:
+
+* https://lean-lang.org/doc/reference/latest/Elaboration-and-Compilation/[Lean] elaborates its syntax into its core type theory, whose kernel checks the output of the elaborator.
+* https://rocq-prover.org/doc/master/refman/language/core/index.html[Rocq] keeps a kernel that checks the terms of its core apart from the elaboration engine, after the de Bruijn criterion.
+* https://arxiv.org/abs/2104.00480[Idris 2] elaborates its surface into a core based on Quantitative Type Theory.
+* GHC type checks its source syntax, then https://github.com/ghc/ghc/blob/902339d332fb4ce2b3c87dcac1ee6495d41ad886/compiler/GHC/Driver/Main.hs#L756-L757[converts] it to its core, which https://github.com/ghc/ghc/blob/902339d332fb4ce2b3c87dcac1ee6495d41ad886/compiler/GHC/Core/Lint.hs#L109-L121[Core Lint] can check again.
+
+In each of them, the surface language is defined by its implementation and its manual; a language defined as the files whose translation the core accepts is the choice of this RFC.
+
+=== Preludes
+
+The names that a file starts with come from a prelude in each system:
+
+* https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L107-L113[Lean], https://idris2.readthedocs.io/en/latest/tutorial/typesfuns.html[Idris 2] and https://www.haskell.org/onlinereport/haskell2010/haskellch5.html[Haskell] import a prelude written in the language itself, which Idris 2 and Haskell let a program do without.
+* https://agda.readthedocs.io/en/latest/language/built-ins.html[Agda] and https://github.com/rocq-prover/rocq/blob/470bc1d3f1299399c669d50964653323e7806709/doc/sphinx/proof-engine/vernacular-commands.rst#L1284-L1298[Rocq] bind declarations of a library to the checker by a pragma or a command.
+* GHC https://github.com/ghc/ghc/blob/902339d332fb4ce2b3c87dcac1ee6495d41ad886/compiler/GHC/Builtin/Types.hs#L380[wires in] some types, which the compiler builds itself.
+
+The starting scope of this RFC abstracts over these designs: acceptance holds for any well-formed starting scope, whichever of them provides it.
+
+=== Keywords and Names
+
+Languages tell keywords from names by six mechanisms:
+
+* Reserved words, with an escape for a name equal to a keyword, as https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/[C#] writes `@if` and https://doc.rust-lang.org/reference/identifiers.html[Rust] writes `r#match`.
+* Reserved words that depend on the extensions in scope, as in https://lean-lang.org/doc/reference/latest/Source-Files-and-Modules/[Lean], whose escape `«fun»` denotes the same name as `fun`.
+* Contextual keywords, which are keywords only in their place in the grammar, as the soft keywords of https://docs.python.org/3/reference/lexical_analysis.html[Python].
+* Stropping, a mark on the keywords, as the bold words of the https://www.algol68-lang.org/docs/algol68-revised-report.pdf[Revised Report on ALGOL 68], which still reserves its bold keywords against the bold words of the user.
+* Sigils, a mark on the names, as the variables of https://perldoc.perl.org/perldata[Perl], which still reserves words for its labels and filehandles.
+* Names delimited by whitespace, as in https://agda.readthedocs.io/en/latest/language/lexical-structure.html[Agda], which still reserves a few words.
+
+Only stropping and sigils tell keywords from names by their text alone without an escape; the marked keywords of this RFC are a stropping, applied to the operators as well, with no reserved word.
+No controlled study compares these mechanisms, while words as names help readers: professional developers found defects faster with words as identifiers than with letters or abbreviations, by https://doi.org/10.1109/SANER.2017.7884623[Hofmeister et al.].
+
+=== Layout
+
+Languages separate their statements by a terminator, by the end of a line, as https://docs.python.org/3/reference/lexical_analysis.html[Python] does, by a terminator that the lexer inserts, as https://go.dev/ref/spec#Semicolons[Go] does, or by indentation, after the offside rule of https://doi.org/10.1145/365230.365257[Landin].
+No study compares these schemes; a separator that silently changes the meaning of a program costs novices far more time to fix than one that the compiler refuses, by https://doi.org/10.1145/2676723.2677258[Altadmri and Brown], and the formatting of code costs language models tokens and little accuracy when it is optional, by https://arxiv.org/abs/2508.13666[Pan et al.].
+The canonical layout of this RFC is refused when it is not followed, so that a slip of spacing is reported, never given a meaning.
+
+=== Characters
+
+Unicode defines identifiers by https://www.unicode.org/reports/tr31/[UAX #31] and confusable strings by https://www.unicode.org/reports/tr39/[UTS #39]; bidirectional characters and homoglyphs make source code read differently by a compiler and by a reviewer, by https://arxiv.org/abs/2111.00169[Boucher and Anderson]; and the https://rust-lang.github.io/rfcs/2457-non-ascii-idents.html[proposal of Rust for identifiers beyond ASCII] lists the costs of such identifiers, among them the difficulty of typing them and characters that are hard to tell apart.
+https://doc.rust-lang.org/reference/identifiers.html[Rust] and https://docs.python.org/3/reference/lexical_analysis.html[Python] admit identifiers of Unicode, after a normalization; this RFC admits ASCII only, and leaves Unicode to a later construct.
+
+=== Grammars
+
+The grammars of the protocols of the Internet are written in the https://www.rfc-editor.org/rfc/rfc5234[Augmented Backus–Naur Form], which defines its rules over the values of the bytes, so that a grammar states the bytes of a message exactly; this RFC uses it for the bytes of a source file.
+Grammars that state exactly the accepted programs also serve the decoding of language models: a model constrained by the grammar, or by the types, of a language produces fewer programs that the compiler refuses, as https://arxiv.org/abs/2403.01632[SynCode] and the type-constrained decoding of https://doi.org/10.1145/3729274[Mündler et al.] show.
+
+== Unresolved Questions
+
+These questions are left to later versions of this RFC, each with the construct that needs it:
+
+* *The starting scope of a file*: where the names that a file starts with come from, a prelude of the language, the imports of the file or its modules, and how the names of the core of its constants are chosen.
+* *The marks of keywords and of operators*: the form of the mark of a keyword and of an operator of the user, chosen with the first keyword and the first operator.
+* *Characters beyond ASCII*: the characters of Unicode in a literal of a string, once the language has literals, and the subset of Unicode, if any, beyond the literals.
+* *Comments*: their form, their place, and what the tools read of them.
+* *A free layout and empty lines*: whether empty lines may group definitions, and how a term too long for one line continues on the next lines.
+* *The sort and the ownership of a constant*: which sort and which ownership the signature of an accepted file records, among those that accept it, and whether a definition writes them.
+* *The mode of a constant*: how a constant of another mode than latexmath:[{11}^{\mathsf{m}}] is written, such as a specification or a proof.
+* *The terms beyond names*: sorts, functions, applications, and every other term of the core.
+* *The constructs beyond the definition of constants*: the declarations of types and of constants, definitions that refer to each other, and the sort, level and grade variables of an entry.
+* *The order of decomposition of nested patterns*: the language will fix, with its patterns, the order in which nested patterns are decomposed into recursors, so that the same clauses always translate into the same term of the core, whose equality would otherwise depend on the translation.

@@ -1,0 +1,89 @@
+= Translation
+:stem: latexmath
+
+This annex defines the translation of a file into a signature of the core of https://github.com/sic-lang/rfcs/pull/36[RFC 0036], the files and the source files that the language accepts, and their properties.
+It builds on the xref:./01-syntax.adoc[syntax] and the xref:./02-scope.adoc[scope].
+
+== Definitions
+
+This section defines the term of the core that each name in scope stands for, then the translation of a file, then the acceptance of a file and of a source file.
+
+=== Terms
+
+A name in scope after a file stands for a term of the core: a name of the starting scope for the term that the starting scope gives it, and a name that a definition of the file defines for the instance of the constant of its name of the core, with no quality, no level and no grade, since the constant has no sort, level or grade variable; a definition that defines a name not in scope hides no name, so that the cases do not overlap in a well-scoped file:
+
+[latexmath]
+++++
+\begin{aligned}
+& \mathsf{term}_{\mathtt{S}}(\varepsilon;\ \mathtt{y}) = \mathtt{S}(\mathtt{y}) &&(\mathsf{term}_{\mathtt{t}}) \\
+& \mathsf{term}_{\mathtt{S}}(\mathtt{F},\ \mathtt{x}\ \texttt{:}\ \mathtt{A}\ \texttt{:=}\ \mathtt{t};\ \mathtt{y}) = \mathsf{core}_{\mathtt{S}}(\mathtt{x}).\{\varepsilon;\ \varepsilon;\ \varepsilon\} \text{ if } \mathtt{y} = \mathtt{x} \\
+& \mathsf{term}_{\mathtt{S}}(\mathtt{F},\ \mathtt{d};\ \mathtt{y}) = \mathsf{term}_{\mathtt{S}}(\mathtt{F};\ \mathtt{y}) \text{ otherwise}
+\end{aligned}
+++++
+
+=== Signatures
+
+A file translates into a signature of the core: the signature of its starting scope, extended by a constant definition for each of its definitions, in their order.
+The constant definition of latexmath:[{\mathtt{x}\ \texttt{:}\ \mathtt{A}\ \texttt{:=}\ \mathtt{t}}] defines the constant latexmath:[\mathsf{core}_{\mathtt{S}}(\mathtt{x})], with no sort, level or grade variable, of the mode latexmath:[{11}^{\mathsf{m}}] of the programs, whose type and body are the terms that latexmath:[\mathtt{A}] and latexmath:[\mathtt{t}] stand for at the definition; the surface language writes neither the sort latexmath:[\kappa] of its type nor the ownership latexmath:[p] of its value, which the translation takes for each definition from the sorts latexmath:[\bar\kappa] and the ownerships latexmath:[\bar p] that it receives, as many as the definitions, the last ones for the last definitions:
+
+[latexmath]
+++++
+\begin{aligned}
+& \mathsf{sig}_{\mathtt{S}}(\varepsilon;\ \varepsilon;\ \varepsilon) = \Sigma_{\mathtt{S}} &&(\mathsf{sig}_{\mathtt{F}}) \\[1em]
+& {=} \\
+& \quad \mathsf{sig}_{\mathtt{S}}(\mathtt{F},\ \mathtt{x}\ \texttt{:}\ \mathtt{A}\ \texttt{:=}\ \mathtt{t};\ \bar\kappa,\ \kappa;\ \bar p,\ p) \\
+& \quad \mathsf{sig}_{\mathtt{S}}(\mathtt{F};\ \bar\kappa;\ \bar p), \\
+& \qquad \mathsf{core}_{\mathtt{S}}(\mathtt{x}).\{\varepsilon;\ \varepsilon;\ \varepsilon\} \\
+& \qquad \quad {} : \mathsf{term}_{\mathtt{S}}(\mathtt{F};\ \mathtt{A}) : \kappa \\
+& \qquad \quad {} \mathrel{▶} {11}^{\mathsf{m}} \mathrel{◀} p \\
+& \qquad \quad {} \mathrel{≔} \mathsf{term}_{\mathtt{S}}(\mathtt{F};\ \mathtt{t})
+\end{aligned}
+++++
+
+=== Acceptance
+
+A file is accepted in a starting scope, written latexmath:[{\mathtt{S} \vdash \mathtt{F}}], when it is well scoped and some sorts and some ownerships of its definitions make its signature well formed, well used and well owned:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟺} &&(\mathsf{accept}_{\mathtt{F}}) \\
+& \quad \mathtt{S} \vdash \mathtt{F} \\
+& \quad \text{and} \\
+& \qquad \mathtt{S} \vdash \mathtt{F} \text{ scoped} \\
+& \qquad \exists \bar\kappa,\ \bar p \text{ as many as the definitions of } \mathtt{F}. \\
+& \qquad \quad \text{and} \\
+& \qquad \qquad {\vdash \mathsf{sig}_{\mathtt{S}}(\mathtt{F};\ \bar\kappa;\ \bar p)} \\
+& \qquad \qquad {\vdash \mathsf{sig}_{\mathtt{S}}(\mathtt{F};\ \bar\kappa;\ \bar p) \mathrel{▶}} \\
+& \qquad \qquad {\vdash \mathsf{sig}_{\mathtt{S}}(\mathtt{F};\ \bar\kappa;\ \bar p) \mathrel{◀}}
+\end{aligned}
+++++
+
+A source file is accepted in a starting scope when it is the text of a file accepted in it:
+
+[latexmath]
+++++
+\begin{aligned}
+& \mathtt{S} \vdash \mathtt{w} \iff \exists \mathtt{F}.\ \mathtt{w} = \mathsf{text}(\mathtt{F}) \text{ and } \mathtt{S} \vdash \mathtt{F} &&(\mathsf{accept}_{\mathtt{w}})
+\end{aligned}
+++++
+
+== Properties
+
+Every well-formed starting scope accepts the empty file, since its signature is well formed, well used and well owned:
+
+[latexmath]
+++++
+\begin{aligned}
+& {\vdash \mathtt{S}} \implies \mathtt{S} \vdash \varepsilon &&(\mathsf{empty}_{\mathtt{F}})
+\end{aligned}
+++++
+
+A file without its last definition is accepted when the file is, since each definition is checked in the signature of the definitions above it, which the definitions below it do not change:
+
+[latexmath]
+++++
+\begin{aligned}
+& \mathtt{S} \vdash \mathtt{F},\ \mathtt{d} \implies \mathtt{S} \vdash \mathtt{F} &&(\mathsf{prefix}_{\mathtt{F}})
+\end{aligned}
+++++
