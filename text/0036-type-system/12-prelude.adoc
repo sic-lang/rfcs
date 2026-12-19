@@ -15,7 +15,7 @@ The unit `Unit` has, at each level latexmath:[l], a single constructor without f
 [latexmath]
 ++++
 \begin{aligned}
-& \mathsf{data}.\{;\ l;\ \mid \top\}\ \varepsilon : U_l\ \mathsf{where}\ \mathsf{Unit} \oplus \varnothing \mathrel{≔} \mathsf{mk} : \varepsilon &&(\mathsf{prelude}.\mathsf{Unit})
+& \mathsf{data}.\{;\ l;\ \mid \top\}\ \varepsilon : U_l\ \mathsf{where}\ \mathsf{Unit} \oplus \varnothing \mathrel{≔} \mathsf{mk} : \varepsilon : () &&(\mathsf{prelude}.\mathsf{Unit})
 \end{aligned}
 ++++
 
@@ -28,7 +28,7 @@ The pair `Pair` holds a term latexmath:[x] of a type latexmath:[A] of any sort, 
 & \quad (A : s_{l_1},\ X : (x : A \mathrel{▶} {\omega\omega}^{\mathsf{p}};\ {\omega\omega}^{\mathsf{p}} \mathrel{◀} {\omega\omega}^{\mathsf{p}} \vdash U_{l_2} \mathrel{◀} {\omega\omega}^{\mathsf{p}})) : U_{l_1 \sqcup l_2} \\
 & \quad \mathsf{where} \\
 & \qquad \mathsf{Pair} \oplus \{X\} \mathrel{≔} \\
-& \qquad \quad \mathsf{mk} : (x : A \mathrel{▶} p;\ {\omega\omega}^{\mathsf{p}} \mathrel{◀} r,\ y : X[x] \mathrel{▶} {11}^{\mathsf{p}};\ {00}^{\mathsf{p}} \mathrel{◀} {11}^{\mathsf{p}})
+& \qquad \quad \mathsf{mk} : (x : A \mathrel{▶} p;\ {\omega\omega}^{\mathsf{p}} \mathrel{◀} r,\ y : X[x] \mathrel{▶} {11}^{\mathsf{p}};\ {00}^{\mathsf{p}} \mathrel{◀} {11}^{\mathsf{p}}) : (s_{l_1},\ U_{l_2})
 \end{aligned}
 ++++
 
@@ -42,8 +42,8 @@ The type of positions `Step` holds either a term of a type latexmath:[A] of a un
 & \quad \mathsf{where} \\
 & \qquad \mathsf{Step} \oplus \{A, B\} \mathrel{≔} \\
 & \qquad \quad {\mid} \\
-& \qquad \qquad \mathsf{next} : (x : A \mathrel{▶} p;\ {00}^{\mathsf{p}} \mathrel{◀} {11}^{\mathsf{p}}) \\
-& \qquad \qquad \mathsf{done} : (x : B \mathrel{▶} q;\ {00}^{\mathsf{p}} \mathrel{◀} r)
+& \qquad \qquad \mathsf{next} : (x : A \mathrel{▶} p;\ {00}^{\mathsf{p}} \mathrel{◀} {11}^{\mathsf{p}}) : (U_{l_1}) \\
+& \qquad \qquad \mathsf{done} : (x : B \mathrel{▶} q;\ {00}^{\mathsf{p}} \mathrel{◀} r) : (s_{l_2})
 \end{aligned}
 ++++
 
