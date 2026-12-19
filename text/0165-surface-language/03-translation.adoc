@@ -64,7 +64,7 @@ A source file is accepted in a starting scope when it is the text of a file acce
 [latexmath]
 ++++
 \begin{aligned}
-& \mathtt{S} \vdash w \iff \exists \mathtt{F}.\ w = \mathsf{text}(\mathtt{F}) \text{ and } \mathtt{S} \vdash \mathtt{F} &&(\mathsf{accept}_w)
+& \mathtt{S} \vdash \mathtt{w} \iff \exists \mathtt{F}.\ \mathtt{w} = \mathsf{text}(\mathtt{F}) \text{ and } \mathtt{S} \vdash \mathtt{F} &&(\mathsf{accept}_{\mathtt{w}})
 \end{aligned}
 ++++
 

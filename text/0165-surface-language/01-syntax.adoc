@@ -15,7 +15,7 @@ The table below gives the letters of the objects of the surface language.
 [cols=",",options="header",]
 |===
 |Letters |Denote
-|latexmath:[w] |Sequences of bytes, among them the source files
+|latexmath:[\mathtt{w}] |Sequences of bytes, among them the source files
 |latexmath:[{\mathtt{x}, \mathtt{y}}] |Names
 |latexmath:[{\mathtt{A}, \mathtt{t}}] |Terms, latexmath:[\mathtt{A}] being the type of a definition and latexmath:[\mathtt{t}] its body
 |latexmath:[\mathtt{d}] |Definitions
@@ -33,7 +33,7 @@ This section defines the source files, their lexical structure, their grammar, t
 
 === Source Files
 
-A source file is a sequence of bytes latexmath:[w], which encodes a text in https://www.rfc-editor.org/rfc/rfc3629[UTF-8], without a byte order mark.
+A source file is a sequence of bytes latexmath:[\mathtt{w}], which encodes a text in https://www.rfc-editor.org/rfc/rfc3629[UTF-8], without a byte order mark.
 The grammar of the xref:#grammar[next section] gives the sequences of bytes that are source files: it uses only the bytes of printable ASCII that its rules name and the line feed, so that a source file holds no other byte, and each of its bytes is a character.
 
 === Lexical Structure
@@ -77,7 +77,7 @@ The definitions of a file are in the order of its text, the first one first, and
 
 === Text
 
-The text of a term, of a definition and of a file is the sequence of bytes that writes it in the layout of the grammar, latexmath:[{w_1 \cdot w_2}] being the concatenation of the sequences latexmath:[w_1] and latexmath:[w_2], a quoted string its bytes, and latexmath:[\text{LF}] the line feed:
+The text of a term, of a definition and of a file is the sequence of bytes that writes it in the layout of the grammar, latexmath:[{\mathtt{w}_1 \cdot \mathtt{w}_2}] being the concatenation of the sequences latexmath:[\mathtt{w}_1] and latexmath:[\mathtt{w}_2], a quoted string its bytes, and latexmath:[\text{LF}] the line feed:
 
 [latexmath]
 ++++
@@ -98,7 +98,7 @@ The source files are exactly the texts of the files, and the text of a file dete
 [latexmath]
 ++++
 \begin{aligned}
-& w \in \mathcal{L}(\text{file}) \iff \exists \mathtt{F}.\ w = \mathsf{text}(\mathtt{F}) &&(\mathsf{grammar}_{\mathtt{F}}) \\[1em]
+& \mathtt{w} \in \mathcal{L}(\text{file}) \iff \exists \mathtt{F}.\ \mathtt{w} = \mathsf{text}(\mathtt{F}) &&(\mathsf{grammar}_{\mathtt{F}}) \\[1em]
 & \mathsf{text}(\mathtt{F}_1) = \mathsf{text}(\mathtt{F}_2) \implies \mathtt{F}_1 = \mathtt{F}_2 &&(\mathsf{unambiguous}_{\mathtt{F}})
 \end{aligned}
 ++++
@@ -108,8 +108,8 @@ A source file encodes a text in UTF-8 without a byte order mark, since its bytes
 [latexmath]
 ++++
 \begin{aligned}
-& \text{⟹} &&(\mathsf{encoding}_w) \\
-& \quad w \in \mathcal{L}(\text{file}) \\
-& \quad w \text{ encodes a text in UTF-8 and does not start with the byte order mark}
+& \text{⟹} &&(\mathsf{encoding}_{\mathtt{w}}) \\
+& \quad \mathtt{w} \in \mathcal{L}(\text{file}) \\
+& \quad \mathtt{w} \text{ encodes a text in UTF-8 and does not start with the byte order mark}
 \end{aligned}
 ++++
