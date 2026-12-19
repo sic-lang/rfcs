@@ -434,7 +434,7 @@ The nesting latexmath:[\lambda_b] of the field latexmath:[b] of the type latexma
 & \qquad \bar C \text{ gives each type } E' \text{ of the block of } E \text{ the motive} \\
 & \qquad \quad (\bar x,\ z).\, E'.\{\bar s';\ \bar l';\ \bar p'\}\ (\bar a_{\mathsf{u}},\ \bar x) \text{ if } E' \text{ is of the first kind} \\
 & \qquad \quad (\bar x,\ z).\, \mathsf{Unit} \text{ otherwise} \\
-& \qquad \bar u \text{ gives each constructor } c : \Theta_c \text{ of a type } E' \text{ of the first kind the branch} \\
+& \qquad \bar u \text{ gives each constructor } c : \Theta_c : \bar\kappa_c \text{ of a type } E' \text{ of the first kind the branch} \\
 & \qquad \quad (\bar x;\ \bar y;\ \bar z \mathrel{▶} \bar e).\, (E'.\{\bar s';\ \bar l';\ \bar p'\}\ (\bar a_{\mathsf{u}},\ \bar x)).c(\bar w) \\
 & \qquad \quad \text{where} \\
 & \qquad \qquad \bar e \text{ are the grades of the recursive and the nested fields of } \Theta_c \\

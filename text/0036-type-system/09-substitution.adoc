@@ -148,7 +148,7 @@ A substitution latexmath:[\theta] of the second order gives each variable latexm
 & \varepsilon[\theta] = \varepsilon &&(\mathsf{subst}_\theta.\bar d) \\[1em]
 & {=} \\
 & \quad (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d)[\theta] \\
-& \quad (d : (\Theta[\theta] : \bar\kappa[\theta] \vdash B[\theta] : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d[\theta])
+& \quad (d : (\Theta[\theta] : \bar\kappa \vdash B[\theta] : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d[\theta])
 \end{aligned}
 ++++
 
@@ -318,7 +318,7 @@ It instantiates the level of a sort, and the levels of every term, argument, mot
 & \varepsilon[\bar l' / \bar l] = \varepsilon &&(\mathsf{inst}_l.\bar d) \\[1em]
 & {=} \\
 & \quad (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d)[\bar l' / \bar l] \\
-& \quad (d : (\Theta[\bar l' / \bar l] \vdash B[\bar l' / \bar l] : \kappa_B[\bar l' / \bar l] \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d[\bar l' / \bar l]) \\[1em]
+& \quad (d : (\Theta[\bar l' / \bar l] : \bar\kappa[\bar l' / \bar l] \vdash B[\bar l' / \bar l] : \kappa_B[\bar l' / \bar l] \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d[\bar l' / \bar l]) \\[1em]
 & \varepsilon[\bar l' / \bar l] = \varepsilon &&(\mathsf{inst}_l.\Gamma) \\
 & (\Gamma,\ x : A)[\bar l' / \bar l] = \Gamma[\bar l' / \bar l],\ x : A[\bar l' / \bar l] \\
 & (\Gamma,\ X : (\Theta \vdash A \mathrel{◀} \psi))[\bar l' / \bar l] = \Gamma[\bar l' / \bar l],\ X : (\Theta[\bar l' / \bar l] \vdash A[\bar l' / \bar l] \mathrel{◀} \psi)
