@@ -70,12 +70,12 @@ A source file is accepted in a starting scope when it is the text of a file acce
 
 == Properties
 
-Every starting scope accepts the empty file, since its signature is well formed, well used and well owned:
+Every well-formed starting scope accepts the empty file, since its signature is well formed, well used and well owned:
 
 [latexmath]
 ++++
 \begin{aligned}
-& \mathtt{S} \vdash \varepsilon &&(\mathsf{empty}_{\mathtt{F}})
+& {\vdash \mathtt{S}} \implies \mathtt{S} \vdash \varepsilon &&(\mathsf{empty}_{\mathtt{F}})
 \end{aligned}
 ++++
 

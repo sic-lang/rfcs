@@ -77,8 +77,9 @@ The xref:0165-surface-language/01-syntax.adoc[annex Syntax] gives the grammar, t
 ==== Scope of Names
 
 A file is read in a starting scope, which gives the names that the file starts with and what they stand for in the core: a signature of the core, its names, the term of the core that each of them stands for, and the name of the core that a constant defined under each name takes.
-A starting scope has a well-formed, well-used and well-owned signature, terms without variables, distinct names of the core for distinct names, and no entry that takes the name of the core of a name that it does not give, so that every name that it does not give is free for the file.
-This RFC states acceptance for every starting scope that meets these conditions, and does not decide where a starting scope comes from, a prelude of the language, the imports of the file or its modules, which the section xref:#unresolved-questions[Unresolved Questions] lists.
+A well-formed starting scope has a well-formed, well-used and well-owned signature, terms without variables, distinct names of the core for distinct names, and no entry that takes the name of the core of a name that it does not give, so that every name that it does not give is free for the file.
+This RFC states acceptance for every starting scope, and its properties for every well-formed one.
+It does not decide where a starting scope comes from, a prelude of the language, the imports of the file or its modules, which the section xref:#unresolved-questions[Unresolved Questions] lists.
 
 The names in scope at a definition are the names of the starting scope and the names that the definitions above it define.
 The xref:0165-surface-language/02-scope.adoc[annex Scope] defines the starting scopes, the names in scope and the well-scoped files.
@@ -135,7 +136,7 @@ Each annex states one subject, with its definitions and its properties, names th
 Its file name starts with a number on two digits, which gives the order of the annexes:
 
 * xref:0165-surface-language/01-syntax.adoc[Syntax]: the letters and the conventions of the formulas, the source files, their lexical structure, their grammar, the abstract syntax of the files, their text, and the properties that relate the text to the grammar.
-* xref:0165-surface-language/02-scope.adoc[Scope]: the starting scopes and their conditions, the names in scope after a file, and the well-scoped files.
+* xref:0165-surface-language/02-scope.adoc[Scope]: the starting scopes, the well-formed starting scopes, the names in scope after a file, and the well-scoped files.
 * xref:0165-surface-language/03-translation.adoc[Translation]: the terms of the core that the names in scope stand for, the translation of a file into a signature of the core, the acceptance of a file and of a source file, the acceptance of the empty file and that of the files without their last definition.
 
 == Drawbacks
@@ -287,7 +288,7 @@ The names that a file starts with come from a prelude in each system:
 * https://agda.readthedocs.io/en/latest/language/built-ins.html[Agda] and https://github.com/rocq-prover/rocq/blob/470bc1d3f1299399c669d50964653323e7806709/doc/sphinx/proof-engine/vernacular-commands.rst#L1284-L1298[Rocq] bind declarations of a library to the checker by a pragma or a command.
 * GHC https://github.com/ghc/ghc/blob/902339d332fb4ce2b3c87dcac1ee6495d41ad886/compiler/GHC/Builtin/Types.hs#L380[wires in] some types, which the compiler builds itself.
 
-The starting scope of this RFC abstracts over these designs: acceptance holds for any starting scope, whichever of them provides it.
+The starting scope of this RFC abstracts over these designs: acceptance holds for any well-formed starting scope, whichever of them provides it.
 
 === Keywords and Names
 

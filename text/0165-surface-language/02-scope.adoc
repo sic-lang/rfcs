@@ -18,13 +18,13 @@ A starting scope latexmath:[\mathtt{S}] provides four things:
 * For each of its names latexmath:[\mathtt{x}], a term latexmath:[\mathtt{S}(\mathtt{x})] of the core, which the name stands for.
 * For every name latexmath:[\mathtt{x}], a name latexmath:[\mathsf{core}_{\mathtt{S}}(\mathtt{x})] of the core, which a constant defined by a file under the name latexmath:[\mathtt{x}] takes.
 
-Its signature is well formed, well used and well owned, by the judgments of the https://github.com/sic-lang/rfcs/blob/type-system/text/0036-type-system/15-typing.adoc[typing], of the https://github.com/sic-lang/rfcs/blob/type-system/text/0036-type-system/17-usage.adoc[usage] and of the https://github.com/sic-lang/rfcs/blob/type-system/text/0036-type-system/18-ownership.adoc[ownership]; the term of each of its names is in the empty scope, so that it has no variable, and holds no level variable, since a definition of a file has none; its names of the core are distinct for distinct names; and no entry of its signature introduces the name of the core of a name that is not one of its names, so that every name that is not a name of latexmath:[\mathtt{S}] can be defined by a file:
+A starting scope is well formed, written latexmath:[{\vdash \mathtt{S}}], when its signature is well formed, well used and well owned, by the judgments of the https://github.com/sic-lang/rfcs/blob/type-system/text/0036-type-system/15-typing.adoc[typing], of the https://github.com/sic-lang/rfcs/blob/type-system/text/0036-type-system/17-usage.adoc[usage] and of the https://github.com/sic-lang/rfcs/blob/type-system/text/0036-type-system/18-ownership.adoc[ownership]; the term of each of its names is in the empty scope, so that it has no variable, and holds no level variable, since a definition of a file has none; its names of the core are distinct for distinct names; and no entry of its signature introduces the name of the core of a name that is not one of its names, so that every name that is not a name of latexmath:[\mathtt{S}] can be defined by a file:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \text{⟺} &&(\mathsf{start}_{\mathtt{S}}) \\
-& \quad \mathtt{S} \text{ is a starting scope} \\
+& \quad {\vdash \mathtt{S}} \\
 & \quad \text{and} \\
 & \qquad {\vdash \Sigma_{\mathtt{S}}} \\
 & \qquad {\vdash \Sigma_{\mathtt{S}} \mathrel{▶}} \\
