@@ -18,7 +18,7 @@ A term uses only the variables of its scope, each applied to an argument for eac
 
 === Terms
 
-A term in a scope is one of thirteen cases:
+A term in a scope is one of fourteen cases:
 
 [latexmath]
 ++++
@@ -38,6 +38,7 @@ A term in a scope is one of thirteen cases:
 & \qquad \mathsf{refl}.\{s;\ l\}_A(t) \\
 & \qquad \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u) \\
 & \qquad \mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u) \\
+& \qquad \mathsf{proj}_\zeta(T_1,\ T_2,\ t,\ \bar t) \\
 & \qquad \mathsf{coind}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a,\ t_1,\ t_2,\ (\bar x;\ x_1,\ x_2).\, \bar A,\ t,\ \bar g)
 \end{aligned}
 ++++
@@ -56,6 +57,7 @@ The cases are:
 * A proof latexmath:[{\mathsf{refl}.\{s;\ l\}_A(t)}] of the equality of the term latexmath:[t] of the type latexmath:[A] with itself, which carries the type of its term and the quality and the level of the sort of this type, as the equality does, so that the term determines its type.
 * A transport latexmath:[{\mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u)}] of the term latexmath:[u] along the proof latexmath:[t] of the equality of the terms latexmath:[t_1] and latexmath:[t_2] of the type latexmath:[A], with the motive latexmath:[{x.\, C}] of the sort latexmath:[\kappa], which binds the variable latexmath:[x], with an empty telescope, and whose term latexmath:[C] is in the scope extended by it: the transport carries the type and the two terms of the equality, so that the term determines its type, and the sort of its motive, so that the reduction reads whether the motive is a proposition.
 * A proof latexmath:[{\mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u)}] of the equality of the propositions latexmath:[A] and latexmath:[B] of the level latexmath:[l], from two terms, each over a new variable, the hypothesis, with an empty telescope: the term latexmath:[t], a proof of latexmath:[B] over a proof latexmath:[x] of latexmath:[A], and the term latexmath:[u], a proof of latexmath:[A] over a proof latexmath:[y] of latexmath:[B], each in the scope extended by its variable; the proof carries the level and the two propositions, so that the term determines its type.
+* A projection latexmath:[{\mathsf{proj}_\zeta(T_1,\ T_2,\ t,\ \bar t)}] of the proof latexmath:[t] of the equality of two instances latexmath:[T_1] and latexmath:[T_2] of a declared type, at the position latexmath:[\zeta] of its declaration, a proof of the equality of the types of a field, of an argument or of the result of a destructor at the two instances, from the terms latexmath:[\bar t]: for a field, the fields before it at the first instance, and for an argument or the result of a destructor, the term of the first instance that the destructor observes, followed by the arguments before it, or by all the arguments for the result, at the second instance; the projection carries the two instances, so that the term determines its type.
 * A proof latexmath:[{\mathsf{coind}(T,\ t_1,\ t_2,\ (\bar x;\ x_1,\ x_2).\, \bar A,\ t,\ \bar g)}] by coinduction of the equality of the terms latexmath:[t_1] and latexmath:[t_2] of the instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}] of a codata type, with the relations latexmath:[\bar A], a term for each type of the block of latexmath:[D], the first one first, as the arguments latexmath:[\bar t] are, each a proposition in the scope extended by the variables latexmath:[\bar x], one for each parameter that varies of its type, and by two new variables latexmath:[x_1] and latexmath:[x_2], the two terms that it relates, all with empty telescopes, the proof latexmath:[t] that the relation of latexmath:[D] relates latexmath:[t_1] and latexmath:[t_2], and the branches latexmath:[\bar g] of the destructors, one for each destructor of each type of the block, in the order of the declaration, each over two terms of the type of its destructor, the hypothesis that its relation relates them and the arguments of the destructor at the first term, then, when its telescope differs at the two terms, its arguments at the second term and the hypotheses that the two telescopes and the arguments at the two terms are equal, and, when its result differs, the hypothesis that the two results are equal types: the proof carries its instance and its two terms, so that the term determines its type.
 
 The levels of a term use only the level variables of the entry of the signature in which it appears, and none when it appears in no entry.
@@ -66,6 +68,15 @@ The arguments latexmath:[\bar t] of a telescope are a term for each of its entri
 ++++
 \begin{aligned}
 & \bar t \mathrel{::=} () \mid (t,\ \bar t) &&(\mathsf{syntax}_{\bar t})
+\end{aligned}
+++++
+
+The position latexmath:[\zeta] of a projection is the field latexmath:[i] of a constructor latexmath:[c], written latexmath:[c.i], the argument latexmath:[i] of a destructor latexmath:[d], written latexmath:[d.i], or the result of a destructor latexmath:[d], written latexmath:[d], the fields and the arguments numbered from latexmath:[1], the first one first:
+
+[latexmath]
+++++
+\begin{aligned}
+& \zeta \mathrel{::=} c.i \mid d.i \mid d &&(\mathsf{syntax}_\zeta)
 \end{aligned}
 ++++
 

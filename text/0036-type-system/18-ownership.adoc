@@ -139,7 +139,7 @@ Each branch, checked in the mode latexmath:[{m_{ji} = m \odot p_{ji}}] of the gr
 ++++
 
 An equality is a type, and has the least ownership, as an instance of a declared type.
-A proof of an equality, by reflexivity, by the extensionality of the propositions or by coinduction, has the ownership latexmath:[{11}^{\mathsf{p}}] of a new value, as a constructor, since every erasure replaces it by latexmath:[\text{↯}], a value that refers to no address.
+A proof of an equality, by reflexivity, by the extensionality of the propositions, by a projection or by coinduction, has the ownership latexmath:[{11}^{\mathsf{p}}] of a new value, as a constructor, since every erasure replaces it by latexmath:[\text{↯}], a value that refers to no address.
 A transport has the ownership of its term latexmath:[u], in the mode of the transport, since every erasure keeps only this term.
 None of these rules checks the parts that every erasure removes, as the rule of an instance checks none of its arguments and the rule of a recursor none of its motives:
 
@@ -150,6 +150,7 @@ None of these rules checks the parts that every erasure removes, as the rule of 
 \frac{}{\Sigma;\ \varphi \vdash \mathsf{refl}.\{s;\ l\}_A(t) \mathrel{◀} {11}^{\mathsf{p}};\ m}\;(\mathsf{refl}_{\sim◀}) \\[2em]
 \frac{\Sigma;\ \varphi \vdash u \mathrel{◀} p;\ m}{\Sigma;\ \varphi \vdash \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u) \mathrel{◀} p;\ m}\;(\mathsf{transp}_{◀}) \\[2em]
 \frac{}{\Sigma;\ \varphi \vdash \mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u) \mathrel{◀} {11}^{\mathsf{p}};\ m}\;(\mathsf{propext}_{◀}) \\[2em]
+\frac{}{\Sigma;\ \varphi \vdash \mathsf{proj}_\zeta(T_1,\ T_2,\ t,\ \bar t) \mathrel{◀} {11}^{\mathsf{p}};\ m}\;(\mathsf{proj}_{◀}) \\[2em]
 \frac{}{\Sigma;\ \varphi \vdash \mathsf{coind}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a,\ t_1,\ t_2,\ (\bar x;\ x_1,\ x_2).\, \bar A,\ t,\ \bar g) \mathrel{◀} {11}^{\mathsf{p}};\ m}\;(\mathsf{coind}_{◀})
 \end{gathered}
 ++++

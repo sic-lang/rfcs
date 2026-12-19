@@ -48,6 +48,7 @@ A substitution latexmath:[\sigma] of the first order gives a term latexmath:[\si
 & {=} \\
 & \quad \mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u)[\sigma] \\
 & \quad \mathsf{propext}.\{l\}(A[\sigma],\ B[\sigma],\ x.\, t[\sigma],\ y.\, u[\sigma]) \\[1em]
+& \mathsf{proj}_\zeta(T_1,\ T_2,\ t,\ \bar t)[\sigma] = \mathsf{proj}_\zeta(T_1[\sigma],\ T_2[\sigma],\ t[\sigma],\ \bar t[\sigma]) \\[1em]
 & {=} \\
 & \quad \mathsf{coind}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a,\ t_1,\ t_2,\ (\bar x;\ x_1,\ x_2).\, \bar A,\ t,\ \bar g)[\sigma] \\
 & \quad \mathsf{coind}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a[\sigma],\ t_1[\sigma],\ t_2[\sigma],\ (\bar x;\ x_1,\ x_2).\, \bar A[\sigma],\ t[\sigma],\ \bar g[\sigma]) \\[1em]
@@ -126,6 +127,7 @@ A substitution latexmath:[\theta] of the second order gives each variable latexm
 & {=} \\
 & \quad \mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u)[\theta] \\
 & \quad \mathsf{propext}.\{l\}(A[\theta],\ B[\theta],\ x.\, t[\theta],\ y.\, u[\theta]) \\[1em]
+& \mathsf{proj}_\zeta(T_1,\ T_2,\ t,\ \bar t)[\theta] = \mathsf{proj}_\zeta(T_1[\theta],\ T_2[\theta],\ t[\theta],\ \bar t[\theta]) \\[1em]
 & {=} \\
 & \quad \mathsf{coind}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a,\ t_1,\ t_2,\ (\bar x;\ x_1,\ x_2).\, \bar A,\ t,\ \bar g)[\theta] \\
 & \quad \mathsf{coind}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a[\theta],\ t_1[\theta],\ t_2[\theta],\ (\bar x;\ x_1,\ x_2).\, \bar A[\theta],\ t[\theta],\ \bar g[\theta]) \\[1em]
@@ -291,6 +293,9 @@ It instantiates the level of a sort, and the levels of every term, argument, mot
 & \quad \mathsf{propext}.\{l_1[\bar l' / \bar l]\}( \\
 & \qquad A[\bar l' / \bar l],\ B[\bar l' / \bar l], \\
 & \qquad x.\, t[\bar l' / \bar l],\ y.\, u[\bar l' / \bar l]) \\[1em]
+& {=} \\
+& \quad \mathsf{proj}_\zeta(T_1,\ T_2,\ t,\ \bar t)[\bar l' / \bar l] \\
+& \quad \mathsf{proj}_\zeta(T_1[\bar l' / \bar l],\ T_2[\bar l' / \bar l],\ t[\bar l' / \bar l],\ \bar t[\bar l' / \bar l]) \\[1em]
 & {=} \\
 & \quad \mathsf{coind}(D.\{\bar s;\ \bar l_1;\ \bar p\}\ \bar a,\ t_1,\ t_2,\ (\bar x;\ x_1,\ x_2).\, \bar A,\ t,\ \bar g)[\bar l' / \bar l] \\
 & \quad \mathsf{coind}( \\
