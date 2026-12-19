@@ -1,0 +1,68 @@
+= Scope
+:stem: latexmath
+
+This annex defines the starting scope of a file, the names in scope at each of its definitions, and the files whose names are well scoped.
+It builds on the xref:./01-syntax.adoc[syntax].
+
+== Definitions
+
+This section defines the starting scopes, then the names in scope in a file, then the well-scoped files.
+
+=== Starting Scopes
+
+A file is read in a starting scope latexmath:[\mathtt{S}], which gives the names that the file starts with and what they stand for in the core of https://github.com/sic-lang/rfcs/pull/36[RFC 0036].
+A starting scope latexmath:[\mathtt{S}] provides four things:
+
+* A signature latexmath:[\Sigma_{\mathtt{S}}] of the core, which holds the entries that its names stand for.
+* A finite set of names, the names of latexmath:[\mathtt{S}], written latexmath:[{\mathtt{x} \in \mathtt{S}}].
+* For each of its names latexmath:[\mathtt{x}], a term latexmath:[\mathtt{S}(\mathtt{x})] of the core, which the name stands for.
+* For every name latexmath:[\mathtt{x}], a name latexmath:[\mathsf{core}_{\mathtt{S}}(\mathtt{x})] of the core, which a constant defined by a file under the name latexmath:[\mathtt{x}] takes.
+
+Its signature is well formed, well used and well owned, by the judgments of the https://github.com/sic-lang/rfcs/blob/type-system/text/0036-type-system/15-typing.adoc[typing], of the https://github.com/sic-lang/rfcs/blob/type-system/text/0036-type-system/17-usage.adoc[usage] and of the https://github.com/sic-lang/rfcs/blob/type-system/text/0036-type-system/18-ownership.adoc[ownership]; the term of each of its names is in the empty scope, so that it has no variable, and holds no level variable, since a definition of a file has none; its names of the core are distinct for distinct names; and no entry of its signature introduces the name of the core of a name that is not one of its names, so that every name that is not a name of latexmath:[\mathtt{S}] can be defined by a file:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟺} &&(\mathsf{start}_{\mathtt{S}}) \\
+& \quad \mathtt{S} \text{ is a starting scope} \\
+& \quad \text{and} \\
+& \qquad {\vdash \Sigma_{\mathtt{S}}} \\
+& \qquad {\vdash \Sigma_{\mathtt{S}} \mathrel{▶}} \\
+& \qquad {\vdash \Sigma_{\mathtt{S}} \mathrel{◀}} \\
+& \qquad \forall \mathtt{x} \in \mathtt{S}.\ \mathtt{S}(\mathtt{x}) \text{ is a term in the empty scope without level variable} \\
+& \qquad \forall \mathtt{x}, \mathtt{y}.\ \mathsf{core}_{\mathtt{S}}(\mathtt{x}) = \mathsf{core}_{\mathtt{S}}(\mathtt{y}) \implies \mathtt{x} = \mathtt{y} \\
+& \qquad \forall \mathtt{x} \notin \mathtt{S}.\ \text{no entry of } \Sigma_{\mathtt{S}} \text{ introduces } \mathsf{core}_{\mathtt{S}}(\mathtt{x})
+\end{aligned}
+++++
+
+=== Names in Scope
+
+The names in scope after a file are the names of its starting scope and the names that its definitions define:
+
+[latexmath]
+++++
+\begin{aligned}
+& \mathsf{scope}_{\mathtt{S}}(\varepsilon) = \{\mathtt{x} \mid \mathtt{x} \in \mathtt{S}\} &&(\mathsf{scope}_{\mathtt{F}}) \\
+& \mathsf{scope}_{\mathtt{S}}(\mathtt{F},\ \mathtt{x}\ \texttt{:}\ \mathtt{A}\ \texttt{:=}\ \mathtt{t}) = \mathsf{scope}_{\mathtt{S}}(\mathtt{F}) \cup \{\mathtt{x}\}
+\end{aligned}
+++++
+
+The names in scope at a definition are the names in scope after the definitions above it.
+
+=== Well-Scoped Files
+
+A file is well scoped in a starting scope when each of its definitions defines a name that is not in scope at it, and names in its type and in its body only names in scope at it, so that a name has one meaning in a file, and a definition names neither itself nor a definition below it:
+
+[latexmath]
+++++
+\begin{aligned}
+& \mathtt{S} \vdash \varepsilon \text{ scoped} &&(\mathsf{scoped}_{\mathtt{F}}) \\[1em]
+& \text{⟺} \\
+& \quad \mathtt{S} \vdash \mathtt{F},\ \mathtt{x}\ \texttt{:}\ \mathtt{A}\ \texttt{:=}\ \mathtt{t} \text{ scoped} \\
+& \quad \text{and} \\
+& \qquad \mathtt{S} \vdash \mathtt{F} \text{ scoped} \\
+& \qquad \mathtt{x} \notin \mathsf{scope}_{\mathtt{S}}(\mathtt{F}) \\
+& \qquad \mathtt{A} \in \mathsf{scope}_{\mathtt{S}}(\mathtt{F}) \\
+& \qquad \mathtt{t} \in \mathsf{scope}_{\mathtt{S}}(\mathtt{F})
+\end{aligned}
+++++

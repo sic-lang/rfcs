@@ -1,0 +1,115 @@
+= Syntax
+:stem: latexmath
+
+This annex defines the source files of the surface language, their lexical structure, the grammar of a file and its definitions, and the text of a file, with the properties that relate the text to the grammar.
+It builds on no other annex.
+
+== Notation
+
+This section fixes the letters and the conventions of the formulas of the annexes.
+
+A letter in typewriter type denotes an object of the surface language, and a letter in italic type an object of the core of https://github.com/sic-lang/rfcs/pull/36[RFC 0036], with the letters and the notation of its https://github.com/sic-lang/rfcs/blob/type-system/text/0036-type-system/01-notation.adoc[annex Notation], so that a formula that relates the two languages tells their objects apart by their type.
+The table below gives the letters of the objects of the surface language.
+
+.Letters of the objects of the surface language
+[cols=",",options="header",]
+|===
+|Letters |Denote
+|latexmath:[w] |Sequences of bytes, among them the source files
+|latexmath:[{\mathtt{x}, \mathtt{y}}] |Names
+|latexmath:[{\mathtt{A}, \mathtt{t}}] |Terms, latexmath:[\mathtt{A}] being the type of a definition and latexmath:[\mathtt{t}] its body
+|latexmath:[\mathtt{d}] |Definitions
+|latexmath:[\mathtt{F}] |Files, the sequences of definitions
+|latexmath:[\mathtt{S}] |Starting scopes
+|===
+
+A variable left free in a formula is universally quantified over the kind that its letter names, and a formula is named in its last column, after what it defines or states, with the letter of the kind of objects that it is about as index.
+A formula too long for one line is written in prefix form, its operator alone on a line and its operands on the lines below, indented.
+An operation defined by cases writes its cases one per line: the first case that matches its arguments applies, and the last one may be written latexmath:[{\dots \text{ otherwise}}], for the arguments that no case before it matches.
+
+== Definitions
+
+This section defines the source files, their lexical structure, their grammar, the abstract syntax of a file and its text.
+
+=== Source Files
+
+A source file is a sequence of bytes latexmath:[w], which encodes a text in https://www.rfc-editor.org/rfc/rfc3629[UTF-8], without a byte order mark.
+The grammar of the xref:#grammar[next section] gives the sequences of bytes that are source files: it uses only the bytes of printable ASCII that its rules name and the line feed, so that a source file holds no other byte, and each of its bytes is a character.
+
+=== Lexical Structure
+
+A source file is made of names, of the two symbols `:` and `:=`, of spaces and of line feeds.
+A name is an ASCII letter followed by ASCII letters, digits and underscores, and is a maximal run of these bytes: the byte that follows a name is never one of them.
+Two names are the same name when they have the same bytes, so that the case of a letter tells names apart.
+The symbols `:` and `:=` are symbols of the language, and no name holds a byte of a symbol, nor a byte other than a letter, a digit or an underscore.
+
+=== Grammar
+
+The grammar of a source file is written in the https://www.rfc-editor.org/rfc/rfc5234[Augmented Backus–Naur Form] of RFC 5234, whose core rules give `ALPHA`, the ASCII letters, `DIGIT`, the ASCII digits, and `LF`, the line feed, in its Appendix B.1; a quoted string stands for its bytes, and the strings of the grammar hold no letter, so that the insensitivity to case of the quoted strings of RFC 5234 does not apply to them:
+
+.Grammar of a source file
+[source,abnf]
+----
+file       = *definition
+definition = name " : " term " := " term LF
+term       = name
+name       = ALPHA *(ALPHA / DIGIT / "_")
+----
+
+The sequences of bytes that the rule `file` derives are written latexmath:[\mathcal{L}(\text{file})], and they are the source files of the language.
+The layout is part of the grammar: each definition is on a line of its own, ended by a line feed, with exactly one space on each side of `:` and of `:=`, and a file holds no other space, no other whitespace and no empty line.
+The empty sequence of bytes is the source file of no definition.
+
+=== Files and Definitions
+
+A term is a name, a definition latexmath:[{\mathtt{x}\ \texttt{:}\ \mathtt{A}\ \texttt{:=}\ \mathtt{t}}] defines the name latexmath:[\mathtt{x}], of the type latexmath:[\mathtt{A}], by the body latexmath:[\mathtt{t}], and a file is either empty, written latexmath:[\varepsilon], or a file latexmath:[\mathtt{F}] followed by a definition latexmath:[\mathtt{d}], written latexmath:[{\mathtt{F},\ \mathtt{d}}]:
+
+[latexmath]
+++++
+\begin{aligned}
+& \mathtt{t} \mathrel{::=} \mathtt{x} &&(\mathsf{syntax}_{\mathtt{t}}) \\[1em]
+& \mathtt{d} \mathrel{::=} \mathtt{x}\ \texttt{:}\ \mathtt{A}\ \texttt{:=}\ \mathtt{t} &&(\mathsf{syntax}_{\mathtt{d}}) \\[1em]
+& \mathtt{F} \mathrel{::=} \varepsilon \mid \mathtt{F},\ \mathtt{d} &&(\mathsf{syntax}_{\mathtt{F}})
+\end{aligned}
+++++
+
+The definitions of a file are in the order of its text, the first one first, and the definitions above a definition are those before it.
+
+=== Text
+
+The text of a term, of a definition and of a file is the sequence of bytes that writes it in the layout of the grammar, latexmath:[{w_1 \cdot w_2}] being the concatenation of the sequences latexmath:[w_1] and latexmath:[w_2], a quoted string its bytes, and latexmath:[\text{LF}] the line feed:
+
+[latexmath]
+++++
+\begin{aligned}
+& \mathsf{text}(\mathtt{x}) = \mathtt{x} &&(\mathsf{text}_{\mathtt{t}}) \\[1em]
+& {=} &&(\mathsf{text}_{\mathtt{d}}) \\
+& \quad \mathsf{text}(\mathtt{x}\ \texttt{:}\ \mathtt{A}\ \texttt{:=}\ \mathtt{t}) \\
+& \quad \mathtt{x} \cdot \texttt{" : "} \cdot \mathsf{text}(\mathtt{A}) \cdot \texttt{" := "} \cdot \mathsf{text}(\mathtt{t}) \cdot \text{LF} \\[1em]
+& \mathsf{text}(\varepsilon) = \varepsilon &&(\mathsf{text}_{\mathtt{F}}) \\
+& \mathsf{text}(\mathtt{F},\ \mathtt{d}) = \mathsf{text}(\mathtt{F}) \cdot \mathsf{text}(\mathtt{d})
+\end{aligned}
+++++
+
+== Properties
+
+The source files are exactly the texts of the files, and the text of a file determines the file, so that the grammar is unambiguous and a source file has one file:
+
+[latexmath]
+++++
+\begin{aligned}
+& w \in \mathcal{L}(\text{file}) \iff \exists \mathtt{F}.\ w = \mathsf{text}(\mathtt{F}) &&(\mathsf{grammar}_{\mathtt{F}}) \\[1em]
+& \mathsf{text}(\mathtt{F}_1) = \mathsf{text}(\mathtt{F}_2) \implies \mathtt{F}_1 = \mathtt{F}_2 &&(\mathsf{unambiguous}_{\mathtt{F}})
+\end{aligned}
+++++
+
+A source file encodes a text in UTF-8 without a byte order mark, since its bytes are ASCII:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{encoding}_w) \\
+& \quad w \in \mathcal{L}(\text{file}) \\
+& \quad w \text{ encodes a text in UTF-8 and does not start with the byte order mark}
+\end{aligned}
+++++
