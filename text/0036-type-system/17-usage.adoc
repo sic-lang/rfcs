@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the judgment of usage, which checks how a term uses the variables of its scope, in a mode, the usage of the entries of a signature, and their properties.
-It builds on the xref:./05-modes.adoc[modes], the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], the xref:./10-grade-vectors.adoc[grade vectors], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings] and the xref:./14-recursive-results.adoc[recursive results] of the fields of a constructor.
+It builds on the xref:./05-modes.adoc[modes], the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], the xref:./10-grade-vectors.adoc[grade vectors], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings], the xref:./14-recursive-results.adoc[recursive results] of the fields of a constructor and the steps of the transport in the xref:./16-reduction.adoc[reduction], whose usage its properties state.
 
 == Definitions
 
@@ -325,3 +325,31 @@ In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resu
 ++++
 
 This property shows what the rule of a corecursor requires of the branch of a recursive destructor, whose observation resumes its position: the usage of the corecursor bounds its uses by those of the branch plus its own, as the uses of the corecursor resumed.
+
+In a signature whose entries use the variables as their grades allow, a step of a transport at its head keeps the usage of the transport, when the constructor or the observation that the step reads carries the qualities and the grades of the instances of its cast: the reduct uses the variables as the term of the transport does, since the types and the proofs that the step adds use none, checked in the mode latexmath:[{00}^{\mathsf{m}}], the transports that it adds use the variables of their terms only, and the fields, the arguments and the term that it casts keep the grades that the declaration gives them at these qualities and grades, which two instances with the same head share, as two equal instances do by latexmath:[(D_\equiv)] of the xref:./15-typing.adoc#equal-terms[typing].
+A step below a cast keeps the usage of the cast when the step of its part keeps the usage of the part:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{transp}_{\longrightarrow▶}.\mathsf{head}) \\
+& \quad \text{and} \\
+& \qquad \vdash \Sigma \mathrel{▶} \\
+& \qquad \text{or} \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{U\longrightarrow}) \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{\kappa\longrightarrow}) \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{c\longrightarrow}) \text{ with } \bar s'' = \bar s' \text{ and } \bar p'' = \bar p' \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{d\longrightarrow}) \text{ with } \bar s'' = \bar s' \text{ and } \bar p'' = \bar p' \\
+& \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \\
+& \quad \Sigma;\ \gamma \vdash u \mathrel{▶} m \\[1em]
+& \text{⟹} &&(\mathsf{transp}_{\longrightarrow▶}.\mathsf{below}) \\
+& \quad \text{and} \\
+& \qquad \text{or} \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{T_1\longrightarrow}) \text{ from } \Sigma \vdash t' \longrightarrow u' \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{T_2\longrightarrow}) \text{ from } \Sigma \vdash t' \longrightarrow u' \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{u\longrightarrow}) \text{ from } \Sigma \vdash t' \longrightarrow u' \\
+& \qquad \forall \gamma',\ m'.\ \Sigma;\ \gamma' \vdash t' \mathrel{▶} m' \implies \Sigma;\ \gamma' \vdash u' \mathrel{▶} m' \\
+& \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \\
+& \quad \Sigma;\ \gamma \vdash u \mathrel{▶} m
+\end{aligned}
+++++
