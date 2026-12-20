@@ -92,12 +92,13 @@ A data type latexmath:[D_j] of a type declaration latexmath:[{\mathsf{data}.\{\b
 \end{aligned}
 ++++
 
-A codata type latexmath:[D_j] of a type declaration latexmath:[{\mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots}] of the signature, whose destructors are latexmath:[\bar d_j], has likewise, at a closed instance latexmath:[T], the sort latexmath:[\kappa[T\]] and the destructors of its declaration at the instance of its variables and at the arguments of its parameters:
+A codata type latexmath:[D_j] of a type declaration latexmath:[{\mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots}] of the signature, whose destructors are latexmath:[\bar d_j], has likewise, at a closed instance latexmath:[T], the sort latexmath:[\kappa[T\]], the destructors of its declaration at the instance of its variables and at the arguments of its parameters, and the sorts latexmath:[\bar\kappa_{\bar d_j}[T\]] that its declaration records for the arguments and the result of each of its destructors, in order, at the instance of its variables:
 
 [latexmath]
 ++++
 \begin{aligned}
-& \bar d_j[T] = \bar d_j[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p][\bar a / \Delta] &&(\mathsf{inst}_{\bar d})
+& \bar d_j[T] = \bar d_j[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p][\bar a / \Delta] &&(\mathsf{inst}_{\bar d}) \\
+& \bar\kappa_{\bar d_j}[T] = \bar\kappa_{\bar d_j}[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p]
 \end{aligned}
 ++++
 
@@ -907,7 +908,7 @@ The unfolding latexmath:[\mathsf{unfold}^\Theta_n(S)] relates two closed telesco
 \end{aligned}
 ++++
 
-The unfolding latexmath:[\mathsf{unfold}^{\bar d}_n(S)] relates likewise two sequences of closed destructors when their first destructors have the same name, the same grades and ownerships and the same recorded sorts, their arguments are related telescopes, their results at equal arguments are related at the sort that they record, and the destructors after them are related at each pair of equal abstractions for them, as in the clause latexmath:[(\mathsf{ty}_{\bar d|})]:
+The unfolding latexmath:[\mathsf{unfold}^{\bar d}_n(S)] relates likewise two sequences of closed destructors when their first destructors have the same name and the same grades and ownerships, their arguments are related telescopes, their results at equal arguments are related at the sort that they record, and the destructors after them are related at each pair of equal abstractions for them, as in the clause latexmath:[(\mathsf{ty}_{\bar d|})]:
 
 [latexmath]
 ++++
@@ -919,7 +920,6 @@ The unfolding latexmath:[\mathsf{unfold}^{\bar d}_n(S)] relates likewise two seq
 & \qquad (d : (\Theta_2 : \bar\kappa_2 \vdash B_2 : \kappa_{B_2} \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d_2)) \\
 & \quad \mathsf{unfold}^{\bar d}_n(S) \\
 & \quad \text{and} \\
-& \qquad \bar\kappa_1 = \bar\kappa_2 \text{ and } \kappa_{B_1} = \kappa_{B_2} \\
 & \qquad (\Theta_1,\ \Theta_2,\ \bar\kappa_1) \in \mathsf{unfold}^\Theta_n(S) \\
 & \qquad (\Theta_1,\ G_\Theta) \in \mathsf{ty}(U_n) \\
 & \qquad \forall (\bar t_1,\ \bar t_2) \in G_\Theta.\ (B_1[\bar t_1 / \bar x],\ B_2[\bar t_2 / \bar x]) \in S[\kappa_{B_1}]_\Downarrow \\
@@ -929,7 +929,7 @@ The unfolding latexmath:[\mathsf{unfold}^{\bar d}_n(S)] relates likewise two seq
 \end{aligned}
 ++++
 
-The unfolding latexmath:[\mathsf{unfold}_n(S)] relates two sorts of the same quality at levels of the same value, the types of latexmath:[U_n] that latexmath:[(\mathsf{ty}_U)] and latexmath:[(\mathsf{ty}_\Omega)] give, and two instances of a type of a block, which are types of latexmath:[U_n], at the same qualities latexmath:[\bar s'] and the same grades latexmath:[\bar p'], whose constructors have related fields at the same recorded sorts, by latexmath:[(\mathsf{inst}_T)], or whose destructors are related; the structural equality latexmath:[\mathsf{struct}(U_n)] is the greatest relation that its unfolding contains, the one that contains every such relation, as in the fixed point theorem of https://doi.org/10.2140/pjm.1955.5.285[Tarski]:
+The unfolding latexmath:[\mathsf{unfold}_n(S)] relates two sorts of the same quality at levels of the same value, the types of latexmath:[U_n] that latexmath:[(\mathsf{ty}_U)] and latexmath:[(\mathsf{ty}_\Omega)] give, and two instances of a type of a block, which are types of latexmath:[U_n], at the same qualities latexmath:[\bar s'] and the same grades latexmath:[\bar p'], whose constructors have related fields at the same recorded sorts, by latexmath:[(\mathsf{inst}_T)], or whose destructors are related at the same recorded sorts, by latexmath:[(\mathsf{inst}_{\bar d})], which the unfolding compares for every destructor, since the destructors after one whose result is empty at some arguments are related at no abstraction; the structural equality latexmath:[\mathsf{struct}(U_n)] is the greatest relation that its unfolding contains, the one that contains every such relation, as in the fixed point theorem of https://doi.org/10.2140/pjm.1955.5.285[Tarski]:
 
 [latexmath]
 ++++
@@ -947,7 +947,9 @@ The unfolding latexmath:[\mathsf{unfold}_n(S)] relates two sorts of the same qua
 & \qquad \qquad \quad (\Theta_{ji}[T_1],\ \Theta_{ji}[T_2],\ \bar\kappa_{ji}[T_1]) \in \mathsf{unfold}^\Theta_n(S) \\
 & \qquad \text{⟹} \\
 & \qquad \quad D_j \text{ is a codata type} \\
-& \qquad \quad (\bar d_j[T_1],\ \bar d_j[T_2]) \in \mathsf{unfold}^{\bar d}_n(S) \\[1em]
+& \qquad \quad \text{and} \\
+& \qquad \qquad \bar\kappa_{\bar d_j}[T_1] = \bar\kappa_{\bar d_j}[T_2] \\
+& \qquad \qquad (\bar d_j[T_1],\ \bar d_j[T_2]) \in \mathsf{unfold}^{\bar d}_n(S) \\[1em]
 & \text{⟺} &&(\mathsf{struct}_\nu) \\
 & \quad (v_1,\ v_2) \in \mathsf{struct}(U_n) \\
 & \quad \exists S.\ S \subseteq \mathsf{unfold}_n(S) \text{ and } (v_1,\ v_2) \in S
