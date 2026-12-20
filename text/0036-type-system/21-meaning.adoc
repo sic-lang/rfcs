@@ -1568,6 +1568,20 @@ A closed cast between two structurally equal types of a universe is equal to its
 \end{aligned}
 ++++
 
+The meaning of an observation does not depend on the instance of its type that it carries, beyond the qualities of this instance, which tell whether the result of its destructor is a proposition: the xref:./16-reduction.adoc#definitions[steps] of an observation of a corecursor and of a cast read neither the levels, nor the grades, nor the arguments of this instance, and the step below an observation keeps it:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{obs}_{\mathsf{inst}}) \\
+& \quad \text{and} \\
+& \qquad d \text{ is a destructor of a codata type } D \text{ of } \Sigma \\
+& \qquad \forall k \in \{1, 2\}.\ T_k = D.\{\bar s';\ \bar l_k;\ \bar p_k\}\ \bar a_k \text{ is a closed instance} \\
+& \qquad \Sigma \vDash t.(T_1.d)(\bar t) \equiv u : B \\
+& \quad \Sigma \vDash t.(T_2.d)(\bar t) \equiv u : B
+\end{aligned}
+++++
+
 A meaningful signature has xref:./08-syntax.adoc[distinct] names, as a well-formed one does, so that the computation is deterministic, by latexmath:[{(\mathsf{det}_{\Downarrow})}]; and the meaning is exact for the proofs: two closed terms are equal proofs of a proposition exactly when each of them is a proof of it, as the rule latexmath:[(\mathsf{irr})] says:
 
 [latexmath]
@@ -1653,7 +1667,7 @@ The soundness of the rules of the transport and of the projections rests on the 
 
 * a transport whose motive is a proposition is a proof of the second instance of its motive, which has the truth of the first; a closed transport whose motive is a type of a universe xref:./16-reduction.adoc#definitions[steps] to the cast of its term between the two instances of its motive, or is this cast, or differs from it only in its proof, which no step reads but to build the projections of the casts of its parts, so that latexmath:[(\mathsf{transp})], latexmath:[(\mathsf{transp}_\equiv)], latexmath:[(\mathsf{transp}_U)] and latexmath:[(\mathsf{transp}_\mathsf{same})] hold by latexmath:[(\mathsf{cast}_\vDash)], each side being equal to its term;
 * in latexmath:[(\mathsf{transp}_c)], the cast of the constructor is equal to the constructor, by latexmath:[(\mathsf{cast}_\vDash)], and the constructor at the second instance has fields equal to those of the first, by latexmath:[(\mathsf{cast}_\vDash)] at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.c)] equates, which latexmath:[(\mathsf{eq}_c)] relates at any instances of their type;
-* in latexmath:[(\mathsf{transp}_d)], the observation of the cast is that of its term, by latexmath:[(\mathsf{cast}_\vDash)], at arguments equal to their casts back, at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.d.i)] equates, and the cast of the observation is equal to the observation by latexmath:[(\mathsf{cast}_\vDash)] at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.d)] equates, two observations by the same destructor of equal terms at equal arguments being equal whatever the instances that they carry, which no step reads;
+* in latexmath:[(\mathsf{transp}_d)], the observation of the cast is that of its term, by latexmath:[(\mathsf{cast}_\vDash)], at arguments equal to their casts back, at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.d.i)] equates, and the cast of the observation is equal to the observation by latexmath:[(\mathsf{cast}_\vDash)] at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.d)] equates, two observations by the same destructor of equal terms at equal arguments being equal, by the soundness of latexmath:[(d_\equiv)], whatever the instances at the same qualities that they carry, by latexmath:[(\mathsf{obs}_{\mathsf{inst}})];
 * the projections are proofs of equalities that latexmath:[(\mathsf{true}_{\mathsf{proj}}.c)], latexmath:[(\mathsf{true}_{\mathsf{proj}}.d.i)] and latexmath:[(\mathsf{true}_{\mathsf{proj}}.d)] make true, the terms that they cast being equal to their casts by latexmath:[(\mathsf{cast}_\vDash)], at the earlier projections.
 
 Under an interpretation that interprets its signature, a term in the empty context computes, at every assignment of its level variables, to a constructor of the data type of its type, at an instance of this data type, when its type computes to an instance of a data type in a universe, and to no constructor when its type computes to a sort.
