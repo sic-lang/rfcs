@@ -1533,9 +1533,9 @@ As in the rules latexmath:[(\mathsf{proj}_c)], latexmath:[(\mathsf{proj}_{d.i})]
 \begin{aligned}
 & \text{⟹} &&(\mathsf{true}_{\mathsf{proj}}.c) \\
 & \quad \text{and} \\
-& \qquad D_j \text{ is a data type of } \Sigma \text{ and } c_{ji} \text{ a constructor of } D_j \\
+& \qquad D_j \text{ is a data type of } \Sigma \text{ and } c_{jh} \text{ a constructor of } D_j \\
 & \qquad \forall k \in \{1, 2\}.\ T_k = D_j.\{\bar s';\ \bar l_k;\ \bar p'\}\ \bar a_k \text{ is a closed instance} \\
-& \qquad \forall k \in \{1, 2\}.\ \Theta_k = \Theta_{ji}[T_k] \text{ and } \bar\kappa_k = \bar\kappa_{ji}[T_k] \\
+& \qquad \forall k \in \{1, 2\}.\ \Theta_k = \Theta_{jh}[T_k] \text{ and } \bar\kappa_k = \bar\kappa_{jh}[T_k] \\
 & \qquad \Sigma \vDash T_1 \equiv T_2 : U_l \\
 & \qquad \Sigma;\ \varepsilon \vDash \bar b_1 \equiv \bar b_2 : \Theta_{1<i} \\
 & \quad \Sigma \vDash A_{1i}[\bar b_1 / \Theta_{1<i}] \equiv A_{2i}[\bar b_2 / \Theta_{2<i}] : \kappa_{1i} \\[1em]
