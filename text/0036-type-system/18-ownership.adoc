@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the judgment of ownership, which checks the ownership of the value of a term, in a mode, the ownership of the entries of a signature, and their properties.
-It builds on the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings] and the shapes of the xref:./14-recursive-results.adoc#shapes-of-the-nested-fields[recursive results], which the ownership of a recursor reads.
+It builds on the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings], the shapes of the xref:./14-recursive-results.adoc#shapes-of-the-nested-fields[recursive results], which the ownership of a recursor reads, and the steps of the transport in the xref:./16-reduction.adoc[reduction], whose ownership its properties state.
 
 == Definitions
 
@@ -289,5 +289,31 @@ A signature whose entries have their ownerships, followed by the xref:./13-lifti
 & \qquad \Sigma;\ \mathcal{D} \vdash D \uparrow_\Pi \bar d' \\
 & \qquad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d_D[\bar s' / \bar s,\ \bar p' / \bar p]) = (\bot,\ \dots,\ \bot) \\
 & \quad {}\vdash (\Sigma,\ \mathsf{lifting}_\Pi(\mathcal{D},\ D,\ \bar d')) \mathrel{◀}
+\end{aligned}
+++++
+
+A step of a transport at its head, or of one of the two types of a cast, keeps the ownership of the transport, when the constructor or the observation that the step reads carries the qualities and the grades of the instances of its cast: the reduct has the ownership of the term of the transport, since the ownership reads neither the types nor the proofs, a transport that the step adds has the ownership of its term, and the fields, the arguments and the term that it casts meet the requirements that the declaration gives them at these qualities and grades, which two instances with the same head share, as two equal instances do by latexmath:[(D_\equiv)] of the xref:./15-typing.adoc#equal-terms[typing].
+A step of the term of a cast keeps the ownership of the cast when it keeps the ownership of the term:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{transp}_{\longrightarrow◀}.\mathsf{head}) \\
+& \quad \text{and} \\
+& \qquad \text{or} \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{U\longrightarrow}) \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{T_1\longrightarrow}) \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{T_2\longrightarrow}) \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{\kappa\longrightarrow}) \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{c\longrightarrow}) \text{ with } \bar s'' = \bar s' \text{ and } \bar p'' = \bar p' \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{d\longrightarrow}) \text{ with } \bar s'' = \bar s' \text{ and } \bar p'' = \bar p' \\
+& \qquad \Sigma;\ \varphi \vdash t \mathrel{◀} p;\ m \\
+& \quad \Sigma;\ \varphi \vdash u \mathrel{◀} p;\ m \\[1em]
+& \text{⟹} &&(\mathsf{transp}_{\longrightarrow◀}.\mathsf{below}) \\
+& \quad \text{and} \\
+& \qquad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{u\longrightarrow}) \text{ from } \Sigma \vdash t' \longrightarrow u' \\
+& \qquad \forall p',\ m'.\ \Sigma;\ \varphi \vdash t' \mathrel{◀} p';\ m' \implies \Sigma;\ \varphi \vdash u' \mathrel{◀} p';\ m' \\
+& \qquad \Sigma;\ \varphi \vdash t \mathrel{◀} p;\ m \\
+& \quad \Sigma;\ \varphi \vdash u \mathrel{◀} p;\ m
 \end{aligned}
 ++++
