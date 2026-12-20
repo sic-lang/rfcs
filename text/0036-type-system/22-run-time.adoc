@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the relation of run time between the closed terms of a closed type and the values that their erasure computes, which states what the erasure of a term computes when it runs, the validity at run time of a term in a context, which extends it to open terms, the programs that realize a signature, and their properties, among them the fundamental lemma of the run time, by which a term typed and used in the mode latexmath:[{11}^{\mathsf{m}}] is valid at run time, the soundness of the extraction, by which the erasure of a closed term computes what the term computes, its conservation of the bindings, by which this erasure reads each variable as the run-time multiplicity of its grade allows, and its uniqueness, by which the value of this erasure does not share what it owns alone.
-It builds on the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], with the instances of the entries, the xref:./17-usage.adoc[usage], the xref:./18-ownership.adoc[ownership], the xref:./15-typing.adoc[typing], the xref:./19-erasure.adoc[erasure], the xref:./20-evaluation.adoc[evaluation] and the xref:./21-meaning.adoc[meaning], which gives each closed canonical type its xref:./21-meaning.adoc#relations-of-run-time[relation of run time].
+It builds on the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], with the instances of the entries, the xref:./17-usage.adoc[usage], the xref:./18-ownership.adoc[ownership], the xref:./15-typing.adoc[typing], the xref:./16-reduction.adoc[reduction], by the steps of the transport, the xref:./19-erasure.adoc[erasure], the xref:./20-evaluation.adoc[evaluation] and the xref:./21-meaning.adoc[meaning], which gives each closed canonical type its xref:./21-meaning.adoc#relations-of-run-time[relation of run time].
 
 == Definitions
 
@@ -164,7 +164,20 @@ This is the fundamental lemma of the run time: what the erasure of the term comp
 ++++
 
 The lemma covers the equality and its proofs, which the erasure replaces by latexmath:[\text{↯}], as the terms of a universe and of a proposition, which are related to every address.
-It covers the transport, which the erasure replaces by the erasure of its term, whose usage the transport has, through the truth of the equality, latexmath:[(\mathsf{ty}_\sim)]: a proof of the equality of the two terms of the transport makes them equal terms, so that the two instances of its motive are equal types, which have the same relations of run time, latexmath:[(\vDash_{\mathsf{type}\equiv})], and the value that the erasure of its term computes, which the motive at the first term relates to this term, is related to the transport by the motive at the second, since the transport reduces to its term when the sort of its motive has the quality latexmath:[U], and is a proof, related to every address, otherwise.
+It covers the transport, which the erasure replaces by the erasure of its term, whose usage the transport has: a transport whose motive is a proposition is a proof, related to every address, and a closed transport whose motive is a type of a universe computes as the cast of its term between the two instances of its motive, along the xref:./16-reduction.adoc#definitions[steps] of the transport and of the cast, so that the value that the erasure of its term computes, which the motive at the first term relates to this term, is related to the transport by the motive at the second.
+A proof of the equality of the two terms of the transport makes them equal terms, through the truth of the equality, latexmath:[(\mathsf{ty}_\sim)], so that the two instances of its motive are structurally equal types, latexmath:[(\vDash_{\mathsf{type}\equiv})], which have the same relations of run time, by latexmath:[(\mathsf{struct}.\circledR)] of the xref:./21-meaning.adoc#properties[meaning]; the case of the transport is then that a closed cast between two such types is related at the second to every address to which its term is related at the first, whatever its proof: the cast computes to its term between two sorts, to the constructor at its second type applied to the casts of the fields of its term between two instances of a data type, the fields being related at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.c)] equates, and is a canonical term between two instances of a codata type, whose observations are the casts of the observations of its term at the arguments cast back, at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.d.i)] and latexmath:[(\mathsf{true}_{\mathsf{proj}}.d)] equate:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\circledR_{\mathsf{cast}}) \\
+& \quad \text{and} \\
+& \qquad \Sigma \vDash T_1 \equiv T_2 : U_l \\
+& \qquad e \text{ is a closed term} \\
+& \qquad u \circledR_H \ell : T_1 \\
+& \quad \mathsf{transp}(U_l,\ T_1,\ T_2,\ x.\, x : U_l,\ e,\ u) \circledR_H \ell : T_2
+\end{aligned}
+++++
 
 A value of a codata type is a closure or a xref:./20-evaluation.adoc#definitions[resumed value], which the relation of run time of the type reads alike, by its observations, which latexmath:[(\beta_\Downarrow.\varkappa)] evaluates through the value that a resumed value wraps; a resumed value holds the closure of its resumption, so that latexmath:[(\mathsf{cons}_{\lfloor\rfloor}.\mathsf{data})] does not read it, and has the reach and the claims of latexmath:[(\mathsf{reach}_\ell.\varkappa)], latexmath:[(\mathsf{claim}.\varkappa)] and latexmath:[(\mathsf{claim}.\varkappa\mathsf{scope})], which latexmath:[(\mathsf{uniq}_{\lfloor\rfloor})] reads, so that the statements below read the resumed values without change.
 
