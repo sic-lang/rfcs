@@ -206,22 +206,30 @@ The fields read the family on the support of latexmath:[\mathcal{I}] only, and h
 Here latexmath:[\Theta_{j'i}[T'\]] is the fields of the constructor latexmath:[c_{j'i}] at the instance and the arguments of latexmath:[T'], by latexmath:[(\mathsf{inst}_T)].
 The clause takes the datum as given, rather than from the meaning of the parameters that vary: the meaning of a parameter whose type lives at the level of the block or above is not defined when the relations of this level are, so that a relation read from it would make the graph of the level refer to itself; the datum that the meaning of the xref:#fields-of-a-block[fields of a block] gives relates the instances at equal arguments.
 
-The canonical terms of an instance of a codata type are its corecursors, at any instance of its type, as for the constructors, and two of them are equal when their observations are related by the equality latexmath:[G] of the destructors of the type: the observations latexmath:[\mathsf{obs}(v)] of a corecursor latexmath:[v] of the instance latexmath:[T_v] it carries are the closed abstractions latexmath:[{\bar x.\, v.(T_v.d)(\bar x)}], one for each destructor latexmath:[d], over the variables of its arguments, so that two corecursors are equal when their observations at equal arguments are equal, as the partial equivalence relations of the types of functions relate them; a proposition declared as a codata type is true when latexmath:[G] relates some abstractions to themselves, so that each of its destructors has a result at all its arguments:
+The canonical terms of an instance of a codata type are its corecursors, at any instance of its type, as for the constructors, and the xref:./16-reduction.adoc#definitions[casts] between two instances of its type with the same head at its sort, which the reduction does not step, since their observations compute them, and which carry their second type; two of them are equal when their observations are related by the equality latexmath:[G] of the destructors of the type: the observations latexmath:[\mathsf{obs}(v)] of a canonical term latexmath:[v] of the instance latexmath:[T_v] it carries are the closed abstractions latexmath:[{\bar x.\, v.(T_v.d)(\bar x)}], one for each destructor latexmath:[d], over the variables of its arguments, so that two canonical terms are equal when their observations at equal arguments are equal, as the partial equivalence relations of the types of functions relate them; a proposition declared as a codata type is true when latexmath:[G] relates some abstractions to themselves, so that each of its destructors has a result at all its arguments:
 
 [latexmath]
 ++++
 \begin{aligned}
+& \text{⟺} &&(\mathsf{canonical}_d) \\
+& \quad v \text{ is a canonical term of an instance of } D_j \\
+& \quad \text{or} \\
+& \qquad v \text{ is a corecursor of an instance of } D_j \\
+& \qquad \text{and} \\
+& \qquad \quad v = \mathsf{transp}(U_l,\ T_1,\ T_2,\ x.\, x : U_l,\ e,\ u) \\
+& \qquad \quad T_1 \text{ and } T_2 \text{ are instances of } D_j \\
+& \qquad \quad T_1 \text{ and } T_2 \text{ have the same head at } U_l \text{ in } \Sigma \\[1em]
 & = &&(\mathsf{eq}_d) \\
 & \quad \mathsf{eq}_d(D_j,\ G) \\
 & \quad \{(v,\ v') \mid \\
 & \qquad \text{and} \\
-& \qquad \quad v \text{ and } v' \text{ are corecursors of instances of } D_j \\
+& \qquad \quad v \text{ and } v' \text{ are canonical terms of instances of } D_j \\
 & \qquad \quad (\mathsf{obs}(v),\ \mathsf{obs}(v')) \in G\} \\[1em]
 & \mathsf{true}_d(G) \iff \exists \bar a.\ (\bar a,\ \bar a) \in G &&(\mathsf{true}_d)
 \end{aligned}
 ++++
 
-The instances of the types of a block of codata types are given together, since the result of a recursive destructor of one is an instance of another, as for the data types: given a datum latexmath:[\mathcal{I}] of the instances of the block and the equality latexmath:[G_{j'}(\bar R,\ T')] of the destructors of each type latexmath:[D_{j'}] at the instance latexmath:[T'], which relates the results of each recursive destructor by the relation that latexmath:[\bar R] gives their instance, the equality of the instances is the greatest family that respects latexmath:[\mathcal{I}] and is consistent with latexmath:[(\mathsf{eq}_d)] on the support of latexmath:[\mathcal{I}], the one that contains every such family whose related terms latexmath:[(\mathsf{eq}_d)] relates, as in the fixed point theorem of https://doi.org/10.2140/pjm.1955.5.285[Tarski], so that two terms are equal when their observations are, as far as they are observed, and the truth of the propositions the greatest family of truths that respects latexmath:[\mathcal{I}] and is consistent with latexmath:[(\mathsf{true}_d)] on its support:
+The instances of the types of a block of codata types are given together, since the result of a recursive destructor of one is an instance of another, as for the data types: given a datum latexmath:[\mathcal{I}] of the instances of the block and the equality latexmath:[G_{j'}(\bar R,\ T')] of the destructors of each type latexmath:[D_{j'}] at the instance latexmath:[T'], which relates the results of each recursive destructor by the relation that latexmath:[\bar R] gives their instance, the equality of the instances is the greatest family that respects latexmath:[\mathcal{I}] and is consistent with latexmath:[(\mathsf{eq}_d)] on the support of latexmath:[\mathcal{I}], the one that contains every such family whose related terms latexmath:[(\mathsf{eq}_d)] relates, as in the fixed point theorem of https://doi.org/10.2140/pjm.1955.5.285[Tarski], so that two terms are equal when their observations are, as far as they are observed, which is their bisimilarity, the equality of the coinductive values of https://doi.org/10.1007/978-3-642-03741-2_9[McBride's coinduction in observational type theory] (section 7), for the corecursors and the casts alike, and the truth of the propositions the greatest family of truths that respects latexmath:[\mathcal{I}] and is consistent with latexmath:[(\mathsf{true}_d)] on its support:
 
 [latexmath]
 ++++
@@ -542,14 +550,14 @@ The relations of the instances of the types of a block are given together, as th
 \end{aligned}
 ++++
 
-The canonical terms of an instance of a codata type are its corecursors, and a corecursor is related to an address when the relation latexmath:[J] of the destructors of the type relates its observations latexmath:[\mathsf{obs}(v)] to it:
+The canonical terms of an instance of a codata type are its corecursors and the casts between two of its instances with the same head, by latexmath:[(\mathsf{canonical}_d)], and such a term is related to an address when the relation latexmath:[J] of the destructors of the type relates its observations latexmath:[\mathsf{obs}(v)] to it:
 
 [latexmath]
 ++++
 \begin{aligned}
 & = &&(\circledR_d) \\
 & \quad \circledR_d(D_j,\ J) \\
-& \quad \{(H,\ v,\ \ell) \mid v \text{ is a corecursor of an instance of } D_j \text{ and } (H,\ \mathsf{obs}(v),\ \ell) \in J\}
+& \quad \{(H,\ v,\ \ell) \mid v \text{ is a canonical term of an instance of } D_j \text{ and } (H,\ \mathsf{obs}(v),\ \ell) \in J\}
 \end{aligned}
 ++++
 
