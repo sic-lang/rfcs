@@ -1525,34 +1525,46 @@ The structural equality of the types of a sort is a partial equivalence relation
 ++++
 
 The formulas that read the equality of two types rest on these properties: latexmath:[(\vDash_{\mathsf{type}\equiv})] gives two equal closed types the same equality of terms and the same relations of run time by latexmath:[(\mathsf{struct}.\mathsf{eq})] and latexmath:[(\mathsf{struct}.\circledR)], and the equality of the terms of a universe, latexmath:[(\mathsf{ty}_U)], is a partial equivalence relation by latexmath:[(\mathsf{per}_{\mathsf{struct}}.\mathsf{symm})] and latexmath:[(\mathsf{per}_{\mathsf{struct}}.\mathsf{trans})].
-An equality of two types of a universe is then true, by latexmath:[(\mathsf{ty}_\sim)], when the two types are structurally equal and have a common relation of run time, so that each xref:./15-typing.adoc#terms[projection] of a true equality of two instances of a declared type is a true equality, at its direction in the typing: with the notations of the rules latexmath:[(\mathsf{proj}_c)], latexmath:[(\mathsf{proj}_{d.i})] and latexmath:[(\mathsf{proj}_d)] of the typing, at two closed instances latexmath:[T_1] and latexmath:[T_2] of a type latexmath:[D] in latexmath:[U_l], the types of a field at equal terms of the fields before it are equal terms of its sort, and so are the types of an argument of a destructor at equal terms of the arguments before it, at the second instance and at the first, and its results at equal arguments, at the first instance and at the second, the destructors before it observing at the two instances two equal terms latexmath:[u_1] and latexmath:[u_2]:
+An equality of two types of a universe is then true, by latexmath:[(\mathsf{ty}_\sim)], when the two types are structurally equal and have a common relation of run time, so that each xref:./15-typing.adoc#terms[projection] of a true equality of two instances of a declared type is a true equality, at its direction in the typing: at two closed instances latexmath:[T_1] and latexmath:[T_2] of a type latexmath:[D_j] in latexmath:[U_l], the types of a field at equal terms latexmath:[\bar b_1] and latexmath:[\bar b_2] of the fields before it are equal terms of its sort, and so are the types of an argument of a destructor at equal terms of the arguments before it, at the second instance and at the first, and its results at equal arguments, at the first instance and at the second, the destructors before it observing at the two instances two equal terms latexmath:[u_1] and latexmath:[u_2].
+As in the rules latexmath:[(\mathsf{proj}_c)], latexmath:[(\mathsf{proj}_{d.i})] and latexmath:[(\mathsf{proj}_d)] of the typing, latexmath:[A_{ki}] is the type of the entry latexmath:[i] of the telescope latexmath:[\Theta_k], latexmath:[\kappa_{ki}] the sort of latexmath:[\bar\kappa_k] for this entry and latexmath:[\Theta_{k<i}] the entries before it:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \text{⟹} &&(\mathsf{true}_{\mathsf{proj}}.c) \\
 & \quad \text{and} \\
-& \qquad D \text{ is a data type of } \Sigma \\
+& \qquad D_j \text{ is a data type of } \Sigma \text{ and } c_{ji} \text{ a constructor of } D_j \\
+& \qquad \forall k \in \{1, 2\}.\ T_k = D_j.\{\bar s';\ \bar l_k;\ \bar p'\}\ \bar a_k \text{ is a closed instance} \\
+& \qquad \forall k \in \{1, 2\}.\ \Theta_k = \Theta_{ji}[T_k] \text{ and } \bar\kappa_k = \bar\kappa_{ji}[T_k] \\
 & \qquad \Sigma \vDash T_1 \equiv T_2 : U_l \\
-& \qquad c \text{ is a constructor of } D \\
-& \qquad \Sigma;\ \varepsilon \vDash \bar t \equiv \bar t' : \Theta_{1<i} \\
-& \quad \Sigma \vDash A_{1i}[\bar t / \Theta_{1<i}] \equiv A_{2i}[\bar t' / \Theta_{2<i}] : \kappa_{1i} \\[1em]
+& \qquad \Sigma;\ \varepsilon \vDash \bar b_1 \equiv \bar b_2 : \Theta_{1<i} \\
+& \quad \Sigma \vDash A_{1i}[\bar b_1 / \Theta_{1<i}] \equiv A_{2i}[\bar b_2 / \Theta_{2<i}] : \kappa_{1i} \\[1em]
 & \text{⟹} &&(\mathsf{true}_{\mathsf{proj}}.d.i) \\
 & \quad \text{and} \\
-& \qquad D \text{ is a codata type of } \Sigma \\
+& \qquad D_j \text{ is a codata type of } \Sigma \\
+& \qquad \forall k \in \{1, 2\}.\ T_k = D_j.\{\bar s';\ \bar l_k;\ \bar p'\}\ \bar a_k \text{ is a closed instance} \\
+& \qquad \forall k \in \{1, 2\}. \\
+& \qquad \quad {=} \\
+& \qquad \qquad \bar d_j[T_k] \\
+& \qquad \qquad (\bar d_{k1} \mid d : (\Theta'_k : \bar\kappa_k \vdash B'_k : \kappa_{B_k} \mathrel{◀} \psi_k) \mathrel{▶} p_k;\ q_k \mathrel{◀} \varsigma_k \mid \bar d_{k2}) \\
+& \qquad \forall k \in \{1, 2\}.\ \Theta_k = \Theta'_k[u_k.T_k / \bar d_{k1}] \\
 & \qquad \Sigma \vDash T_1 \equiv T_2 : U_l \\
-& \qquad d \text{ is a destructor of } D \\
 & \qquad \Sigma \vDash u_1 \equiv u_2 : T_1 \\
-& \qquad \Sigma;\ \varepsilon \vDash \bar t \equiv \bar t' : \Theta_{2<i} \\
-& \quad \Sigma \vDash A_{2i}[\bar t / \Theta_{2<i}] \equiv A_{1i}[\bar t' / \Theta_{1<i}] : \kappa_{1i} \\[1em]
+& \qquad \Sigma;\ \varepsilon \vDash \bar b_2 \equiv \bar b_1 : \Theta_{2<i} \\
+& \quad \Sigma \vDash A_{2i}[\bar b_2 / \Theta_{2<i}] \equiv A_{1i}[\bar b_1 / \Theta_{1<i}] : \kappa_{1i} \\[1em]
 & \text{⟹} &&(\mathsf{true}_{\mathsf{proj}}.d) \\
 & \quad \text{and} \\
-& \qquad D \text{ is a codata type of } \Sigma \\
+& \qquad D_j \text{ is a codata type of } \Sigma \\
+& \qquad \forall k \in \{1, 2\}.\ T_k = D_j.\{\bar s';\ \bar l_k;\ \bar p'\}\ \bar a_k \text{ is a closed instance} \\
+& \qquad \forall k \in \{1, 2\}. \\
+& \qquad \quad {=} \\
+& \qquad \qquad \bar d_j[T_k] \\
+& \qquad \qquad (\bar d_{k1} \mid d : (\Theta'_k : \bar\kappa_k \vdash B'_k : \kappa_{B_k} \mathrel{◀} \psi_k) \mathrel{▶} p_k;\ q_k \mathrel{◀} \varsigma_k \mid \bar d_{k2}) \\
+& \qquad \forall k \in \{1, 2\}.\ \Theta_k = \Theta'_k[u_k.T_k / \bar d_{k1}] \text{ and } B_k = B'_k[u_k.T_k / \bar d_{k1}] \\
 & \qquad \Sigma \vDash T_1 \equiv T_2 : U_l \\
-& \qquad d \text{ is a destructor of } D \\
 & \qquad \Sigma \vDash u_1 \equiv u_2 : T_1 \\
-& \qquad \Sigma;\ \varepsilon \vDash \bar t' \equiv \bar t : \Theta_1 \\
-& \quad \Sigma \vDash B_1[\bar t' / \Theta_1] \equiv B_2[\bar t / \Theta_2] : \kappa_{B_1}
+& \qquad \Sigma;\ \varepsilon \vDash \bar b_1 \equiv \bar b_2 : \Theta_1 \\
+& \quad \Sigma \vDash B_1[\bar b_1 / \Theta_1] \equiv B_2[\bar b_2 / \Theta_2] : \kappa_{B_1}
 \end{aligned}
 ++++
 
