@@ -48,7 +48,8 @@ The computation, the equality latexmath:[\mathsf{eq}] and the meaning of the jud
 
 A closed canonical type latexmath:[v] is known by its canonical terms and by their equality latexmath:[\mathsf{eq}(v)], a relation between closed terms, which the sorts, the data types, the codata types and the equalities give, together with the types themselves.
 The graph latexmath:[\mathsf{ty}(U_n)] of the universe latexmath:[U_n] relates each of its types latexmath:[v] to the equality latexmath:[R] of its canonical terms, written latexmath:[{(v,\ R) \in \mathsf{ty}(U_n)}], and the graph latexmath:[\mathsf{ty}(\Omega_n)] of the universe of propositions latexmath:[\Omega_n] relates each of its propositions latexmath:[v] to its truth latexmath:[\tau], written latexmath:[{(v,\ \tau) \in \mathsf{ty}(\Omega_n)}].
-A graph gives one type at a time, and two types are equal when they have the same equality of terms and, in each program, the same relations of run time, which the graph latexmath:[\mathsf{rt}_{\mathcal{P}}(U_n)] of the xref:#relations-of-run-time[relations of run time] in the program latexmath:[\mathcal{P}] gives at each level together with latexmath:[\mathsf{ty}(U_n)], so that two types that the typing does not equate may be equal in the meaning, such as two data types without constructors.
+A graph gives one type at a time, and the graph latexmath:[\mathsf{rt}_{\mathcal{P}}(U_n)] of the xref:#relations-of-run-time[relations of run time] in the program latexmath:[\mathcal{P}] gives each type its relation of run time at each level together with latexmath:[\mathsf{ty}(U_n)].
+Two types are equal when they have the same structure, by the xref:#structural-equality-of-the-types[structural equality of the types], which compares two instances of declared types by their declarations, their qualities, their grades and the types of their fields or of their destructors, and not by the equality of their terms: two data types without constructors are equal only when they are instances of the same declaration whose fields are equal, although they have the same terms, and two instances at grades that differ only in a position that no run time reads are different types, although they have the same relations of run time.
 The value latexmath:[[\![l\]\!\]] of a level latexmath:[l] without variables is its xref:./06-levels.adoc[value] under any assignment.
 
 The closed terms of a type that is not a proposition are equal when they compute to canonical terms that the equality of its canonical terms relates, and those of a proposition when it is true:
@@ -62,7 +63,8 @@ The closed terms of a type that is not a proposition are equal when they compute
 \end{aligned}
 ++++
 
-A universe is a type of the universe above its level, whose terms are the types of the universe below, equal when they have the same equality of terms and, in each program, a common relation of run time, and a universe of propositions one whose terms are the propositions of the universe below, equal when they have the same truth:
+A universe is a type of the universe above its level, whose terms are the types of the universe below, equal when they are xref:#structural-equality-of-the-types[structurally equal] and have, in each program, a common relation of run time, and a universe of propositions one whose terms are the propositions of the universe below, equal when they have the same truth.
+The relation of run time is read for each type of a universe, and not only for two types, since the relations of run time of a field and the run time of a term read the relation of their type, which the structural equality does not ensure: the graph of the equality admits a field whose type is a proposition at a grade with a use at run time, which the graph of run time does not; two structurally equal types that have relations of run time have the same ones, by latexmath:[(\mathsf{struct}.\circledR)], so that the relation is common to them:
 
 [latexmath]
 ++++
@@ -70,7 +72,7 @@ A universe is a type of the universe above its level, whose terms are the types 
 & \in &&(\mathsf{ty}_U) \\
 & \quad (U_l,\ \{(A,\ B) \mid \\
 & \qquad \text{and} \\
-& \qquad \quad \exists R.\ (A,\ R) \in \mathsf{ty}(U_{n - 1}) \text{ and } (B,\ R) \in \mathsf{ty}(U_{n - 1}) \\
+& \qquad \quad (A,\ B) \in \mathsf{struct}(U_{n - 1}) \\
 & \qquad \quad \forall \mathcal{P}.\ \exists Q.\ (A,\ Q) \in \mathsf{rt}_{\mathcal{P}}(U_{n - 1}) \text{ and } (B,\ Q) \in \mathsf{rt}_{\mathcal{P}}(U_{n - 1})\}) \\
 & \quad \mathsf{ty}(U_n) \text{ if } [\![l]\!] + 1 = n \\[1em]
 & \in &&(\mathsf{ty}_\Omega) \\
@@ -79,22 +81,24 @@ A universe is a type of the universe above its level, whose terms are the types 
 \end{aligned}
 ++++
 
-A data type latexmath:[D_j] of a type declaration latexmath:[{\mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots}] of the signature, whose constructors are latexmath:[c_{j1} : \Theta_{j1} : \bar\kappa_{j1} \mid \dots \mid c_{j n_j} : \Theta_{j n_j} : \bar\kappa_{j n_j}], has, at a closed instance latexmath:[{T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a}], the sort and the fields of its declaration at the xref:./09-substitution.adoc#instances-of-the-entries[instance] of its variables and at the arguments of its parameters:
+A data type latexmath:[D_j] of a type declaration latexmath:[{\mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots}] of the signature, whose constructors are latexmath:[c_{j1} : \Theta_{j1} : \bar\kappa_{j1} \mid \dots \mid c_{j n_j} : \Theta_{j n_j} : \bar\kappa_{j n_j}], has, at a closed instance latexmath:[{T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a}], the sort, the fields and the sorts of the fields of its declaration at the xref:./09-substitution.adoc#instances-of-the-entries[instance] of its variables and at the arguments of its parameters:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \kappa[T] = \kappa[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] &&(\mathsf{inst}_T) \\
-& \Theta_{ji}[T] = \Theta_{ji}[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p][\bar a / \Delta]
+& \Theta_{ji}[T] = \Theta_{ji}[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p][\bar a / \Delta] \\
+& \bar\kappa_{ji}[T] = \bar\kappa_{ji}[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p]
 \end{aligned}
 ++++
 
-A codata type latexmath:[D_j] of a type declaration latexmath:[{\mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots}] of the signature, whose destructors are latexmath:[\bar d_j], has likewise, at a closed instance latexmath:[T], the sort latexmath:[\kappa[T\]] and the destructors of its declaration at the instance of its variables and at the arguments of its parameters:
+A codata type latexmath:[D_j] of a type declaration latexmath:[{\mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots}] of the signature, whose destructors are latexmath:[\bar d_j], has likewise, at a closed instance latexmath:[T], the sort latexmath:[\kappa[T\]], the destructors of its declaration at the instance of its variables and at the arguments of its parameters, and the sorts latexmath:[\bar\kappa_{\bar d_j}[T\]] that its declaration records for the arguments and the result of each of its destructors, in order, at the instance of its variables:
 
 [latexmath]
 ++++
 \begin{aligned}
-& \bar d_j[T] = \bar d_j[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p][\bar a / \Delta] &&(\mathsf{inst}_{\bar d})
+& \bar d_j[T] = \bar d_j[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p][\bar a / \Delta] &&(\mathsf{inst}_{\bar d}) \\
+& \bar\kappa_{\bar d_j}[T] = \bar\kappa_{\bar d_j}[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p]
 \end{aligned}
 ++++
 
@@ -206,22 +210,30 @@ The fields read the family on the support of latexmath:[\mathcal{I}] only, and h
 Here latexmath:[\Theta_{j'i}[T'\]] is the fields of the constructor latexmath:[c_{j'i}] at the instance and the arguments of latexmath:[T'], by latexmath:[(\mathsf{inst}_T)].
 The clause takes the datum as given, rather than from the meaning of the parameters that vary: the meaning of a parameter whose type lives at the level of the block or above is not defined when the relations of this level are, so that a relation read from it would make the graph of the level refer to itself; the datum that the meaning of the xref:#fields-of-a-block[fields of a block] gives relates the instances at equal arguments.
 
-The canonical terms of an instance of a codata type are its corecursors, at any instance of its type, as for the constructors, and two of them are equal when their observations are related by the equality latexmath:[G] of the destructors of the type: the observations latexmath:[\mathsf{obs}(v)] of a corecursor latexmath:[v] of the instance latexmath:[T_v] it carries are the closed abstractions latexmath:[{\bar x.\, v.(T_v.d)(\bar x)}], one for each destructor latexmath:[d], over the variables of its arguments, so that two corecursors are equal when their observations at equal arguments are equal, as the partial equivalence relations of the types of functions relate them; a proposition declared as a codata type is true when latexmath:[G] relates some abstractions to themselves, so that each of its destructors has a result at all its arguments:
+The canonical terms of an instance of a codata type are its corecursors, at any instance of its type, as for the constructors, and the xref:./16-reduction.adoc#definitions[casts] between two instances of its type with the same head at its sort, which the reduction does not step, since their observations compute them, and which carry their second type; two of them are equal when their observations are related by the equality latexmath:[G] of the destructors of the type: the observations latexmath:[\mathsf{obs}(v)] of a canonical term latexmath:[v] of the instance latexmath:[T_v] it carries are the closed abstractions latexmath:[{\bar x.\, v.(T_v.d)(\bar x)}], one for each destructor latexmath:[d], over the variables of its arguments, so that two canonical terms are equal when their observations at equal arguments are equal, as the partial equivalence relations of the types of functions relate them; a proposition declared as a codata type is true when latexmath:[G] relates some abstractions to themselves, so that each of its destructors has a result at all its arguments:
 
 [latexmath]
 ++++
 \begin{aligned}
+& \text{⟺} &&(\mathsf{canonical}_d) \\
+& \quad v \text{ is a canonical term of an instance of } D_j \\
+& \quad \text{or} \\
+& \qquad v \text{ is a corecursor of an instance of } D_j \\
+& \qquad \text{and} \\
+& \qquad \quad v = \mathsf{transp}(U_l,\ T_1,\ T_2,\ x.\, x : U_l,\ e,\ u) \\
+& \qquad \quad T_1 \text{ and } T_2 \text{ are instances of } D_j \\
+& \qquad \quad T_1 \text{ and } T_2 \text{ have the same head at } U_l \text{ in } \Sigma \\[1em]
 & = &&(\mathsf{eq}_d) \\
 & \quad \mathsf{eq}_d(D_j,\ G) \\
 & \quad \{(v,\ v') \mid \\
 & \qquad \text{and} \\
-& \qquad \quad v \text{ and } v' \text{ are corecursors of instances of } D_j \\
+& \qquad \quad v \text{ and } v' \text{ are canonical terms of instances of } D_j \\
 & \qquad \quad (\mathsf{obs}(v),\ \mathsf{obs}(v')) \in G\} \\[1em]
 & \mathsf{true}_d(G) \iff \exists \bar a.\ (\bar a,\ \bar a) \in G &&(\mathsf{true}_d)
 \end{aligned}
 ++++
 
-The instances of the types of a block of codata types are given together, since the result of a recursive destructor of one is an instance of another, as for the data types: given a datum latexmath:[\mathcal{I}] of the instances of the block and the equality latexmath:[G_{j'}(\bar R,\ T')] of the destructors of each type latexmath:[D_{j'}] at the instance latexmath:[T'], which relates the results of each recursive destructor by the relation that latexmath:[\bar R] gives their instance, the equality of the instances is the greatest family that respects latexmath:[\mathcal{I}] and is consistent with latexmath:[(\mathsf{eq}_d)] on the support of latexmath:[\mathcal{I}], the one that contains every such family whose related terms latexmath:[(\mathsf{eq}_d)] relates, as in the fixed point theorem of https://doi.org/10.2140/pjm.1955.5.285[Tarski], so that two terms are equal when their observations are, as far as they are observed, and the truth of the propositions the greatest family of truths that respects latexmath:[\mathcal{I}] and is consistent with latexmath:[(\mathsf{true}_d)] on its support:
+The instances of the types of a block of codata types are given together, since the result of a recursive destructor of one is an instance of another, as for the data types: given a datum latexmath:[\mathcal{I}] of the instances of the block and the equality latexmath:[G_{j'}(\bar R,\ T')] of the destructors of each type latexmath:[D_{j'}] at the instance latexmath:[T'], which relates the results of each recursive destructor by the relation that latexmath:[\bar R] gives their instance, the equality of the instances is the greatest family that respects latexmath:[\mathcal{I}] and is consistent with latexmath:[(\mathsf{eq}_d)] on the support of latexmath:[\mathcal{I}], the one that contains every such family whose related terms latexmath:[(\mathsf{eq}_d)] relates, as in the fixed point theorem of https://doi.org/10.2140/pjm.1955.5.285[Tarski], so that two terms are equal when their observations are, as far as they are observed, which is their bisimilarity, the equality of the coinductive values of https://doi.org/10.1007/978-3-642-03741-2_9[McBride's coinduction in observational type theory] (section 7), for the corecursors and the casts alike, and the truth of the propositions the greatest family of truths that respects latexmath:[\mathcal{I}] and is consistent with latexmath:[(\mathsf{true}_d)] on its support:
 
 [latexmath]
 ++++
@@ -475,6 +487,7 @@ The relations that a nesting holds are any relations, so that an abstraction tha
 ++++
 
 At each level latexmath:[n], the relations latexmath:[\mathsf{ty}(U_n)], latexmath:[\mathsf{ty}(\Omega_n)], latexmath:[\mathsf{ty}(s_n)[\bar\lambda\]], of the telescopes, latexmath:[\mathsf{ty}(s_n)[\bar{\mathcal{O}}\]], of the destructors, and latexmath:[\mathsf{ty}(s_n)[\lambda\]] and latexmath:[\mathsf{ty}(s_n)[\Lambda\]], of the nestings, where latexmath:[\mathsf{ty}(s_n)] is the graph without position, are the least relations with these clauses, given the relations of the levels below latexmath:[n], which the clauses read for the universes of these levels and for the fields and the results of destructors whose types are of a sort below latexmath:[s_n], while latexmath:[(\mathsf{ty}_\sim)] reads the type of an equality in latexmath:[\mathsf{ty}(U_n)] or latexmath:[\mathsf{ty}(\Omega_n)], at its own level, with which it is defined, as a proposition declared as a codata type reads its destructors; the levels are defined one after the other, and at each level a least relation defines the equality of the terms of each type it gives together with the types themselves.
+The xref:#structural-equality-of-the-types[structural equality] of the types of the level latexmath:[n] is defined after these relations and those of xref:#relations-of-run-time[run time] of this level, and the clause latexmath:[(\mathsf{ty}_U)] of the level latexmath:[n + 1] reads it.
 The fields of an instance whose nesting has no position and the results of its destructors whose nesting has none are of types given before its block, its recursive fields and the results of its recursive destructors have the relations that the clauses latexmath:[(\mathsf{ty}_D)] and latexmath:[(\mathsf{ty}_d)] give them, and its nested fields and the results of its nested destructors are instances of declared types given before its block, which the graph of the nestings reads at these relations, so that its relations are not circular.
 
 A closed canonical type has the equality that a universe gives it, and a proposition the equality of its proofs: all the closed terms when it is true, and none when it is false; a closed canonical type is a proposition when a universe of propositions gives it, and a closed type computes to a proposition when its canonical form is one:
@@ -542,14 +555,14 @@ The relations of the instances of the types of a block are given together, as th
 \end{aligned}
 ++++
 
-The canonical terms of an instance of a codata type are its corecursors, and a corecursor is related to an address when the relation latexmath:[J] of the destructors of the type relates its observations latexmath:[\mathsf{obs}(v)] to it:
+The canonical terms of an instance of a codata type are its corecursors and the casts between two of its instances with the same head, by latexmath:[(\mathsf{canonical}_d)], and such a term is related to an address when the relation latexmath:[J] of the destructors of the type relates its observations latexmath:[\mathsf{obs}(v)] to it:
 
 [latexmath]
 ++++
 \begin{aligned}
 & = &&(\circledR_d) \\
 & \quad \circledR_d(D_j,\ J) \\
-& \quad \{(H,\ v,\ \ell) \mid v \text{ is a corecursor of an instance of } D_j \text{ and } (H,\ \mathsf{obs}(v),\ \ell) \in J\}
+& \quad \{(H,\ v,\ \ell) \mid v \text{ is a canonical term of an instance of } D_j \text{ and } (H,\ \mathsf{obs}(v),\ \ell) \in J\}
 \end{aligned}
 ++++
 
@@ -851,10 +864,105 @@ A closed canonical type has the relation of run time that a universe gives it, a
 \end{aligned}
 ++++
 
+=== Structural Equality of the Types
+
+Two closed canonical types are equal when they have the same structure, as in the observational equality of https://doi.org/10.1145/3719342[CIC^obs of Pujet&#44; Leray and Tabareau], which compares two types by their construction rather than by their terms.
+Two propositions are equal when they have the same truth, as the proof latexmath:[\mathsf{propext}] gives, and two types of a universe when they are two sorts of the same quality at levels of the same value, or two instances of the same declaration at the same qualities and grades, at which the declaration records the same sorts, whose fields, or whose arguments and results of destructors, have equal types at equal terms: the declaration and the fields as in CIC^obs (section 4.1), the grades as in the injectivity of the types of https://doi.org/10.1145/3607862[Abel&#44; Danielsson and Eriksson], and the arguments and the results as the commands and the responses of the interaction structures of https://doi.org/10.1007/978-3-642-03741-2_9[McBride] (section 7).
+A recursive field of an instance is an instance of a type of its block, which the equality compares in turn, as it compares a nested field by the declaration of its type, so that the structural equality of the types of a universe is the greatest relation with these clauses, as the tags of the inductive types in the model of CIC^obs are coinductive streams (section 6.2, equations (1) and (2)), while the equality of the terms and the relations of run time of the data types stay least families: two instances of a recursive type are compared through their recursive fields, instances of the types of the block again, which no least relation relates.
+
+The structural equality latexmath:[\mathsf{struct}(\Omega_n)] of the propositions of latexmath:[\Omega_n] relates two propositions of the same truth:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟺} &&(\mathsf{struct}_\Omega) \\
+& \quad (v_1,\ v_2) \in \mathsf{struct}(\Omega_n) \\
+& \quad \exists \tau_1,\ \tau_2.\ (v_1,\ \tau_1) \in \mathsf{ty}(\Omega_n),\ (v_2,\ \tau_2) \in \mathsf{ty}(\Omega_n) \text{ and } \tau_1 \iff \tau_2
+\end{aligned}
+++++
+
+The structural equality of the types of latexmath:[U_n] reads a relation latexmath:[S] between closed canonical types of latexmath:[U_n] for the types of the sorts of the level latexmath:[n], and the structural equalities of the levels below and of the propositions for the others, which the sort that a declaration records for a field or for a destructor tells; latexmath:[S_\Downarrow] relates two closed types that compute to canonical types that latexmath:[S] relates:
+
+[latexmath]
+++++
+\begin{aligned}
+& S[s_l] = S \text{ if } s = U \text{ and } [\![l]\!] = n &&(\mathsf{struct}_{[\kappa]}) \\
+& S[s_l] = \mathsf{struct}(s_{[\![l]\!]}) \text{ otherwise} \\[1em]
+& (A_1,\ A_2) \in S_\Downarrow \iff \exists v_1,\ v_2.\ A_1 \Downarrow v_1,\ A_2 \Downarrow v_2 \text{ and } (v_1,\ v_2) \in S &&(\mathsf{struct}_\Downarrow)
+\end{aligned}
+++++
+
+The unfolding latexmath:[\mathsf{unfold}^\Theta_n(S)] relates two closed telescopes latexmath:[\Theta_1] and latexmath:[\Theta_2], at the sorts latexmath:[\bar\kappa] that a declaration records for their entries, when their entries have the same grades, their first types are related at the sort of their entry, and their rests at each pair of equal terms of the first type of latexmath:[\Theta_1], since the rest of a telescope depends on the terms of the entries before it:
+
+[latexmath]
+++++
+\begin{aligned}
+& (\varepsilon,\ \varepsilon,\ ()) \in \mathsf{unfold}^\Theta_n(S) &&(\mathsf{struct}_{\Theta\varepsilon}) \\[1em]
+& \in \text{ if} &&(\mathsf{struct}_{\Theta,}) \\
+& \quad ((x : A_1 \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta_1),\ (x : A_2 \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta_2),\ (\kappa_1,\ \bar\kappa)) \\
+& \quad \mathsf{unfold}^\Theta_n(S) \\
+& \quad \text{and} \\
+& \qquad (A_1,\ A_2) \in S[\kappa_1]_\Downarrow \\
+& \qquad \exists v.\ A_1 \Downarrow v \text{ and } (v,\ F) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
+& \qquad \forall (a_1,\ a_2) \in F.\ (\Theta_1[a_1 / x],\ \Theta_2[a_2 / x],\ \bar\kappa) \in \mathsf{unfold}^\Theta_n(S)
+\end{aligned}
+++++
+
+The unfolding latexmath:[\mathsf{unfold}^{\bar d}_n(S)] relates likewise two sequences of closed destructors when their first destructors have the same name and the same grades and ownerships, their arguments are related telescopes, their results at equal arguments are related at the sort that they record, and the destructors after them are related at each pair of equal abstractions for them, as in the clause latexmath:[(\mathsf{ty}_{\bar d|})]:
+
+[latexmath]
+++++
+\begin{aligned}
+& (\varepsilon,\ \varepsilon) \in \mathsf{unfold}^{\bar d}_n(S) &&(\mathsf{struct}_{\bar d\varepsilon}) \\[1em]
+& \in \text{ if} &&(\mathsf{struct}_{\bar d|}) \\
+& \quad ( \\
+& \qquad (d : (\Theta_1 : \bar\kappa_1 \vdash B_1 : \kappa_{B_1} \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d_1), \\
+& \qquad (d : (\Theta_2 : \bar\kappa_2 \vdash B_2 : \kappa_{B_2} \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d_2)) \\
+& \quad \mathsf{unfold}^{\bar d}_n(S) \\
+& \quad \text{and} \\
+& \qquad (\Theta_1,\ \Theta_2,\ \bar\kappa_1) \in \mathsf{unfold}^\Theta_n(S) \\
+& \qquad (\Theta_1,\ G_\Theta) \in \mathsf{ty}(U_n) \\
+& \qquad \forall (\bar t_1,\ \bar t_2) \in G_\Theta.\ (B_1[\bar t_1 / \bar x],\ B_2[\bar t_2 / \bar x]) \in S[\kappa_{B_1}]_\Downarrow \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v.\ B_1[\bar t / \bar x] \Downarrow v \text{ and } (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_{B_1}) \\
+& \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
+& \qquad \forall (a_1,\ a_2) \in W.\ (\bar d_1[a_1 / d],\ \bar d_2[a_2 / d]) \in \mathsf{unfold}^{\bar d}_n(S)
+\end{aligned}
+++++
+
+The unfolding latexmath:[\mathsf{unfold}_n(S)] relates two sorts of the same quality at levels of the same value, the types of latexmath:[U_n] that latexmath:[(\mathsf{ty}_U)] and latexmath:[(\mathsf{ty}_\Omega)] give, and two instances of a type of a block, which are types of latexmath:[U_n], at the same qualities latexmath:[\bar s'] and the same grades latexmath:[\bar p'], whose constructors have related fields at the same recorded sorts, by latexmath:[(\mathsf{inst}_T)], or whose destructors are related at the same recorded sorts, by latexmath:[(\mathsf{inst}_{\bar d})], which the unfolding compares for every destructor, since the destructors after one whose result is empty at some arguments are related at no abstraction; the structural equality latexmath:[\mathsf{struct}(U_n)] is the greatest relation that its unfolding contains, the one that contains every such relation, as in the fixed point theorem of https://doi.org/10.2140/pjm.1955.5.285[Tarski]:
+
+[latexmath]
+++++
+\begin{aligned}
+& (s_{l_1},\ s_{l_2}) \in \mathsf{unfold}_n(S) \text{ if } [\![l_1]\!] = [\![l_2]\!] \text{ and } [\![l_1]\!] + 1 = n &&(\mathsf{struct}_\kappa) \\[1em]
+& (T_1,\ T_2) \in \mathsf{unfold}_n(S) \text{ if} &&(\mathsf{struct}_D) \\
+& \quad \text{and} \\
+& \qquad \forall k \in \{1, 2\}.\ T_k = D_j.\{\bar s';\ \bar l_k;\ \bar p'\}\ \bar a_k \text{ is a closed instance of a type of a block } \mathcal{D} \text{ of } \Sigma \\
+& \qquad \forall k \in \{1, 2\}.\ \exists R.\ (T_k,\ R) \in \mathsf{ty}(U_n) \\
+& \qquad \text{⟹} \\
+& \qquad \quad D_j \text{ is a data type} \\
+& \qquad \quad \forall i. \\
+& \qquad \qquad \text{and} \\
+& \qquad \qquad \quad \bar\kappa_{ji}[T_1] = \bar\kappa_{ji}[T_2] \\
+& \qquad \qquad \quad (\Theta_{ji}[T_1],\ \Theta_{ji}[T_2],\ \bar\kappa_{ji}[T_1]) \in \mathsf{unfold}^\Theta_n(S) \\
+& \qquad \text{⟹} \\
+& \qquad \quad D_j \text{ is a codata type} \\
+& \qquad \quad \text{and} \\
+& \qquad \qquad \bar\kappa_{\bar d_j}[T_1] = \bar\kappa_{\bar d_j}[T_2] \\
+& \qquad \qquad (\bar d_j[T_1],\ \bar d_j[T_2]) \in \mathsf{unfold}^{\bar d}_n(S) \\[1em]
+& \text{⟺} &&(\mathsf{struct}_\nu) \\
+& \quad (v_1,\ v_2) \in \mathsf{struct}(U_n) \\
+& \quad \exists S.\ S \subseteq \mathsf{unfold}_n(S) \text{ and } (v_1,\ v_2) \in S
+\end{aligned}
+++++
+
+The unfoldings grow with the relation latexmath:[S], which they read only at the types of their fields and of the arguments and the results of their destructors, so that the greatest relation is closed under them as a fixed point.
+They read the equality of the terms of the first type of each entry, and of each result, which the graphs of the level latexmath:[n] give before the structural equality, and they do not read the nestings: a nested field is an instance of a declared type, whose fields the unfolding of its own declaration compares at its arguments, where the types of the block occur.
+
 === Closed Judgments
 
 A closed judgment requires the names of its signature to be distinct, as every judgment of the typing implies that its signature is well formed, whose names are distinct, so that a closed term computes to one canonical term at most.
-Two closed types are equal when they compute to canonical types with the same equality of terms and, in each program latexmath:[\mathcal{P}], the same relations of run time latexmath:[\circledR_{\mathcal{P}}], and two closed terms are equal terms of a type that does not compute to a proposition when they compute to canonical terms that its equality relates; the terms of a proposition need not compute, since its equality relates the terms themselves:
+Two closed types are equal when they compute to canonical types that the xref:#structural-equality-of-the-types[structural equality] of a sort relates, which have the same equality of terms and, in each program latexmath:[\mathcal{P}], the same relations of run time latexmath:[\circledR_{\mathcal{P}}], by latexmath:[(\mathsf{struct}.\mathsf{eq})] and latexmath:[(\mathsf{struct}.\circledR)], and two closed terms are equal terms of a type that does not compute to a proposition when they compute to canonical terms that its equality relates; the terms of a proposition need not compute, since its equality relates the terms themselves:
 
 [latexmath]
 ++++
@@ -863,10 +971,7 @@ Two closed types are equal when they compute to canonical types with the same eq
 & \quad \Sigma \vDash A \equiv B \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
-& \qquad \exists v_1,\ v_2,\ R. \\
-& \qquad \quad \text{and} \\
-& \qquad \qquad A \Downarrow v_1,\ B \Downarrow v_2,\ \mathsf{eq}(v_1) = R \text{ and } \mathsf{eq}(v_2) = R \\
-& \qquad \qquad \forall \mathcal{P},\ Q.\ \circledR_{\mathcal{P}}(v_1) = Q \iff \circledR_{\mathcal{P}}(v_2) = Q \\[1em]
+& \qquad \exists v_1,\ v_2,\ s,\ n.\ A \Downarrow v_1,\ B \Downarrow v_2 \text{ and } (v_1,\ v_2) \in \mathsf{struct}(s_n) \\[1em]
 & \Sigma \vDash A \iff \Sigma \vDash A \equiv A &&(\vDash_{\mathsf{type}}) \\[1em]
 & \text{⟺ if } A \text{ does not compute to a proposition} &&(\vDash_\equiv) \\
 & \quad \Sigma \vDash t \equiv u : A \\
@@ -1385,6 +1490,112 @@ The relation that the nesting gives a type then relates every term that the rela
 \end{aligned}
 ++++
 
+The structural equality of the types of a sort is a partial equivalence relation, symmetric and transitive, and two types that it relates have the same equality of terms and, in each program, the same relations of run time, since their fields, or their arguments and results of destructors, have equal types, read at the same grades, and since the equality and the relations of run time of an instance read its declaration only through its fields or its destructors and their grades; two types of a universe that it relates have the same head, which the xref:./16-reduction.adoc#definitions[steps of a cast] read, since their declaration has the same sort and records the same sorts at both:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{per}_{\mathsf{struct}}.\mathsf{symm}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad (v_1,\ v_2) \in \mathsf{struct}(s_n) \\
+& \quad (v_2,\ v_1) \in \mathsf{struct}(s_n) \\[1em]
+& \text{⟹} &&(\mathsf{per}_{\mathsf{struct}}.\mathsf{trans}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad (v_1,\ v_2) \in \mathsf{struct}(s_n) \text{ and } (v_2,\ v_3) \in \mathsf{struct}(s_n) \\
+& \quad (v_1,\ v_3) \in \mathsf{struct}(s_n) \\[1em]
+& \text{⟹} &&(\mathsf{struct}.\mathsf{eq}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad (v_1,\ v_2) \in \mathsf{struct}(s_n) \\
+& \quad \mathsf{eq}(v_1) = \mathsf{eq}(v_2) \\[1em]
+& \text{⟹} &&(\mathsf{struct}.\circledR) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad (v_1,\ v_2) \in \mathsf{struct}(s_n) \\
+& \quad \forall \mathcal{P},\ Q.\ \circledR_{\mathcal{P}}(v_1) = Q \iff \circledR_{\mathcal{P}}(v_2) = Q \\[1em]
+& \text{⟹} &&(\mathsf{struct}.\mathsf{head}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad (v_1,\ v_2) \in \mathsf{struct}(U_n) \\
+& \qquad [\![l]\!] = n \\
+& \quad v_1 \text{ and } v_2 \text{ have the same head at } U_l \text{ in } \Sigma
+\end{aligned}
+++++
+
+The formulas that read the equality of two types rest on these properties: latexmath:[(\vDash_{\mathsf{type}\equiv})] gives two equal closed types the same equality of terms and the same relations of run time by latexmath:[(\mathsf{struct}.\mathsf{eq})] and latexmath:[(\mathsf{struct}.\circledR)], and the equality of the terms of a universe, latexmath:[(\mathsf{ty}_U)], is a partial equivalence relation by latexmath:[(\mathsf{per}_{\mathsf{struct}}.\mathsf{symm})] and latexmath:[(\mathsf{per}_{\mathsf{struct}}.\mathsf{trans})].
+An equality of two types of a universe is then true, by latexmath:[(\mathsf{ty}_\sim)], when the two types are structurally equal and have a common relation of run time, so that each xref:./15-typing.adoc#terms[projection] of a true equality of two instances of a declared type is a true equality, at its direction in the typing: at two closed instances latexmath:[T_1] and latexmath:[T_2] of a type latexmath:[D_j] in latexmath:[U_l], the types of a field at equal terms latexmath:[\bar b_1] and latexmath:[\bar b_2] of the fields before it are equal terms of its sort, and so are the types of an argument of a destructor at equal terms of the arguments before it, at the second instance and at the first, and its results at equal arguments, at the first instance and at the second, the destructors before it observing at the two instances two equal terms latexmath:[u_1] and latexmath:[u_2].
+As in the rules latexmath:[(\mathsf{proj}_c)], latexmath:[(\mathsf{proj}_{d.i})] and latexmath:[(\mathsf{proj}_d)] of the typing, latexmath:[A_{ki}] is the type of the entry latexmath:[i] of the telescope latexmath:[\Theta_k], latexmath:[\kappa_{ki}] the sort of latexmath:[\bar\kappa_k] for this entry and latexmath:[\Theta_{k<i}] the entries before it:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{true}_{\mathsf{proj}}.c) \\
+& \quad \text{and} \\
+& \qquad D_j \text{ is a data type of } \Sigma \text{ and } c_{jh} \text{ a constructor of } D_j \\
+& \qquad \forall k \in \{1, 2\}.\ T_k = D_j.\{\bar s';\ \bar l_k;\ \bar p'\}\ \bar a_k \text{ is a closed instance} \\
+& \qquad \forall k \in \{1, 2\}.\ \Theta_k = \Theta_{jh}[T_k] \text{ and } \bar\kappa_k = \bar\kappa_{jh}[T_k] \\
+& \qquad \Sigma \vDash T_1 \equiv T_2 : U_l \\
+& \qquad \Sigma;\ \varepsilon \vDash \bar b_1 \equiv \bar b_2 : \Theta_{1<i} \\
+& \quad \Sigma \vDash A_{1i}[\bar b_1 / \Theta_{1<i}] \equiv A_{2i}[\bar b_2 / \Theta_{2<i}] : \kappa_{1i} \\[1em]
+& \text{⟹} &&(\mathsf{true}_{\mathsf{proj}}.d.i) \\
+& \quad \text{and} \\
+& \qquad D_j \text{ is a codata type of } \Sigma \\
+& \qquad \forall k \in \{1, 2\}.\ T_k = D_j.\{\bar s';\ \bar l_k;\ \bar p'\}\ \bar a_k \text{ is a closed instance} \\
+& \qquad \forall k \in \{1, 2\}. \\
+& \qquad \quad {=} \\
+& \qquad \qquad \bar d_j[T_k] \\
+& \qquad \qquad (\bar d_{k1} \mid d : (\Theta'_k : \bar\kappa_k \vdash B'_k : \kappa_{B_k} \mathrel{◀} \psi_k) \mathrel{▶} p_k;\ q_k \mathrel{◀} \varsigma_k \mid \bar d_{k2}) \\
+& \qquad \forall k \in \{1, 2\}.\ \Theta_k = \Theta'_k[u_k.T_k / \bar d_{k1}] \\
+& \qquad \Sigma \vDash T_1 \equiv T_2 : U_l \\
+& \qquad \Sigma \vDash u_1 \equiv u_2 : T_1 \\
+& \qquad \Sigma;\ \varepsilon \vDash \bar b_2 \equiv \bar b_1 : \Theta_{2<i} \\
+& \quad \Sigma \vDash A_{2i}[\bar b_2 / \Theta_{2<i}] \equiv A_{1i}[\bar b_1 / \Theta_{1<i}] : \kappa_{1i} \\[1em]
+& \text{⟹} &&(\mathsf{true}_{\mathsf{proj}}.d) \\
+& \quad \text{and} \\
+& \qquad D_j \text{ is a codata type of } \Sigma \\
+& \qquad \forall k \in \{1, 2\}.\ T_k = D_j.\{\bar s';\ \bar l_k;\ \bar p'\}\ \bar a_k \text{ is a closed instance} \\
+& \qquad \forall k \in \{1, 2\}. \\
+& \qquad \quad {=} \\
+& \qquad \qquad \bar d_j[T_k] \\
+& \qquad \qquad (\bar d_{k1} \mid d : (\Theta'_k : \bar\kappa_k \vdash B'_k : \kappa_{B_k} \mathrel{◀} \psi_k) \mathrel{▶} p_k;\ q_k \mathrel{◀} \varsigma_k \mid \bar d_{k2}) \\
+& \qquad \forall k \in \{1, 2\}.\ \Theta_k = \Theta'_k[u_k.T_k / \bar d_{k1}] \text{ and } B_k = B'_k[u_k.T_k / \bar d_{k1}] \\
+& \qquad \Sigma \vDash T_1 \equiv T_2 : U_l \\
+& \qquad \Sigma \vDash u_1 \equiv u_2 : T_1 \\
+& \qquad \Sigma;\ \varepsilon \vDash \bar b_1 \equiv \bar b_2 : \Theta_1 \\
+& \quad \Sigma \vDash B_1[\bar b_1 / \Theta_1] \equiv B_2[\bar b_2 / \Theta_2] : \kappa_{B_1}
+\end{aligned}
+++++
+
+A closed cast between two structurally equal types of a universe is equal to its term, whatever its proof, which no step of a cast reads but to build the projections of the casts of its parts: by the xref:./16-reduction.adoc#definitions[steps of a cast], its two types have the same head, by latexmath:[(\mathsf{struct}.\mathsf{head})], so that it computes to its term between two sorts, to the constructor at its second type applied to the casts of the fields of its term along their projections between two instances of a data type, and is a canonical term between two instances of a codata type, whose observations are the casts of the observations of its term at the arguments cast back; the casts of the parts are again between equal types, by latexmath:[(\mathsf{true}_{\mathsf{proj}}.c)], latexmath:[(\mathsf{true}_{\mathsf{proj}}.d.i)] and latexmath:[(\mathsf{true}_{\mathsf{proj}}.d)]:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{cast}_\vDash) \\
+& \quad \text{and} \\
+& \qquad \Sigma \vDash T_1 \equiv T_2 : U_l \\
+& \qquad \Sigma \vDash u_1 \equiv u_2 : T_1 \\
+& \qquad e \text{ is a closed term} \\
+& \quad \Sigma \vDash \mathsf{transp}(U_l,\ T_1,\ T_2,\ x.\, x : U_l,\ e,\ u_1) \equiv u_2 : T_2
+\end{aligned}
+++++
+
+The meaning of an observation does not depend on the instance of its type that it carries, beyond the qualities of this instance, which tell whether the result of its destructor is a proposition: the xref:./16-reduction.adoc#definitions[steps] of an observation of a corecursor and of a cast read neither the levels, nor the grades, nor the arguments of this instance, and the step below an observation keeps it:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{obs}_{\mathsf{inst}}) \\
+& \quad \text{and} \\
+& \qquad d \text{ is a destructor of a codata type } D \text{ of } \Sigma \\
+& \qquad \forall k \in \{1, 2\}.\ T_k = D.\{\bar s';\ \bar l_k;\ \bar p_k\}\ \bar a_k \text{ is a closed instance} \\
+& \qquad \Sigma \vDash t.(T_1.d)(\bar t) \equiv u : B \\
+& \quad \Sigma \vDash t.(T_2.d)(\bar t) \equiv u : B
+\end{aligned}
+++++
+
 A meaningful signature has xref:./08-syntax.adoc[distinct] names, as a well-formed one does, so that the computation is deterministic, by latexmath:[{(\mathsf{det}_{\Downarrow})}]; and the meaning is exact for the proofs: two closed terms are equal proofs of a proposition exactly when each of them is a proof of it, as the rule latexmath:[(\mathsf{irr})] says:
 
 [latexmath]
@@ -1466,7 +1677,15 @@ The whole signature is well formed, which their typing in the signature before t
 
 The soundness of a constant declaration rests on the interpretation alone: its typing checks its type but gives it no term, so that a well-formed constant declaration is meaningful only by an interpretation, as latexmath:[f : \Omega_0] shows, which is well formed while the core gives latexmath:[\Omega_0] no proposition, hence no term.
 
-Under an interpretation that interprets its signature, a term in the empty context computes, at every assignment of its level variables, to a constructor of the data type of its type, at an instance of this data type, when its type computes to an instance of a data type in a universe, and to no constructor when its type computes to a sort:
+The soundness of the rules of the transport and of the projections rests on the properties of the structural equality, the truth of an equality of two terms making the two instances of a motive at them equal types, since the motive is a family of types meaningful at equal terms:
+
+* a transport whose motive is a proposition is a proof of the second instance of its motive, which has the truth of the first; a closed transport whose motive is a type of a universe xref:./16-reduction.adoc#definitions[steps] to the cast of its term between the two instances of its motive, or is this cast, or differs from it only in its proof, which no step reads but to build the projections of the casts of its parts, so that latexmath:[(\mathsf{transp})], latexmath:[(\mathsf{transp}_\equiv)], latexmath:[(\mathsf{transp}_U)] and latexmath:[(\mathsf{transp}_\mathsf{same})] hold by latexmath:[(\mathsf{cast}_\vDash)], each side being equal to its term;
+* in latexmath:[(\mathsf{transp}_c)], the cast of the constructor is equal to the constructor, by latexmath:[(\mathsf{cast}_\vDash)], and the constructor at the second instance has fields equal to those of the first, by latexmath:[(\mathsf{cast}_\vDash)] at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.c)] equates, which latexmath:[(\mathsf{eq}_c)] relates at any instances of their type;
+* in latexmath:[(\mathsf{transp}_d)], the observation of the cast is that of its term, by latexmath:[(\mathsf{cast}_\vDash)], at arguments equal to their casts back, at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.d.i)] equates, and the cast of the observation is equal to the observation by latexmath:[(\mathsf{cast}_\vDash)] at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.d)] equates, two observations by the same destructor of equal terms at equal arguments being equal, by the soundness of latexmath:[(d_\equiv)], whatever the instances at the same qualities that they carry, by latexmath:[(\mathsf{obs}_{\mathsf{inst}})];
+* the projections are proofs of equalities that latexmath:[(\mathsf{true}_{\mathsf{proj}}.c)], latexmath:[(\mathsf{true}_{\mathsf{proj}}.d.i)] and latexmath:[(\mathsf{true}_{\mathsf{proj}}.d)] make true, the terms that they cast being equal to their casts by latexmath:[(\mathsf{cast}_\vDash)], at the earlier projections.
+
+Under an interpretation that interprets its signature, a term in the empty context computes, at every assignment of its level variables, to a constructor of the data type of its type, at an instance of this data type, when its type computes to an instance of a data type in a universe, and to no constructor when its type computes to a sort.
+The equality of the canonical terms of a data type relates its constructors alone, and that of a sort its types alone, so that this canonicity follows from the soundness of the typing, the closed casts between two instances of a data type included: the equality of their types is true, so that their types are structurally equal and have the same head, by latexmath:[(\mathsf{struct}.\mathsf{head})], and such a cast steps, once its term computes to a constructor, to a constructor at its second type, by the step latexmath:[(\mathsf{transp}_{c\longrightarrow})] of the xref:./16-reduction.adoc#definitions[reduction]:
 
 [latexmath]
 ++++
