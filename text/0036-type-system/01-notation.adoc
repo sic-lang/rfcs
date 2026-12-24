@@ -77,6 +77,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[v] |Canonical terms
 |latexmath:[R] |Relations between closed terms, the equalities of the terms of the closed canonical types, and the families latexmath:[\bar R] of relations of a block, latexmath:[R(T)] being that of its closed instance latexmath:[T]
 |latexmath:[\mathcal{I}] |Relations between the closed instances of the types of a block, latexmath:[\mathcal{I}(D)] being that of the type latexmath:[D]
+|latexmath:[\upsilon] |Uses of a type that holds the types of a block, which tell which codata types may hold them: latexmath:[\mathsf{result}], latexmath:[\mathsf{field}] or latexmath:[\mathsf{below}]
 |latexmath:[\tau] |Truth values of the propositions
 |latexmath:[F] |Equalities of the closed terms of a type, as a graph reads them from the computation of the type or at its nesting, which relate terms that need not be canonical, unlike latexmath:[R], latexmath:[F(\bar t)] being that of a result type at the arguments latexmath:[\bar t]
 |latexmath:[G] |Equalities of a telescope, of the fields of a constructor or of destructors, which relate families of closed terms or of closed abstractions, latexmath:[G(a)] being that of the rest of a telescope or of the destructors after the first one, for the term latexmath:[a] of the first entry or the abstraction latexmath:[a] for the first destructor

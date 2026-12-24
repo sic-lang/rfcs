@@ -479,7 +479,8 @@ The second one is that of the evaluation of the recursor of a nested field, whos
 & \qquad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall B \text{ the result of a destructor of } \bar d[\bar s' / \bar s,\ \bar p' / \bar p]. \\
 & \qquad \quad \text{and} \\
 & \qquad \qquad \text{each position of } \mathsf{nest}_{\mathcal{D}'}(B) \text{ holds } D \\
-& \qquad \qquad \text{each instance of another declared type } E \text{ in } B \text{ holds } D \text{ only at parameters } Y \text{ with } (E,\ Y) \in \mathsf{flat}_\Sigma
+& \qquad \qquad \text{each instance of another declared type } E \text{ in } B \text{ holds } D \\
+& \qquad \qquad \quad \text{only at parameters } Y \text{ with } (E,\ Y) \in \mathsf{flat}_\Sigma
 \end{aligned}
 ++++
 
