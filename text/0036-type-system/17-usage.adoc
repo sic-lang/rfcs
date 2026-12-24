@@ -72,26 +72,28 @@ An observation, written as in its typing, uses the variables of its term once, t
 
 A corecursor, written as in its typing, uses the variables of its state latexmath:[r] times, the state checked in the mode latexmath:[{m \odot r}] as arguments of the state of its type, and those of its branches, each checked in the mode latexmath:[{m_{ji} = m \odot p_{ji}}] of the grade of its destructor, with uses latexmath:[\delta_{ji}] counted latexmath:[p_{ji}] times: an observation runs one branch, so that the corecursor uses the variables as a lower bound latexmath:[\delta] of these uses allows, as the eliminations of the pairs of https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/Graded/Usage.agda[Abel&#44; Danielsson and Eriksson] share the uses of their branches.
 An observation of a xref:./08-syntax.adoc#destructors-of-a-block[recursive] destructor resumes the xref:./12-prelude.adoc#positions[position] that its branch gives into the corecursor, which uses the variables again, or gives the term already built, so that latexmath:[\delta] is also a lower bound of the uses of the branch plus those of the corecursor, both counted latexmath:[p_{ji}] times, as the eliminator of the natural numbers of Abel, Danielsson and Eriksson bounds its uses by those of its branch for the successor plus its own uses again.
-An observation of a xref:./08-syntax.adoc#destructors-of-a-block[nested] destructor resumes each position of its result through the xref:./14-recursive-results.adoc#maps[maps] of the declared types above it, as many times as these maps observe it: latexmath:[\delta] is a lower bound of the uses of the branch plus those of the corecursor times the factor latexmath:[{\pi_{ji} = \mathsf{factor}^\varnothing_{\Sigma;\ \mathcal{D}}(B_{ji})}] of its result, both counted latexmath:[p_{ji}] times, the factor of a recursive result being latexmath:[{11}^{\mathsf{p}}] and that of a result without position latexmath:[{00}^{\mathsf{p}}], for which the bound is that of the branch alone.
-The factor of an instance of a codata type is the meet of the grades of its destructors times the factors of their results, as the xref:./13-liftings.adoc#factors[factor] of a lifting is, latexmath:[{00}^{\mathsf{p}}] without destructor, since its map is a corecursor, an observation of which runs one branch; the factor of an instance of a data type is the meet over its constructors of the sum of the grades of their fields times the factors of their types, latexmath:[{00}^{\mathsf{p}}] without constructor, since its map rebuilds one constructor from all its fields, where an instance of a type of its block, at the names latexmath:[N], whose arguments hold a position has the factor latexmath:[{\omega\omega}^{\mathsf{p}}], since the recursion of the map resumes it again as many times as the term holds such instances:
+An observation of a xref:./08-syntax.adoc#destructors-of-a-block[nested] destructor resumes each position of its result through the xref:./14-recursive-results.adoc#maps[maps] of the declared types above it, as many times as these maps observe it: latexmath:[\delta] is a lower bound of the uses of the branch plus those of the corecursor times the factor latexmath:[{\pi_{ji} = \mathsf{factor}_{\Sigma;\ \Lambda}(B_{ji})}] of its result, where latexmath:[\Lambda] gives latexmath:[{11}^{\mathsf{p}}] to each type of the block, both counted latexmath:[p_{ji}] times, the factor of a recursive result being latexmath:[{11}^{\mathsf{p}}] and that of a result without position latexmath:[{00}^{\mathsf{p}}], for which the bound is that of the branch alone.
+The factor latexmath:[{\mathsf{factor}_{\Sigma;\ \Lambda}(A)}] of a type latexmath:[A] is read at its xref:./08-syntax.adoc#nesting[nesting], where latexmath:[\Lambda] gives a factor, held by a position, to types and to variables: it is latexmath:[{00}^{\mathsf{p}}] without position, the factor that latexmath:[\Lambda] gives at a type or a variable that it names, and that of the map of its declared type otherwise, read on its declaration, in which latexmath:[\Lambda_{\bar a}] gives to each parameter the factor of its argument in latexmath:[\bar a], if this argument has a position, and to each type of the block of the declared type the factor latexmath:[{\omega\omega}^{\mathsf{p}}], since the map resumes this type again by itself: a value of a data type holds any number of values of its block, and the observations of a value of a codata type may follow one another any number of times.
+The factor of a map is, for a codata type, the meet of the grades of its destructors times the factors of their results, as the xref:./13-liftings.adoc#factors[factor] of a lifting is, latexmath:[{00}^{\mathsf{p}}] without destructor, since its map is a corecursor, an observation of which runs one branch, and, for a data type, the meet over its constructors of the sum of the grades of their fields times the factors of their types, latexmath:[{00}^{\mathsf{p}}] without constructor, since its map rebuilds one constructor from all its fields:
 
 [latexmath]
 ++++
 \begin{aligned}
-& \mathsf{factor}^N_{\Sigma;\ \mathcal{D}}(B) = {11}^{\mathsf{p}} \text{ if } \mathsf{rec}_{\mathcal{D}}(B) \ne \bot &&(\mathsf{factor}_\lambda) \\
-& \mathsf{factor}^N_{\Sigma;\ \mathcal{D}}(B) = {00}^{\mathsf{p}} \text{ if } \mathsf{nest}_{\mathcal{D}}(B) = \bot \\
-& \mathsf{factor}^N_{\Sigma;\ \mathcal{D}}(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) = {\omega\omega}^{\mathsf{p}} \text{ if } E \in N \\
+& \mathsf{factor}_{\Sigma;\ \Lambda}(A) = {00}^{\mathsf{p}} \text{ if } \mathsf{nest}_\Lambda(A) = \bot &&(\mathsf{factor}_\lambda) \\
+& \mathsf{factor}_{\Sigma;\ \Lambda}(A) = \pi \text{ if } \mathsf{nest}_\Lambda(A) = \pi \\
 & {=} \text{ if} \\
-& \quad \mathsf{factor}^N_{\Sigma;\ \mathcal{D}}(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\
-& \quad \textstyle\bigwedge_e p_e \cdot \mathsf{factor}^N_{\Sigma;\ \mathcal{D}}(B_e[\bar a / \bar x_\Delta]) \\
+& \quad \mathsf{factor}_{\Sigma;\ \Lambda}(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\
+& \quad \textstyle\bigwedge_e p_e \cdot \mathsf{factor}_{\Sigma;\ \Lambda_{\bar a}}(B_e) \\
 & \quad \text{and} \\
+& \qquad \mathsf{nest}_\Lambda(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) = (\bar\lambda) \\
 & \qquad E \text{ is a codata type of } \Sigma \\
 & \qquad \text{its destructors } e \text{ have the grades } p_e \text{ and the results } B_e \text{ at the instance} \\
 & {=} \text{ if} \\
-& \quad \mathsf{factor}^N_{\Sigma;\ \mathcal{D}}(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\
-& \quad \textstyle\bigwedge_c \sum_b p_b \cdot \mathsf{factor}^{N \cup N_E}_{\Sigma;\ \mathcal{D}}(A_b[\bar a / \bar x_\Delta]) \\
+& \quad \mathsf{factor}_{\Sigma;\ \Lambda}(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\
+& \quad \textstyle\bigwedge_c \sum_b p_b \cdot \mathsf{factor}_{\Sigma;\ \Lambda_{\bar a}}(A_b) \\
 & \quad \text{and} \\
-& \qquad E \text{ is a data type of } \Sigma \text{ whose block has the types } N_E \\
+& \qquad \mathsf{nest}_\Lambda(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) = (\bar\lambda) \\
+& \qquad E \text{ is a data type of } \Sigma \\
 & \qquad \text{its constructors } c \text{ have fields } b \text{ of grades } p_b \text{ and types } A_b \text{ at the instance}
 \end{aligned}
 ++++

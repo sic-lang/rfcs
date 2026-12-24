@@ -390,7 +390,7 @@ Two telescopes are equal in a sort latexmath:[\kappa] when their entries have th
 A type is strictly positive in a variable when the variable occurs in it only as the type itself or below instances of declared types, at the parameters in which these types are strictly positive, and never in a term: the judgment latexmath:[{\Sigma;\ \mathcal{D};\ \mathcal{K} \vdash A \oplus X}] reads the type latexmath:[A] is strictly positive in the variable latexmath:[X], in the signature latexmath:[\Sigma] and the block latexmath:[\mathcal{D}] whose formation checks it, through the declared types of the signature that latexmath:[\mathcal{K}] marks.
 The judgment reads that a declared type latexmath:[D] is strictly positive in its parameter latexmath:[X], written latexmath:[{D \oplus X \in \Sigma;\ \mathcal{D};\ \mathcal{K}}], when latexmath:[D] is a type of the block that declares latexmath:[X] among the parameters latexmath:[\Pi] in which it is strictly positive, as the type of a recursive field or the result of a recursive destructor is, or when latexmath:[\mathcal{K}] marks latexmath:[D] at latexmath:[X].
 The marks latexmath:[\mathsf{lifts}_\Sigma] are the codata types of the signature that declare latexmath:[X] so and none of whose destructors is xref:./08-syntax.adoc#destructors-of-a-block[recursive or nested], at any instance of its sort and grade variables, which have a xref:./13-liftings.adoc[lifting] at latexmath:[X]: the types of a block are nested in a field below such types only, since the recursor of a nested field reads the lifting of its type.
-The marks latexmath:[\mathsf{maps}_\Sigma] are these codata types and the data types of the signature that declare latexmath:[X] so, which have a xref:./14-recursive-results.adoc#maps[map] at latexmath:[X], derived from their declaration: the strict positivity of a declaration and the nesting of the results of the destructors read through them, since a corecursor resumes the positions of a nested result through the maps of the types above them:
+The marks latexmath:[\mathsf{maps}_\Sigma] are the types of the signature that have a xref:./14-recursive-results.adoc#maps[map] at latexmath:[X], derived from their declaration, through which the strict positivity of a declaration and the nesting of the results of the destructors read, since a corecursor resumes the positions of a nested result through the maps of the types above them: the data types that declare latexmath:[X] so, and the codata types such that each type to which they xref:./08-syntax.adoc#destructors-of-a-block[lead], at any instance, declares latexmath:[X] so, since their map resumes the observations of all these types and leaves the other types of the block as they are:
 
 [latexmath]
 ++++
@@ -413,7 +413,14 @@ The marks latexmath:[\mathsf{maps}_\Sigma] are these codata types and the data t
 & \text{⟺} &&(\mathsf{maps}_D) \\
 & \quad (D,\ X) \in \mathsf{maps}_\Sigma \\
 & \quad \text{or} \\
-& \qquad (D,\ X) \in \mathsf{lifts}_\Sigma \\
+& \qquad \text{and} \\
+& \qquad \quad {\in} \\
+& \qquad \qquad \mathcal{D}' = \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots;\ D \oplus \Pi \mathrel{≔} \bar d;\ \dots \\
+& \qquad \qquad \Sigma \\
+& \qquad \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\
+& \qquad \qquad \text{⟹} \\
+& \qquad \qquad \quad D \rightsquigarrow_{\mathcal{D}';\ \bar s';\ \bar p'} D' \\
+& \qquad \qquad \quad \mathcal{D}' \text{ declares } D' \oplus \Pi' \mathrel{≔} \dots \text{ with } X \in \Pi' \\
 & \qquad \text{and} \\
 & \qquad \quad {\in} \\
 & \qquad \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots;\ D \oplus \Pi \mathrel{≔} \bar c;\ \dots \\
@@ -899,5 +906,22 @@ In a well-formed signature, where no parameter is lifted, the terms of fields wh
 & \qquad \Sigma \vdash \Theta \uparrow_{\bar\lambda} = \Theta^{\uparrow} \mathrel{\triangleright} \bar\pi \\
 & \qquad \bar t \text{ as many as the fields of } \Theta \\
 & \quad \exists \bar t'.\ \Sigma \vdash \mathsf{res}_{\mathcal{F};\ \bar\lambda}(\bar t : \Theta) = \bar t'
+\end{aligned}
+++++
+
+In a well-formed signature, the term of the branch of a nested destructor has a xref:./14-recursive-results.adoc#maps[resumption], whatever the corecursor observed, its term, and the arguments and the observations at which the result of the destructor is read: the strict positivity of this result reads types that have a map, whose declarations give the conditions of the map, so that the observation of a corecursor is never stuck for want of a map:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{exists}_{\mathsf{resume}}) \\
+& \quad \text{and} \\
+& \qquad {}\vdash \Sigma \\
+& \qquad \mathcal{D} = \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots \in \Sigma \\
+& \qquad \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad B \text{ is the result of a nested destructor of } \mathcal{D}[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \\
+& \quad \forall \sigma,\ t,\ r,\ \chi,\ \bar\Theta,\ \bar g. \\
+& \qquad \exists t'.\ \mathsf{resume}_{B;\ r;\ \chi}(t,\ B[\sigma] : \kappa[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p],\ \bar\Theta,\ \bar g) = t'
 \end{aligned}
 ++++
