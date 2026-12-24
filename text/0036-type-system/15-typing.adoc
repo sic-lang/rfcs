@@ -70,7 +70,7 @@ The rules write the xref:./09-substitution.adoc#instances-of-the-entries[instanc
 === Signatures and Entries
 
 A signature is empty, or a signature extended by an entry that is well formed in it: no entry of the signature introduces the name of a constant, and a type declaration names each of its types once, whose names no entry of the signature introduces either, as its own xref:#type-declarations[formation] asks.
-None of these names is the name latexmath:[D^\Pi] of a xref:./13-liftings.adoc#declaration[lifting], which the lifting of a type of a block of the signature alone has: this lifting is an entry of its own, a well-formed type declaration whose destructors are xref:./13-liftings.adoc#signatures[those of the type lifted], so that a signature declares under this name nothing else than the lifting:
+None of these names is the name latexmath:[D^\Pi] of a xref:./13-liftings.adoc#declaration[lifting], which the lifting of a type of a block of the signature alone has: this lifting is an entry of its own, a well-formed type declaration of a xref:#strict-positivity[liftable] type, whose destructors are xref:./13-liftings.adoc#signatures[those of the type lifted], so that a signature declares under this name nothing else than the lifting:
 
 [latexmath]
 ++++
@@ -80,7 +80,7 @@ None of these names is the name latexmath:[D^\Pi] of a xref:./13-liftings.adoc#d
 \frac{\begin{aligned}& \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\[0.6em] & \text{no entry of } \Sigma \text{ introduces } f\end{aligned}}{\vdash \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p}\;(\mathsf{sig}_{\mathsf{decl}}) \\[2em]
 \frac{\begin{aligned}& \Sigma \vdash \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \oplus \Pi_1 \mathrel{≔} \bar c_1;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \bar c_k \\[0.6em] & \text{the names } D_1, \dots, D_k \text{ are distinct} \\[0.6em] & \text{none of } D_1, \dots, D_k \text{ is the name of a lifting}\end{aligned}}{\vdash \Sigma,\ \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \oplus \Pi_1 \mathrel{≔} \bar c_1;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \bar c_k}\;(\mathsf{sig}_{\mathsf{data}}) \\[2em]
 \frac{\begin{aligned}& \Sigma \vdash \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \oplus \Pi_1 \mathrel{≔} \bar d_1;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \bar d_k \\[0.6em] & \text{the names } D_1, \dots, D_k \text{ are distinct} \\[0.6em] & \text{none of } D_1, \dots, D_k \text{ is the name of a lifting}\end{aligned}}{\vdash \Sigma,\ \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \oplus \Pi_1 \mathrel{≔} \bar d_1;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \bar d_k}\;(\mathsf{sig}_{\mathsf{codata}}) \\[2em]
-\frac{\begin{aligned}& \Sigma \vdash \mathsf{lifting}_\Pi(\mathcal{D},\ D,\ \bar d') \\[0.6em] & \mathcal{D} \in \Sigma \\[0.6em] & \Sigma;\ \mathcal{D} \vdash D \uparrow_\Pi \bar d'\end{aligned}}{\vdash \Sigma,\ \mathsf{lifting}_\Pi(\mathcal{D},\ D,\ \bar d')}\;(\mathsf{sig}_{\mathsf{lift}})
+\frac{\begin{aligned}& \Sigma \vdash \mathsf{lifting}_\Pi(\mathcal{D},\ D,\ \bar d') \\[0.6em] & \mathcal{D} \in \Sigma \\[0.6em] & \Sigma;\ \mathcal{D} \vdash \mathsf{liftable}(D) \\[0.6em] & \Sigma;\ \mathcal{D} \vdash D \uparrow_\Pi \bar d'\end{aligned}}{\vdash \Sigma,\ \mathsf{lifting}_\Pi(\mathcal{D},\ D,\ \bar d')}\;(\mathsf{sig}_{\mathsf{lift}})
 \end{gathered}
 ++++
 
@@ -158,7 +158,7 @@ A recursor eliminates a term of an instance of a type of a block, with a motive 
 In its rules, the block latexmath:[\mathcal{D}] has the types latexmath:[{D_1, \dots, D_k}], the type latexmath:[D_j] the constructors latexmath:[{\bar c_j = c_{j1} : \Theta_{j1} : \bar\kappa_{j1} \mid \dots \mid c_{jn_j} : \Theta_{jn_j} : \bar\kappa_{jn_j}}], and the recursor eliminates a term of the type latexmath:[D_h]; at the instance latexmath:[{\bar s',\ \bar l',\ \bar p'}] of its variables and at the arguments latexmath:[{\bar a = (\bar a_{\mathsf{u}},\ \bar a_{\mathsf{nu}})}], latexmath:[{\Delta'_{\mathsf{nu}} = \Delta_{\mathsf{nu}}[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p\][\bar a_{\mathsf{u}} / \Delta_{\mathsf{u}}\]}] is the context of the xref:./08-syntax.adoc#entries-and-signatures[parameters that vary] at the uniform arguments, whose variables are latexmath:[\bar x], latexmath:[T_j] is the instance latexmath:[{D_j.\{\bar s';\ \bar l';\ \bar p'\}\ (\bar a_{\mathsf{u}},\ \bar x)}] of each type at these variables, and latexmath:[\Theta'_{ji}] the fields latexmath:[{\Theta_{ji}[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p\][(\bar a_{\mathsf{u}},\ \bar x) / \Delta\]}] of each constructor at them, whose variables are latexmath:[\bar y_{ji}].
 The motives latexmath:[{\bar C = ((\bar x,\ z).\, C_1,\ \dots,\ (\bar x,\ z).\, C_k)}] bind the parameters that vary and the term, and the branches latexmath:[{\bar u = (D_1.c_{11}(\bar x;\ \bar y_{11};\ \bar z_{11} \mathrel{▶} \bar e_{11}) \Rightarrow u_{11},\ \dots,\ D_k.c_{kn_k}(\bar x;\ \bar y_{kn_k};\ \bar z_{kn_k} \mathrel{▶} \bar e_{kn_k}) \Rightarrow u_{kn_k})}] the parameters that vary, the fields and the recursive results, since a recursive field may be the block at other arguments of the parameters that vary.
 The xref:./14-recursive-results.adoc[recursive results] latexmath:[\Theta^{\uparrow}_{ji}] of the fields of a constructor, whose variables are latexmath:[\bar z_{ji}], are those of the fields latexmath:[\Theta'_{ji}] at the nestings latexmath:[\mathsf{nest}_{\mathcal{D}}(\Theta_{ji})] that the xref:./08-syntax.adoc#fields-of-a-block[fields of a block] give them: the motive of its type at the arguments that vary of the field and at the field for a recursive field, and the type of the field lifted for a nested one; their factors latexmath:[\bar\pi_{ji}] are read by the usage of the recursor only.
-A recursor fixes the variables of their definitions: the block lifted gives each type latexmath:[D_j] the instance latexmath:[T_j] and the motive latexmath:[{(\bar x,\ z).\, C_j}], at the level of latexmath:[\kappa_C], no parameter is lifted, latexmath:[s_C] is the quality of latexmath:[\kappa_C], and latexmath:[r], latexmath:[\varsigma] and latexmath:[\chi] are the grade and the two ownerships that the recursor carries.
+A recursor fixes the variables of their definitions: the block lifted gives each type latexmath:[D_j] the instance latexmath:[T_j] and the motive latexmath:[{(\bar x,\ z).\, C_j}], at the level of latexmath:[\kappa_C], the factor latexmath:[{11}^{\mathsf{p}}] and the ownership latexmath:[\chi], no parameter is lifted, latexmath:[s_C] is the quality of latexmath:[\kappa_C], and latexmath:[r], latexmath:[\varsigma] and latexmath:[\chi] are the grade and the two ownerships that the recursor carries.
 
 The recursor has the motive of the type of its term at the arguments that vary of its instance and at the term; each motive is a type of the sort latexmath:[\kappa_C] that the recursor carries, over the parameters that vary and a term of its type at them, and each branch a term of the motive of its type at its constructor applied to the variables of its fields, in the context extended by the parameters that vary, the xref:./08-syntax.adoc#telescopes-and-contexts[telescope] latexmath:[\Theta_{\Delta'_{\mathsf{nu}}}], by its fields and by their recursive results, which the premises ask for, so that a recursor on a block one of whose fields has no recursive result has no type; the motives on a block of propositions that has a constructor are propositions, since the proofs of a proposition need not compute:
 
@@ -801,7 +801,7 @@ The names of a well-formed signature are xref:./08-syntax.adoc[distinct]:
 \end{aligned}
 ++++
 
-A well-formed signature xref:./13-liftings.adoc#signatures[declares its liftings in order], since the rule latexmath:[(\mathsf{sig}_{\mathsf{lift}})] checks each lifting in the entries before it, which hold the block of the type lifted and in which the destructors are those of this type lifted:
+A well-formed signature xref:./13-liftings.adoc#signatures[declares its liftings in order], since the rule latexmath:[(\mathsf{sig}_{\mathsf{lift}})] checks each lifting in the entries before it, which hold the block of the type lifted and in which the destructors are those of this type lifted, and since the destructors of this type, checked before the lifting is declared, do not name it:
 
 [latexmath]
 ++++
@@ -885,7 +885,7 @@ A well-formed signature holds the xref:./13-liftings.adoc#signatures[lifting] th
 \end{aligned}
 ++++
 
-A well-formed signature gives a well-formed xref:#type-declarations[type declaration] to the xref:./13-liftings.adoc#declaration[lifting] of a codata type of one of its blocks, of which no destructor is recursive or nested, when each parameter lifted is a type, at the variables latexmath:[\bar x] of its telescope, in the parameters latexmath:[\Delta_1] before it followed by it, at each instance that the constraint of the block admits, and when no entry of the signature introduces its name latexmath:[D^\Pi]: the motive of a parameter is a type over a term of this parameter, which neither the relation of the destructors lifted nor the strict positivity requires to be a type:
+A well-formed signature gives a well-formed xref:#type-declarations[type declaration] to the xref:./13-liftings.adoc#declaration[lifting] of a liftable codata type of one of its blocks, when each parameter lifted is a type, at the variables latexmath:[\bar x] of its telescope, in the parameters latexmath:[\Delta_1] before it followed by it, at each instance that the constraint of the block admits, and when no entry of the signature introduces its name latexmath:[D^\Pi]: the motive of a parameter is a type over a term of this parameter, which neither the relation of the destructors lifted nor the strict positivity requires to be a type:
 
 [latexmath]
 ++++
@@ -896,7 +896,7 @@ A well-formed signature gives a well-formed xref:#type-declarations[type declara
 & \qquad \mathcal{D} \in \Sigma \\
 & \qquad \Sigma;\ \mathcal{D} \vdash D \uparrow_\Pi \bar d' \\
 & \qquad \text{no entry of } \Sigma \text{ introduces } D^\Pi \\
-& \qquad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d_D[\bar s' / \bar s,\ \bar p' / \bar p]) = (\bot,\ \dots,\ \bot) \\
+& \qquad \Sigma;\ \mathcal{D} \vdash \mathsf{liftable}(D) \\
 & \qquad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall \Delta_1,\ x,\ A,\ \Delta_2. \\
 & \qquad \quad \text{⟹} \\
 & \qquad \qquad \text{and} \\

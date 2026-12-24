@@ -7,7 +7,7 @@ It builds on the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-gr
 == Definitions
 
 This section gives the types and the factors of the recursive results of the fields of a telescope, then the terms of these results, then the skeletons and the shapes.
-In its definitions, the block lifted latexmath:[\mathcal{B}], the set latexmath:[\Pi] of the parameters lifted and the variables latexmath:[s_C], latexmath:[r], latexmath:[\varsigma] and latexmath:[\chi] are fixed, as in the definitions of the xref:./13-liftings.adoc#variables-of-a-lifting[liftings]: a recursor gives them the types of its block, each with its instance and its motive, no parameter lifted, the quality of the sort of its motives, its grade and its two ownerships.
+In its definitions, the block lifted latexmath:[\mathcal{B}], the set latexmath:[\Pi] of the parameters lifted and the variables latexmath:[s_C], latexmath:[r], latexmath:[\varsigma] and latexmath:[\chi] are fixed, as in the definitions of the xref:./13-liftings.adoc#variables-of-a-lifting[liftings]: a recursor gives them the types of its block, each with its instance, its motive, the factor latexmath:[{11}^{\mathsf{p}}] and the ownership latexmath:[\chi], no parameter lifted, the quality of the sort of its motives, its grade and its two ownerships.
 
 The results are relations, as the lifting is: a field whose type has no lifting, since the signature does not declare it, has no result.
 The xref:./08-syntax.adoc#fields-of-a-block[nesting] of each field, which its declaration gives, tells whether it has a result: a field without position has none, a field whose nesting is a position that holds a type of the block is recursive, and a field whose nesting is that of an instance, latexmath:[(\bar\lambda)], is nested.
