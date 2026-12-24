@@ -1171,7 +1171,7 @@ The fields of every constructor of the block are read at all such arguments that
 & \qquad \exists \bar b_1,\ \bar b_2. \\
 & \qquad \quad \text{and} \\
 & \qquad \qquad ((\bar b_1,\ \bar a_{1\mathsf{nu}}),\ (\bar b_2,\ \bar a_{2\mathsf{nu}})) \in \mathsf{eq}(\Delta') \\
-& \qquad \qquad \mathcal{I}' = \mathsf{equal}(\bar b_1,\ \bar b_2;\ T_1,\ T_2) \\
+& \qquad \qquad \mathcal{I}' = \mathcal{I}_\mu(\bar b_1,\ \bar b_2;\ T_1,\ T_2) \\
 & \qquad \qquad \forall \Theta \text{ the fields of a constructor of } \mathcal{D}'. \\
 & \qquad \qquad \quad \forall \bar c_1,\ \bar c_2. \\
 & \qquad \qquad \qquad \text{⟹} \\
@@ -1180,8 +1180,8 @@ The fields of every constructor of the block are read at all such arguments that
 & \qquad \qquad \qquad \qquad (\Theta[\bar s' / \bar s,\ \bar l_1 / \bar l,\ \bar p' / \bar p],\ (\bar a_{1\mathsf{u}},\ \bar c_1),\ (\bar a_{2\mathsf{u}},\ \bar c_2)) \\
 & \qquad \qquad \qquad \qquad \mathsf{held}(\mathcal{I},\ \mathcal{I}')[\Lambda_1,\ \Lambda_2] \\
 & \qquad \qquad \qquad \quad \text{where } \Lambda_i \text{ gives } \Delta' \text{ the nestings } \bar\lambda_i \text{ and its name to each type of } \mathcal{D}' \\[1em]
-& {=} &&(\mathsf{equal}_\mu) \\
-& \quad \mathsf{equal}(\bar b_1,\ \bar b_2;\ T_1,\ T_2)(D') \\
+& {=} &&(\mathcal{I}_\mu) \\
+& \quad \mathcal{I}_\mu(\bar b_1,\ \bar b_2;\ T_1,\ T_2)(D') \\
 & \quad \{(B_1,\ B_2) \mid \\
 & \qquad \exists \bar c_1,\ \bar c_2. \\
 & \qquad \quad \text{and} \\
