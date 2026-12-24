@@ -389,8 +389,9 @@ Two telescopes are equal in a sort latexmath:[\kappa] when their entries have th
 
 A type is strictly positive in a variable when the variable occurs in it only as the type itself or below instances of declared types, at the parameters in which these types are strictly positive, and never in a term: the judgment latexmath:[{\Sigma;\ \mathcal{D};\ \mathcal{K} \vdash A \oplus X}] reads the type latexmath:[A] is strictly positive in the variable latexmath:[X], in the signature latexmath:[\Sigma] and the block latexmath:[\mathcal{D}] whose formation checks it, through the declared types of the signature that latexmath:[\mathcal{K}] marks.
 The judgment reads that a declared type latexmath:[D] is strictly positive in its parameter latexmath:[X], written latexmath:[{D \oplus X \in \Sigma;\ \mathcal{D};\ \mathcal{K}}], when latexmath:[D] is a type of the block that declares latexmath:[X] among the parameters latexmath:[\Pi] in which it is strictly positive, as the type of a recursive field or the result of a recursive destructor is, or when latexmath:[\mathcal{K}] marks latexmath:[D] at latexmath:[X].
-The marks latexmath:[\mathsf{flat}_\Sigma] are the flat codata types of the signature, none of whose destructors is xref:./08-syntax.adoc#destructors-of-a-block[recursive or nested] at any instance of their sort and grade variables, that declare latexmath:[X] so and whose destructors hold it, at each instance that the constraint of their block admits, below flat codata types only, at every depth: the types of a block are nested in a field through such types only, since the recursor of a nested field observes it through the xref:./13-liftings.adoc[lifting] of each of these types, down to the types of the block; latexmath:[\mathsf{flat}_\Sigma] is the least set with this clause.
-The marks latexmath:[\mathsf{maps}_\Sigma] are the types of the signature that have a xref:./14-recursive-results.adoc#maps[map] at latexmath:[X], derived from their declaration, through which the strict positivity of a declaration and the nesting of the results of the destructors read, since a corecursor resumes the positions of a nested result through the maps of the types above them: the data types that declare latexmath:[X] so, and the codata types such that each type to which they xref:./08-syntax.adoc#destructors-of-a-block[lead], at any instance, declares latexmath:[X] so, since their map resumes the observations of all these types and leaves the other types of the block as they are:
+The marks latexmath:[\mathsf{flat}_\Sigma] are the flat codata types of the signature, none of whose destructors is xref:./08-syntax.adoc#destructors-of-a-block[recursive or nested] at any instance of their sort and grade variables, that declare latexmath:[X] so and whose destructors hold it, at each instance that the constraint of their block admits, below flat codata types only, at every depth: the types of a block are nested in a field through such types only, below the head of its type, since the recursor of a nested field observes it through the xref:./13-liftings.adoc[lifting] of each of these types, down to the types of the block; latexmath:[\mathsf{flat}_\Sigma] is the least set with this clause.
+The marks latexmath:[\mathsf{maps}_\Sigma] are the types of the signature that have a xref:./14-recursive-results.adoc#maps[map] at latexmath:[X], derived from their declaration, through which the strict positivity of a declaration and the nesting of the results of the destructors read, since a corecursor resumes the positions of a nested result through the maps of the types above them: the data types that declare latexmath:[X] so and whose nested fields hold the types of their block below flat codata types only, and the codata types such that each type to which they xref:./08-syntax.adoc#destructors-of-a-block[lead], at any instance, declares latexmath:[X] so, since their map resumes the observations of all these types and leaves the other types of the block as they are.
+The map of a data type resumes a nested field by the corecursor of the type of this field, from the recursive result of the field, which holds the fields resumed below it: below a recursive codata type, this corecursor would need a state that holds the field and its result together, which this RFC does not give; https://github.com/sic-lang/rfcs/issues/179[#179] tracks the map of the other data types:
 
 [latexmath]
 ++++
@@ -425,9 +426,13 @@ The marks latexmath:[\mathsf{maps}_\Sigma] are the types of the signature that h
 & \qquad \qquad \quad \mathcal{D}' \text{ declares } D' \oplus \Pi' \mathrel{≔} \dots \text{ with } X \in \Pi' \\
 & \qquad \text{and} \\
 & \qquad \quad {\in} \\
-& \qquad \qquad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots;\ D \oplus \Pi \mathrel{≔} \bar c;\ \dots \\
+& \qquad \qquad \mathcal{D}' = \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots;\ D \oplus \Pi \mathrel{≔} \bar c;\ \dots \\
 & \qquad \qquad \Sigma \\
-& \qquad \quad X \in \Pi
+& \qquad \quad X \in \Pi \\
+& \qquad \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\
+& \qquad \quad \forall A \text{ the type of a field of a constructor of } \mathcal{D}' \text{ at } \bar s',\ \bar p'. \\
+& \qquad \qquad \text{each instance of another declared type } E \text{ in } A \text{ holds a type of } \mathcal{D}' \\
+& \qquad \qquad \quad \text{only at parameters } Y \text{ with } (E,\ Y) \in \mathsf{flat}_\Sigma
 \end{aligned}
 ++++
 
@@ -466,7 +471,7 @@ The fields of a constructor are strictly positive in a variable when the type of
 ++++
 
 The codata type latexmath:[D] of the block latexmath:[\mathcal{D}'] is liftable in the signature latexmath:[\Sigma], written latexmath:[{\Sigma;\ \mathcal{D}' \vdash \mathsf{liftable}(D)}], when, at any instance, its destructors hold no other type of its block than latexmath:[D], and hold latexmath:[D] below flat codata types only, each at a parameter at which it is flat.
-The first condition is that of the lifting, a block of one type: the types of a block share their parameters, while the lifting of each of them has a term of this type among its parameters.
+The first condition is that of the lifting, a block of one type: the types of a block share their parameters, while the lifting of each of them has a term of this type among its parameters; https://github.com/sic-lang/rfcs/issues/178[#178] tracks the liftings of the other blocks.
 The second one is that of the evaluation of the recursor of a nested field, whose recursive result builds the results of a recursive destructor from the field observed so far, by a corecursor that starts again at each such observation: below a type with a recursive or a nested destructor, a second corecursor would start again inside the first one, from an observation that is not the field itself:
 
 [latexmath]
@@ -484,11 +489,43 @@ The second one is that of the evaluation of the recursor of a nested field, whos
 \end{aligned}
 ++++
 
+The marks latexmath:[\mathsf{heads}_\Sigma] are the codata types below whose instance a field may nest a type of its block at the parameter latexmath:[X], as the head of its type: those that declare latexmath:[X] so, that are liftable, and whose destructors hold latexmath:[X], at each instance that the constraint of their block admits, below themselves and flat codata types only, so that each flat type is such a head at latexmath:[X].
+The type latexmath:[A] of a nested field is strictly positive in the variable latexmath:[X], written latexmath:[{\Sigma;\ \mathcal{D} \vdash_\lambda A \oplus X}], when it is so through the flat codata types, or when it is an instance of a codata type whose argument of each parameter latexmath:[Y], written latexmath:[{\bar x.\, B_Y}], does not mention latexmath:[X] or is so through the flat codata types, latexmath:[Y] being a parameter at which this type is such a head:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟺} &&(\mathsf{heads}_D) \\
+& \quad (D,\ X) \in \mathsf{heads}_\Sigma \\
+& \quad \text{and} \\
+& \qquad {\in} \\
+& \qquad \quad \mathcal{D}' = \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots;\ D \oplus \Pi \mathrel{≔} \bar d;\ \dots \\
+& \qquad \quad \Sigma \\
+& \qquad X \in \Pi \\
+& \qquad \Sigma;\ \mathcal{D}' \vdash \mathsf{liftable}(D) \\
+& \qquad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\
+& \qquad \quad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \implies \Sigma;\ \mathcal{D}';\ \mathsf{flat} \vdash \bar d[\bar s' / \bar s,\ \bar p' / \bar p] \oplus X
+\end{aligned}
+++++
+
+[latexmath]
+++++
+\begin{gathered}
+\frac{\Sigma;\ \mathcal{D};\ \mathsf{flat} \vdash A \oplus X}{\Sigma;\ \mathcal{D} \vdash_\lambda A \oplus X}\;(\oplus_\lambda) \\[2em]
+\frac{\begin{aligned}& \forall Y \text{ a parameter of } D. \\ & \quad \text{or} \\ & \qquad X \text{ does not occur in } B_Y \\ & \qquad (D,\ Y) \in \mathsf{heads}_\Sigma \text{ and } \Sigma;\ \mathcal{D};\ \mathsf{flat} \vdash B_Y \oplus X\end{aligned}}{\Sigma;\ \mathcal{D} \vdash_\lambda D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a \oplus X}\;(\oplus_{\lambda D})
+\end{gathered}
+++++
+
+A codata type with a recursive or a nested destructor stands thus at the head of the type of a nested field only, with flat codata types alone below it: its lifting lies below no other lifting, and holds no other lifting of such a type.
+The evaluation of the recursor starts the corecursor of this lifting again by binding the field to the value observed; below another lifting, this corecursor would observe a path from the field, which is no variable that a new value could be bound to.
+The condition stands at the nested field, where its reason is, rather than at the declaration of the type at the head: a codata type whose destructors hold a parameter below a recursive codata type may still declare itself strictly positive in it, and has a map at it, but no field nests a type of its block below it at this parameter.
+https://github.com/sic-lang/rfcs/issues/175[#175] tracks the deeper nestings.
+
 === Formation of the Fields of a Block
 
 The fields of a constructor of a type of a block latexmath:[{\mathcal{D} = \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots}], strictly positive in the parameters latexmath:[\Pi], at an instance latexmath:[\bar s'], latexmath:[\bar p'] of its sort and grade variables, live in the sorts that the constructor records, one for each field, which the sort of the block bounds, when the type of each field whose xref:./08-syntax.adoc#fields-of-a-block[nesting] has no position lives in its sort, as the entries of a xref:#telescopes-in-a-sort[telescope in a sort] do, and each recursive field, which records the sort of the block, is a type latexmath:[D] of the block at this instance, at its level variables, at its uniform xref:./08-syntax.adoc#telescopes-and-contexts[parameters themselves] latexmath:[\bar x_{\Delta_{\mathsf{u}}}] and at arguments latexmath:[\bar b] of its xref:./08-syntax.adoc#entries-and-signatures[parameters that vary], of their types in the context of the parameters and of the fields before it, a field on which no field after it depends.
 A field whose xref:./08-syntax.adoc#destructors-of-a-block[nesting] latexmath:[\mathsf{nest}_\Pi(A)] has a position of a parameter of latexmath:[\Pi] lives in the sort as the others do, and no field after it depends on it, as no destructor after a destructor whose result has a position depends on it: the map of the type rebuilds each constructor from its fields, resuming the fields with a position alone, so that the fields after them keep their types.
-A nested field is a type latexmath:[A_0] in which the abstractions latexmath:[{\bar x.\, \bar D\ (\bar x_{\Delta_{\mathsf{u}}},\ \bar x)}] of the types of the block over their parameters that vary replace second-order variables latexmath:[\bar X], one for each type of the block, a type of the sort latexmath:[\kappa] over the xref:./08-syntax.adoc#telescopes-and-contexts[telescope] latexmath:[\Theta_{\Delta_{\mathsf{nu}}[\bar s' / \bar s,\ \bar p' / \bar p\]}] of the parameters that vary, whose result has an ownership without constant and without factor, which the rule leaves out: latexmath:[A_0] lives in a sort that latexmath:[\kappa] bounds, which is a universe, in the context extended by latexmath:[\bar X] and in a signature that holds the xref:./12-prelude.adoc#declarations[prelude], and is xref:#strict-positivity[strictly positive] in each of latexmath:[\bar X], through the flat codata types; no field after it depends on it either:
+A nested field is a type latexmath:[A_0] in which the abstractions latexmath:[{\bar x.\, \bar D\ (\bar x_{\Delta_{\mathsf{u}}},\ \bar x)}] of the types of the block over their parameters that vary replace second-order variables latexmath:[\bar X], one for each type of the block, a type of the sort latexmath:[\kappa] over the xref:./08-syntax.adoc#telescopes-and-contexts[telescope] latexmath:[\Theta_{\Delta_{\mathsf{nu}}[\bar s' / \bar s,\ \bar p' / \bar p\]}] of the parameters that vary, whose result has an ownership without constant and without factor, which the rule leaves out: latexmath:[A_0] lives in a sort that latexmath:[\kappa] bounds, which is a universe, in the context extended by latexmath:[\bar X] and in a signature that holds the xref:./12-prelude.adoc#declarations[prelude], and is xref:#strict-positivity[strictly positive] in each of latexmath:[\bar X] as the type of a nested field, below an instance of a liftable codata type and of flat ones; no field after it depends on it either:
 
 [latexmath]
 ++++
@@ -497,7 +534,7 @@ A nested field is a type latexmath:[A_0] in which the abstractions latexmath:[{\
 \frac{\begin{aligned}& \mathsf{nest}_{\mathcal{D}}(A) = \bot \\[0.6em] & \mathsf{nest}_\Pi(A) = \bot \\[0.6em] & \Sigma;\ \Gamma \vdash A : \kappa_1 \\[0.6em] & \kappa_1 \preceq \kappa \\[0.6em] & \Sigma;\ \Gamma,\ x : A \vdash_{\mathcal{D};\ \Pi} \Theta : \bar\kappa \preceq \kappa \\[0.6em] & \llcorner p \lrcorner \ne {11}^{\mathsf{m}} \text{ if the quality of } \kappa_1 \text{ is } \Omega\end{aligned}}{\Sigma;\ \Gamma \vdash_{\mathcal{D};\ \Pi} (x : A \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta) : (\kappa_1,\ \bar\kappa) \preceq \kappa}\;(\mathsf{fields}_{,}) \\[2em]
 \frac{\begin{aligned}& \mathsf{nest}_{\mathcal{D}}(A) = \bot \\[0.6em] & \mathsf{nest}_\Pi(A) \ne \bot \\[0.6em] & \Sigma;\ \Gamma \vdash A : \kappa_1 \\[0.6em] & \kappa_1 \preceq \kappa \\[0.6em] & x \text{ does not occur in } \Theta \\[0.6em] & \Sigma;\ \Gamma \vdash_{\mathcal{D};\ \Pi} \Theta : \bar\kappa \preceq \kappa \\[0.6em] & \llcorner p \lrcorner \ne {11}^{\mathsf{m}} \text{ if the quality of } \kappa_1 \text{ is } \Omega\end{aligned}}{\Sigma;\ \Gamma \vdash_{\mathcal{D};\ \Pi} (x : A \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta) : (\kappa_1,\ \bar\kappa) \preceq \kappa}\;(\mathsf{fields}_\Pi) \\[2em]
 \frac{\begin{aligned}& D \text{ is a type of } \mathcal{D} \\[0.6em] & \Sigma;\ \Gamma \vdash \bar b : \Delta_{\mathsf{nu}}[\bar s' / \bar s,\ \bar p' / \bar p] \\[0.6em] & x \text{ does not occur in } \Theta \\[0.6em] & \Sigma;\ \Gamma \vdash_{\mathcal{D};\ \Pi} \Theta : \bar\kappa \preceq \kappa \\[0.6em] & \llcorner p \lrcorner \ne {11}^{\mathsf{m}} \text{ if the quality of } \kappa \text{ is } \Omega\end{aligned}}{\Sigma;\ \Gamma \vdash_{\mathcal{D};\ \Pi} (x : D.\{\bar s';\ \bar l;\ \bar p'\}\ (\bar x_{\Delta_{\mathsf{u}}},\ \bar b) \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta) : (\kappa,\ \bar\kappa) \preceq \kappa}\;(\mathsf{fields}_{\mathsf{rec}}) \\[2em]
-\frac{\begin{aligned}& \mathsf{nest}_{\mathcal{D}}(A_0[\bar x.\, \bar D\ (\bar x_{\Delta_{\mathsf{u}}},\ \bar x) / \bar X]) = (\bar\lambda) \\[0.6em] & \Sigma;\ \Gamma,\ \bar X : (\Theta_{\Delta_{\mathsf{nu}}[\bar s' / \bar s,\ \bar p' / \bar p]} \vdash \kappa) \vdash A_0 : \kappa_1 \\[0.6em] & \kappa_1 \preceq \kappa \\[0.6em] & \text{the quality of } \kappa \text{ is } U \\[0.6em] & \forall X \in \bar X.\ \Sigma;\ \mathcal{D};\ \mathsf{flat} \vdash A_0 \oplus X \\[0.6em] & \Sigma \ni \mathsf{prelude} \\[0.6em] & x \text{ does not occur in } \Theta \\[0.6em] & \Sigma;\ \Gamma \vdash_{\mathcal{D};\ \Pi} \Theta : \bar\kappa \preceq \kappa \\[0.6em] & \llcorner p \lrcorner \ne {11}^{\mathsf{m}} \text{ if the quality of } \kappa_1 \text{ is } \Omega\end{aligned}}{\Sigma;\ \Gamma \vdash_{\mathcal{D};\ \Pi} (x : A_0[\bar x.\, \bar D\ (\bar x_{\Delta_{\mathsf{u}}},\ \bar x) / \bar X] \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta) : (\kappa_1,\ \bar\kappa) \preceq \kappa}\;(\mathsf{fields}_\lambda)
+\frac{\begin{aligned}& \mathsf{nest}_{\mathcal{D}}(A_0[\bar x.\, \bar D\ (\bar x_{\Delta_{\mathsf{u}}},\ \bar x) / \bar X]) = (\bar\lambda) \\[0.6em] & \Sigma;\ \Gamma,\ \bar X : (\Theta_{\Delta_{\mathsf{nu}}[\bar s' / \bar s,\ \bar p' / \bar p]} \vdash \kappa) \vdash A_0 : \kappa_1 \\[0.6em] & \kappa_1 \preceq \kappa \\[0.6em] & \text{the quality of } \kappa \text{ is } U \\[0.6em] & \forall X \in \bar X.\ \Sigma;\ \mathcal{D} \vdash_\lambda A_0 \oplus X \\[0.6em] & \Sigma \ni \mathsf{prelude} \\[0.6em] & x \text{ does not occur in } \Theta \\[0.6em] & \Sigma;\ \Gamma \vdash_{\mathcal{D};\ \Pi} \Theta : \bar\kappa \preceq \kappa \\[0.6em] & \llcorner p \lrcorner \ne {11}^{\mathsf{m}} \text{ if the quality of } \kappa_1 \text{ is } \Omega\end{aligned}}{\Sigma;\ \Gamma \vdash_{\mathcal{D};\ \Pi} (x : A_0[\bar x.\, \bar D\ (\bar x_{\Delta_{\mathsf{u}}},\ \bar x) / \bar X] \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta) : (\kappa_1,\ \bar\kappa) \preceq \kappa}\;(\mathsf{fields}_\lambda)
 \end{gathered}
 ++++
 
