@@ -1192,6 +1192,7 @@ When the destructors of the type hold a type of the block, latexmath:[\mathcal{I
 The destructors are read at two closed substitutions latexmath:[\theta_1] and latexmath:[\theta_2] of their variables, whose nestings latexmath:[\Lambda_1] and latexmath:[\Lambda_2] give, as in the graph of the nestings, those after a destructor whose result has no position at equal abstractions for it, and those after a destructor whose result has a position at any abstractions for it, on which they do not depend; the fields of a constructor are read likewise, those after a field whose type has no position at equal terms of it, and those after a field whose type has a position at any terms of it.
 The fields of a data type of a block latexmath:[\mathcal{D}'] hold instances of the types of their own block too, in the recursive and in the nested fields, at which latexmath:[{\mathcal{I},\ \mathcal{I}'}] gives likewise the relation latexmath:[\mathcal{I}'].
 Two such instances are related when their uniform arguments are those of the two types, and their arguments that vary are equal arguments of the parameters: since the uniform arguments of the two types may hold a position, at which nothing tells that they are equal yet, the arguments that vary are typed beside two uniform arguments latexmath:[\bar b_1] and latexmath:[\bar b_2] that are.
+The parameters at the instance are a valid context, without which the equality of their arguments need be neither symmetric nor transitive.
 The fields of every constructor of the block are read at all such arguments that vary, so that the clause covers those of the two types and those of the recursive fields; the relations latexmath:[\mathsf{held}^\upsilon(\mathcal{I})] are the least ones with these clauses and with those of the destructors and of the fields below:
 
 [latexmath]
@@ -1233,6 +1234,7 @@ The fields of every constructor of the block are read at all such arguments that
 & \qquad T_1 \text{ and } T_2 \text{ are closed instances of a data type } D \text{ of a block } \mathcal{D}' \text{ of } \Sigma \\
 & \qquad [\![\bar l_1]\!] = [\![\bar l_2]\!] \\
 & \qquad \Delta' = \Delta[\bar s' / \bar s,\ \bar l_1 / \bar l,\ \bar p' / \bar p] \text{ are the parameters of } \mathcal{D}' \text{ at the instance} \\
+& \qquad \Sigma \vDash \Delta' \\
 & \qquad \exists \bar b_1,\ \bar b_2. \\
 & \qquad \quad \text{and} \\
 & \qquad \qquad ((\bar b_1,\ \bar a_{1\mathsf{nu}}),\ (\bar b_2,\ \bar a_{2\mathsf{nu}})) \in \mathsf{eq}(\Delta') \\
