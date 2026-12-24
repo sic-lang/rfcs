@@ -25,12 +25,21 @@ The target language has variables, all of the first order, the constants at the 
 & \bar N \mathrel{::=} () \mid ((\bar x \mathrel{▶} \bar\pi \mathrel{◀} \bar\chi;\ \bar y \mathrel{▶} \bar\pi' \leftarrow \bar w).\, N,\ \bar N) &&(\mathsf{syntax}_{\bar N}) \\[1em]
 & \bar P \mathrel{::=} () \mid ((\bar y \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho;\ \bar z \mathrel{▶} \bar\pi' \mathrel{◀} \bar\varrho' \circlearrowleft \varkappa \mathrel{◀} \psi \mathrel{◀} \varsigma).\, P,\ \bar P) &&(\mathsf{syntax}_{\bar P}) \\[1em]
 & w \mathrel{::=} \bot \mid b \mid b.\Xi &&(\mathsf{syntax}_w) \\[1em]
-& \varkappa \mathrel{::=} \bot \mid n \mid \text{↯}_n \mid \nu_j(\bar\jmath;\ \bar\varkappa \mathrel{▶} \bar\rho) \mid \mu_j(\bar\jmath;\ \bar{\bar\varkappa} \mathrel{▶} \bar{\bar\rho}) \mid \circlearrowleft_{i, j} &&(\mathsf{syntax}_\varkappa)
+& {\mathrel{::=}} &&(\mathsf{syntax}_\varkappa) \\
+& \quad \varkappa \\
+& \quad {\mid} \\
+& \qquad \bot \\
+& \qquad n \\
+& \qquad \text{↯}_n \\
+& \qquad \nu_j(\bar\jmath;\ \bar\varkappa \mathrel{▶} \bar\rho) \\
+& \qquad \mu_j(\bar\jmath;\ \bar{\bar\varkappa} \mathrel{▶} \bar{\bar\rho}) \\
+& \qquad \circlearrowleft_{i, j} \\
+& \qquad \mathsf{rebind}
 \end{aligned}
 ++++
 
 A branch latexmath:[{(\bar x \mathrel{▶} \bar\pi \mathrel{◀} \bar\chi;\ \bar y \mathrel{▶} \bar\pi' \leftarrow \bar w).\, N}] binds the variables latexmath:[\bar x] of the fields and latexmath:[\bar y] of the recursive results, as a branch of a recursor does, at the xref:./03-multiplicities.adoc[multiplicities] latexmath:[\bar\pi] and latexmath:[\bar\pi'], which count their uses at run time, each variable of a field with the coefficient latexmath:[\chi] of its ownership, a multiplicity, which multiplies the ownership at run time of the term of the recursor, and latexmath:[\bar w] gives each recursive result what computes it: the position latexmath:[b] of its field among latexmath:[\bar x], the first one at latexmath:[1], when the recursor on the field computes it, latexmath:[b.\Xi] when the field at the position latexmath:[b] is nested and the result is the corecursor of a lifting of the xref:./14-recursive-results.adoc#shapes[shape] latexmath:[\Xi], which the evaluation builds from the branches of the recursor, as the rule latexmath:[(\mathsf{res}_D)] of the xref:./14-recursive-results.adoc#terms-of-the-results[terms of the results] builds it from the observations of the field, or latexmath:[\bot] when the result is erased, so that it is not computed.
-A branch latexmath:[{(\bar y \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho;\ \bar z \mathrel{▶} \bar\pi' \mathrel{◀} \bar\varrho' \circlearrowleft \varkappa \mathrel{◀} \psi \mathrel{◀} \varsigma).\, P}] binds the variables latexmath:[\bar y] of the state and latexmath:[\bar z] of the arguments, as a branch of a corecursor does, at the multiplicities latexmath:[\bar\pi] and latexmath:[\bar\pi'] and at the requirements latexmath:[\bar\varrho] and latexmath:[\bar\varrho'] of their entries, latexmath:[\psi] is the ownership of the result of its destructor, latexmath:[\varsigma] the ownership that its destructor requires of the value that it observes, and latexmath:[\varkappa] is its resumption: latexmath:[\bot] when its destructor has no position, the number latexmath:[n] of the entries of the state that the branch resumes, which the evaluation unpacks from the new state, or latexmath:[\text{↯}_n] when these latexmath:[n] entries are erased, so that the evaluation does not read the new state, and, for a nested destructor, the resumption of its result through the maps: latexmath:[{\nu_j(\bar\jmath;\ \bar\varkappa \mathrel{▶} \bar\rho)}] through the map of the type latexmath:[j] of a block of codata types, one resumption for each destructor of the block, at the multiplicity latexmath:[\rho] at run time of the destructor, latexmath:[\bar\jmath] giving the type of each destructor, latexmath:[{\mu_j(\bar\jmath;\ \bar{\bar\varkappa} \mathrel{▶} \bar{\bar\rho})}] through the map of the type latexmath:[j] of a block of data types, one resumption for each field of each constructor of the block, at the multiplicity at run time of the field, latexmath:[\bar\jmath] giving the type of each constructor, and a back-reference latexmath:[\circlearrowleft_{i, j}] at a type latexmath:[j] of the block of a map around it, which resumes a term of this type again, latexmath:[i] being the number of maps between the back-reference and this map; a destructor or a field of the multiplicity latexmath:[0] resumes nothing, latexmath:[\bot], since the evaluation never observes or reads it.
+A branch latexmath:[{(\bar y \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho;\ \bar z \mathrel{▶} \bar\pi' \mathrel{◀} \bar\varrho' \circlearrowleft \varkappa \mathrel{◀} \psi \mathrel{◀} \varsigma).\, P}] binds the variables latexmath:[\bar y] of the state and latexmath:[\bar z] of the arguments, as a branch of a corecursor does, at the multiplicities latexmath:[\bar\pi] and latexmath:[\bar\pi'] and at the requirements latexmath:[\bar\varrho] and latexmath:[\bar\varrho'] of their entries, latexmath:[\psi] is the ownership of the result of its destructor, latexmath:[\varsigma] the ownership that its destructor requires of the value that it observes, and latexmath:[\varkappa] is its resumption: latexmath:[\bot] when its destructor has no position, the number latexmath:[n] of the entries of the state that the branch resumes, which the evaluation unpacks from the new state, or latexmath:[\text{↯}_n] when these latexmath:[n] entries are erased, so that the evaluation does not read the new state, and, for a nested destructor, the resumption of its result through the maps: latexmath:[{\nu_j(\bar\jmath;\ \bar\varkappa \mathrel{▶} \bar\rho)}] through the map of the type latexmath:[j] of a block of codata types, one resumption for each destructor of the block, at the multiplicity latexmath:[\rho] at run time of the destructor, latexmath:[\bar\jmath] giving the type of each destructor, latexmath:[{\mu_j(\bar\jmath;\ \bar{\bar\varkappa} \mathrel{▶} \bar{\bar\rho})}] through the map of the type latexmath:[j] of a block of data types, one resumption for each field of each constructor of the block, at the multiplicity at run time of the field, latexmath:[\bar\jmath] giving the type of each constructor, and a back-reference latexmath:[\circlearrowleft_{i, j}] at a type latexmath:[j] of the block of a map around it, which resumes a term of this type again, latexmath:[i] being the number of maps between the back-reference and this map; and, for a recursive destructor of the lifting of a nested result, latexmath:[\mathsf{rebind}], which starts the corecursor of this result again, its field bound to the value observed; a destructor or a field of the multiplicity latexmath:[0] resumes nothing, latexmath:[\bot], since the evaluation never observes or reads it.
 A term latexmath:[{M \mathrel{▶} \pi \mathrel{◀} \varrho}] of a field, of an argument or of the state is stored at the multiplicity latexmath:[\pi] of its position, which bounds the uses of its value through this position, and at the requirement latexmath:[\varrho] of its position, a multiplicity, which the ownership at run time of its value satisfies, and a recursor latexmath:[{\mathsf{rec}_\rho\ M \mathrel{◀} \varrho\ \mathsf{with}\ \bar N}] uses the value of latexmath:[M] at the multiplicity latexmath:[\rho], so that a branch reads each field within latexmath:[\rho] times its multiplicity, and its branches assume of the term of each level of the recursion the ownership of latexmath:[M] times the requirement latexmath:[\varrho] of its recursion, which is within the requirement times the uses of each recursive field that a recursion eliminates: a value is computed once, but a cell of the multiplicity latexmath:[\omega] may read it several times, and each observation of a closure runs a branch again, which the multiplicities of the positions bound.
 The ownerships of the target language are those at run time, multiplicities, since the projection on the run-time multiplicity keeps the product and the meet of the grades: the ownership latexmath:[\psi] of the result of a destructor has the xref:./08-syntax.adoc[syntax] of the ownership of the result of a second-order variable, with multiplicities as its constant and its coefficients, and latexmath:[\psi_\bot] is the ownership without constant and without factor; the requirement latexmath:[\varsigma] of a destructor on the value that it observes is a multiplicity.
 The multiplicities latexmath:[\bar\pi(\bar M)] and the requirements latexmath:[\bar\varrho(\bar M)] of terms are those at which they are stored, in order:
@@ -66,14 +75,14 @@ The factor latexmath:[\mathsf{factor}(w)] of a recursive result is latexmath:[0]
 \end{aligned}
 ++++
 
-The factor latexmath:[\mathsf{factor}(\varkappa)] of a resumption is the multiplicity of the closures of the corecursor that the resumption of a value builds when the value is used once: latexmath:[0] when it resumes nothing, latexmath:[1] when it resumes a state, latexmath:[\omega] at a back-reference, which a map around it resumes again, through the map of a codata type the meet over the destructors of the type of their multiplicities times the factors of their resumptions, and through the map of a data type the meet over the constructors of the type of the sums over their fields of their multiplicities times their factors, latexmath:[0] when the type has no destructor or no constructor, as the xref:./17-usage.adoc#definitions[factor] of a type in the usage:
+The factor latexmath:[\mathsf{factor}(\varkappa)] of a resumption is the multiplicity of the closures of the corecursor that the resumption of a value builds when the value is used once: latexmath:[0] when it resumes nothing, latexmath:[1] when it resumes a state, latexmath:[\omega] at a back-reference, which a map around it resumes again, and at latexmath:[\mathsf{rebind}], whose closure may be observed and rebound any number of times, through the map of a codata type the meet over the destructors of the type of their multiplicities times the factors of their resumptions, and through the map of a data type the meet over the constructors of the type of the sums over their fields of their multiplicities times their factors, latexmath:[0] when the type has no destructor or no constructor, as the xref:./17-usage.adoc#definitions[factor] of a type in the usage:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \mathsf{factor}(\bot) = 0 &&(\mathsf{factor}_\varkappa) \\
 & \mathsf{factor}(n) = \mathsf{factor}(\text{↯}_n) = 1 \\
-& \mathsf{factor}(\circlearrowleft_{i, j}) = \omega \\
+& \mathsf{factor}(\circlearrowleft_{i, j}) = \mathsf{factor}(\mathsf{rebind}) = \omega \\
 & \mathsf{factor}(\nu_j(\bar\jmath;\ \bar\varkappa \mathrel{▶} \bar\rho)) = \textstyle\bigwedge_{i \mid j_i = j} \rho_i \cdot \mathsf{factor}(\varkappa_i) \\
 & \mathsf{factor}(\mu_j(\bar\jmath;\ \bar{\bar\varkappa} \mathrel{▶} \bar{\bar\rho})) = \textstyle\bigwedge_{i \mid j_i = j} \sum_b \rho_{ib} \cdot \mathsf{factor}(\varkappa_{ib})
 \end{aligned}
@@ -86,7 +95,7 @@ A resumption is well formed, latexmath:[{\vdash \varkappa}], when, through a map
 [latexmath]
 ++++
 \begin{gathered}
-\frac{\varkappa \text{ is } \bot,\ n,\ \text{↯}_n \text{ or } \circlearrowleft_{i, j}}{\vdash \varkappa}\;(\mathsf{wf}_\varkappa.\mathsf{leaf}) \\[2em]
+\frac{\varkappa \text{ is } \bot,\ n,\ \text{↯}_n,\ \circlearrowleft_{i, j} \text{ or } \mathsf{rebind}}{\vdash \varkappa}\;(\mathsf{wf}_\varkappa.\mathsf{leaf}) \\[2em]
 \frac{\forall i.\ {\vdash \varkappa_i} \text{ and } (\rho_i = 0 \implies \varkappa_i = \bot)}{\vdash \nu_j(\bar\jmath;\ \bar\varkappa \mathrel{▶} \bar\rho)}\;(\mathsf{wf}_\varkappa.\nu) \\[2em]
 \frac{\forall i, b.\ {\vdash \varkappa_{ib}} \text{ and } (\rho_{ib} = 0 \implies \varkappa_{ib} = \bot)}{\vdash \mu_j(\bar\jmath;\ \bar{\bar\varkappa} \mathrel{▶} \bar{\bar\rho})}\;(\mathsf{wf}_\varkappa.\mu)
 \end{gathered}
@@ -98,13 +107,13 @@ A resumption placed below one more map, latexmath:[\mathsf{shift}(\varkappa)], h
 ++++
 \begin{aligned}
 & \mathsf{shift}(\varkappa) = \mathsf{shift}^0(\varkappa) &&(\mathsf{shift}_\varkappa) \\
-& \mathsf{shift}^d(\varkappa) = \varkappa \text{ if } \varkappa \text{ is } \bot,\ n \text{ or } \text{↯}_n \\
+& \mathsf{shift}^d(\varkappa) = \varkappa \text{ if } \varkappa \text{ is } \bot,\ n,\ \text{↯}_n \text{ or } \mathsf{rebind} \\
 & \mathsf{shift}^d(\circlearrowleft_{i, j}) = \circlearrowleft_{i, j} \text{ if } i < d \\
 & \mathsf{shift}^d(\circlearrowleft_{i, j}) = \circlearrowleft_{i + 1, j} \text{ if } i \ge d \\
 & \mathsf{shift}^d(\nu_j(\bar\jmath;\ \bar\varkappa \mathrel{▶} \bar\rho)) = \nu_j(\bar\jmath;\ \mathsf{shift}^{d + 1}(\bar\varkappa) \mathrel{▶} \bar\rho) \\
 & \mathsf{shift}^d(\mu_j(\bar\jmath;\ \bar{\bar\varkappa} \mathrel{▶} \bar{\bar\rho})) = \mu_j(\bar\jmath;\ \mathsf{shift}^{d + 1}(\bar{\bar\varkappa}) \mathrel{▶} \bar{\bar\rho}) \\[1em]
 & \mathsf{unfold}_{\bar\varkappa'}(\varkappa) = \mathsf{unfold}^0_{\bar\varkappa'}(\varkappa) &&(\mathsf{unfold}_\varkappa) \\
-& \mathsf{unfold}^d_{\bar\varkappa'}(\varkappa) = \varkappa \text{ if } \varkappa \text{ is } \bot,\ n \text{ or } \text{↯}_n \\
+& \mathsf{unfold}^d_{\bar\varkappa'}(\varkappa) = \varkappa \text{ if } \varkappa \text{ is } \bot,\ n,\ \text{↯}_n \text{ or } \mathsf{rebind} \\
 & \mathsf{unfold}^d_{\bar\varkappa'}(\circlearrowleft_{i, j}) = \circlearrowleft_{i, j} \text{ if } i < d \\
 & \mathsf{unfold}^d_{\bar\varkappa'}(\circlearrowleft_{d, j}) = \varkappa'_j \\
 & \mathsf{unfold}^d_{\bar\varkappa'}(\circlearrowleft_{i, j}) = \circlearrowleft_{i - 1, j} \text{ if } i > d \\
@@ -113,8 +122,27 @@ A resumption placed below one more map, latexmath:[\mathsf{shift}(\varkappa)], h
 \end{aligned}
 ++++
 
-The branches latexmath:[\mathsf{branches}_{\rho, \varrho}(\Xi,\ M,\ \bar N)] built from the shape latexmath:[\Xi], for the recursor of the multiplicity latexmath:[\rho], of the requirement latexmath:[\varrho] of its recursion and of the branches latexmath:[\bar N], on the observations of the term latexmath:[M], the path from the field, are a branch for each destructor of the shape, without state, which binds new variables latexmath:[\bar z] for its arguments, observes latexmath:[M] by the destructor that it lifts at these arguments, each at the multiplicity and at the requirement of its argument in the observation, or latexmath:[\text{↯}] at the multiplicity latexmath:[0], since an argument of this multiplicity is never read and its term must be data, and gives the result latexmath:[\mathsf{body}_{\rho, \varrho}(\Upsilon,\ M',\ \bar N)] of this observation latexmath:[M'], or latexmath:[\text{↯}] when the destructor is never observed at run time.
-This result is the recursor on the observation, for latexmath:[\star_Z], or the recursor of the multiplicity latexmath:[0] on the term of the skeleton latexmath:[Z] of the motive when latexmath:[\rho] is latexmath:[0], as the erasure of a recursor on an erased term, and the corecursor without state of the next lifting, whose branches observe latexmath:[M'] in turn, for a shape latexmath:[\Xi].
+The resumption latexmath:[\mathsf{resumption}(\Upsilon)] of the result of a lifted destructor, whose shape is latexmath:[\Upsilon], by the corecursor of the nested result is latexmath:[\mathsf{rebind}] at a back-reference, the resumption through the map of the next lifting when its shape is open, a block of one type, whose destructors resume their results likewise, or nothing for a destructor of the multiplicity latexmath:[0], and latexmath:[\bot] at the recursor and at a lifting at the top, whose back-references are its own:
+
+[latexmath]
+++++
+\begin{aligned}
+& \mathsf{resumption}(\star_Z) = \mathsf{resumption}(\Xi) = \bot &&(\mathsf{resumption}_\Upsilon) \\
+& \mathsf{resumption}(\mathsf{self}) = \mathsf{rebind} \\
+& \mathsf{resumption}(\mathsf{open}(\Xi)) = \nu_1(1, \dots, 1;\ \varkappa_1 \mathrel{▶} \rho_1,\ \dots,\ \varkappa_n \mathrel{▶} \rho_n) \\
+& \quad \text{where} \\
+& \qquad \text{and} \\
+& \qquad \quad n \text{ is the number of the elements of } \Xi \\
+& \qquad \quad \rho_k \text{ and } \Upsilon_k \text{ are the multiplicity and the shape of the result of the element } k \\
+& \qquad \quad \varkappa_k = \bot \text{ if } \rho_k = 0 \\
+& \qquad \quad \varkappa_k = \mathsf{resumption}(\Upsilon_k) \text{ otherwise}
+\end{aligned}
+++++
+
+The branches latexmath:[\mathsf{branches}_{\rho, \varrho}(\Xi,\ M,\ \bar N)] built from the shape latexmath:[\Xi], for the recursor of the multiplicity latexmath:[\rho], of the requirement latexmath:[\varrho] of its recursion and of the branches latexmath:[\bar N], on the observations of the term latexmath:[M], the path from the field, are a branch for each destructor of the shape, without state, which binds new variables latexmath:[\bar z] for its arguments, observes latexmath:[M] by the destructor that it lifts at these arguments, each at the multiplicity and at the requirement of its argument in the observation, or latexmath:[\text{↯}] at the multiplicity latexmath:[0], since an argument of this multiplicity is never read and its term must be data, and gives the result latexmath:[\mathsf{body}_{\rho, \varrho}(\Upsilon,\ M',\ \bar N)] of this observation latexmath:[M'], or latexmath:[\text{↯}] when the destructor is never observed at run time, at the resumption latexmath:[\mathsf{resumption}(\Upsilon)] of this result.
+The branches of an open shape are the same, but resume nothing: the corecursor of the lifting around it resumes their results, through the map of the open lifting, when they are observed.
+This result is the recursor on the observation, for latexmath:[\star_Z], or the recursor of the multiplicity latexmath:[0] on the term of the skeleton latexmath:[Z] of the motive when latexmath:[\rho] is latexmath:[0], as the erasure of a recursor on an erased term, and the corecursor without state of the next lifting, whose branches observe latexmath:[M'] in turn, for a shape latexmath:[\Xi] or latexmath:[{\mathsf{open}(\Xi)}].
+At a back-reference, it is the position latexmath:[c_1(M')] that latexmath:[\mathsf{next}] builds, the case latexmath:[1] of the type of positions, which holds the observation latexmath:[M'] itself, since the empty state that the term of the source language packs says nothing of it, or latexmath:[\text{↯}] when latexmath:[\rho] is latexmath:[0], since the observation is then never read; the position stores it at the multiplicity latexmath:[\omega], that of the cell to which the resumption binds the field again, and at the requirement latexmath:[\omega], which states nothing.
 The term latexmath:[\mathsf{nested}_{\rho, \varrho}(x,\ \Xi,\ \bar N)] of a nested result, at run time, is the corecursor without state of its shape, whose branches observe the field, the variable latexmath:[x], so that its scope is the scope of the recursor with latexmath:[x]:
 
 [latexmath]
@@ -123,18 +151,23 @@ The term latexmath:[\mathsf{nested}_{\rho, \varrho}(x,\ \Xi,\ \bar N)] of a nest
 & \mathsf{branches}_{\rho, \varrho}((),\ M,\ \bar N) = () &&(\mathsf{branches}_\Xi) \\[1em]
 & {=} \\
 & \quad \mathsf{branches}_{\rho, \varrho}(((i,\ \rho',\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi' \mathrel{◀} \bar\varrho',\ \psi,\ \varsigma,\ \psi_0,\ \varsigma_0,\ \Upsilon),\ \Xi),\ M,\ \bar N) \\
-& \quad ((() \mathrel{▶} () \mathrel{◀} ();\ \bar z \mathrel{▶} \bar\pi' \mathrel{◀} \bar\varrho' \circlearrowleft \bot \mathrel{◀} \psi \mathrel{◀} \varsigma).\, P,\ \mathsf{branches}_{\rho, \varrho}(\Xi,\ M,\ \bar N)) \\
+& \quad ((() \mathrel{▶} () \mathrel{◀} ();\ \bar z \mathrel{▶} \bar\pi' \mathrel{◀} \bar\varrho' \circlearrowleft \varkappa \mathrel{◀} \psi \mathrel{◀} \varsigma).\, P,\ \mathsf{branches}_{\rho, \varrho}(\Xi,\ M,\ \bar N)) \\
 & \quad \text{where} \\
 & \qquad \text{and} \\
+& \qquad \quad \varkappa = \mathsf{resumption}(\Upsilon) \\
 & \qquad \quad P = \text{↯} \text{ if } \rho' = 0 \\
 & \qquad \quad P = \mathsf{body}_{\rho, \varrho}(\Upsilon,\ M.d_i(\bar M) \mathrel{◀} \psi_0 \mathrel{◀} \varsigma_0,\ \bar N) \text{ otherwise} \\
 & \qquad \quad \bar M = (M_1 \mathrel{▶} \pi_1 \mathrel{◀} \varrho_1,\ \dots,\ M_n \mathrel{▶} \pi_n \mathrel{◀} \varrho_n) \\
 & \qquad \quad M_k = \text{↯} \text{ if } \pi_k = 0 \\
 & \qquad \quad M_k = z_k \text{ otherwise} \\
-& \qquad \quad \bar z = z_1, \dots, z_n \text{ do not occur in } M \text{ nor in } \bar N \\[1em]
+& \qquad \quad \bar z = z_1, \dots, z_n \text{ do not occur in } M \text{ nor in } \bar N \\
+& \mathsf{branches}_{\rho, \varrho}(\mathsf{open}(\Xi),\ M,\ \bar N) \text{ is } \mathsf{branches}_{\rho, \varrho}(\Xi,\ M,\ \bar N) \text{ with } \bot \text{ for each } \varkappa \\[1em]
 & \mathsf{body}_{\rho, \varrho}(\star_Z,\ M,\ \bar N) = \mathsf{rec}_\rho\ M \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \text{ if } \rho \ne 0 &&(\mathsf{body}_\Upsilon) \\
 & \mathsf{body}_{\rho, \varrho}(\star_Z,\ M,\ \bar N) = \mathsf{rec}_0\ \mathsf{target}(Z) \mathrel{◀} \varrho\ \mathsf{with}\ \bar N \text{ if } \rho = 0 \\
-& \mathsf{body}_{\rho, \varrho}(\Xi,\ M,\ \bar N) = \mathsf{corec}\ \mathsf{from}\ ()\ \mathsf{with}\ \mathsf{branches}_{\rho, \varrho}(\Xi,\ M,\ \bar N) \\[1em]
+& \mathsf{body}_{\rho, \varrho}(\Upsilon,\ M,\ \bar N) = \mathsf{corec}\ \mathsf{from}\ ()\ \mathsf{with}\ \mathsf{branches}_{\rho, \varrho}(\Upsilon,\ M,\ \bar N) \\
+& \quad \text{if } \Upsilon \text{ is } \Xi \text{ or } \mathsf{open}(\Xi) \\
+& \mathsf{body}_{\rho, \varrho}(\mathsf{self},\ M,\ \bar N) = c_1(M \mathrel{▶} \omega \mathrel{◀} \omega) \text{ if } \rho \ne 0 \\
+& \mathsf{body}_{\rho, \varrho}(\mathsf{self},\ M,\ \bar N) = c_1(\text{↯} \mathrel{▶} \omega \mathrel{◀} \omega) \text{ if } \rho = 0 \\[1em]
 & \mathsf{nested}_{\rho, \varrho}(x,\ \Xi,\ \bar N) = \mathsf{corec}\ \mathsf{from}\ ()\ \mathsf{with}\ \mathsf{branches}_{\rho, \varrho}(\Xi,\ x,\ \bar N) &&(\mathsf{nested}_\Xi)
 \end{aligned}
 ++++
