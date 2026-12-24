@@ -915,7 +915,7 @@ A well-formed signature gives a well-formed xref:#type-declarations[type declara
 \end{aligned}
 ++++
 
-In a well-formed signature, where no parameter is lifted, the terms of fields whose xref:./14-recursive-results.adoc#types-of-the-results[recursive results] have types have xref:./14-recursive-results.adoc#terms-of-the-results[recursive results], whatever the results latexmath:[\mathcal{F}] of the terms of the types of the block are: the signature declares each lifting after the destructors that it lifts, so that the result of each observation of a term of a type lifted exists, down to the terms of the types of the block, and a recursor on a constructor is never stuck for want of a recursive result:
+In a well-formed signature, where no parameter is lifted, the terms of fields whose xref:./14-recursive-results.adoc#types-of-the-results[recursive results] have types have xref:./14-recursive-results.adoc#terms-of-the-results[recursive results], whatever the results latexmath:[\mathcal{F}] of the terms of the types of the block are, when no position of the fields holds the name of a lifting, which marks the type lifted itself in the branches of the corecursor of a nested result: the signature declares each lifting after the destructors that it lifts, so that the result of each observation of a term of a type lifted exists, down to the terms of the types of the block, and a recursor on a constructor is never stuck for want of a recursive result:
 
 [latexmath]
 ++++
@@ -925,6 +925,7 @@ In a well-formed signature, where no parameter is lifted, the terms of fields wh
 & \qquad {}\vdash \Sigma \\
 & \qquad \Pi = \varnothing \\
 & \qquad \Sigma \vdash \Theta \uparrow_{\bar\lambda} = \Theta^{\uparrow} \mathrel{\triangleright} \bar\pi \\
+& \qquad \text{no position of } \bar\lambda \text{ holds the name of a lifting that } \Sigma \text{ declares} \\
 & \qquad \bar t \text{ as many as the fields of } \Theta \\
 & \quad \exists \bar t'.\ \Sigma \vdash \mathsf{res}_{\mathcal{F};\ \bar\lambda}(\bar t : \Theta) = \bar t'
 \end{aligned}

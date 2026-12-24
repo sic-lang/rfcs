@@ -34,17 +34,32 @@ The rule latexmath:[(\uparrow_{\Theta T})] reads only the arguments that vary of
 
 The relation latexmath:[{\Sigma \vdash \mathsf{res}_{\mathcal{F};\ \lambda}(t : A) = t'}] reads: the term latexmath:[t'] is the recursive result of the term latexmath:[t] of the type latexmath:[A], whose nesting is latexmath:[\lambda], where latexmath:[{\mathcal{F}_D(T, u)}] is the result of a term latexmath:[u] of an instance latexmath:[T] at a position that holds the type latexmath:[D] of the block lifted.
 The result of a term of an instance of a declared type latexmath:[E], at a position that holds a type latexmath:[D] of the block, is latexmath:[\mathcal{F}_D] at it: as in the rule latexmath:[(\uparrow_T)] of the liftings, the position names whose result stands there, and the instance the type that stands there.
-The result of a term latexmath:[t] of an instance latexmath:[{T = D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a}] of a codata type whose nesting is not a position, of which an argument at least is lifted, is the corecursor of the instance of the lifting of latexmath:[D] that latexmath:[T] xref:./13-liftings.adoc#types[lifted] at latexmath:[t] is, without state, whose branch of each destructor of the lifting is the result of the observation of latexmath:[t] by the destructor of latexmath:[D] of the same name, at the variables of its arguments: the type of this observation is the result of the destructor at the arguments of the instance, the destructors before it being the xref:./09-substitution.adoc[observations] of latexmath:[t] by them, and its nesting is that of this result, where latexmath:[{\Lambda = (\Delta \mapsto \bar\lambda)}] gives the parameters the nestings of the arguments, no position to the destructors and no object to a declared type:
+The result of a term latexmath:[t] of an instance latexmath:[{T = D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a}] of a codata type whose nesting is not a position, of which a uniform argument at least is lifted, is the corecursor of the instance of the lifting of latexmath:[D] that latexmath:[T] xref:./13-liftings.adoc#types[lifted] at latexmath:[t] is.
+Its state is empty, over the parameters that vary of the lifting, which are the variables latexmath:[\bar x] of those of latexmath:[D] and the term latexmath:[y] lifted.
+Its branch of each destructor of the lifting is the result of the observation of latexmath:[y] by the destructor of latexmath:[D] of the same name, at the variables of its arguments: the type of this observation is the result of the destructor at the uniform arguments of the instance and at latexmath:[\bar x], the destructors before it being the xref:./09-substitution.adoc[observations] of latexmath:[y] by them, and its nesting is that of this result, where latexmath:[\Lambda] gives the parameters the nestings latexmath:[\bar\lambda] of the arguments, no position to the destructors, and latexmath:[D] the position that holds the name latexmath:[D^{\Pi'}] of the lifting, which no position of latexmath:[\bar\lambda] holds.
+The result of a term of latexmath:[D] at this position is the xref:./12-prelude.adoc#positions[position] of the corecursor that packs the empty state, so that the branch of a recursive destructor is this position, from which the corecursor goes on at the observation, and that of a nested destructor holds such positions below another corecursor:
 
 [latexmath]
 ++++
 \begin{gathered}
 \frac{D \text{ is a type of } \mathcal{B}}{\Sigma \vdash \mathsf{res}_{\mathcal{F};\ D}(t : E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) = \mathcal{F}_D(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a,\ t)}\;(\mathsf{res}_T) \\[2em]
-\frac{\begin{aligned}& \lambda = \bot \text{ and each of } \bar\lambda \text{ is } \bot \text{, or } \lambda = (\bar\lambda) \\[0.6em] & \mathcal{D}' \in \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi';\ \bar l'';\ \overline{\pi'', \chi''};\ \bar a') \\[0.6em] & \Pi' \ne \varnothing \\[0.6em] & \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \in \Sigma \\[0.6em] & \bar d'' = (d_1 : \dots \mid \dots \mid d_n : \dots) \\[0.6em] & \forall i. \\ & \quad {=} \\ & \qquad \bar d[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \\ & \qquad (\bar d_{i,1} \mid d_i : (\Theta_i : \bar\kappa_i \vdash B_i : \kappa_{B_i} \mathrel{◀} \psi_i) \mathrel{▶} p_i;\ q_i \mathrel{◀} \varsigma_i \mid \bar d_{i,2}) \\[0.6em] & \forall i. \\ & \quad \Sigma \\ & \quad {\vdash}\ \mathsf{res}_{\mathcal{F};\ \mathsf{nest}_\Lambda(B_i)}(t.(T.d_i)(\bar z_i) : B_i[\bar a / \Delta,\ t.T / \bar d_{i,1}]) \\ & \quad {=}\ g_i\end{aligned}}{\begin{aligned}& \Sigma \\ & {\vdash}\ \mathsf{res}_{\mathcal{F};\ \lambda}(t : D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\ & {=}\ \mathsf{corec}_r\ (D^{\Pi'}.\{\bar s', s_C;\ \bar l', \bar l'';\ \bar p', r, \varsigma, \overline{\pi'', \chi''}\}\ (\bar a',\ t)) \\ & \qquad \mathsf{from}\ () \\ & \qquad \mathsf{return}\ (\varepsilon : ()) \\ & \qquad \mathsf{with}\ (D^{\Pi'}.d_1(;\ ;\ \bar z_1) \Rightarrow g_1,\ \dots,\ D^{\Pi'}.d_n(;\ ;\ \bar z_n) \Rightarrow g_n)\end{aligned}}\;(\mathsf{res}_D)
+\frac{\begin{aligned}& \lambda = \bot \text{ and each of } \bar\lambda \text{ is } \bot \text{, or } \lambda = (\bar\lambda) \\[0.6em] & \mathcal{D}' \in \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & \Sigma \vdash \bar a_{\mathsf{u}} \uparrow_{\bar\lambda_{\mathsf{u}}} = (\Pi';\ \bar l'';\ \overline{\pi'', \chi''};\ \bar a') \\[0.6em] & \Pi' \ne \varnothing \\[0.6em] & \text{no position of } \bar\lambda_{\mathsf{u}} \text{ holds } D^{\Pi'} \text{, and each of } \bar\lambda_{\mathsf{nu}} \text{ is } \bot \\[0.6em] & \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \in \Sigma \\[0.6em] & \bar d'' = (d_1 : \dots \mid \dots \mid d_n : \dots) \\[0.6em] & \forall i. \\ & \quad {=} \\ & \qquad \bar d[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \\ & \qquad (\bar d_{i,1} \mid d_i : (\Theta_i : \bar\kappa_i \vdash B_i : \kappa_{B_i} \mathrel{◀} \psi_i) \mathrel{▶} p_i;\ q_i \mathrel{◀} \varsigma_i \mid \bar d_{i,2}) \\[0.6em] & T_{\bar x} = D.\{\bar s';\ \bar l';\ \bar p'\}\ (\bar a_{\mathsf{u}},\ \bar x) \\[0.6em] & T^{\uparrow} = D^{\Pi'}.\{\bar s', s_C;\ \bar l', \bar l'';\ \bar p', r, \varsigma, \overline{\pi'', \chi''}\}\ (\bar a',\ \bar x,\ y) \\[0.6em] & \forall i. \\ & \quad \Sigma \\ & \quad {\vdash_{\mathcal{B},\ D^{\Pi'}}} \\ & \qquad \mathsf{res}_{\mathcal{F},\ D^{\Pi'};\ \mathsf{nest}_\Lambda(B_i)}( \\ & \qquad \quad y.(T_{\bar x}.d_i)(\bar z_i) : B_i[(\bar a_{\mathsf{u}},\ \bar x) / \Delta,\ y.T_{\bar x} / \bar d_{i,1}]) \\ & \quad {=}\ g_i\end{aligned}}{\begin{aligned}& \Sigma \\ & {\vdash}\ \mathsf{res}_{\mathcal{F};\ \lambda}(t : D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\ & {=}\ \mathsf{corec}_r\ T^{\uparrow}[\bar a_{\mathsf{nu}} / \bar x,\ t / y] \\ & \qquad \mathsf{from}\ () \\ & \qquad \mathsf{return}\ ((\bar x,\ y).\, \varepsilon : ()) \\ & \qquad \mathsf{with} \\ & \qquad \quad (D^{\Pi'}.d_1(\bar x,\ y;\ ;\ \bar z_1) \Rightarrow g_1, \\ & \qquad \quad \phantom{(}\dots, \\ & \qquad \quad \phantom{(}D^{\Pi'}.d_n(\bar x,\ y;\ ;\ \bar z_n) \Rightarrow g_n)\end{aligned}}\;(\mathsf{res}_D)
 \end{gathered}
 ++++
 
-In the rule latexmath:[(\mathsf{res}_D)], latexmath:[{\mathcal{D}' = \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots}] is a block of codata types whose type latexmath:[D] has the destructors latexmath:[\bar d], latexmath:[\bar\lambda] are the nestings of the arguments, none of which has a position when the instance has none, and latexmath:[\bar z_i] are the variables of latexmath:[\Theta_i], which the branch binds.
+In the rule latexmath:[(\mathsf{res}_D)], latexmath:[{\mathcal{D}' = \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots}] is a block of codata types whose type latexmath:[D] has the destructors latexmath:[\bar d], latexmath:[\bar\lambda] are the nestings of the arguments, none of which has a position when the instance has none, those of the uniform arguments being latexmath:[\bar\lambda_{\mathsf{u}}] and those of the arguments that vary latexmath:[\bar\lambda_{\mathsf{nu}}], latexmath:[{\Lambda = \Delta \mapsto \bar\lambda}] with latexmath:[{\Lambda(D) = D^{\Pi'}}], and latexmath:[\bar z_i] are the variables of latexmath:[\Theta_i], which the branch binds.
+In the branches, the name latexmath:[D^{\Pi'}] has its own motive in the block lifted latexmath:[{\mathcal{B},\ D^{\Pi'}}] and its own result in latexmath:[{\mathcal{F},\ D^{\Pi'}}], which gives the other types those of latexmath:[\mathcal{F}].
+Its motive, over a term latexmath:[z] of latexmath:[T_{\bar x}], is the type latexmath:[{\mathsf{pos}_{r;\ {11}^{\mathsf{p}}}(\varepsilon : (),\ T^{\uparrow}[z / y\] : \kappa^{\uparrow})}] of the positions of the corecursor, where latexmath:[\kappa^{\uparrow}] is the sort of latexmath:[T^{\uparrow}], of the level of this sort, of the factor latexmath:[{\omega\omega}^{\mathsf{p}}] and of the ownership latexmath:[{11}^{\mathsf{p}}], as in the xref:./13-liftings.adoc#declaration[block that the declaration of the lifting lifts], and its result is the empty state packed at this type:
+
+[latexmath]
+++++
+\begin{aligned}
+& {=} &&(\mathcal{F}_{\uparrow}) \\
+& \quad (\mathcal{F},\ D^{\Pi'})_{D^{\Pi'}}(D.\{\dots\}\ \bar b,\ u) \\
+& \quad (\mathsf{pos}_{r;\ {11}^{\mathsf{p}}}(\varepsilon : (),\ T^{\uparrow}[\bar b_{\mathsf{nu}} / \bar x,\ u / y] : \kappa^{\uparrow})).\mathsf{next}(\langle () \rangle_{\varepsilon;\ ();\ 0})
+\end{aligned}
+++++
+
 The signature declares the lifting of latexmath:[D] at latexmath:[\Pi'] with destructors latexmath:[\bar d''], whose names latexmath:[{d_1, \dots, d_n}] give the corecursor its branches: each is asked to be the name of a destructor of latexmath:[D], which the destructors of a xref:./13-liftings.adoc#signatures[lifting that a well-formed signature holds] are.
 The result of an observation follows the result of its destructor at the arguments of the instance, which is not a part of the type of the field, down to the terms of the types of the block: the terms of the results are thus a relation by rules too.
 
@@ -106,6 +121,8 @@ The depth is reached only on a type without closed term: along a path of a close
 A shape latexmath:[\Xi] gives, for each destructor that the lifting keeps, in order, without the terms of its branch, what the evaluation needs to build this branch: the case latexmath:[i] of the destructor that it lifts in its block, its multiplicity latexmath:[\rho], the multiplicities and the requirements latexmath:[{\bar\pi \mathrel{◀} \bar\varrho}] of its arguments in the observation of the field and latexmath:[{\bar\pi' \mathrel{◀} \bar\varrho'}] in the lifted destructor, the ownership latexmath:[\psi] of the result of the lifted destructor and the ownership latexmath:[\varsigma] that it requires of the value that it observes, the same ownerships latexmath:[\psi_0] and latexmath:[\varsigma_0] of the destructor that it lifts, which the observation of the field reads, and the shape latexmath:[\Upsilon] of its result.
 The multiplicities and the ownerships of a shape are those of an axis of the grades, the uses at run time for the shapes that the erasure reads.
 The shape of a result is latexmath:[\star_Z] when the type lifted is a motive, so that the result is the recursor itself, where latexmath:[Z] is the skeleton of the motive, on which the recursor of the multiplicity latexmath:[0] runs instead of the observation, and the shape latexmath:[\Xi] of the next lifting when the type lifted is an instance of a lifting, two levels of nesting deep or more.
+The shape of the result of a recursive destructor is latexmath:[\mathsf{self}], a back-reference to the lifting itself, which this result starts again at its observation: the shape of a lifting that unfolds without end is a regular tree, one with finitely many different subtrees, which the back-reference writes as a finite term, as the binder latexmath:[\mu] writes the recursive types of https://doi.org/10.1145/155183.155231[Amadio and Cardelli], whose expansions are regular trees (section 3.3).
+A nested destructor holds such a back-reference below the lifting of the type of its result: the shape of this lifting is open, written latexmath:[{\mathsf{open}(\Xi)}], and its back-references are to the lifting around it, while a shape latexmath:[\Xi] that is not open is that of a lifting at the top, to which its own back-references are.
 
 [latexmath]
 ++++
@@ -115,11 +132,11 @@ The shape of a result is latexmath:[\star_Z] when the type lifted is a motive, s
 & \quad {\mid} \\
 & \qquad () \\
 & \qquad ((i,\ \rho,\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi' \mathrel{◀} \bar\varrho',\ \psi,\ \varsigma,\ \psi_0,\ \varsigma_0,\ \Upsilon),\ \Xi) \\[1em]
-& \Upsilon \mathrel{::=} \star_Z \mid \Xi &&(\mathsf{syntax}_\Upsilon)
+& \Upsilon \mathrel{::=} \star_Z \mid \Xi \mid \mathsf{open}(\Xi) \mid \mathsf{self} &&(\mathsf{syntax}_\Upsilon)
 \end{aligned}
 ++++
 
-The factor latexmath:[\mathsf{factor}(\Xi)] of a shape is the multiplicity by which the uses of the scope of the recursor by the result that it shapes are multiplied, as the xref:./13-liftings.adoc#factors[factor] of a lifting is: the meet of the multiplicities at run time of its destructors times the factors of their results, latexmath:[0] without destructor, since the result is then never observed, and latexmath:[1] for the recursor itself:
+The factor latexmath:[\mathsf{factor}(\Xi)] of a shape is the multiplicity by which the uses of the scope of the recursor by the result that it shapes are multiplied, as the xref:./13-liftings.adoc#factors[factor] of a lifting is: the meet of the multiplicities at run time of its destructors times the factors of their results, latexmath:[0] without destructor, since the result is then never observed, latexmath:[1] for the recursor itself, and latexmath:[\omega] for a back-reference, since the lifting may be observed again any number of times; an open shape has the factor of its shape:
 
 [latexmath]
 ++++
@@ -129,7 +146,9 @@ The factor latexmath:[\mathsf{factor}(\Xi)] of a shape is the multiplicity by wh
 & {=} \text{ if } \Xi \ne () \\
 & \quad \mathsf{factor}(((i,\ \rho',\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi' \mathrel{◀} \bar\varrho',\ \psi,\ \varsigma,\ \psi_0,\ \varsigma_0,\ \Upsilon),\ \Xi)) \\
 & \quad (\rho' \cdot \mathsf{factor}(\Upsilon)) \wedge \mathsf{factor}(\Xi) \\[1em]
-& \mathsf{factor}(\star_Z) = 1 &&(\mathsf{factor}_\Upsilon)
+& \mathsf{factor}(\star_Z) = 1 &&(\mathsf{factor}_\Upsilon) \\
+& \mathsf{factor}(\mathsf{open}(\Xi)) = \mathsf{factor}(\Xi) \\
+& \mathsf{factor}(\mathsf{self}) = \omega
 \end{aligned}
 ++++
 
@@ -145,14 +164,16 @@ A shape fits the recursor of the multiplicity latexmath:[\rho], written latexmat
 & \qquad \forall k \le |\bar\pi'|.\ \pi'_k \le (\rho \cdot (\rho' \cdot \mathsf{factor}(\Upsilon))) \cdot \pi_k \\
 & \qquad \Upsilon \text{ fits } \rho \\
 & \qquad \Xi \text{ fits } \rho \\[1em]
-& \star_Z \text{ fits } \rho &&(\mathsf{fits}_\Upsilon)
+& \star_Z \text{ fits } \rho &&(\mathsf{fits}_\Upsilon) \\
+& \mathsf{open}(\Xi) \text{ fits } \rho \iff \Xi \text{ fits } \rho \\
+& \mathsf{self} \text{ fits } \rho
 \end{aligned}
 ++++
 
 === Shapes of the Types
 
 The shape latexmath:[{\mathsf{shape}^\Lambda_{\Sigma; m; \beta}(A,\ \lambda)}] of the recursive result whose type is latexmath:[A], of the nesting latexmath:[\lambda], is read on the syntax of latexmath:[A] as the xref:./13-liftings.adoc#types[lifting] lifts it, at the variables latexmath:[s_C], latexmath:[r] and latexmath:[\varsigma] of a lifting, which the recursor gives, in the mode latexmath:[m] and on the xref:./04-grades.adoc#definitions[axis] latexmath:[\beta] of the grades: its shape latexmath:[\Upsilon], its factor latexmath:[\pi] and its ownership latexmath:[\chi'], written latexmath:[{\Upsilon;\ \pi;\ \chi'}], where latexmath:[\Lambda] gives a variable lifted a position that holds its shape, latexmath:[\bot] to the other variables, and the shape of the result of the recursor to each type of the block, which a position names, and latexmath:[\Sigma] declares the liftings whose shapes it reads, the types lifted and their cases.
-A variable lifted, applied to arguments, has the shape that the position of its nesting holds; an instance of a type of the block, at a position, the shape given to this type; and an instance of another declared type whose nesting is not a position, of which an argument at least has a shape and each argument whose nesting has a position has one, the shape and the factor of the lifting of this type at the shapes of these arguments, with the ownership latexmath:[{11}^{\mathsf{p}}], since its recursive result is a corecursor; any other type has no shape.
+A variable lifted, applied to arguments, has the shape that the position of its nesting holds; an instance of a type of the block, at a position, the shape given to this type; and an instance of another declared type whose nesting is not a position, of which an argument at least has a shape and each argument whose nesting has a position has one, the shape and the factor of the lifting of this type at the shapes of these arguments, with the ownership latexmath:[{11}^{\mathsf{p}}], since its recursive result is a corecursor, an open shape when the shape of one of these arguments is latexmath:[\mathsf{self}] or open, since this lifting then holds the back-references of the lifting around it; any other type has no shape.
 The shapes latexmath:[{\mathsf{shape}^\Lambda_{\Sigma; m; \beta}(\bar a,\ \bar\lambda)}] of the arguments latexmath:[\bar a] of an instance, of the nestings latexmath:[\bar\lambda], are the shape of each argument, under the variables that its abstraction binds, which have no position, or latexmath:[\bot] when it has none and its nesting has no position.
 An argument whose nesting has a position and that has no shape gives the instance no shapes, rather than being left out: the lifting of the instance lifts this argument, and a shape read at fewer parameters would change in a signature that declares the lifting that it lacks:
 
@@ -164,13 +185,15 @@ An argument whose nesting has a position and that has no shape gives the instanc
 & \quad \text{if } \lambda \text{ is a position and } \Lambda \text{ gives an object to } D \\
 & {=} \\
 & \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a,\ \lambda) \\
-& \quad \Xi;\ \pi;\ {11}^{\mathsf{p}} \\
+& \quad \Upsilon;\ \pi;\ {11}^{\mathsf{p}} \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
 & \qquad \quad \lambda = \bot \text{ and each of } \bar\lambda \text{ is } \bot \text{, or } \lambda = (\bar\lambda) \\
 & \qquad \quad \bar\lambda' = \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(\bar a,\ \bar\lambda) \\
 & \qquad \quad \text{not each of } \bar\lambda' \text{ is } \bot \\
 & \qquad \quad \mathsf{shape}_{\Sigma; m; \beta}(D.\{\bar s;\ \bar p\},\ \bar\lambda') = \Xi;\ \pi \\
+& \qquad \quad \Upsilon = \mathsf{open}(\Xi) \text{ if the shape of one of } \bar\lambda' \text{ is } \mathsf{self} \text{ or } \mathsf{open}(\Xi') \\
+& \qquad \quad \Upsilon = \Xi \text{ otherwise} \\
 & \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(A,\ \lambda) \text{ is not defined otherwise} \\[1em]
 & \mathsf{shape}^\Lambda_{\Sigma; m; \beta}((),\ ()) = () &&(\mathsf{shape}_{\bar a}) \\
 & {=} \\
@@ -193,6 +216,7 @@ An argument whose nesting has a position and that has no shape gives the instanc
 ++++
 
 The shape latexmath:[{\mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D,\ \bar d) = \Xi;\ \hat\pi}] of the destructors latexmath:[\bar d] of the type latexmath:[D] is the shape of the lifting of latexmath:[D], with an element for each destructor whose result has a shape, in order, and the meet of their grades in the lifting times the factors of their results, or latexmath:[\bot] when there is none, where latexmath:[{\pi \wedge \bot = \pi}], as the xref:./13-liftings.adoc#factors[factor] of a lifting is.
+The result of each destructor is read at its xref:./08-syntax.adoc#destructors-of-a-block[nesting] in the block latexmath:[\mathcal{D}] that declares latexmath:[D], at whose positions latexmath:[\Lambda] gives latexmath:[D] the shape latexmath:[{\mathsf{self};\ {\omega\omega}^{\mathsf{p}};\ {11}^{\mathsf{p}}}], the factor and the ownership of the motive of latexmath:[D] in the declaration of its lifting.
 The element of a destructor is read from the destructor that the lifting lifts, as the xref:./13-liftings.adoc#destructors[lifting] of the destructors declares it, its grades and its ownerships on the axis latexmath:[\beta]: its case latexmath:[i] in its block, latexmath:[0] when the signature gives it none, the multiplicity of its grade in the lifting, the parameters of its arguments in the observation, the same arguments used the grade of the recursor times the factor of its result more and scaled by the mode latexmath:[{m \odot p'}] of its grade latexmath:[p'] in the lifting, as the usage of a corecursor scales the variables of a branch in the mode latexmath:[m], and its erasure its arguments in the mode latexmath:[{11}^{\mathsf{m}}], the ownership of the recursive result whose type is its result, the requirement of the lifting, the ownerships of the destructor that it lifts and the shape of its result:
 
 [latexmath]
@@ -204,7 +228,7 @@ The element of a destructor is read from the destructor that the lifting lifts, 
 & \quad ((i,\ \rho,\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi' \mathrel{◀} \bar\varrho,\ \psi,\ \beta(\varsigma),\ \psi_0,\ \varsigma_0,\ \Upsilon),\ \Xi);\ (p' \cdot \pi) \wedge \hat\pi \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
-& \qquad \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(B,\ \bot) = \Upsilon;\ \pi;\ \chi' \\
+& \qquad \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(B,\ \mathsf{nest}_{\mathcal{D}}(B)) = \Upsilon;\ \pi;\ \chi' \\
 & \qquad \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D,\ \bar d) = \Xi;\ \hat\pi \\
 & \qquad \quad p' = \mathsf{grade}_{s_C}(p) \\
 & \qquad \quad \bar q \mathrel{◀} \bar r \text{ are the parameters of } \Theta \\
@@ -219,12 +243,12 @@ The element of a destructor is read from the destructor that the lifting lifts, 
 & {=} \\
 & \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D,\ (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi') \mathrel{▶} p;\ q \mathrel{◀} \varsigma' \mid \bar d)) \\
 & \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D,\ \bar d) \\
-& \quad \text{if } \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(B,\ \bot) \text{ is not defined}
+& \quad \text{if } \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(B,\ \mathsf{nest}_{\mathcal{D}}(B)) \text{ is not defined}
 \end{aligned}
 ++++
 
 The shape latexmath:[{\mathsf{shape}_{\Sigma; m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') = \Xi;\ \pi}] of the lifting of the type latexmath:[D] at the instance latexmath:[\bar s'], latexmath:[\bar p'], at the shapes latexmath:[\bar\lambda'] of its parameters, latexmath:[\bot] for a parameter that is not lifted, is read in the last entry of latexmath:[\Sigma] that declares the lifting of latexmath:[D] at the parameters lifted: it is the shape of the destructors of latexmath:[D] at this instance, where each parameter lifted has its shape, in the last entry before the lifting that declares a codata type latexmath:[D] and as many sort and grade variables as latexmath:[\bar s'] and latexmath:[\bar p'], with the factor latexmath:[{00}^{\mathsf{p}}] when the lifting has no destructor.
-The result of a destructor of a lifting is an instance of a lifting that the signature declares before it, since the signature xref:./13-liftings.adoc#signatures[declares its liftings in order], so that the shape of a lifting reads, for the shapes of the results of its destructors, only the entries before it, without a bound on the depth, and it reads the declaration of the type lifted and its cases in these entries too, which a well-formed signature declares before the lifting, so that the shape of a lifting does not depend on the entries after it, which a signature with more entries adds.
+The result of a destructor of a lifting is a motive, an instance of the lifting itself, whose shape is the back-reference latexmath:[\mathsf{self}], or an instance of a lifting that the signature declares before it, since the signature xref:./13-liftings.adoc#signatures[declares its liftings in order], so that the shape of a lifting reads, for the shapes of the results of its destructors, only the entries before it, without a bound on the depth, and it reads the declaration of the type lifted and its cases in these entries too, which a well-formed signature declares before the lifting, so that the shape of a lifting does not depend on the entries after it, which a signature with more entries adds.
 The shape is a function on the syntax, which the erasure computes in the mode latexmath:[{11}^{\mathsf{m}}] on the axis latexmath:[\mathsf{run}], and an instance of a lifting that the signature does not declare has none:
 
 [latexmath]
@@ -243,7 +267,8 @@ The shape is a function on the syntax, which the erasure computes in the mode la
 & \qquad \quad \text{is the last entry of } \Sigma \text{ that declares a codata type } D \\
 & \qquad \quad \text{and as many sort and grade variables as } \bar s' \text{ and } \bar p' \\
 & \qquad \quad \Lambda \text{ gives each parameter } x_j \text{ of } \Delta \text{ the element } \lambda'_j \\
-& \qquad \quad \Lambda \text{ gives no other variable a position and no type an object} \\
+& \qquad \quad \Lambda \text{ gives } D \text{ the shape } \mathsf{self};\ {\omega\omega}^{\mathsf{p}};\ {11}^{\mathsf{p}} \\
+& \qquad \quad \Lambda \text{ gives no other variable a position and no other type an object} \\
 & \qquad \quad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(D,\ \bar d[\bar s' / \bar s,\ \bar p' / \bar p]) = \Xi;\ \hat\pi \\
 & \qquad \quad \pi = \hat\pi \text{ when } \hat\pi \ne \bot \text{, and } \pi = {00}^{\mathsf{p}} \text{ when } \hat\pi = \bot \\
 & {=} \\
@@ -302,9 +327,9 @@ The shapes latexmath:[{\mathsf{shapes}_{\Sigma; m; \beta}(\mathcal{D}.\{\bar s';
 === Ownerships of the Shapes
 
 The ownerships of a shape are those that the lifting gives its destructors, and the requirements that the recursions on the observations of a nested field ask of them, on the axis of the shape.
-The shape of each nested result has the ownerships latexmath:[\varsigma] and latexmath:[\chi], written latexmath:[{\Xi \mathrel{◀} \varsigma;\ \chi}]: each lifted destructor requires latexmath:[\varsigma] of the value that it observes, and its result has the ownership latexmath:[\mathsf{own}_\chi(\Upsilon)], latexmath:[\chi] for the recursor itself and latexmath:[1] for the corecursor of the next lifting, whatever the ownerships of its arguments, as the xref:./13-liftings.adoc#destructors[lifting] declares them.
-The ownerships latexmath:[\mathsf{args}_\varsigma(\Upsilon,\ \bar o,\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi')] of the arguments of the observation that the branch of a lifted destructor builds, given the ownerships latexmath:[\bar o] of the arguments of its branch, are those of their variables, which the observation sees at latexmath:[\mathsf{scale}_\varsigma(\Upsilon)], latexmath:[1] when the recursor runs on it in the branch, and latexmath:[\varsigma] when the corecursor of the next lifting captures it, times the multiplicities latexmath:[\bar\pi'] of the arguments of the branch, and the requirement of its position for an argument of the multiplicity latexmath:[0], which is erased, and an erased argument has every ownership, its requirement among them.
-The shape of a nested result meets the requirements of the recursions on the observations of the field, whose branches see the term of the recursor at the ownership latexmath:[o], written latexmath:[{\Xi \text{ meets } o;\ \varsigma}]: for each destructor observed on the axis of the shape, the requirement latexmath:[\varsigma_0] of the destructor that it lifts on the value that it observes is within latexmath:[o], and, for all the ownerships latexmath:[\bar o] of the arguments of its branch that meet their requirements, the arguments of the observation meet the requirements of their positions in it, the xref:./08-syntax.adoc#telescopes-and-contexts[value] of the ownership latexmath:[\psi_0] of its result at their ownerships is defined, and the shape of its result meets the requirements in turn; a destructor of the multiplicity latexmath:[0] is never observed at run time, and has an erased branch, which observes nothing, so that nothing is asked of it nor of its result.
+The shape of each nested result has the ownerships latexmath:[\varsigma] and latexmath:[\chi], written latexmath:[{\Xi \mathrel{◀} \varsigma;\ \chi}]: each lifted destructor requires latexmath:[\varsigma] of the value that it observes, and its result has the ownership latexmath:[\mathsf{own}_\chi(\Upsilon)], latexmath:[\chi] for the recursor itself and latexmath:[1] for the corecursor of the next lifting and for the lifting itself at a back-reference, whatever the ownerships of its arguments, as the xref:./13-liftings.adoc#destructors[lifting] declares them.
+The ownerships latexmath:[\mathsf{args}_\varsigma(\Upsilon,\ \bar o,\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi')] of the arguments of the observation that the branch of a lifted destructor builds, given the ownerships latexmath:[\bar o] of the arguments of its branch, are those of their variables, which the observation sees at latexmath:[\mathsf{scale}_\varsigma(\Upsilon)], latexmath:[1] when the recursor runs on it in the branch or when the branch gives it back, at a back-reference, and latexmath:[\varsigma] when the corecursor of the next lifting captures it, times the multiplicities latexmath:[\bar\pi'] of the arguments of the branch, and the requirement of its position for an argument of the multiplicity latexmath:[0], which is erased, and an erased argument has every ownership, its requirement among them.
+The shape of a nested result meets the requirements of the recursions on the observations of the field, whose branches see the term of the recursor at the ownership latexmath:[o], written latexmath:[{\Xi \text{ meets } o;\ \varsigma}]: for each destructor observed on the axis of the shape, the requirement latexmath:[\varsigma_0] of the destructor that it lifts on the value that it observes is within latexmath:[o], and, for all the ownerships latexmath:[\bar o] of the arguments of its branch that meet their requirements, the arguments of the observation meet the requirements of their positions in it, the xref:./08-syntax.adoc#telescopes-and-contexts[value] of the ownership latexmath:[\psi_0] of its result at their ownerships is defined, and the shape of its result meets the requirements in turn; a destructor of the multiplicity latexmath:[0] is never observed at run time, and has an erased branch, which observes nothing, so that nothing is asked of it nor of its result, and nothing is asked at a back-reference, whose observation is the term of the lifting again, at an ownership within latexmath:[o], at which the shape around it meets the requirements already.
 The observations of the field keep the ownership latexmath:[o], written latexmath:[{\Xi \text{ keeps } o;\ \varsigma}], when, for each destructor observed, for all the ownerships of the arguments of its branch that meet their requirements, the value of latexmath:[\psi_0] at the ownerships of the arguments of the observation, when it is defined, keeps latexmath:[o], and the observations from the shape of its result keep it in turn.
 The shape requires latexmath:[o], written latexmath:[{\Xi \text{ requires } o;\ \varsigma}], when it meets the requirements and keeps latexmath:[o], so that each observation has an ownership within latexmath:[o], as each level of the recursion has: the ownership of a recursor asks the first of the shapes of its nested fields, and the requirement of its recursion reads the values of the ownerships of the results along the paths of the shapes, for the second.
 
@@ -312,9 +337,10 @@ The shape requires latexmath:[o], written latexmath:[{\Xi \text{ requires } o;\ 
 ++++
 \begin{aligned}
 & \mathsf{own}_\chi(\star_Z) = \chi &&(\mathsf{own}_\Upsilon) \\
-& \mathsf{own}_\chi(\Xi) = 1 \\[1em]
+& \mathsf{own}_\chi(\Xi) = \mathsf{own}_\chi(\mathsf{open}(\Xi)) = \mathsf{own}_\chi(\mathsf{self}) = 1 \\[1em]
 & \mathsf{scale}_\varsigma(\star_Z) = 1 &&(\mathsf{scale}_\Upsilon) \\
-& \mathsf{scale}_\varsigma(\Xi) = \varsigma \\[1em]
+& \mathsf{scale}_\varsigma(\Xi) = \mathsf{scale}_\varsigma(\mathsf{open}(\Xi)) = \varsigma \\
+& \mathsf{scale}_\varsigma(\mathsf{self}) = 1 \\[1em]
 & () \mathrel{◀} \varsigma;\ \chi &&(\mathsf{uniform}_\Xi) \\[1em]
 & {\iff} \\
 & \quad ((i,\ \rho',\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi' \mathrel{◀} \bar\varrho',\ \psi,\ \varsigma',\ \psi_0,\ \varsigma_0,\ \Upsilon),\ \Xi) \mathrel{◀} \varsigma;\ \chi \\
@@ -323,7 +349,9 @@ The shape requires latexmath:[o], written latexmath:[{\Xi \text{ requires } o;\ 
 & \qquad \psi = \mathsf{own}_\chi(\Upsilon) \\
 & \qquad \Upsilon \mathrel{◀} \varsigma;\ \chi \\
 & \qquad \Xi \mathrel{◀} \varsigma;\ \chi \\[1em]
-& \star_Z \mathrel{◀} \varsigma;\ \chi &&(\mathsf{uniform}_\Upsilon) \\[1em]
+& \star_Z \mathrel{◀} \varsigma;\ \chi &&(\mathsf{uniform}_\Upsilon) \\
+& \mathsf{open}(\Xi) \mathrel{◀} \varsigma;\ \chi \iff \Xi \mathrel{◀} \varsigma;\ \chi \\
+& \mathsf{self} \mathrel{◀} \varsigma;\ \chi \\[1em]
 & \mathsf{args}_\varsigma(\Upsilon,\ \bar o,\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi') = (o'_1, \dots, o'_{|\bar\pi|}) &&(\mathsf{args}_\Xi) \\
 & \quad \text{where} \\
 & \qquad \text{and} \\
@@ -347,7 +375,9 @@ The shape requires latexmath:[o], written latexmath:[{\Xi \text{ requires } o;\ 
 & \qquad \qquad \qquad \quad \exists \varpi.\ \psi_0[\bar o'] = \varpi \\
 & \qquad \qquad \Upsilon \text{ meets } o;\ \varsigma \\
 & \qquad \Xi \text{ meets } o;\ \varsigma \\[1em]
-& \star_Z \text{ meets } o;\ \varsigma &&(\mathsf{meets}_\Upsilon) \\[1em]
+& \star_Z \text{ meets } o;\ \varsigma &&(\mathsf{meets}_\Upsilon) \\
+& \mathsf{open}(\Xi) \text{ meets } o;\ \varsigma \iff \Xi \text{ meets } o;\ \varsigma \\
+& \mathsf{self} \text{ meets } o;\ \varsigma \\[1em]
 & () \text{ keeps } o;\ \varsigma &&(\mathsf{keeps}_\Xi) \\[1em]
 & {\iff} \\
 & \quad ((i,\ \rho',\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi' \mathrel{◀} \bar\varrho',\ \psi,\ \varsigma',\ \psi_0,\ \varsigma_0,\ \Upsilon),\ \Xi) \text{ keeps } o;\ \varsigma \\
@@ -364,7 +394,9 @@ The shape requires latexmath:[o], written latexmath:[{\Xi \text{ requires } o;\ 
 & \qquad \qquad \qquad o \le o \cdot \varpi \\
 & \qquad \qquad \Upsilon \text{ keeps } o;\ \varsigma \\
 & \qquad \Xi \text{ keeps } o;\ \varsigma \\[1em]
-& \star_Z \text{ keeps } o;\ \varsigma &&(\mathsf{keeps}_\Upsilon) \\[1em]
+& \star_Z \text{ keeps } o;\ \varsigma &&(\mathsf{keeps}_\Upsilon) \\
+& \mathsf{open}(\Xi) \text{ keeps } o;\ \varsigma \iff \Xi \text{ keeps } o;\ \varsigma \\
+& \mathsf{self} \text{ keeps } o;\ \varsigma \\[1em]
 & {\iff} &&(\mathsf{requires}_\Xi) \\
 & \quad \Xi \text{ requires } o;\ \varsigma \\
 & \quad \text{and} \\
@@ -373,7 +405,7 @@ The shape requires latexmath:[o], written latexmath:[{\Xi \text{ requires } o;\ 
 \end{aligned}
 ++++
 
-The products latexmath:[\mathsf{prefixes}_\varsigma(\pi,\ \Xi)] along the prefixes of the paths of a shape, other than the empty one, after a prefix of the product latexmath:[\pi], give, for each destructor observed, the product latexmath:[\pi] times the value of the ownership latexmath:[\psi_0] of the result of the destructor that it lifts at the least ownerships of the arguments of its branch, their requirements, or latexmath:[1] when this value is not defined, then the products along the prefixes of the paths of the shape of its result, after this one: a destructor never observed extends no path, and the recursor itself ends them.
+The products latexmath:[\mathsf{prefixes}_\varsigma(\pi,\ \Xi)] along the prefixes of the paths of a shape, other than the empty one, after a prefix of the product latexmath:[\pi], give, for each destructor observed, the product latexmath:[\pi] times the value of the ownership latexmath:[\psi_0] of the result of the destructor that it lifts at the least ownerships of the arguments of its branch, their requirements, or latexmath:[1] when this value is not defined, then the products along the prefixes of the paths of the shape of its result, after this one: a destructor never observed extends no path, and the recursor itself ends them, as a back-reference does, since the paths from the observation that it starts again at are those of the shape around it.
 What the shape of a nested field gives the requirement of the recursion, latexmath:[\mathsf{recursion}_\varsigma(\Xi)], is the product along each prefix latexmath:[{d_1 \dots d_h}] of its paths, the empty one included, latexmath:[{\varsigma \cdot \psi^-_1 \cdot \ldots \cdot \psi^-_h}], of the requirement latexmath:[\varsigma] of the corecursors on the values that they observe and of the values latexmath:[\psi^-] of the ownerships of the results of the destructors of the prefix at the least ownerships of their arguments:
 
 [latexmath]
@@ -390,7 +422,8 @@ What the shape of a nested field gives the requirement of the recursion, latexma
 & \qquad \text{and} \\
 & \qquad \quad \varpi = \psi_0[\mathsf{args}_\varsigma(\Upsilon,\ \bar\varrho',\ \bar\pi \mathrel{◀} \bar\varrho,\ \bar\pi')] \text{ if it is defined} \\
 & \qquad \quad \varpi = 1 \text{ otherwise} \\[1em]
-& \mathsf{prefixes}_\varsigma(\pi,\ \star_Z) = \varnothing &&(\mathsf{prefixes}_\Upsilon) \\[1em]
+& \mathsf{prefixes}_\varsigma(\pi,\ \star_Z) = \mathsf{prefixes}_\varsigma(\pi,\ \mathsf{self}) = \varnothing &&(\mathsf{prefixes}_\Upsilon) \\
+& \mathsf{prefixes}_\varsigma(\pi,\ \mathsf{open}(\Xi)) = \mathsf{prefixes}_\varsigma(\pi,\ \Xi) \\[1em]
 & \mathsf{recursion}_\varsigma(\Xi) = \{\varsigma\} \cup \mathsf{prefixes}_\varsigma(\varsigma,\ \Xi) &&(\mathsf{recursion}_\Xi)
 \end{aligned}
 ++++
