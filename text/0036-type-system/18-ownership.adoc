@@ -278,7 +278,7 @@ In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resu
 
 This property shows what the rule of a corecursor requires of the branch of a recursive destructor, whose observation resumes its position: the ownership checks the branch with the ownership latexmath:[{11}^{\mathsf{p}}] of a new value, which the term already built of a position needs to keep the ownership latexmath:[\chi].
 
-A signature whose entries have their ownerships, followed by the xref:./13-liftings.adoc#declaration[lifting] of a codata type of which no destructor is recursive or nested, at any instance, has the ownerships of its entries: the lifting has no recursive destructor either, since the result of each of its destructors is a motive, or an instance of the lifting of another type:
+A signature whose entries have their ownerships, followed by the xref:./13-liftings.adoc#declaration[lifting] of a codata type, has the ownerships of its entries: each destructor of the lifting has a constant ownership, that of the recursive result whose type its result is, which is the ownership latexmath:[{11}^{\mathsf{p}}] of a new value when this type is an instance of a lifting, as a recursive destructor requires:
 
 [latexmath]
 ++++
@@ -287,7 +287,6 @@ A signature whose entries have their ownerships, followed by the xref:./13-lifti
 & \quad \text{and} \\
 & \qquad {}\vdash \Sigma \mathrel{◀} \\
 & \qquad \Sigma;\ \mathcal{D} \vdash D \uparrow_\Pi \bar d' \\
-& \qquad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d_D[\bar s' / \bar s,\ \bar p' / \bar p]) = (\bot,\ \dots,\ \bot) \\
 & \quad {}\vdash (\Sigma,\ \mathsf{lifting}_\Pi(\mathcal{D},\ D,\ \bar d')) \mathrel{◀}
 \end{aligned}
 ++++

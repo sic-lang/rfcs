@@ -474,6 +474,16 @@ The nesting latexmath:[\mathsf{nest}_{\mathcal{D};\ \Pi}(B)] of the result of a 
 \end{aligned}
 ++++
 
+At an instance latexmath:[\bar s'], latexmath:[\bar p'] of the sort and grade variables of the block, a codata type latexmath:[D] leads to a type latexmath:[D'] of the block, written latexmath:[{D \rightsquigarrow_{\mathcal{D};\ \bar s';\ \bar p'} D'}], when latexmath:[D'] is latexmath:[D] itself or a type that the result of a destructor of a type to which latexmath:[D] leads holds, directly or below other declared types: these are the types that the observations of a term of latexmath:[D], followed one by another, may give:
+
+[latexmath]
+++++
+\begin{gathered}
+\frac{D \text{ is a type of } \mathcal{D}}{D \rightsquigarrow_{\mathcal{D};\ \bar s';\ \bar p'} D}\;(\rightsquigarrow_D) \\[2em]
+\frac{\begin{aligned}& D \rightsquigarrow_{\mathcal{D};\ \bar s';\ \bar p'} D_1 \\[0.6em] & d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \text{ is a destructor of } D_1 \text{ in } \mathcal{D} \\[0.6em] & \text{a position of } \mathsf{nest}_{\mathcal{D}}(B[\bar s' / \bar s,\ \bar p' / \bar p]) \text{ holds } D_2\end{aligned}}{D \rightsquigarrow_{\mathcal{D};\ \bar s';\ \bar p'} D_2}\;(\rightsquigarrow_d)
+\end{gathered}
+++++
+
 === Cases
 
 The case latexmath:[\mathsf{case}_\Sigma(D.c)] of the constructor latexmath:[c] of the type latexmath:[D] is its position latexmath:[i] among the constructors of the types of its block, in the order of the declaration, which is that of the branches of a recursor, in the last entry of latexmath:[\Sigma] that declares a type latexmath:[D] with a constructor latexmath:[c], and none when latexmath:[\Sigma] has no such entry; the case latexmath:[\mathsf{case}_\Sigma(D.d)] of a destructor is its position among the destructors of the types of its block, likewise:

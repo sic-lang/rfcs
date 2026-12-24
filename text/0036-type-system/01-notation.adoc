@@ -57,10 +57,10 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[{\mu, \nu}] |Vectors of elements of a modality, one element per index
 |latexmath:[{\gamma, \delta}] |Vectors of grades, one grade per variable of a scope
 |latexmath:[\mathcal{B}] |Blocks of types lifted
-|latexmath:[\mathcal{F}] |Results of the terms of the types of a block lifted, latexmath:[\mathcal{F}(T, t)] being that of the term latexmath:[t] of the instance latexmath:[T]
+|latexmath:[\mathcal{F}] |Results of the terms of the types of a block lifted, latexmath:[\mathcal{F}_D(T, t)] being that of the term latexmath:[t] of the instance latexmath:[T], at a position that holds the type latexmath:[D] of the block
 |latexmath:[Z] |Skeletons of the data types
 |latexmath:[{\Xi, \Upsilon}] |Shapes of the nested fields and of their results
-|latexmath:[\mathcal{K}] |Marks of the strict positivity, latexmath:[\mathsf{lifts}] or latexmath:[\mathsf{maps}], the declared types of a signature through which a type is read strictly positive in a parameter
+|latexmath:[\mathcal{K}] |Marks of the strict positivity, latexmath:[\mathsf{flat}] or latexmath:[\mathsf{maps}], the declared types of a signature through which a type is read strictly positive in a parameter
 |latexmath:[{\rho, \varrho, \varpi}] |Multiplicities at run time, latexmath:[\rho] being that of a recursor or of a case of a resumption through a map, latexmath:[\varrho] the requirement of an entry, and latexmath:[\varpi] the value of an ownership on an axis or the weight of the evaluation
 |latexmath:[\varphi] |Ownerships of the variables of a scope, one grade per variable whose telescope is empty, and the ownerships latexmath:[\varphi_\Sigma] of the constants of a signature
 |latexmath:[L] |Families of sets of pairs of multiplicities, one set per axis of the grades
@@ -77,6 +77,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[v] |Canonical terms
 |latexmath:[R] |Relations between closed terms, the equalities of the terms of the closed canonical types, and the families latexmath:[\bar R] of relations of a block, latexmath:[R(T)] being that of its closed instance latexmath:[T]
 |latexmath:[\mathcal{I}] |Relations between the closed instances of the types of a block, latexmath:[\mathcal{I}(D)] being that of the type latexmath:[D]
+|latexmath:[\upsilon] |Uses of a type that holds the types of a block, which tell which codata types may hold them: latexmath:[\mathsf{result}], latexmath:[\mathsf{field}] or latexmath:[\mathsf{below}]
 |latexmath:[\tau] |Truth values of the propositions
 |latexmath:[F] |Equalities of the closed terms of a type, as a graph reads them from the computation of the type or at its nesting, which relate terms that need not be canonical, unlike latexmath:[R], latexmath:[F(\bar t)] being that of a result type at the arguments latexmath:[\bar t]
 |latexmath:[G] |Equalities of a telescope, of the fields of a constructor or of destructors, which relate families of closed terms or of closed abstractions, latexmath:[G(a)] being that of the rest of a telescope or of the destructors after the first one, for the term latexmath:[a] of the first entry or the abstraction latexmath:[a] for the first destructor
