@@ -1377,7 +1377,7 @@ A block nests only types declared before it, so that no position of the nestings
 
 The fields of a constructor of a block latexmath:[\mathcal{D}], whose xref:./08-syntax.adoc#fields-of-a-block[nestings] latexmath:[\mathsf{nest}_{\mathcal{D}}] gives before any substitution, are equal in the sorts latexmath:[\bar\kappa] that the constructor records, one for each field, which the sort latexmath:[\kappa] of the block bounds, given a relation latexmath:[\mathcal{I}] between the closed instances of the types of the block, those of the block over its parameters, and a relation latexmath:[\mathcal{I}'] between those at the positions of the fields, written latexmath:[{\Sigma \vDash^{\bar\lambda}_{\mathcal{I},\ \mathcal{I}'} \Theta_1 \equiv \Theta_2 : \bar\kappa \preceq \kappa}], when each field has the same grade latexmath:[p] and the same requirement latexmath:[r] at both sides, so that the condition on run time holds for both, as for two xref:#telescopes-in-a-sort[telescopes], when the types of each field whose nesting has no position are equal types of the sort that it records, a universe when run time uses the field, and when the recursive fields of the type latexmath:[D], whose nesting is latexmath:[D] and which record the sort latexmath:[\kappa] itself, are instances of latexmath:[D] that latexmath:[\mathcal{I}'(D)] relates, as the rules latexmath:[{(\mathsf{fields}_{,})}] and latexmath:[(\mathsf{fields}_{\mathsf{rec}})] of the xref:./15-typing.adoc#formation-of-the-fields-of-a-block[fields of a block] check.
 A nested field, whose nesting latexmath:[(\bar\lambda')] is that of an instance, is no type before the types of the block are, which occur in it, so that its meaning is what the clauses of the instances of the block read of it: it records a sort latexmath:[\kappa_1] that latexmath:[\kappa] bounds and that is a universe when run time uses the field, as for a field without position, the graph of the nestings of the sort latexmath:[\kappa] gives the two types one equality of their terms, whatever the families latexmath:[\bar R_1] and latexmath:[\bar R_2] given at their positions, one at each side, that give the same relation to two instances that latexmath:[\mathcal{I}] relates and, each, the same relation to an instance written with equal levels, the graph of run time gives them one relation in each program, whatever the families latexmath:[\bar Q_1] and latexmath:[\bar Q_2] given likewise, if latexmath:[\kappa] is a universe, and the two types hold at their positions instances that latexmath:[\mathcal{I}'] relates, and are equal outside them, at the sort latexmath:[\kappa_1], by latexmath:[\mathsf{held}^{\mathsf{field}}_{\kappa_1}(\mathcal{I}')], which makes them types of exactly this sort.
-The clause does not ask that the two types be equal once the instances at their positions are, since the equality of two instances of the block is what the meaning of the fields serves to establish.
+The clause does not ask that the two types be equal once the instances at their positions are, since the equality of two instances of the block is what the meaning of the fields serves to establish; it is a consequence of the relation latexmath:[\mathsf{held}], by latexmath:[(\mathsf{struct}.\mathsf{held})].
 The families need not be the same at both sides, so that one of them may be empty off the support of latexmath:[\mathcal{I}], as the restriction of a family that the clauses of the instances read.
 Each family gives the same relation to an instance written with any equal levels, which the families that the clauses of the instances build do, so that the clauses of the data instances at a nesting, which read the fields at every instance of their support, written with any equal levels, read them at one writing.
 The rest is equal for every pair of equal terms of a field whose nesting has no position, and for every pair of terms of the other fields, on which it does not depend.
@@ -1725,6 +1725,32 @@ The structural equality does not give one of them a relation of run time when th
 & \qquad (v_1,\ v_2) \in \mathsf{struct}(U_n) \\
 & \qquad [\![l]\!] = n \\
 & \quad v_1 \text{ and } v_2 \text{ have the same head at } U_l \text{ in } \Sigma
+\end{aligned}
+++++
+
+Two instances of a type of a meaningful block at equal arguments of its parameters are structurally equal, and so are two types that latexmath:[\mathsf{held}] relates at a sort, which compute to types of exactly this sort, when the instances that it relates at the positions of their nesting are.
+The two properties hold together, since the types of the nested fields and of the nested results of an instance are related by latexmath:[\mathsf{held}], while the types that latexmath:[\mathsf{held}] relates have, below their positions, instances of the declarations along their nesting, which a recursive codata type unfolds without end: the instances at equal arguments, those that the families latexmath:[\mathcal{I}'] of latexmath:[(\mathsf{held}_\nu)] and latexmath:[(\mathsf{held}_\mu)] relate and the structurally equal types form, with the types in the other order, one symmetric relation that its unfolding contains.
+The unfolding compares each entry at the sort that the declaration records, which is exactly that of the two types that latexmath:[\mathsf{held}] relates there:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{struct}.\mathsf{inst}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \mathcal{D} \in \Sigma \text{ is a block of constraint } \Phi \text{, of parameters } \Delta \text{ and of types } \bar D \\
+& \qquad \Sigma \vDash \mathcal{D} \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad (\bar a_1,\ \bar a_2) \in \mathsf{eq}(\Delta[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p]) \\
+& \qquad \forall k \in \{1, 2\}.\ T_k = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a_k \text{ is a closed instance} \\
+& \qquad \kappa[T_1] = s_l \text{ and } [\![l]\!] = n \\
+& \quad (T_1,\ T_2) \in \mathsf{struct}(s_n) \\[1em]
+& \text{⟹} &&(\mathsf{struct}.\mathsf{held}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad (A_1,\ A_2) \in \mathsf{held}^\upsilon_{s_l}(\mathcal{I})[\lambda,\ \lambda] \text{ and } [\![l]\!] = n \\
+& \qquad \forall D \text{ at a position of } \lambda.\ \forall (B_1,\ B_2) \in \mathcal{I}(D).\ \exists s',\ m.\ (B_1,\ B_2) \in \mathsf{struct}(s'_m) \\
+& \quad \exists v_1,\ v_2.\ A_1 \Downarrow v_1,\ A_2 \Downarrow v_2 \text{ and } (v_1,\ v_2) \in \mathsf{struct}(s_n)
 \end{aligned}
 ++++
 
