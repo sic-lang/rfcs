@@ -5,7 +5,7 @@ This annex defines the meaning of the judgments of the typing, with the interpre
 It builds on the xref:./06-levels.adoc[levels], the xref:./07-sorts.adoc[sorts], the xref:./08-syntax.adoc[syntax], with the nesting, the parameters themselves and the cases, the xref:./09-substitution.adoc[substitution], the xref:./15-typing.adoc[typing], the xref:./16-reduction.adoc[reduction], the xref:./19-erasure.adoc[erasure] and the xref:./20-evaluation.adoc[evaluation].
 
 The judgments mean what the meaning explanations of Martin-Löf type theory say of them, as https://intuitionistic.wordpress.com/wp-content/uploads/2010/07/nordstrom-et-al-type-theory.pdf[Nordström&#44; Petersson and Smith] present them: a judgment is true when its terms compute as it says.
-The meaning of the judgments ignores the grades, the modes and the ownerships, as the typing does outside the judgments of usage and of ownership that the rule of the constant definitions reads; only the relations of run time read the grades, to tell which positions the erasure keeps, and the equality of the types compares them, so that two instances of a declared type at grades that erase a field in one and keep it in the other are different types.
+The meaning of the judgments ignores the grades, the modes and the ownerships, as the typing does outside the judgments of usage and of ownership that the rule of the constant definitions reads; only the relations of run time read the grades, to tell which positions the erasure keeps, the equalities of two telescopes and of the fields of a block, to ask that the type of a position that the erasure keeps be of a universe, and the equality of the types, which compares them, so that two instances of a declared type at grades that erase a field in one and keep it in the other are different types.
 What the usage and the ownership of a term guarantee of its erasure when it runs is stated by the run time, on these relations.
 
 == Definitions
@@ -1186,16 +1186,17 @@ A judgment in a context requires the context to be meaningful, and holds under e
 
 === Telescopes in a Sort
 
-Two closed telescopes are equal in a sort latexmath:[\kappa] when their first types are equal types of a sort that latexmath:[\kappa] bounds, and the rest of them equal for every pair of equal terms of these types, whatever their grades, as the rule latexmath:[{(\mathsf{tel}_{\kappa,})}] checks; two telescopes are equal in a sort in a context when their instances by equal closed substitutions of the context are equal in it, and a telescope lives in a sort when it is equal to itself in it:
+Two closed telescopes are equal in a sort latexmath:[\kappa] when their first entries have the same grade latexmath:[p] and the same requirement latexmath:[r], as the rule latexmath:[(\mathsf{tel}_{\kappa,\equiv})] gives them, their first types are equal types of a sort that latexmath:[\kappa] bounds, a universe when run time uses the entry, as the rules latexmath:[{(\mathsf{tel}_{\kappa,})}] and latexmath:[(\mathsf{tel}_{\kappa,\equiv})] check, and the rest of them are equal for every pair of equal terms of these types.
+The condition on run time then holds for both sides, so that the equality stays symmetric, and the grades latexmath:[q_1] and latexmath:[q_2], which the meaning does not read, may differ; two telescopes are equal in a sort in a context when their instances by equal closed substitutions of the context are equal in it, and a telescope lives in a sort when it is equal to itself in it:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \Sigma \vDash \varepsilon \equiv \varepsilon : \kappa \iff \text{the names of } \Sigma \text{ are distinct} &&({\vDash}\mathsf{tel}_{\kappa\varepsilon}) \\[1em]
 & \text{⟺} &&({\vDash}\mathsf{tel}_{\kappa,}) \\
-& \quad \Sigma \vDash (x : A_1 \mathrel{▶} p_1;\ q_1 \mathrel{◀} r_1,\ \Theta_1) \equiv (x : A_2 \mathrel{▶} p_2;\ q_2 \mathrel{◀} r_2,\ \Theta_2) : \kappa \\
+& \quad \Sigma \vDash (x : A_1 \mathrel{▶} p;\ q_1 \mathrel{◀} r,\ \Theta_1) \equiv (x : A_2 \mathrel{▶} p;\ q_2 \mathrel{◀} r,\ \Theta_2) : \kappa \\
 & \quad \text{and} \\
-& \qquad \exists \kappa_1 \preceq \kappa.\ \Sigma \vDash A_1 \equiv A_2 : \kappa_1 \\
+& \qquad \exists \kappa_1 \preceq \kappa.\ \Sigma \vDash A_1 \equiv A_2 : \kappa_1 \text{ and } (\mathsf{run}(p) \ne 0 \implies \kappa_1 \text{ is a universe}) \\
 & \qquad \forall a_1,\ a_2.\ \Sigma \vDash a_1 \equiv a_2 : A_1 \implies \Sigma \vDash \Theta_1[a_1 / x] \equiv \Theta_2[a_2 / x] : \kappa \\[1em]
 & \text{⟺} &&({\vDash}\Gamma_{\mathsf{tel}\kappa\equiv}) \\
 & \quad \Sigma;\ \Gamma \vDash \Theta_1 \equiv \Theta_2 : \kappa \\
