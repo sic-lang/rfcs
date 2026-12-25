@@ -1189,7 +1189,7 @@ A judgment in a context requires the context to be meaningful, and holds under e
 Two closed telescopes are equal in a sort latexmath:[\kappa] when their first entries have the same grade latexmath:[p] and the same requirement latexmath:[r], as the rule latexmath:[(\mathsf{tel}_{\kappa,\equiv})] gives them, their first types are equal types of a sort that latexmath:[\kappa] bounds, a universe when run time uses the entry, as the rules latexmath:[{(\mathsf{tel}_{\kappa,})}] and latexmath:[(\mathsf{tel}_{\kappa,\equiv})] check, and the rest of them are equal for every pair of equal terms of these types.
 The condition on run time then holds for both sides, so that the equality stays symmetric, and the grades latexmath:[q_1] and latexmath:[q_2], which the meaning does not read, may differ.
 Two closed telescopes are equal in the sorts latexmath:[\bar\kappa] below the level latexmath:[l], one sort for each entry, when the types of each entry are equal types of its sort itself, as the rule latexmath:[(\mathsf{tel}_{\bar\kappa,})] checks a telescope in these sorts, on the same condition: the arguments of a destructor are read so, at the sorts that it records.
-Two telescopes are equal in a sort in a context when their instances by equal closed substitutions of the context are equal in it, and a telescope lives in a sort when it is equal to itself in it:
+Two telescopes are equal in a sort, or in the sorts latexmath:[\bar\kappa] below a level, in a context when their instances by equal closed substitutions of the context are, and a telescope lives in a sort, or in these sorts, when it is equal to itself in it, or in them:
 
 [latexmath]
 ++++
@@ -1216,7 +1216,13 @@ Two telescopes are equal in a sort in a context when their instances by equal cl
 & \quad \text{and} \\
 & \qquad \Sigma \vDash \Gamma \\
 & \qquad \forall (\theta_1,\ \theta_2) \in \mathsf{eq}(\Gamma).\ \Sigma \vDash \Theta_1[\theta_1] \equiv \Theta_2[\theta_2] : \kappa \\[1em]
-& \Sigma;\ \Gamma \vDash \Theta : \kappa \iff \Sigma;\ \Gamma \vDash \Theta \equiv \Theta : \kappa &&({\vDash}\Gamma_{\mathsf{tel}\kappa})
+& \Sigma;\ \Gamma \vDash \Theta : \kappa \iff \Sigma;\ \Gamma \vDash \Theta \equiv \Theta : \kappa &&({\vDash}\Gamma_{\mathsf{tel}\kappa}) \\[1em]
+& \text{⟺} &&({\vDash}\Gamma_{\mathsf{tel}\bar\kappa\equiv}) \\
+& \quad \Sigma;\ \Gamma \vDash \Theta_1 \equiv \Theta_2 : \bar\kappa \le l \\
+& \quad \text{and} \\
+& \qquad \Sigma \vDash \Gamma \\
+& \qquad \forall (\theta_1,\ \theta_2) \in \mathsf{eq}(\Gamma).\ \Sigma \vDash \Theta_1[\theta_1] \equiv \Theta_2[\theta_2] : \bar\kappa \le l \\[1em]
+& \Sigma;\ \Gamma \vDash \Theta : \bar\kappa \le l \iff \Sigma;\ \Gamma \vDash \Theta \equiv \Theta : \bar\kappa \le l &&({\vDash}\Gamma_{\mathsf{tel}\bar\kappa})
 \end{aligned}
 ++++
 
@@ -1854,6 +1860,7 @@ The whole signature is well formed, which their typing in the signature before t
 & \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash \bar a : \Delta \implies \Sigma;\ \Gamma \vDash \bar a : \Delta &&(\mathsf{sound}.\bar a) \\[1em]
 & \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash \bar a_1 \equiv \bar a_2 : \Delta \implies \Sigma;\ \Gamma \vDash \bar a_1 \equiv \bar a_2 : \Delta &&(\mathsf{sound}.\bar a_\equiv) \\[1em]
 & \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash \Theta : \kappa \implies \Sigma;\ \Gamma \vDash \Theta : \kappa &&(\mathsf{sound}.\Theta) \\[1em]
+& \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash \Theta : \bar\kappa \le l \implies \Sigma;\ \Gamma \vDash \Theta : \bar\kappa \le l &&(\mathsf{sound}.\Theta_{\bar\kappa}) \\[1em]
 & \iota \text{ interprets } \Sigma \text{ and } \Sigma;\ \Gamma \vdash \Theta_1 \equiv \Theta_2 : \kappa \implies \Sigma;\ \Gamma \vDash \Theta_1 \equiv \Theta_2 : \kappa &&(\mathsf{sound}.\Theta_\equiv) \\[1em]
 & \text{⟹} &&(\mathsf{sound}.\mathsf{fields}) \\
 & \quad \text{and} \\
