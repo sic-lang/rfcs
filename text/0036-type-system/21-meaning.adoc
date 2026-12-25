@@ -1021,7 +1021,9 @@ They read the equality of the terms of the first type of each entry, and of each
 === Closed Judgments
 
 A closed judgment requires the names of its signature to be distinct, as every judgment of the typing implies that its signature is well formed, whose names are distinct, so that a closed term computes to one canonical term at most.
-Two closed types are equal when they compute to canonical types that the xref:#structural-equality-of-the-types[structural equality] of a sort relates, which have the same equality of terms, by latexmath:[(\mathsf{struct}.\mathsf{eq})], and, in each program latexmath:[\mathcal{P}] in which both have a relation of run time latexmath:[\circledR_{\mathcal{P}}], the same one, by latexmath:[(\mathsf{struct}.\circledR)], and two closed terms are equal terms of a type that does not compute to a proposition when they compute to canonical terms that its equality relates; the terms of a proposition need not compute, since its equality relates the terms themselves:
+Two closed types are equal when they compute to canonical types that the xref:#structural-equality-of-the-types[structural equality] of a sort relates, which have the same equality of terms, by latexmath:[(\mathsf{struct}.\mathsf{eq})], and, in each program latexmath:[\mathcal{P}] in which both have a relation of run time latexmath:[\circledR_{\mathcal{P}}], the same one, by latexmath:[(\mathsf{struct}.\circledR)], and two closed terms are equal terms of a type that does not compute to a proposition when they compute to canonical terms that its equality relates; the terms of a proposition need not compute, since its equality relates the terms themselves.
+The equality of two terms asks that their type compute to a type of a sort, one that has an equality of terms, and not that this type be equal to itself: the graphs read the types of the fields and of the destructors of an instance at any sort that its sort bounds, while the structural equality reads them at the sorts that the declaration records, so that a type may have terms without being structurally equal to itself.
+A closed type is one that is equal to itself, in the empty context as in the others, and the judgments that need it of the type of a term ask for it:
 
 [latexmath]
 ++++
@@ -1035,12 +1037,14 @@ Two closed types are equal when they compute to canonical types that the xref:#s
 & \text{⟺ if } A \text{ does not compute to a proposition} &&(\vDash_\equiv) \\
 & \quad \Sigma \vDash t \equiv u : A \\
 & \quad \text{and} \\
-& \qquad \Sigma \vDash A \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \exists v,\ R.\ A \Downarrow v \text{ and } \mathsf{eq}(v) = R \\
 & \qquad \exists v,\ v'_1,\ v'_2.\ A \Downarrow v,\ t \Downarrow v'_1,\ u \Downarrow v'_2 \text{ and } (v'_1,\ v'_2) \in \mathsf{eq}(v) \\[1em]
 & \text{⟺ if } A \text{ computes to a proposition} &&(\vDash_{\equiv\Omega}) \\
 & \quad \Sigma \vDash t \equiv u : A \\
 & \quad \text{and} \\
-& \qquad \Sigma \vDash A \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \exists v,\ R.\ A \Downarrow v \text{ and } \mathsf{eq}(v) = R \\
 & \qquad \exists v.\ A \Downarrow v \text{ and } (t,\ u) \in \mathsf{eq}(v) \\[1em]
 & \Sigma \vDash t : A \iff \Sigma \vDash t \equiv t : A &&(\vDash)
 \end{aligned}
@@ -1096,7 +1100,7 @@ A block of codata types is meaningful likewise when, at each instance of its sor
 \end{aligned}
 ++++
 
-A constant definition is meaningful when its body is a term of its type, and a constant declaration when its interpretation is, at each xref:./09-substitution.adoc#instances-of-the-entries[instance] of their sort and grade variables and each assignment of their level variables:
+A constant definition is meaningful when its type is a closed type and its body a term of it, and a constant declaration when its type is one and its interpretation a term of it, at each xref:./09-substitution.adoc#instances-of-the-entries[instance] of their sort and grade variables and each assignment of their level variables; the clauses ask for the type themselves, since the judgment of the term does not give it, and the constant is used at its type in every context:
 
 [latexmath]
 ++++
@@ -1104,11 +1108,15 @@ A constant definition is meaningful when its body is a term of its type, and a c
 & \text{⟺} &&({\vDash}\mathsf{def}) \\
 & \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\
 & \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall \eta. \\
-& \qquad \Sigma \vDash t[\bar s' / \bar s,\ \bar p' / \bar p][\eta] : A[\bar s' / \bar s,\ \bar p' / \bar p][\eta] \\[1em]
+& \qquad \text{and} \\
+& \qquad \quad \Sigma \vDash A[\bar s' / \bar s,\ \bar p' / \bar p][\eta] \\
+& \qquad \quad \Sigma \vDash t[\bar s' / \bar s,\ \bar p' / \bar p][\eta] : A[\bar s' / \bar s,\ \bar p' / \bar p][\eta] \\[1em]
 & \text{⟺} &&({\vDash}\mathsf{decl}) \\
 & \quad \Sigma \vDash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\
 & \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall \eta. \\
-& \qquad \Sigma \vDash \iota(f.\{\bar s';\ \bar p'\})[\eta] : A[\bar s' / \bar s,\ \bar p' / \bar p][\eta]
+& \qquad \text{and} \\
+& \qquad \quad \Sigma \vDash A[\bar s' / \bar s,\ \bar p' / \bar p][\eta] \\
+& \qquad \quad \Sigma \vDash \iota(f.\{\bar s';\ \bar p'\})[\eta] : A[\bar s' / \bar s,\ \bar p' / \bar p][\eta]
 \end{aligned}
 ++++
 
@@ -1493,7 +1501,7 @@ A judgment latexmath:[\mathcal{J}] in a context latexmath:[\Gamma] whose objects
 
 === Interpretations of a Signature
 
-An interpretation latexmath:[\iota] interprets a signature when it gives each constant declaration of the signature a term of its type, in the whole signature:
+An interpretation latexmath:[\iota] interprets a signature when it makes each constant declaration of the signature meaningful in the whole signature, by giving it a term of its type, which is a closed type:
 
 [latexmath]
 ++++
