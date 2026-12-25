@@ -909,7 +909,7 @@ A closed canonical type has the relation of run time that a universe gives it, a
 
 Two closed canonical types are equal when they have the same structure, as in the observational equality of https://doi.org/10.1145/3719342[CIC^obs of Pujet&#44; Leray and Tabareau], which compares two types by their construction rather than by their terms.
 Two propositions are equal when they have the same truth, as the proof latexmath:[\mathsf{propext}] gives, and two types of a universe when they are two sorts of the same quality at levels of the same value, or two instances of the same declaration at the same qualities and grades, at which the declaration records the same sorts, whose fields, or whose arguments and results of destructors, have equal types at equal terms: the declaration and the fields as in CIC^obs (section 4.1), the grades as in the injectivity of the types of https://doi.org/10.1145/3607862[Abel&#44; Danielsson and Eriksson], and the arguments and the results as the commands and the responses of the interaction structures of https://doi.org/10.1007/978-3-642-03741-2_9[McBride] (section 7).
-A recursive field of an instance is an instance of a type of its block, which the equality compares in turn, as it compares a nested field by the declaration of its type, so that the structural equality of the types of a universe is the greatest relation with these clauses, as the tags of the inductive types in the model of CIC^obs are coinductive streams (section 6.2, equations (1) and (2)), while the equality of the terms and the relations of run time of the data types stay least families: two instances of a recursive type are compared through their recursive fields, instances of the types of the block again, which no least relation relates.
+A recursive field of an instance is an instance of a type of its block, which the equality compares in turn, as it compares a nested field by the declaration of its type, so that the structural equality of the types of a universe is the greatest symmetric relation with these clauses, as the tags of the inductive types in the model of CIC^obs are coinductive streams (section 6.2, equations (1) and (2)), while the equality of the terms and the relations of run time of the data types stay least families: two instances of a recursive type are compared through their recursive fields, instances of the types of the block again, which no least relation relates.
 
 The structural equality latexmath:[\mathsf{struct}(\Omega_n)] of the propositions of latexmath:[\Omega_n] relates two propositions of the same truth:
 
@@ -922,18 +922,20 @@ The structural equality latexmath:[\mathsf{struct}(\Omega_n)] of the proposition
 \end{aligned}
 ++++
 
-The structural equality of the types of latexmath:[U_n] reads a relation latexmath:[S] between closed canonical types of latexmath:[U_n] for the types of the sorts of the level latexmath:[n], and the structural equalities of the levels below and of the propositions for the others, which the sort that a declaration records for a field or for a destructor tells; latexmath:[S_\Downarrow] relates two closed types that compute to canonical types that latexmath:[S] relates:
+The structural equality of the types of latexmath:[U_n] reads a relation latexmath:[S] between closed canonical types of latexmath:[U_n] for the types of the universes of the level latexmath:[n], and the structural equalities of the levels below and of the propositions for the others, which the sort that a declaration records for a field or for a destructor tells, a sort of a level above latexmath:[n] relating no types, since the sort of an instance bounds those that its declaration records; latexmath:[S_\Downarrow] relates two closed types that compute to canonical types that latexmath:[S] relates:
 
 [latexmath]
 ++++
 \begin{aligned}
-& S[s_l] = S \text{ if } s = U \text{ and } [\![l]\!] = n &&(\mathsf{struct}_{[\kappa]}) \\
-& S[s_l] = \mathsf{struct}(s_{[\![l]\!]}) \text{ otherwise} \\[1em]
+& S[U_l] = S \text{ if } [\![l]\!] = n &&(\mathsf{struct}_{[\kappa]}) \\
+& S[\Omega_l] = \mathsf{struct}(\Omega_n) \text{ if } [\![l]\!] = n \\
+& S[s_l] = \mathsf{struct}(s_{[\![l]\!]}) \text{ if } [\![l]\!] < n \\
+& S[s_l] = \varnothing \text{ if } [\![l]\!] > n \\[1em]
 & (A_1,\ A_2) \in S_\Downarrow \iff \exists v_1,\ v_2.\ A_1 \Downarrow v_1,\ A_2 \Downarrow v_2 \text{ and } (v_1,\ v_2) \in S &&(\mathsf{struct}_\Downarrow)
 \end{aligned}
 ++++
 
-The unfolding latexmath:[\mathsf{unfold}^\Theta_n(S)] relates two closed telescopes latexmath:[\Theta_1] and latexmath:[\Theta_2], at the sorts latexmath:[\bar\kappa] that a declaration records for their entries, when their entries have the same grades, their first types are related at the sort of their entry, and their rests at each pair of equal terms of the first type of latexmath:[\Theta_1], since the rest of a telescope depends on the terms of the entries before it:
+The unfolding latexmath:[\mathsf{unfold}^\Theta_n(S)] relates two closed telescopes latexmath:[\Theta_1] and latexmath:[\Theta_2], at the sorts latexmath:[\bar\kappa] that a declaration records for their entries, when their entries have the same grades, their first types are related at the sort of their entry, and their rests at each pair of equal terms of the first type of latexmath:[\Theta_1], since the rest of a telescope depends on the terms of the entries before it, the equality of these terms being the one that the graph of the level latexmath:[n] gives them at the quality of the sort of the entry:
 
 [latexmath]
 ++++
@@ -944,12 +946,13 @@ The unfolding latexmath:[\mathsf{unfold}^\Theta_n(S)] relates two closed telesco
 & \quad \mathsf{unfold}^\Theta_n(S) \\
 & \quad \text{and} \\
 & \qquad (A_1,\ A_2) \in S[\kappa_1]_\Downarrow \\
-& \qquad \exists v.\ A_1 \Downarrow v \text{ and } (v,\ F) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
+& \qquad s \text{ is the quality of } \kappa_1 \\
+& \qquad \exists v,\ \kappa_2.\ A_1 \Downarrow v,\ \kappa_2 \preceq s_n \text{ and } (v,\ F) \in \mathsf{ty}_\Downarrow(\kappa_2) \\
 & \qquad \forall (a_1,\ a_2) \in F.\ (\Theta_1[a_1 / x],\ \Theta_2[a_2 / x],\ \bar\kappa) \in \mathsf{unfold}^\Theta_n(S)
 \end{aligned}
 ++++
 
-The unfolding latexmath:[\mathsf{unfold}^{\bar d}_n(S)] relates likewise two sequences of closed destructors when their first destructors have the same name and the same grades and ownerships, their arguments are related telescopes, their results at equal arguments are related at the sort that they record, and the destructors after them are related at each pair of equal abstractions for them, as in the clause latexmath:[(\mathsf{ty}_{\bar d|})]:
+The unfolding latexmath:[\mathsf{unfold}^{\bar d}_n(S)] relates likewise two sequences of closed destructors when their first destructors have the same name and the same grades and ownerships, their arguments are related telescopes, their results at equal arguments are related at the sort that the first one records, and the destructors after them are related at each pair of equal abstractions for them, as in the clause latexmath:[(\mathsf{ty}_{\bar d|})]:
 
 [latexmath]
 ++++
@@ -964,13 +967,17 @@ The unfolding latexmath:[\mathsf{unfold}^{\bar d}_n(S)] relates likewise two seq
 & \qquad (\Theta_1,\ \Theta_2,\ \bar\kappa_1) \in \mathsf{unfold}^\Theta_n(S) \\
 & \qquad (\Theta_1,\ G_\Theta) \in \mathsf{ty}(U_n) \\
 & \qquad \forall (\bar t_1,\ \bar t_2) \in G_\Theta.\ (B_1[\bar t_1 / \bar x],\ B_2[\bar t_2 / \bar x]) \in S[\kappa_{B_1}]_\Downarrow \\
-& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v.\ B_1[\bar t / \bar x] \Downarrow v \text{ and } (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_{B_1}) \\
+& \qquad s \text{ is the quality of } \kappa_{B_1} \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v,\ \kappa_1. \\
+& \qquad \quad \text{and} \\
+& \qquad \qquad B_1[\bar t / \bar x] \Downarrow v \\
+& \qquad \qquad \kappa_1 \preceq s_n \text{ and } (v,\ F(\bar t)) \in \mathsf{ty}_\Downarrow(\kappa_1) \\
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
 & \qquad \forall (a_1,\ a_2) \in W.\ (\bar d_1[a_1 / d],\ \bar d_2[a_2 / d]) \in \mathsf{unfold}^{\bar d}_n(S)
 \end{aligned}
 ++++
 
-The unfolding latexmath:[\mathsf{unfold}_n(S)] relates two sorts of the same quality at levels of the same value, the types of latexmath:[U_n] that latexmath:[(\mathsf{ty}_U)] and latexmath:[(\mathsf{ty}_\Omega)] give, and two instances of a type of a block, which are types of latexmath:[U_n], at the same qualities latexmath:[\bar s'] and the same grades latexmath:[\bar p'], whose constructors have related fields at the same recorded sorts, by latexmath:[(\mathsf{inst}_T)], or whose destructors are related at the same recorded sorts, by latexmath:[(\mathsf{inst}_{\bar d})], which the unfolding compares for every destructor, since the destructors after one whose result is empty at some arguments are related at no abstraction; the structural equality latexmath:[\mathsf{struct}(U_n)] is the greatest relation that its unfolding contains, the one that contains every such relation, as in the fixed point theorem of https://doi.org/10.2140/pjm.1955.5.285[Tarski]:
+The unfolding latexmath:[\mathsf{unfold}_n(S)] relates two sorts of the same quality at levels of the same value, the types of latexmath:[U_n] that latexmath:[(\mathsf{ty}_U)] and latexmath:[(\mathsf{ty}_\Omega)] give, and two instances of a type of a block, which are types of latexmath:[U_n], at the same qualities latexmath:[\bar s'] and the same grades latexmath:[\bar p'], whose constructors have related fields, or whose destructors are related, and at which the declaration records equal sorts, of the same qualities at levels of the same values, for all the fields of each constructor, by latexmath:[(\mathsf{inst}_T)], or for all the destructors at once, by latexmath:[(\mathsf{inst}_{\bar d})], since the destructors after one whose result is empty at some arguments are related at no abstraction; the structural equality latexmath:[\mathsf{struct}(U_n)] is the greatest symmetric relation that its unfolding contains, the one that contains every such relation, as in the fixed point theorem of https://doi.org/10.2140/pjm.1955.5.285[Tarski]:
 
 [latexmath]
 ++++
@@ -993,11 +1000,13 @@ The unfolding latexmath:[\mathsf{unfold}_n(S)] relates two sorts of the same qua
 & \qquad \qquad (\bar d_j[T_1],\ \bar d_j[T_2]) \in \mathsf{unfold}^{\bar d}_n(S) \\[1em]
 & \text{⟺} &&(\mathsf{struct}_\nu) \\
 & \quad (v_1,\ v_2) \in \mathsf{struct}(U_n) \\
-& \quad \exists S.\ S \subseteq \mathsf{unfold}_n(S) \text{ and } (v_1,\ v_2) \in S
+& \quad \exists S \text{ symmetric}.\ S \subseteq \mathsf{unfold}_n(S) \text{ and } (v_1,\ v_2) \in S
 \end{aligned}
 ++++
 
-The unfoldings grow with the relation latexmath:[S], which they read only at the types of their fields and of the arguments and the results of their destructors, so that the greatest relation is closed under them as a fixed point.
+The unfoldings grow with the relation latexmath:[S], which they read only at the types of their fields and of the arguments and the results of their destructors, so that the greatest symmetric relation relates exactly the types that they relate, at this relation, in both orders.
+The unfoldings compare what follows an entry, or a destructor, at the equal terms of the first side only, and say nothing of what follows an entry whose type has no term at the first side: without the symmetry, a relation that its unfolding contains could relate a type without term to a type that has terms, and a cast along this equality, reversed, would give a term of the first.
+The symmetry departs from the model of CIC^obs (section 6.2), where two types are equal when their tags are, whose equality is symmetric by itself: the structural equality is the greatest fixed point of the unfoldings read in both orders, rather than that of the unfoldings alone.
 They read the equality of the terms of the first type of each entry, and of each result, which the graphs of the level latexmath:[n] give before the structural equality, and they do not read the nestings: a nested field is an instance of a declared type, whose fields the unfolding of its own declaration compares at its arguments, where the types of the block occur.
 
 === Closed Judgments
