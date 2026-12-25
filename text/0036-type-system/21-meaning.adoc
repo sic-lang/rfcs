@@ -1336,7 +1336,6 @@ The type of a field with a position is read at the sort latexmath:[\kappa] of th
 & \quad ((d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d),\ \theta_1,\ \theta_2) \\
 & \quad \mathsf{held}^\upsilon_\kappa(\mathcal{I})[\Lambda_1,\ \Lambda_2] \\
 & \quad \text{and} \\
-& \qquad \mathsf{nest}_{\Lambda_1}(B) \ne \bot \text{ and } \mathsf{nest}_{\Lambda_2}(B) \ne \bot \\
 & \qquad \Sigma \vDash \Theta[\theta_1] \equiv \Theta[\theta_2] : \bar\kappa \le l \text{ where } l \text{ is the level of } \kappa \\
 & \qquad \kappa_B \preceq \kappa \\
 & \qquad \forall (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Theta[\theta_1]). \\
@@ -1362,7 +1361,6 @@ The type of a field with a position is read at the sort latexmath:[\kappa] of th
 & \quad ((x : A \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta) : (\kappa_1,\ \bar\kappa),\ \theta_1,\ \theta_2) \\
 & \quad \mathsf{held}^\upsilon_\kappa(\mathcal{I})[\Lambda_1,\ \Lambda_2] \\
 & \quad \text{and} \\
-& \qquad \mathsf{nest}_{\Lambda_1}(A) \ne \bot \text{ and } \mathsf{nest}_{\Lambda_2}(A) \ne \bot \\
 & \qquad (A[\theta_1],\ A[\theta_2]) \in \mathsf{held}^\upsilon_\kappa(\mathcal{I})[\mathsf{nest}_{\Lambda_1}(A),\ \mathsf{nest}_{\Lambda_2}(A)] \\
 & \qquad \mathsf{run}(p) \ne 0 \implies \forall i.\ \exists l.\ \kappa[A[\theta_i]] = U_l \\
 & \qquad \forall a_1,\ a_2.\ (\Theta : \bar\kappa,\ (\theta_1,\ a_1 / x),\ (\theta_2,\ a_2 / x)) \in \mathsf{held}^\upsilon_\kappa(\mathcal{I})[\Lambda_1,\ \Lambda_2]
