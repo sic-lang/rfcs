@@ -1015,7 +1015,7 @@ The unfolding latexmath:[\mathsf{unfold}_n(S)] relates two sorts of the same qua
 
 The unfoldings grow with the relation latexmath:[S], which they read only at the types of their fields and of the arguments and the results of their destructors, so that the greatest symmetric relation relates exactly the types that they relate, at this relation, in both orders.
 The unfoldings compare what follows an entry, or a destructor, at the equal terms of the first side only, and say nothing of what follows an entry whose type has no term at the first side: without the symmetry, a relation that its unfolding contains could relate a type without term to a type that has terms, and a cast along this equality, reversed, would give a term of the first.
-The symmetry departs from the model of CIC^obs (section 6.2), where two types are equal when their tags are, whose equality is symmetric by itself: the structural equality is the greatest fixed point of the unfoldings read in both orders, rather than that of the unfoldings alone.
+The symmetry departs from the model of CIC^obs (section 6.2), where a type is a pair of a set and its tag and two types are equal when their pairs are, an equality of sets, which is symmetric by itself: the structural equality is the greatest fixed point of the unfoldings read in both orders, rather than that of the unfoldings alone.
 They read the equality of the terms of the first type of each entry, and of each result, which the graphs of the level latexmath:[n] give before the structural equality, and they do not read the nestings: a nested field is an instance of a declared type, whose fields the unfolding of its own declaration compares at its arguments, where the types of the block occur.
 
 === Closed Judgments
