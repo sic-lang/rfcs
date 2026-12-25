@@ -1729,8 +1729,7 @@ The structural equality does not give one of them a relation of run time when th
 ++++
 
 Two instances of a type of a meaningful block at equal arguments of its parameters are structurally equal, and so are two types that latexmath:[\mathsf{held}] relates at a sort, which compute to types of exactly this sort, when the instances that it relates at the positions of their nesting are.
-The two properties hold together, since the types of the nested fields and of the nested results of an instance are related by latexmath:[\mathsf{held}], while the types that latexmath:[\mathsf{held}] relates have, below their positions, instances of the declarations along their nesting, which a recursive codata type unfolds without end: the instances at equal arguments, those that the families latexmath:[\mathcal{I}'] of latexmath:[(\mathsf{held}_\nu)] and latexmath:[(\mathsf{held}_\mu)] relate and the structurally equal types form, with the types in the other order, one symmetric relation that its unfolding contains.
-The unfolding compares each entry at the sort that the declaration records, which is exactly that of the two types that latexmath:[\mathsf{held}] relates there:
+The two properties stand together, since the types of the nested fields and of the nested results of an instance are types that latexmath:[\mathsf{held}] relates:
 
 [latexmath]
 ++++
