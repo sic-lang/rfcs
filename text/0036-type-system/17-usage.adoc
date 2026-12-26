@@ -241,28 +241,32 @@ Usage is stable under the xref:./09-substitution.adoc#substitutions-of-the-secon
 \end{aligned}
 ++++
 
-Usage holds in every signature that has the entries of its own, since it reads its signature only by the entries that it has, its constants and its declared types; the judgment latexmath:[{\vdash \Sigma \mathrel{▶}}] checks the body of a constant definition in the signature before it, which every later signature extends:
+Usage holds in every signature that has the entries of its own and whose xref:./08-syntax.adoc#entries-and-signatures[names are distinct], since it reads its signature only by the entries that it has, its constants and its declared types, and by the factor of the result of each destructor of a block, which the usage of a corecursor reads in the declarations of the types that this result names, and to which another entry of the same name could give another value; the judgment latexmath:[{\vdash \Sigma \mathrel{▶}}] checks the body of a constant definition in the signature before it, which every later signature extends:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \text{⟹} &&(\mathsf{ext}_{▶}.t) \\
 & \quad \text{and} \\
+& \qquad \text{the names of } \Sigma' \text{ are distinct} \\
 & \qquad \forall \mathcal{E}.\ \mathcal{E} \in \Sigma \implies \mathcal{E} \in \Sigma' \\
 & \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \\
 & \quad \Sigma';\ \gamma \vdash t \mathrel{▶} m \\[1em]
 & \text{⟹} &&(\mathsf{ext}_{▶}.\bar t) \\
 & \quad \text{and} \\
+& \qquad \text{the names of } \Sigma' \text{ are distinct} \\
 & \qquad \forall \mathcal{E}.\ \mathcal{E} \in \Sigma \implies \mathcal{E} \in \Sigma' \\
 & \qquad \Sigma;\ \gamma \vdash \bar t \mathrel{▶} \bar p;\ m \\
 & \quad \Sigma';\ \gamma \vdash \bar t \mathrel{▶} \bar p;\ m \\[1em]
 & \text{⟹} &&(\mathsf{ext}_{▶}.\bar a) \\
 & \quad \text{and} \\
+& \qquad \text{the names of } \Sigma' \text{ are distinct} \\
 & \qquad \forall \mathcal{E}.\ \mathcal{E} \in \Sigma \implies \mathcal{E} \in \Sigma' \\
 & \qquad \Sigma;\ \gamma \vdash \bar a \mathrel{▶} m \\
 & \quad \Sigma';\ \gamma \vdash \bar a \mathrel{▶} m \\[1em]
 & \text{⟹} &&(\mathsf{ext}_{▶}.\Theta) \\
 & \quad \text{and} \\
+& \qquad \text{the names of } \Sigma' \text{ are distinct} \\
 & \qquad \forall \mathcal{E}.\ \mathcal{E} \in \Sigma \implies \mathcal{E} \in \Sigma' \\
 & \qquad \Sigma;\ \gamma \vdash \Theta \mathrel{▶} m \\
 & \quad \Sigma';\ \gamma \vdash \Theta \mathrel{▶} m
@@ -328,7 +332,9 @@ In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resu
 
 This property shows what the rule of a corecursor requires of the branch of a recursive destructor, whose observation resumes its position: the usage of the corecursor bounds its uses by those of the branch plus its own, as the uses of the corecursor resumed.
 
-In a signature whose entries use the variables as their grades allow, a step of a transport at its head keeps the usage of the transport, when the constructor or the observation that the step reads carries the qualities and the grades of the instances of its cast: the reduct uses the variables as the term of the transport does, since the types and the proofs that the step adds use none, checked in the mode latexmath:[{00}^{\mathsf{m}}], the transports that it adds use the variables of their terms only, and the fields, the arguments and the term that it casts keep the grades that the declaration gives them at these qualities and grades, which two instances with the same head share, as two equal instances do by latexmath:[(D_\equiv)] of the xref:./15-typing.adoc#equal-terms[typing].
+In a signature whose entries use the variables as their grades allow, a step of a transport at its head keeps the usage of the transport, provided, for a step that reads a constructor or an observation, that this term carries the qualities and the grades of the instances of its cast, that the constraint of the block of these instances admits them and that the xref:./08-syntax.adoc#entries-and-signatures[names of the signature are distinct]: the reduct uses the variables as the term of the transport does, since the types and the proofs that the step adds use none, checked in the mode latexmath:[{00}^{\mathsf{m}}], the transports that it adds use the variables of their terms only, and the fields, the arguments and the term that it casts keep the grades that the declaration gives them at these qualities and grades, which two instances with the same head share, as two equal instances do by latexmath:[(D_\equiv)] of the xref:./15-typing.adoc#equal-terms[typing].
+The constraint latexmath:[\Phi] of the block admits these qualities and grades so that the types that the step adds, those of the fields, or of the arguments and of the result, use no variable: the judgment latexmath:[{\vdash \Sigma \mathrel{▶}}] checks them, or those that they lift in a lifting, only at the instances that latexmath:[\Phi] admits, and neither the step nor the usage of an instance asks it, while the typing asks it of every instance, by latexmath:[(D)] of the xref:./15-typing.adoc#terms[typing].
+The names are distinct so that the usage reads the constructor or the observation in the declaration that the step reads, and so that these types, checked in the signature up to their block, keep their usage in the whole signature, by latexmath:[(\mathsf{ext}_{▶})].
 A step below a cast keeps the usage of the cast when the step of its part keeps the usage of the part:
 
 [latexmath]
@@ -340,8 +346,11 @@ A step below a cast keeps the usage of the cast when the step of its part keeps 
 & \qquad \text{or} \\
 & \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{U\longrightarrow}) \\
 & \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{\kappa\longrightarrow}) \\
-& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{c\longrightarrow}) \text{ with } \bar s'' = \bar s' \text{ and } \bar p'' = \bar p' \\
-& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{d\longrightarrow}) \text{ with } \bar s'' = \bar s' \text{ and } \bar p'' = \bar p' \\
+& \qquad \quad \text{and} \\
+& \qquad \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \qquad \text{or} \\
+& \qquad \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{c\longrightarrow}) \text{ with } \bar s'' = \bar s',\ \bar p'' = \bar p' \text{ and } \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{d\longrightarrow}) \text{ with } \bar s'' = \bar s',\ \bar p'' = \bar p' \text{ and } \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
 & \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \\
 & \quad \Sigma;\ \gamma \vdash u \mathrel{▶} m \\[1em]
 & \text{⟹} &&(\mathsf{transp}_{\longrightarrow▶}.\mathsf{below}) \\

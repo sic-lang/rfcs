@@ -291,7 +291,8 @@ A signature whose entries have their ownerships, followed by the xref:./13-lifti
 \end{aligned}
 ++++
 
-A step of a transport at its head, or of one of the two types of a cast, keeps the ownership of the transport, when the constructor or the observation that the step reads carries the qualities and the grades of the instances of its cast: the reduct has the ownership of the term of the transport, since the ownership reads neither the types nor the proofs, a transport that the step adds has the ownership of its term, and the fields, the arguments and the term that it casts meet the requirements that the declaration gives them at these qualities and grades, which two instances with the same head share, as two equal instances do by latexmath:[(D_\equiv)] of the xref:./15-typing.adoc#equal-terms[typing].
+A step of a transport at its head, or of one of the two types of a cast, keeps the ownership of the transport, provided, for a step that reads a constructor or an observation, that this term carries the qualities and the grades of the instances of its cast and that the xref:./08-syntax.adoc#entries-and-signatures[names of the signature are distinct]: the reduct has the ownership of the term of the transport, since the ownership reads neither the types nor the proofs, a transport that the step adds has the ownership of its term, and the fields, the arguments and the term that it casts meet the requirements that the declaration gives them at these qualities and grades, which two instances with the same head share, as two equal instances do by latexmath:[(D_\equiv)] of the xref:./15-typing.adoc#equal-terms[typing].
+The names are distinct so that the ownership reads the constructor or the observation in the declaration that the step reads.
 A step of the term of a cast keeps the ownership of the cast when it keeps the ownership of the term:
 
 [latexmath]
@@ -304,8 +305,11 @@ A step of the term of a cast keeps the ownership of the cast when it keeps the o
 & \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{T_1\longrightarrow}) \\
 & \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{T_2\longrightarrow}) \\
 & \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{\kappa\longrightarrow}) \\
-& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{c\longrightarrow}) \text{ with } \bar s'' = \bar s' \text{ and } \bar p'' = \bar p' \\
-& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{d\longrightarrow}) \text{ with } \bar s'' = \bar s' \text{ and } \bar p'' = \bar p' \\
+& \qquad \quad \text{and} \\
+& \qquad \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \qquad \text{or} \\
+& \qquad \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{c\longrightarrow}) \text{ with } \bar s'' = \bar s' \text{ and } \bar p'' = \bar p' \\
+& \qquad \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{d\longrightarrow}) \text{ with } \bar s'' = \bar s' \text{ and } \bar p'' = \bar p' \\
 & \qquad \Sigma;\ \varphi \vdash t \mathrel{◀} p;\ m \\
 & \quad \Sigma;\ \varphi \vdash u \mathrel{◀} p;\ m \\[1em]
 & \text{⟹} &&(\mathsf{transp}_{\longrightarrow◀}.\mathsf{below}) \\
