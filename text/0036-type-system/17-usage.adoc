@@ -332,7 +332,8 @@ In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resu
 
 This property shows what the rule of a corecursor requires of the branch of a recursive destructor, whose observation resumes its position: the usage of the corecursor bounds its uses by those of the branch plus its own, as the uses of the corecursor resumed.
 
-In a signature whose entries use the variables as their grades allow, a step of a transport at its head keeps the usage of the transport, when the constructor or the observation that the step reads carries the qualities and the grades of the instances of its cast: the reduct uses the variables as the term of the transport does, since the types and the proofs that the step adds use none, checked in the mode latexmath:[{00}^{\mathsf{m}}], the transports that it adds use the variables of their terms only, and the fields, the arguments and the term that it casts keep the grades that the declaration gives them at these qualities and grades, which two instances with the same head share, as two equal instances do by latexmath:[(D_\equiv)] of the xref:./15-typing.adoc#equal-terms[typing].
+In a signature whose entries use the variables as their grades allow, a step of a transport at its head keeps the usage of the transport, provided, for a step that reads a constructor or an observation, that this term carries the qualities and the grades of the instances of its cast and that the xref:./08-syntax.adoc#entries-and-signatures[names of the signature are distinct]: the reduct uses the variables as the term of the transport does, since the types and the proofs that the step adds use none, checked in the mode latexmath:[{00}^{\mathsf{m}}], the transports that it adds use the variables of their terms only, and the fields, the arguments and the term that it casts keep the grades that the declaration gives them at these qualities and grades, which two instances with the same head share, as two equal instances do by latexmath:[(D_\equiv)] of the xref:./15-typing.adoc#equal-terms[typing].
+The names are distinct so that the usage reads the constructor or the observation in the declaration that the step reads, and so that the types that the step adds, those of the fields, or of the arguments and of the result, which the judgment latexmath:[{\vdash \Sigma \mathrel{▶}}] checks in the signature up to their block, keep their usage in the whole signature, by latexmath:[(\mathsf{ext}_{▶})].
 A step below a cast keeps the usage of the cast when the step of its part keeps the usage of the part:
 
 [latexmath]
@@ -344,8 +345,11 @@ A step below a cast keeps the usage of the cast when the step of its part keeps 
 & \qquad \text{or} \\
 & \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{U\longrightarrow}) \\
 & \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{\kappa\longrightarrow}) \\
-& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{c\longrightarrow}) \text{ with } \bar s'' = \bar s' \text{ and } \bar p'' = \bar p' \\
-& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{d\longrightarrow}) \text{ with } \bar s'' = \bar s' \text{ and } \bar p'' = \bar p' \\
+& \qquad \quad \text{and} \\
+& \qquad \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \qquad \text{or} \\
+& \qquad \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{c\longrightarrow}) \text{ with } \bar s'' = \bar s' \text{ and } \bar p'' = \bar p' \\
+& \qquad \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{d\longrightarrow}) \text{ with } \bar s'' = \bar s' \text{ and } \bar p'' = \bar p' \\
 & \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \\
 & \quad \Sigma;\ \gamma \vdash u \mathrel{▶} m \\[1em]
 & \text{⟹} &&(\mathsf{transp}_{\longrightarrow▶}.\mathsf{below}) \\
