@@ -241,28 +241,32 @@ Usage is stable under the xref:./09-substitution.adoc#substitutions-of-the-secon
 \end{aligned}
 ++++
 
-Usage holds in every signature that has the entries of its own, since it reads its signature only by the entries that it has, its constants and its declared types; the judgment latexmath:[{\vdash \Sigma \mathrel{▶}}] checks the body of a constant definition in the signature before it, which every later signature extends:
+Usage holds in every signature that has the entries of its own and whose xref:./08-syntax.adoc#entries-and-signatures[names are distinct], since it reads its signature only by the entries that it has, its constants and its declared types, and by the factor of the result of each destructor of a block, which the usage of a corecursor reads in the declarations of the types that this result names, and to which another entry of the same name could give another value; the judgment latexmath:[{\vdash \Sigma \mathrel{▶}}] checks the body of a constant definition in the signature before it, which every later signature extends:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \text{⟹} &&(\mathsf{ext}_{▶}.t) \\
 & \quad \text{and} \\
+& \qquad \text{the names of } \Sigma' \text{ are distinct} \\
 & \qquad \forall \mathcal{E}.\ \mathcal{E} \in \Sigma \implies \mathcal{E} \in \Sigma' \\
 & \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \\
 & \quad \Sigma';\ \gamma \vdash t \mathrel{▶} m \\[1em]
 & \text{⟹} &&(\mathsf{ext}_{▶}.\bar t) \\
 & \quad \text{and} \\
+& \qquad \text{the names of } \Sigma' \text{ are distinct} \\
 & \qquad \forall \mathcal{E}.\ \mathcal{E} \in \Sigma \implies \mathcal{E} \in \Sigma' \\
 & \qquad \Sigma;\ \gamma \vdash \bar t \mathrel{▶} \bar p;\ m \\
 & \quad \Sigma';\ \gamma \vdash \bar t \mathrel{▶} \bar p;\ m \\[1em]
 & \text{⟹} &&(\mathsf{ext}_{▶}.\bar a) \\
 & \quad \text{and} \\
+& \qquad \text{the names of } \Sigma' \text{ are distinct} \\
 & \qquad \forall \mathcal{E}.\ \mathcal{E} \in \Sigma \implies \mathcal{E} \in \Sigma' \\
 & \qquad \Sigma;\ \gamma \vdash \bar a \mathrel{▶} m \\
 & \quad \Sigma';\ \gamma \vdash \bar a \mathrel{▶} m \\[1em]
 & \text{⟹} &&(\mathsf{ext}_{▶}.\Theta) \\
 & \quad \text{and} \\
+& \qquad \text{the names of } \Sigma' \text{ are distinct} \\
 & \qquad \forall \mathcal{E}.\ \mathcal{E} \in \Sigma \implies \mathcal{E} \in \Sigma' \\
 & \qquad \Sigma;\ \gamma \vdash \Theta \mathrel{▶} m \\
 & \quad \Sigma';\ \gamma \vdash \Theta \mathrel{▶} m
