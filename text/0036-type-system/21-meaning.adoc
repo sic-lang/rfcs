@@ -165,7 +165,8 @@ Given the equality latexmath:[G_{j'i}(\bar R,\ T')] of the terms of the fields o
 ++++
 
 An instance in a universe is a type of it, and an instance in a universe of propositions a proposition of it, when a datum latexmath:[\mathcal{I}] of the instances of its block at its sorts, its levels and its grades holds it in its support, and the fields of the constructors of the types of the block, at each instance latexmath:[T'] of this support, are telescopes in its sort, whose terms are equal by the relations latexmath:[\bar G(\bar R,\ T')], whatever the family latexmath:[\bar R] that respects latexmath:[\mathcal{I}], or latexmath:[\bar G(\bar\tau,\ T')], whatever the family of truths latexmath:[\bar\tau] that respects it; at the positions of the xref:./08-syntax.adoc#fields-of-a-block[nestings] latexmath:[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i})] of the fields that hold a type of the block, those of the recursive fields and those below the instances of the nested fields, the graph of the telescopes takes the family latexmath:[\mathsf{eq}_\Downarrow(\bar R)], which gives each instance latexmath:[T''] the relation latexmath:[\mathsf{eq}_\Downarrow(R(T''))], or the family latexmath:[\{(t,\ u) \mid \bar\tau\}], which gives it the relation that holds when latexmath:[\tau(T'')] does.
-The fields read the family on the support of latexmath:[\mathcal{I}] only, and have the same equalities at two instances that latexmath:[\mathcal{I}] relates, so that the family that they give respects latexmath:[\mathcal{I}], and the step latexmath:[(\mathsf{eq}_c)] grows with the family on the support of latexmath:[\mathcal{I}], so that the least family is closed under it as a fixed point:
+The fields read the family on the support of latexmath:[\mathcal{I}] only, and have the same equalities at two instances that latexmath:[\mathcal{I}] relates, so that the family that they give respects latexmath:[\mathcal{I}], and the step latexmath:[(\mathsf{eq}_c)] grows with the family on the support of latexmath:[\mathcal{I}], so that the least family is closed under it as a fixed point.
+The constraint latexmath:[\Phi] of the block admits the qualities and the grades of the instance, which are those of every instance in the support of latexmath:[\mathcal{I}]: the formation of a block checks the fields and the destructors of its types at the instances that latexmath:[\Phi] admits only, so that nothing is known of the others, whose fields could be telescopes in its sort all the same:
 
 [latexmath]
 ++++
@@ -173,6 +174,7 @@ The fields read the family on the support of latexmath:[\mathcal{I}] only, and h
 & (T,\ \mathsf{eq}_\mu(\mathcal{I},\ \bar G)(T)) \in \mathsf{ty}(U_n) \text{ if} &&(\mathsf{ty}_D) \\
 & \quad \text{and} \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a data type of a block } \mathcal{D} \text{ of } \Sigma \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
 & \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
@@ -190,6 +192,7 @@ The fields read the family on the support of latexmath:[\mathcal{I}] only, and h
 & (T,\ \mathsf{true}_\mu(\mathcal{I},\ \bar G)(T)) \in \mathsf{ty}(\Omega_n) \text{ if} &&(\mathsf{ty}_{D\Omega}) \\
 & \quad \text{and} \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a data type of a block } \mathcal{D} \text{ of } \Sigma \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
 & \qquad \kappa[T] = \Omega_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
 & \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
@@ -251,7 +254,7 @@ The instances of the types of a block of codata types are given together, since 
 ++++
 
 An instance of a codata type in a universe is a type of it, and an instance in a universe of propositions a proposition of it, when a datum latexmath:[\mathcal{I}] of the instances of its block at its sorts, its levels and its grades holds it in its support, and the destructors of the types of the block, at each instance latexmath:[T'] of this support, are in its sort, with the equalities latexmath:[\bar G(\bar R,\ T')] of the abstractions for them, whatever the family latexmath:[\bar R] that respects latexmath:[\mathcal{I}], or latexmath:[\bar G(\bar\tau,\ T')], whatever the family of truths latexmath:[\bar\tau] that respects it; at the positions latexmath:[\mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d_{j'})] of the types of the block in the results of the recursive and the xref:./08-syntax.adoc#destructors-of-a-block[nested] destructors, the graph of the destructors takes the family latexmath:[\mathsf{eq}_\Downarrow(\bar R)], or the family latexmath:[\{(t,\ u) \mid \bar\tau\}].
-The destructors read the family on the support of latexmath:[\mathcal{I}] only, have the same equalities at two instances that latexmath:[\mathcal{I}] relates, and the step latexmath:[(\mathsf{eq}_d)] grows with the family on this support, as for the data types:
+The destructors read the family on the support of latexmath:[\mathcal{I}] only, have the same equalities at two instances that latexmath:[\mathcal{I}] relates, and the step latexmath:[(\mathsf{eq}_d)] grows with the family on this support, and the constraint latexmath:[\Phi] of the block admits the instance, as for the data types:
 
 [latexmath]
 ++++
@@ -259,6 +262,7 @@ The destructors read the family on the support of latexmath:[\mathcal{I}] only, 
 & (T,\ \mathsf{eq}_\nu(\mathcal{I},\ \bar G)(T)) \in \mathsf{ty}(U_n) \text{ if} &&(\mathsf{ty}_d) \\
 & \quad \text{and} \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a codata type of a block } \mathcal{D} \text{ of } \Sigma \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
 & \qquad \forall \bar R \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
@@ -276,6 +280,7 @@ The destructors read the family on the support of latexmath:[\mathcal{I}] only, 
 & (T,\ \mathsf{true}_\nu(\mathcal{I},\ \bar G)(T)) \in \mathsf{ty}(\Omega_n) \text{ if} &&(\mathsf{ty}_{d\Omega}) \\
 & \quad \text{and} \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a codata type of a block } \mathcal{D} \text{ of } \Sigma \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
 & \qquad \kappa[T] = \Omega_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
 & \qquad \forall \bar\tau \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
@@ -646,7 +651,7 @@ The type of a field, or of the result of a destructor, has the relation of the g
 An instance of a data type in a universe has the relation latexmath:[(\circledR_\mu)], on the canonical terms that its equality relates to themselves, when a datum latexmath:[\mathcal{I}] of the instances of its block holds it in its support, and the fields of the constructors of the types of the block, at each instance latexmath:[T'] of this support, are telescopes of run time in latexmath:[U_n], with the relations latexmath:[\bar J(\bar Q,\ T')], whatever the family latexmath:[\bar Q] that respects latexmath:[\mathcal{I}], where the nestings latexmath:[\mathsf{nest}_{\mathcal{D}}(\Theta_{j'i})] of the fields hold, at their positions that hold a type of the block, the family latexmath:[\circledR_\Downarrow(\bar Q)], which gives each instance latexmath:[T''] the relation latexmath:[\circledR_\Downarrow(Q(T''))]; an instance of a codata type has the relation latexmath:[(\circledR_\nu)], on such canonical terms, when the destructors of the types of its block are likewise of run time in latexmath:[U_n], with the family latexmath:[\circledR_\Downarrow(\bar Q)] at the positions latexmath:[\mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d_{j'})] of the types of the block in the results of the recursive and the nested destructors.
 A recursive field without use at run time asks nothing of its term, so that latexmath:[(\circledR_\mu)] relates constructors that the equality of the instance does not relate to themselves, at which nothing compares the types of the fields after it, and two structurally equal types could then have different relations.
 The condition on the equality is asked of the relation of an instance alone: the steps latexmath:[(\circledR_\mu)] and latexmath:[(\circledR_\nu)], the families of a block and the nestings, latexmath:[(\mathsf{rt}_{\lambda D})] and latexmath:[(\mathsf{rt}_{\lambda\mu})] included, do not ask it, since a position holds no equality, and the equality of an instance gives that of each of its fields and of its observations.
-The datum is that of the clause, and not that of the equality of the instance, of which the clause reads only the relation latexmath:[F]; the premises on the family are those of latexmath:[(\mathsf{ty}_D)] and latexmath:[(\mathsf{ty}_d)]:
+The datum is that of the clause, and not that of the equality of the instance, of which the clause reads only the relation latexmath:[F]; the constraint latexmath:[\Phi] of the block and the premises on the family are those of latexmath:[(\mathsf{ty}_D)] and latexmath:[(\mathsf{ty}_d)]:
 
 [latexmath]
 ++++
@@ -657,6 +662,7 @@ The datum is that of the clause, and not that of the equality of the instance, o
 & \quad \text{and} \\
 & \qquad (T,\ F) \in \mathsf{ty}(U_n) \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a data type of a block } \mathcal{D} \text{ of } \Sigma \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
 & \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j', i.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
@@ -677,6 +683,7 @@ The datum is that of the clause, and not that of the equality of the instance, o
 & \quad \text{and} \\
 & \qquad (T,\ F) \in \mathsf{ty}(U_n) \\
 & \qquad T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance of a codata type of a block } \mathcal{D} \text{ of } \Sigma \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
 & \qquad \kappa[T] = U_l \text{ and } [\![l]\!] = n \\
 & \qquad \mathcal{I} \text{ is a datum of the instances of } \mathcal{D} \text{ at } \bar s',\ \bar l',\ \bar p' \text{ and } (T,\ T) \in \mathcal{I}(D_j) \\
 & \qquad \forall \bar Q \text{ respecting } \mathcal{I}.\ \forall j'.\ \forall (T',\ T') \in \mathcal{I}(D_{j'}). \\
