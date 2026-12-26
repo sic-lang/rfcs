@@ -10,7 +10,7 @@ What the usage and the ownership of a term guarantee of its erasure when it runs
 
 == Definitions
 
-This section gives the levels without variables, the interpretation of the constant declarations, the equality of the canonical terms of the sorts, of the data types, of the codata types and of the equalities, and their relations of run time, then the meaning of each judgment of the typing, by the objects it checks, and the interpretations that give each constant declaration a term of its type.
+This section gives the levels without variables, the interpretation of the constant declarations, the equality of the canonical terms of the sorts, of the data types, of the codata types and of the equalities, and their relations of run time, then the meaning of each judgment of the typing, by the objects it checks, the interpretations that give each constant declaration a term of its type, and the condition on the positions of a signature that the equality of a cast with its term asks for.
 The meaning of a judgment is written with latexmath:[\vDash] in place of latexmath:[{\vdash}].
 
 === Levels Without Variables
@@ -1573,6 +1573,73 @@ An interpretation latexmath:[\iota] interprets a signature when it makes each co
 \end{aligned}
 ++++
 
+=== Positions of a Signature
+
+A field of a type of a block, or the result of one of its destructors, has a position when its type holds a type of the block, or a parameter in which the type declares that it is strictly positive, as its xref:./08-syntax.adoc#destructors-of-a-block[nesting] latexmath:[\mathsf{nest}_{\mathcal{D};\ \Pi}], read on the type of a field as on the result of a destructor, tells: the recursive and nested fields and destructors have one.
+A cast computes part by part, on the fields of a constructor and under each observation, and the casts of the parts with a position are between two instances of the types of the block again, or below types that hold them, so that each of these parts and its cast are not yet known equal when the parts after them are compared: the types of these must not read them, and the positions must lie where the declarations keep this independence.
+
+The fields of a constructor are independent in the block latexmath:[\mathcal{D}] and the parameters latexmath:[\Pi] when no field depends on a field with a position before it, and the destructors when no destructor depends on a destructor before it whose result has one:
+
+[latexmath]
+++++
+\begin{aligned}
+& \varepsilon \text{ is independent in } \mathcal{D};\ \Pi &&(\mathsf{independent}_\Theta) \\[1em]
+& \text{⟺} \\
+& \quad (x : A \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta) \text{ is independent in } \mathcal{D};\ \Pi \\
+& \quad \text{and} \\
+& \qquad \mathsf{nest}_{\mathcal{D};\ \Pi}(A) \ne \bot \implies x \text{ does not occur in } \Theta \\
+& \qquad \Theta \text{ is independent in } \mathcal{D};\ \Pi \\[1em]
+& \varepsilon \text{ is independent in } \mathcal{D};\ \Pi &&(\mathsf{independent}_{\bar d}) \\[1em]
+& \text{⟺} \\
+& \quad (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) \text{ is independent in } \mathcal{D};\ \Pi \\
+& \quad \text{and} \\
+& \qquad \mathsf{nest}_{\mathcal{D};\ \Pi}(B) \ne \bot \implies d \text{ does not occur in } \bar d \\
+& \qquad \bar d \text{ is independent in } \mathcal{D};\ \Pi
+\end{aligned}
+++++
+
+A type is placed in the block latexmath:[\mathcal{D}] and the parameters latexmath:[\Pi] when, at every depth, its positions lie at parameters that their type declares strictly positive.
+The parameters latexmath:[\Pi_E] are those in which the declaration of latexmath:[E] in latexmath:[\Sigma] declares that latexmath:[E] is strictly positive: its own fields and destructors that hold one of these parameters have a position, and those after them do not read them, so that an instance of latexmath:[E] out of the block has positions in the arguments of these parameters only; an instance of a type of the block has each parameter of latexmath:[\Pi] xref:./08-syntax.adoc#telescopes-and-contexts[itself] as its argument, at a parameter that it declares strictly positive too, so that its own fields or destructors have their positions at the same parameters.
+Any other type is placed, and so are a telescope whose types are and destructors whose results are, latexmath:[{\bar x.\, B_Y}] being the argument of the parameter latexmath:[Y] in latexmath:[\bar a]:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟺ if } D \text{ is a type of } \mathcal{D} &&(\mathsf{placed}_A) \\
+& \quad D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a \text{ is placed in } \mathcal{D};\ \Pi \\
+& \quad \forall Y \in \Pi.\ Y \in \Pi_D \text{ and the argument of } Y \text{ in } \bar a \text{ is } Y \text{ itself} \\[1em]
+& \text{⟺ if } E \text{ is not a type of } \mathcal{D} \\
+& \quad E.\{\bar s;\ \bar l;\ \bar p\}\ \bar a \text{ is placed in } \mathcal{D};\ \Pi \\
+& \quad \forall Y \text{ a parameter of } E. \\
+& \qquad \text{and} \\
+& \qquad \quad \mathsf{nest}_{\mathcal{D};\ \Pi}(B_Y) \ne \bot \implies Y \in \Pi_E \\
+& \qquad \quad B_Y \text{ is placed in } \mathcal{D};\ \Pi \\[1em]
+& A \text{ is placed in } \mathcal{D};\ \Pi \text{ for any other type } A \\[1em]
+& \Theta \text{ is placed in } \mathcal{D};\ \Pi \iff \text{the type of each entry of } \Theta \text{ is placed in } \mathcal{D};\ \Pi &&(\mathsf{placed}_\Theta) \\[1em]
+& \bar d \text{ is placed in } \mathcal{D};\ \Pi \iff \text{the result of each of } \bar d \text{ is placed in } \mathcal{D};\ \Pi &&(\mathsf{placed}_{\bar d})
+\end{aligned}
+++++
+
+The positions of a signature are independent and placed when the fields and the destructors of the types of its blocks are, in their block and in the parameters latexmath:[\Pi_j] in which their type declares that it is strictly positive, at each instance of the sort and grade variables that the constraint latexmath:[\Phi] of the block admits:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟺} &&(\mathsf{positions}) \\
+& \quad \text{the positions of } \Sigma \text{ are independent and placed} \\
+& \quad \forall \mathcal{D} \in \Sigma \text{ a block of constraint } \Phi.\ \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\
+& \qquad \text{⟹} \\
+& \qquad \quad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad \quad \text{and} \\
+& \qquad \qquad \text{⟹} \\
+& \qquad \qquad \quad \mathcal{D} \text{ is a block of data types} \\
+& \qquad \qquad \quad \forall j, i.\ \Theta_{ji}[\bar s' / \bar s,\ \bar p' / \bar p] \text{ is independent and placed in } \mathcal{D};\ \Pi_j \\
+& \qquad \qquad \text{⟹} \\
+& \qquad \qquad \quad \mathcal{D} \text{ is a block of codata types} \\
+& \qquad \qquad \quad \forall j.\ \bar d_j[\bar s' / \bar s,\ \bar p' / \bar p] \text{ is independent and placed in } \mathcal{D};\ \Pi_j
+\end{aligned}
+++++
+
 == Properties
 
 In a signature whose names are distinct, the equality of the terms of a closed canonical type is a partial equivalence relation, symmetric and transitive, and is unique, so that the notation latexmath:[\mathsf{eq}(v)] names one relation; the names of the signature make a closed term compute to one canonical term at most and a declared type the data type or the codata type of one declaration:
@@ -1760,7 +1827,16 @@ The two properties stand together, since the types of the nested fields and of t
 \end{aligned}
 ++++
 
-The formulas that read the equality of two types rest on these properties: latexmath:[(\vDash_{\mathsf{type}\equiv})] gives two equal closed types the same equality of terms by latexmath:[(\mathsf{struct}.\mathsf{eq})], and the same relation of run time by latexmath:[(\mathsf{struct}.\circledR)] in a program in which both have one, which latexmath:[(\mathsf{ty}_U)] gives two equal terms of a universe in every program, and the equality of the terms of a universe is a partial equivalence relation by latexmath:[(\mathsf{per}_{\mathsf{struct}}.\mathsf{symm})] and latexmath:[(\mathsf{per}_{\mathsf{struct}}.\mathsf{trans})].
+The positions of a well-formed signature are independent and placed, since the xref:./15-typing.adoc#type-declarations[formation] of each block checks both, at each instance that its constraint admits: the rules of the fields and of the destructors with a position type what follows them without them, and have an instance of a type of the block at the uniform parameters themselves, to which the parameters declared strictly positive belong, and the strict positivity goes through the declared types, those of the block included, at the parameters that they declare strictly positive only:
+
+[latexmath]
+++++
+\begin{aligned}
+& \vdash \Sigma \implies \text{the positions of } \Sigma \text{ are independent and placed} &&(\mathsf{positions}_\Sigma)
+\end{aligned}
+++++
+
+The formulas that read the equality of two types rest on the properties of the structural equality: latexmath:[(\vDash_{\mathsf{type}\equiv})] gives two equal closed types the same equality of terms by latexmath:[(\mathsf{struct}.\mathsf{eq})], and the same relation of run time by latexmath:[(\mathsf{struct}.\circledR)] in a program in which both have one, which latexmath:[(\mathsf{ty}_U)] gives two equal terms of a universe in every program, and the equality of the terms of a universe is a partial equivalence relation by latexmath:[(\mathsf{per}_{\mathsf{struct}}.\mathsf{symm})] and latexmath:[(\mathsf{per}_{\mathsf{struct}}.\mathsf{trans})].
 
 The two types that a xref:./15-typing.adoc#terms[projection] equates are structurally equal when the two instances of a declared type that its proof equates are, at its direction in the typing: at two closed instances latexmath:[T_1] and latexmath:[T_2] of a type latexmath:[D_j] that latexmath:[\mathsf{struct}(U_n)] relates, the types of a field at equal terms latexmath:[\bar b_1] and latexmath:[\bar b_2] of the fields before it are structurally equal, and so are the types of an argument of a destructor at equal terms of the arguments before it, at the second instance and at the first, and its results at equal arguments, at the first instance and at the second, the destructors before it observing at the two instances two equal terms latexmath:[u_1] and latexmath:[u_2].
 The structural equality is that of the sort that the declaration records at the first instance, whose level has the same value at the second.
@@ -1816,17 +1892,21 @@ An equality of two types of a universe is true, by latexmath:[(\mathsf{ty}_\sim)
 The meaning of the declaration of latexmath:[D_j] gives it: at its own instance, each of the two types of an entry is a term of the sort that the declaration records, hence has a relation of run time in each program, and latexmath:[(\mathsf{struct}.\circledR)] gives both the same one.
 An equality of two propositions asks for their structural equality alone, by latexmath:[(\mathsf{ty}_\Omega)], so that each projection of a true equality is a true equality.
 
-A closed cast between two structurally equal types of a universe is equal to its term, whatever its proof, which no step of a cast reads but to build the projections of the casts of its parts: by the xref:./16-reduction.adoc#definitions[steps of a cast], its two types have the same head, by latexmath:[(\mathsf{struct}.\mathsf{head})], so that it computes to its term between two sorts, to the constructor at its second type applied to the casts of the fields of its term along their projections between two instances of a data type, and is a canonical term between two instances of a codata type, whose observations are the casts of the observations of its term at the arguments cast back; the casts of the parts are again between equal types, by latexmath:[(\mathsf{true}_{\mathsf{proj}}.c)], latexmath:[(\mathsf{true}_{\mathsf{proj}}.d.i)] and latexmath:[(\mathsf{true}_{\mathsf{proj}}.d)]:
+A closed cast between two equal types of a sort is equal to its term, whatever its proof, in a signature whose positions are independent and placed, as those of a well-formed signature are by latexmath:[(\mathsf{positions}_\Sigma)].
+Between two propositions, which have the same truth, the cast is a proof of the second as its term is one of the first.
+Between two types of a universe, no step of a cast reads the proof but to build the projections of the casts of its parts: by the xref:./16-reduction.adoc#definitions[steps of a cast], its two types have the same head, by latexmath:[(\mathsf{struct}.\mathsf{head})], so that it computes to its term between two sorts, to the constructor at its second type applied to the casts of the fields of its term along their projections between two instances of a data type, and is a canonical term between two instances of a codata type, whose observations are the casts of the observations of its term at the arguments cast back; the casts of the parts are again between structurally equal types, by latexmath:[(\mathsf{true}_{\mathsf{proj}}.c)], latexmath:[(\mathsf{true}_{\mathsf{proj}}.d.i)] and latexmath:[(\mathsf{true}_{\mathsf{proj}}.d)], at equal terms of the parts before them.
+The casts of the parts need the condition on the positions: a part with a position and its cast are related by the family of the block alone, which does not make them equal terms of the type of this part, so that the type of a part after it that read it could differ at the two, and the family gives the equality of the terms of an instance of a declared type below which it stands only at the parameters that this type declares strictly positive:
 
 [latexmath]
 ++++
 \begin{aligned}
 & \text{⟹} &&(\mathsf{cast}_\vDash) \\
 & \quad \text{and} \\
-& \qquad \Sigma \vDash T_1 \equiv T_2 : U_l \\
+& \qquad \text{the positions of } \Sigma \text{ are independent and placed} \\
+& \qquad \Sigma \vDash T_1 \equiv T_2 : \kappa \\
 & \qquad \Sigma \vDash u_1 \equiv u_2 : T_1 \\
 & \qquad e \text{ is a closed term} \\
-& \quad \Sigma \vDash \mathsf{transp}(U_l,\ T_1,\ T_2,\ x.\, x : U_l,\ e,\ u_1) \equiv u_2 : T_2
+& \quad \Sigma \vDash \mathsf{transp}(\kappa,\ T_1,\ T_2,\ x.\, x : \kappa,\ e,\ u_1) \equiv u_2 : T_2
 \end{aligned}
 ++++
 
@@ -1926,7 +2006,8 @@ The whole signature is well formed, which their typing in the signature before t
 
 The soundness of a constant declaration rests on the interpretation alone: its typing checks its type but gives it no term, so that a well-formed constant declaration is meaningful only by an interpretation, as latexmath:[f : \Omega_0] shows, which is well formed while the core gives latexmath:[\Omega_0] no proposition, hence no term.
 
-The soundness of the rules of the transport and of the projections rests on the properties of the structural equality, the truth of an equality of two terms making the two instances of a motive at them equal types, since the motive is a family of types meaningful at equal terms:
+The soundness of the rules of the transport and of the projections rests on the properties of the structural equality, the truth of an equality of two terms making the two instances of a motive at them equal types, since the motive is a family of types meaningful at equal terms.
+The signature of a judgment that the rules derive is well formed, so that latexmath:[(\mathsf{positions}_\Sigma)] gives latexmath:[(\mathsf{cast}_\vDash)] its premise on the positions, in these rules as in that of the proof by coinduction, whose premises cast the observations of the first term along their hypotheses:
 
 * a transport whose motive is a proposition is a proof of the second instance of its motive, which has the truth of the first; a closed transport whose motive is a type of a universe xref:./16-reduction.adoc#definitions[steps] to the cast of its term between the two instances of its motive, or is this cast, or differs from it only in its proof, which no step reads but to build the projections of the casts of its parts, so that latexmath:[(\mathsf{transp})], latexmath:[(\mathsf{transp}_\equiv)], latexmath:[(\mathsf{transp}_U)] and latexmath:[(\mathsf{transp}_\mathsf{same})] hold by latexmath:[(\mathsf{cast}_\vDash)], each side being equal to its term;
 * in latexmath:[(\mathsf{transp}_c)], the cast of the constructor is equal to the constructor, by latexmath:[(\mathsf{cast}_\vDash)], and the constructor at the second instance has fields equal to those of the first, by latexmath:[(\mathsf{cast}_\vDash)] at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.c)] equates, which latexmath:[(\mathsf{eq}_c)] relates at any instances of their type;
