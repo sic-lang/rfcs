@@ -1,7 +1,7 @@
 'use strict'
 
-// Writes each block of the style mermaid as an element of the class mermaid, which Mermaid draws in
-// the browser.
+// The extension writes each block of the style mermaid as an element of the class mermaid, which
+// Mermaid draws in the browser.
 module.exports.register = function (registry) {
   registry.block('mermaid', function () {
     this.onContexts('listing', 'literal')

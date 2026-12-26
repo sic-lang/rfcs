@@ -1,11 +1,11 @@
-// The configuration of MathJax in the book, which the check of the formulas also reads.
+// This file configures MathJax in the book, and the check of the formulas also reads it.
 window.MathJax = {
-  // The font of MathJax, which the book serves next to MathJax.
+  // The book serves the font of MathJax next to MathJax.
   loader: { paths: { fonts: '[mathjax]/..' } },
-  // The classes that Asciidoctor gives to a block that its formulas leave to the text.
+  // Asciidoctor gives these classes to a block that its formulas leave to the text.
   options: { ignoreHtmlClass: 'nostem|nolatexmath' },
   tex: {
-    // The delimiters that Asciidoctor writes around a formula, and only them.
+    // Asciidoctor writes these delimiters, and only them, around a formula.
     displayMath: [['\\[', '\\]']],
     inlineMath: [['\\(', '\\)']],
     // An undefined command is an error, which the check refuses, rather than red text.

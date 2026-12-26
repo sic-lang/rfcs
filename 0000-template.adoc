@@ -4,7 +4,7 @@ Pull request: https://github.com/sic-lang/rfcs/pull/0[sic-lang/rfcs++#++0]
 
 == Summary
 
-One paragraph explaining the proposal.
+Summarize the proposal in one paragraph.
 
 == Motivation
 
@@ -13,7 +13,7 @@ Which problems does it solve, and for whom?
 
 == Proposal
 
-The proposal itself, in enough detail to be reviewed and implemented, with examples.
+Describe the proposal in enough detail to be reviewed and implemented, with examples.
 
 == Drawbacks
 
