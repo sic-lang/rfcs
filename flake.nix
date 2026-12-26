@@ -187,9 +187,9 @@
           };
 
           devkit.checks = {
-            # Checks that an annex of an RFC, a file of the directory named after it whose name
-            # starts with its number, links only to itself and to the annexes before it, which it
-            # builds on, and not to the main document of its RFC.
+            # The check annexes verifies that an annex of an RFC, a file of the directory named
+            # after it whose name starts with its number, links only to itself and to the annexes
+            # before it, which it builds on, and not to the main document of its RFC.
             # It reads the targets of the cross references, xref:target[…] and <<target,…>>, on any
             # line, and resolves each as Antora resolves the page of a cross reference: after its
             # anchor and the prefix of its resource ID are removed, from the directory of the annex
