@@ -2007,7 +2007,7 @@ The whole signature is well formed, which their typing in the signature before t
 \end{aligned}
 ++++
 
-The soundness of a constant declaration rests on the interpretation alone: its typing checks its type but gives it no term, so that a well-formed constant declaration is meaningful only by an interpretation, as latexmath:[f : \Omega_0] shows, which is well formed while the core gives latexmath:[\Omega_0] no proposition, hence no term.
+The soundness of a constant declaration rests on the interpretation alone: its typing checks its type but gives it no term, so that a well-formed constant declaration is meaningful only by an interpretation.
 
 The soundness of the rules of the transport and of the projections rests on the properties of the structural equality, the truth of an equality of two terms making the two instances of a motive at them equal types, since the motive is a family of types meaningful at equal terms.
 The signature of a judgment that the rules derive is well formed, so that latexmath:[(\mathsf{positions}_\Sigma)] gives latexmath:[(\mathsf{cast}_\vDash)] its premise on the positions, in these rules as in that of the proof by coinduction, whose premises cast the observations of the first term along their hypotheses:
