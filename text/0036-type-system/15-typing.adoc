@@ -323,7 +323,8 @@ Two terms of an instance of a type without recursive or xref:./08-syntax.adoc#de
 \frac{\begin{aligned}& {\in} \\ & \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\ & \qquad \mathsf{where} \\ & \qquad \quad \dots; \\ & \qquad \quad D \oplus \Pi \mathrel{≔} \bar d; \\ & \qquad \quad \dots \\ & \quad \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\[0.6em] & \mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d) = (\bot,\ \dots,\ \bot) \\[0.6em] & \Sigma;\ \Gamma \vdash \bar a : \Delta[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \\[0.6em] & \Sigma;\ \Gamma \vdash t : T \\[0.6em] & \Sigma;\ \Gamma \vdash u : T \\[0.6em] & \forall i. \\ & \quad \Sigma;\ \Gamma,\ \Theta_i[\bar a / \Delta,\ t.T / \bar d_{i,1}] \\ & \quad {\vdash}\ t.(T.d_i)(\bar z_i) \equiv u.(T.d_i)(\bar z_i) : B_i[\bar a / \Delta,\ t.T / \bar d_{i,1}]\end{aligned}}{\Sigma;\ \Gamma \vdash t \equiv u : T}\;(\eta_d)
 ++++
 
-No rule equates two instances with different qualities or grades: two types that differ only by a grade are different types.
+No rule equates two instances with different qualities or grades.
+When the constant declarations of the signature have a meaning, two closed instances of declared types that are equal types of a universe are instances of the same type at the same qualities and grades.
 
 === Arguments
 
