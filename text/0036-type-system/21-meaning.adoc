@@ -223,7 +223,8 @@ The canonical terms of an instance of a codata type are its corecursors, at any 
 & \quad \text{or} \\
 & \qquad v \text{ is a corecursor of an instance of } D_j \\
 & \qquad \text{and} \\
-& \qquad \quad v = \mathsf{transp}(U_l,\ T_1,\ T_2,\ x.\, x : U_l,\ e,\ u) \\
+& \qquad \quad v = \mathsf{transp}(U_{l'},\ T_1,\ T_2,\ x.\, x : U_l,\ e,\ u) \\
+& \qquad \quad l' = l \\
 & \qquad \quad T_1 \text{ and } T_2 \text{ are instances of } D_j \\
 & \qquad \quad T_1 \text{ and } T_2 \text{ have the same head at } U_l \text{ in } \Sigma \\[1em]
 & = &&(\mathsf{eq}_d) \\
