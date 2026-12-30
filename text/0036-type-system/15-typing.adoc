@@ -320,7 +320,7 @@ Two terms of an instance of a type without recursive or xref:./08-syntax.adoc#de
 
 [latexmath]
 ++++
-\frac{\begin{aligned}& {\in} \\ & \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\ & \qquad \mathsf{where} \\ & \qquad \quad \dots; \\ & \qquad \quad D \oplus \Pi \mathrel{≔} \bar d; \\ & \qquad \quad \dots \\ & \quad \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\[0.6em] & \mathsf{nest}_{\mathcal{D};\ \varnothing}(\bar d) = (\bot,\ \dots,\ \bot) \\[0.6em] & \Sigma;\ \Gamma \vdash \bar a : \Delta[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \\[0.6em] & \Sigma;\ \Gamma \vdash t : T \\[0.6em] & \Sigma;\ \Gamma \vdash u : T \\[0.6em] & \forall i. \\ & \quad \Sigma;\ \Gamma,\ \Theta_i[\bar a / \Delta,\ t.T / \bar d_{i,1}] \\ & \quad {\vdash}\ t.(T.d_i)(\bar z_i) \equiv u.(T.d_i)(\bar z_i) : B_i[\bar a / \Delta,\ t.T / \bar d_{i,1}]\end{aligned}}{\Sigma;\ \Gamma \vdash t \equiv u : T}\;(\eta_d)
+\frac{\begin{aligned}& {\in} \\ & \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\ & \qquad \mathsf{where} \\ & \qquad \quad \dots; \\ & \qquad \quad D \oplus \Pi \mathrel{≔} \bar d; \\ & \qquad \quad \dots \\ & \quad \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\[0.6em] & \mathsf{nest}_{\mathcal{D}}(\bar d) = (\bot,\ \dots,\ \bot) \\[0.6em] & \Sigma;\ \Gamma \vdash \bar a : \Delta[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \\[0.6em] & \Sigma;\ \Gamma \vdash t : T \\[0.6em] & \Sigma;\ \Gamma \vdash u : T \\[0.6em] & \forall i. \\ & \quad \Sigma;\ \Gamma,\ \Theta_i[\bar a / \Delta,\ t.T / \bar d_{i,1}] \\ & \quad {\vdash}\ t.(T.d_i)(\bar z_i) \equiv u.(T.d_i)(\bar z_i) : B_i[\bar a / \Delta,\ t.T / \bar d_{i,1}]\end{aligned}}{\Sigma;\ \Gamma \vdash t \equiv u : T}\;(\eta_d)
 ++++
 
 No rule equates two instances with different qualities or grades: two types that differ only by a grade are different types.
@@ -411,7 +411,7 @@ The map of a data type resumes a nested field by the corecursor of the type of t
 & \qquad X \in \Pi \\
 & \qquad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\
 & \qquad \quad \text{and} \\
-& \qquad \qquad \mathsf{nest}_{\mathcal{D}';\ \varnothing}(\bar d[\bar s' / \bar s,\ \bar p' / \bar p]) = (\bot,\ \dots,\ \bot) \\
+& \qquad \qquad \mathsf{nest}_{\mathcal{D}'}(\bar d[\bar s' / \bar s,\ \bar p' / \bar p]) = (\bot,\ \dots,\ \bot) \\
 & \qquad \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \implies \Sigma;\ \mathcal{D}';\ \mathsf{flat} \vdash \bar d[\bar s' / \bar s,\ \bar p' / \bar p] \oplus X \\[1em]
 & \text{⟺} &&(\mathsf{maps}_D) \\
 & \quad (D,\ X) \in \mathsf{maps}_\Sigma \\
