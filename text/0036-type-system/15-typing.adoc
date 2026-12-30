@@ -265,7 +265,7 @@ Equal arguments give equal applications of a second-order variable, a constant d
 \end{gathered}
 ++++
 
-A transport whose motive is a type of a universe is the cast of its term between the two instances of the motive, the transport whose motive is the type itself, along the proof latexmath:[e_C] that the motive at the first term of the equality is equal to the motive at the second, which transports the proof by reflexivity of the first along the proof of the equality of the two terms, so that the rules below, stated once for each declaration, compute every transport of a constructor or of an observation of a term of a declared type in a universe, as in https://doi.org/10.1145/3719342[CIC^obs], where the transport is a cast between two types:
+A transport whose motive is a type of a universe is the cast of its term between the two instances of the motive, the transport whose motive is the type itself, along the proof latexmath:[e_C] that the motive at the first term of the equality is equal to the motive at the second, which transports the proof by reflexivity of the first along the proof of the equality of the two terms, so that the rules below, stated once for each declaration, compute every transport of a constructor or of an observation of a term of a declared type in a universe, as https://doi.org/10.1145/3498693[TT^obs] defines the transport into the types by the cast along such a proof (section 4.2):
 
 [latexmath]
 ++++
