@@ -131,7 +131,8 @@ A cast whose first type is neutral, whose first type is a canonical form and who
 ++++
 
 A constant definition, a recursor, an observation or a transport that takes no step because the sort that its head carries or records has the quality latexmath:[\Omega], and a recursor or an observation of such a term, are stuck, and are not head normal forms unless they are a recursor or an observation of a neutral term.
-A cast that takes no step and that the forms above do not give is stuck too: its first type, or its second type after a first type that is a canonical form, is stuck, or its two types are instances of a data type with the same head at its sort and its term is stuck or a head normal form that is neither neutral nor a constructor of this type, which the typing does not give.
+A cast that takes no step and that the forms above do not give is stuck too: its first type, or its second type after a first type that is a canonical form, is stuck, or its two types are instances of a data type with the same head at its sort and its term is stuck or a canonical form other than a constructor of this type applied to as many terms as it has fields.
+When the constant declarations of the signature have a meaning, a closed term of a data type of a universe computes to a constructor of this type applied to as many terms as it has fields, so that a cast of such a term is not stuck on it.
 
 The judgment latexmath:[{\Sigma \vdash t \longrightarrow^{*} u}] reads: latexmath:[t] reduces to latexmath:[u] in some steps, none or a step followed by the others:
 
