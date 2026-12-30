@@ -568,7 +568,7 @@ A closed term run at the weight latexmath:[1] in the empty heap therefore reads 
 \end{aligned}
 ++++
 
-The program of a signature has its ownership, when the names of the signature are distinct and its entries have their ownerships, given ownerships latexmath:[\varphi_\Sigma] of the constants that are the run-time multiplicities of those of their entries, defined or declared: each of its bodies is the erasure at run time of the body of a constant definition of the mode latexmath:[{11}^{\mathsf{m}}], whose value has the ownership of the definition in the signature before it, and so in the whole signature, which has more entries after it, all of distinct names, latexmath:[(\mathsf{ext}_{◀}.t)], in which the program erases it, latexmath:[(\mathsf{erase}_{◀})]:
+The program of a signature has its ownership, when the names of the signature are distinct, it xref:./13-liftings.adoc#signatures[declares its liftings in order] and its entries have their usages and their ownerships, so that the erasure of each body keeps its ownership, given ownerships latexmath:[\varphi_\Sigma] of the constants that are the run-time multiplicities of those of their entries, defined or declared: each of its bodies is the erasure at run time of the body of a constant definition of the mode latexmath:[{11}^{\mathsf{m}}], which uses no variable and whose value has the ownership of the definition in the signature before it, and so in the whole signature, which has more entries after it, all of distinct names, latexmath:[(\mathsf{ext}_{▶}.t)] and latexmath:[(\mathsf{ext}_{◀}.t)], in which the program erases it, latexmath:[(\mathsf{erase}_{◀})]:
 
 [latexmath]
 ++++
@@ -576,6 +576,8 @@ The program of a signature has its ownership, when the names of the signature ar
 & \text{⟹} &&(\mathsf{own}_{\lfloor \Sigma \rfloor}) \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \Sigma \text{ declares its liftings in order} \\
+& \qquad \vdash \Sigma \mathrel{▶} \\
 & \qquad \vdash \Sigma \mathrel{◀} \\
 & \qquad \forall f,\ p'.\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p' \text{ is an entry of } \Sigma \implies \varphi_\Sigma(f) = \mathsf{run}(p') \\
 & \quad \vdash \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}} \mathrel{◀} \varphi_\Sigma
