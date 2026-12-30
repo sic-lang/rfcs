@@ -31,7 +31,7 @@ An application latexmath:[X[\bar t\]] of a second-order variable has the xref:./
 ++++
 
 An ownership above the requirement of an entry satisfies it, as Clean accepts a unique argument where the type of a symbol expects a non-unique one, and not the reverse (section 6).
-The ownership latexmath:[\psi] of a result names the arguments whose ownerships give its own, as the qualifier of the result of a function names the arguments that it may reach in the reachability types of https://arxiv.org/abs/2307.13844[Wei&#44; Bračevac&#44; Jia&#44; Bao and Rompf] (section 2.2.3).
+The ownership latexmath:[\psi] of a result gives it from those of the arguments, as the type of a symbol of Clean relates the attribute of its result to those of its arguments, by attribute variables and inequalities (section 8), and names the arguments that it reads, as the qualifier of the result of a function names the arguments that it may reach in the reachability types of https://arxiv.org/abs/2307.13844[Wei&#44; Bračevac&#44; Jia&#44; Bao and Rompf] (section 2.2.3).
 
 A constant, defined or declared, has the ownership of its entry, in every mode, as a symbol of Clean has a type with its attributes, against which its definition is checked (section 7).
 A sort has the least ownership, latexmath:[{\omega\omega}^{\mathsf{p}}], which states nothing:
