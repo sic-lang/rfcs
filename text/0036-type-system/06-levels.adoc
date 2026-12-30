@@ -41,8 +41,8 @@ Two levels are equal when their values are equal whatever numbers their variable
 \end{aligned}
 ++++
 
-When a rule or a definition asks that two levels be equal, or two sorts, whose qualities are then the same, it asks for this equality of the levels, and not for the equality of their syntax, unless it says that they are written alike.
-An equation between two terms, and an equation that says what an operation or a relation gives, equate the levels as they are written, unless the text says that they have the same values.
+The properties of this annex, and every rule or definition that asks that two levels be equal, or two sorts, whose qualities are then the same, read this equality of the levels, and not the equality of their syntax, unless they say that the levels are written alike.
+An equation between two terms, and an equation that says in another annex what an operation or a relation gives, equate the levels as they are written, unless the text says that they have the same values.
 
 == Properties
 
