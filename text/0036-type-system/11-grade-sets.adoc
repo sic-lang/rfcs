@@ -7,7 +7,7 @@ It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities
 == Definitions
 
 A term checked in the mode latexmath:[m] checks a position of grade latexmath:[p] in the mode latexmath:[{m \odot p}], and the grades of the positions that it checks in a more erased mode form the set latexmath:[S^m].
-These positions have no use at run time in the mode latexmath:[{11}^{\mathsf{m}}], which still counts their uses in total, and no use at all in the mode latexmath:[{01}^{\mathsf{m}}], while the mode latexmath:[{00}^{\mathsf{m}}] has none:
+These positions have no use at run time in the mode latexmath:[{11}^{\mathsf{m}}], which still counts their uses in total, and no use at all in the mode latexmath:[{01}^{\mathsf{m}}], while a term checked in the mode latexmath:[{00}^{\mathsf{m}}] has no such position:
 
 [latexmath]
 ++++
