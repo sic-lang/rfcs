@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the judgments of typing and of equality, with those of the signatures, of the contexts, of the arguments of the telescopes and of the instances, of the telescopes in a sort, of the strict positivity, of the fields and of the destructors of a block, of the entries of the signatures, of the renamings and of the substitutions of the first order, and their properties.
-It builds on the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels], the xref:./07-sorts.adoc[sorts], the xref:./08-syntax.adoc[syntax], with the xref:./08-syntax.adoc#nesting[nesting] and the recursive fields and destructors of a block, the xref:./09-substitution.adoc[substitution], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings] and the xref:./14-recursive-results.adoc[recursive results] of the fields of a constructor, which the rules of the recursors read.
+It builds on the xref:./01-notation.adoc[notation], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels], the xref:./07-sorts.adoc[sorts], the xref:./08-syntax.adoc[syntax], with the xref:./08-syntax.adoc#nesting[nesting] and the recursive fields and destructors of a block, the xref:./09-substitution.adoc[substitution], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings] and the xref:./14-recursive-results.adoc[recursive results] of the fields of a constructor, which the rules of the recursors read.
 
 == Definitions
 

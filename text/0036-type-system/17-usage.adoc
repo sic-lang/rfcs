@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the judgment of usage, which checks how a term uses the variables of its scope, in a mode, the usage of the entries of a signature, and their properties.
-It builds on the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./07-sorts.adoc[sorts], by their qualities, the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], the xref:./10-grade-vectors.adoc[grade vectors], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings], the xref:./14-recursive-results.adoc[recursive results] of the fields of a constructor, the xref:./15-typing.adoc[typing], by the equality of two instances and the constraint that it asks of an instance, and the steps of the transport in the xref:./16-reduction.adoc[reduction], whose usage its properties state.
+It builds on the xref:./01-notation.adoc[notation], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./07-sorts.adoc[sorts], by their qualities, the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], the xref:./10-grade-vectors.adoc[grade vectors], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings], the xref:./14-recursive-results.adoc[recursive results] of the fields of a constructor, the xref:./15-typing.adoc[typing], by the equality of two instances and the constraint that it asks of an instance, and the steps of the transport in the xref:./16-reduction.adoc[reduction], whose usage its properties state.
 
 == Definitions
 

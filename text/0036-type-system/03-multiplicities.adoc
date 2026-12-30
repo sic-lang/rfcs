@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the multiplicities, which count uses, with their operations, their order, their meaning and their properties.
-It builds on the xref:./02-modalities.adoc[modalities].
+It builds on the xref:./01-notation.adoc[notation] and the xref:./02-modalities.adoc[modalities].
 
 == Definitions
 

@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the sets of grades that a mode does not count, which the erasure replaces, and the condition on a set of grades to erase only what a mode does not count, then states the greatest lower bounds of the sets of grades and the values of the sets that the modes do not count.
-It builds on the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades] and the xref:./05-modes.adoc[modes].
+It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades] and the xref:./05-modes.adoc[modes].
 
 == Definitions
 

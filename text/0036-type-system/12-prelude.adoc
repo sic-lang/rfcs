@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the prelude, three type declarations that the type system uses for its own needs: a unit, a pair and a type of positions; it then defines the packing of a telescope into nested pairs, and of its arguments into nested constructors of pairs, the unpacking of a term of a packing, and the positions of the recursive destructors and their resumption.
-It builds on the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels], the xref:./07-sorts.adoc[sorts], the xref:./08-syntax.adoc[syntax], with its xref:./08-syntax.adoc#destructors-of-a-block[recursive destructors], and the xref:./09-substitution.adoc[substitution].
+It builds on the xref:./01-notation.adoc[notation], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels], the xref:./07-sorts.adoc[sorts], the xref:./08-syntax.adoc[syntax], with its xref:./08-syntax.adoc#destructors-of-a-block[recursive destructors], and the xref:./09-substitution.adoc[substitution].
 
 == Definitions
 

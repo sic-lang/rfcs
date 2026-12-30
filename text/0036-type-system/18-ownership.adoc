@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the judgment of ownership, which checks the ownership of the value of a term, in a mode, the ownership of the entries of a signature, and their properties.
-It builds on the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./07-sorts.adoc[sorts], by their qualities, the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings], the shapes of the xref:./14-recursive-results.adoc#shapes-of-the-nested-fields[recursive results], which the ownership of a recursor reads, the xref:./15-typing.adoc[typing], by the equality of two instances, the xref:./17-usage.adoc[usage], by what it ensures of the nested fields, and the steps of the transport in the xref:./16-reduction.adoc[reduction], whose ownership its properties state.
+It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./07-sorts.adoc[sorts], by their qualities, the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings], the shapes of the xref:./14-recursive-results.adoc#shapes-of-the-nested-fields[recursive results], which the ownership of a recursor reads, the xref:./15-typing.adoc[typing], by the equality of two instances, the xref:./17-usage.adoc[usage], by what it ensures of the nested fields, and the steps of the transport in the xref:./16-reduction.adoc[reduction], whose ownership its properties state.
 
 == Definitions
 

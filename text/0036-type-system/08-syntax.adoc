@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the terms of the type system, their arguments, the telescopes, the contexts and the signatures, with the variables that each of them binds, the parameters themselves of a context, and the value of the ownership of the result of a second-order variable, then the nesting of the types, the recursive fields and destructors of a block, and the cases of the constructors and of the destructors in their block, which are read on the syntax.
-It builds on the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels] and the xref:./07-sorts.adoc[sorts].
+It builds on the xref:./01-notation.adoc[notation], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels] and the xref:./07-sorts.adoc[sorts].
 
 == Definitions
 
