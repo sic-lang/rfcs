@@ -6,7 +6,7 @@ It builds on the xref:./01-notation.adoc[notation].
 
 == Definitions
 
-A modality latexmath:[\mathcal{M}], as https://doi.org/10.1145/3607862[Abel&#44; Danielsson and Eriksson] define it, is a set of elements latexmath:[\xi] with a zero latexmath:[0^{\xi}], a unit latexmath:[1^{\xi}], an addition latexmath:[{+}], a multiplication latexmath:[{\cdot}] and a meet latexmath:[{\wedge}], which form a semiring whose addition and multiplication distribute over the meet, with a well-behaved zero:
+A modality latexmath:[\mathcal{M}], as https://doi.org/10.1145/3607862[Abel&#44; Danielsson and Eriksson] define it (definition 3.1), without the operators that they add for the recursion on the natural numbers, is a set of elements latexmath:[\xi] with a zero latexmath:[0^{\xi}], a unit latexmath:[1^{\xi}], an addition latexmath:[{+}], a multiplication latexmath:[{\cdot}] and a meet latexmath:[{\wedge}], which form a semiring whose addition and multiplication distribute over the meet, with a well-behaved zero, a property that they define apart (definition 6.1):
 
 [latexmath]
 ++++
