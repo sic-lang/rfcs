@@ -316,7 +316,7 @@ Two corecursors at equal arguments of the instance, at equal levels, from equal 
 \end{gathered}
 ++++
 
-Two terms of an instance of a type without recursive or xref:./08-syntax.adoc#destructors-of-a-block[nested] destructor, whose arguments are arguments of the parameters, whose observations by each destructor, at the variables latexmath:[\bar z_i] of its telescope, are equal, the destructors before it being the observations of the first term, are equal, so that a term of a codata type is determined by its observations, where latexmath:[T] is the instance latexmath:[{D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a}] and latexmath:[{\bar d[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p\] = (\bar d_{i,1} \mid d_i : (\Theta_i : \bar\kappa_i \vdash B_i : \kappa_{B_i} \mathrel{◀} \psi_i) \mathrel{▶} p_i;\ q_i \mathrel{◀} \varsigma_i \mid \bar d_{i,2})}] decomposes the destructors at each of them:
+Two terms of an instance of a type without recursive or xref:./08-syntax.adoc#destructors-of-a-block[nested] destructor, whose arguments are arguments of the parameters, whose observations by each destructor, at the variables latexmath:[\bar z_i] of its telescope, are equal, the destructors before it being the observations of the first term, are equal, so that a term of such a type is determined by its observations, where latexmath:[T] is the instance latexmath:[{D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a}] and latexmath:[{\bar d[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p\] = (\bar d_{i,1} \mid d_i : (\Theta_i : \bar\kappa_i \vdash B_i : \kappa_{B_i} \mathrel{◀} \psi_i) \mathrel{▶} p_i;\ q_i \mathrel{◀} \varsigma_i \mid \bar d_{i,2})}] decomposes the destructors at each of them:
 
 [latexmath]
 ++++
