@@ -87,7 +87,8 @@ A skeleton latexmath:[Z] is the empty skeleton latexmath:[\square], which holds 
 \end{aligned}
 ++++
 
-The skeleton latexmath:[\mathsf{skeleton}_\Sigma(T)] of an instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}] is the skeleton that the type latexmath:[D] gives to its closed terms when each type of its block has one constructor at most: the constructor of the case of the only constructor of latexmath:[D], applied to latexmath:[\square] for each field that is not recursive and to the skeleton of the type of each recursive field, and latexmath:[\square] when latexmath:[D] has no constructor or several.
+The skeleton latexmath:[\mathsf{skeleton}_\Sigma(T)] of an instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}] is the skeleton on which a recursor runs when it erases its term, of the type latexmath:[T]: when latexmath:[T] is a type of a universe, each type of its block has one constructor at most and the constant declarations of the signature have a meaning, the recursor evaluates on it to a value of this recursor on any closed term of latexmath:[T].
+It is the constructor of the case of the only constructor of latexmath:[D], applied to latexmath:[\square] for each field that is not recursive and to the skeleton of the type of each recursive field, and latexmath:[\square] when latexmath:[D] has no constructor or several.
 It is built within the depth latexmath:[k] of the number of the types of the block, at the instance latexmath:[\bar s], latexmath:[\bar p], in the last entry of latexmath:[\Sigma] that declares a type latexmath:[D] and as many sort and grade variables as latexmath:[\bar s] and latexmath:[\bar p], and is latexmath:[\square] when latexmath:[\Sigma] has no such entry:
 
 [latexmath]
