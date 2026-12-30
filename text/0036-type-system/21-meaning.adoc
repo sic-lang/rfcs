@@ -1966,7 +1966,8 @@ The casts of the parts need the condition on the positions: a part with a positi
 \end{aligned}
 ++++
 
-The meaning of an observation does not depend on the instance of its type that it carries, beyond the qualities of this instance, which tell whether the result of its destructor is a proposition: the xref:./16-reduction.adoc#definitions[steps] of an observation of a corecursor and of a cast read neither the levels, nor the grades, nor the arguments of this instance, and the step below an observation keeps it:
+The meaning of an observation depends on the levels, the grades and the arguments of the instance of its type that it carries only through the quality of the sort that the declaration records for the result of its destructor at this instance, which the grades may change: the xref:./16-reduction.adoc#definitions[steps] of an observation of a corecursor and of a cast read neither the levels, nor the grades, nor the arguments of this instance, and the step below an observation, which keeps the instance, reads them only for this quality.
+Here latexmath:[\bar d[T_k\]] is the destructors of latexmath:[D] at the instance latexmath:[T_k], by latexmath:[(\mathsf{inst}_{\bar d})], and latexmath:[\kappa_{B_k}] the sort that latexmath:[d] records for its result at this instance:
 
 [latexmath]
 ++++
@@ -1975,6 +1976,11 @@ The meaning of an observation does not depend on the instance of its type that i
 & \quad \text{and} \\
 & \qquad d \text{ is a destructor of a codata type } D \text{ of } \Sigma \\
 & \qquad \forall k \in \{1, 2\}.\ T_k = D.\{\bar s';\ \bar l_k;\ \bar p_k\}\ \bar a_k \text{ is a closed instance} \\
+& \qquad \forall k \in \{1, 2\}. \\
+& \qquad \quad {=} \\
+& \qquad \qquad \bar d[T_k] \\
+& \qquad \qquad (\bar d_{k1} \mid d : (\Theta'_k : \bar\kappa_k \vdash B'_k : \kappa_{B_k} \mathrel{◀} \psi_k) \mathrel{▶} p_k;\ q_k \mathrel{◀} \varsigma_k \mid \bar d_{k2}) \\
+& \qquad \kappa_{B_1} \text{ is of the quality of } \kappa_{B_2} \\
 & \qquad \Sigma \vDash t.(T_1.d)(\bar t) \equiv u : B \\
 & \quad \Sigma \vDash t.(T_2.d)(\bar t) \equiv u : B
 \end{aligned}
@@ -2067,7 +2073,7 @@ The signature of a judgment that the rules derive is well formed, so that latexm
 
 * a transport whose motive is a proposition is a proof of the second instance of its motive, which has the truth of the first; a closed transport whose motive is a type of a universe xref:./16-reduction.adoc#definitions[steps] to the cast of its term between the two instances of its motive, or is this cast, or differs from it only in its proof, which no step reads but to build the projections of the casts of its parts, so that latexmath:[(\mathsf{transp})], latexmath:[(\mathsf{transp}_\equiv)], latexmath:[(\mathsf{transp}_U)] and latexmath:[(\mathsf{transp}_\mathsf{same})] hold by latexmath:[(\mathsf{cast}_\vDash)], each side being equal to its term;
 * in latexmath:[(\mathsf{transp}_c)], the cast of the constructor is equal to the constructor, by latexmath:[(\mathsf{cast}_\vDash)], and the constructor at the second instance has fields equal to those of the first, by latexmath:[(\mathsf{cast}_\vDash)] at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.c)] equates, which latexmath:[(\mathsf{eq}_c)] relates at any instances of their type;
-* in latexmath:[(\mathsf{transp}_d)], the observation of the cast is that of its term, by latexmath:[(\mathsf{cast}_\vDash)], at arguments equal to their casts back, at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.d.i)] equates, and the cast of the observation is equal to the observation by latexmath:[(\mathsf{cast}_\vDash)] at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.d)] equates, two observations by the same destructor of equal terms at equal arguments being equal, by the soundness of latexmath:[(d_\equiv)], whatever the instances at the same qualities that they carry, by latexmath:[(\mathsf{obs}_{\mathsf{inst}})];
+* in latexmath:[(\mathsf{transp}_d)], the observation of the cast is that of its term, by latexmath:[(\mathsf{cast}_\vDash)], at arguments equal to their casts back, at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.d.i)] equates, and the cast of the observation is equal to the observation by latexmath:[(\mathsf{cast}_\vDash)] at the types that latexmath:[(\mathsf{true}_{\mathsf{proj}}.d)] equates, two observations by the same destructor of equal terms at equal arguments being equal, by the soundness of latexmath:[(d_\equiv)], whichever of the two instances each of them carries, by latexmath:[(\mathsf{obs}_{\mathsf{inst}})], since the rule asks that the declaration record the same sort for the result of the destructor at the two instances;
 * the projections are proofs of equalities that latexmath:[(\mathsf{true}_{\mathsf{proj}}.c)], latexmath:[(\mathsf{true}_{\mathsf{proj}}.d.i)] and latexmath:[(\mathsf{true}_{\mathsf{proj}}.d)] make true, the terms that they cast being equal to their casts by latexmath:[(\mathsf{cast}_\vDash)], at the earlier projections: these properties give the structural equality of the two types, and the common relation of run time that the equality of two types of a universe asks for comes from the meaning of the declaration, which makes each of them a type of its sort at its own instance, and from latexmath:[(\mathsf{struct}.\circledR)].
 
 Under an interpretation that interprets its signature, a term in the empty context computes, at every assignment of its level variables, to a constructor of the data type of its type, at an instance of this data type, when its type computes to an instance of a data type in a universe, and to no constructor when its type computes to a sort.
