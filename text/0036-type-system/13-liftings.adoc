@@ -89,7 +89,7 @@ It declares itself strictly positive in the motive latexmath:[C_Y] of each param
 
 A type latexmath:[D] of a block of codata types latexmath:[\mathcal{D}] holds its block directly when, at every instance of the sort and grade variables of latexmath:[\mathcal{D}], the result of each destructor of latexmath:[D] holds no type of the block or is an instance of latexmath:[D] itself, its xref:./08-syntax.adoc#destructors-of-a-block[nesting] latexmath:[\mathsf{nest}_{\mathcal{D}}(B)] being latexmath:[\bot] or latexmath:[D].
 The constraint of the lifting is that of the block, and also asks that the motives be types unless latexmath:[D] holds its block directly: the branch of a nested destructor in a corecursor of the lifting is a term whose type is a type of a universe at the positions of the corecursor, which a proposition is not, and a destructor whose result is another type of the block has no lifting.
-No theorem is lost, since an induction whose motive is a proposition goes through a box, a codata type whose one destructor gives the proof; https://github.com/sic-lang/rfcs/issues/176[#176] studies the motives that are propositions:
+An induction whose motive is a proposition may go through a box, a codata type whose one destructor gives the proof, while nothing shows that it always can; https://github.com/sic-lang/rfcs/issues/176[#176] studies the motives that are propositions:
 
 [latexmath]
 ++++
