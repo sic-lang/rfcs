@@ -12,13 +12,13 @@ Under the variables that an abstraction, a motive, a branch, a state, a telescop
 
 === Substitutions of the First Order
 
-A substitution latexmath:[\sigma] of the first order gives a term latexmath:[\sigma(x)] to each variable latexmath:[x] of a scope whose telescope is empty, and leaves the other variables, only substituting their arguments:
+A substitution latexmath:[\sigma] of the first order gives a term latexmath:[\sigma(x)] to each variable latexmath:[x : A] of a scope, and leaves the second-order variables, whatever their telescopes are, only substituting their arguments:
 
 [latexmath]
 ++++
 \begin{aligned}
-& x[\sigma] = \sigma(x) \text{ if the telescope of } x \text{ is empty} &&(\mathsf{subst}_\sigma.t) \\
-& x[\bar t][\sigma] = x[\bar t[\sigma]] \text{ if the telescope of } x \text{ is not empty} \\
+& x[\sigma] = \sigma(x) \text{ if } x \text{ is a variable } x : A &&(\mathsf{subst}_\sigma.t) \\
+& x[\bar t][\sigma] = x[\bar t[\sigma]] \text{ if } x \text{ is a second-order variable} \\
 & \kappa[\sigma] = \kappa \\
 & f.\{\bar s;\ \bar l;\ \bar p\}[\sigma] = f.\{\bar s;\ \bar l;\ \bar p\} \\
 & (D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a)[\sigma] = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a[\sigma] \\
@@ -69,7 +69,7 @@ A substitution latexmath:[\sigma] of the first order gives a term latexmath:[\si
 \end{aligned}
 ++++
 
-The identity gives each variable with an empty telescope itself, and the substitution latexmath:[[t / x\]] gives the term latexmath:[t] to the variable latexmath:[x] and each other variable itself:
+The identity gives each variable latexmath:[x : A] itself, and the substitution latexmath:[[t / x\]] gives the term latexmath:[t] to the variable latexmath:[x : A] and each other variable latexmath:[y : B] itself:
 
 [latexmath]
 ++++
@@ -361,13 +361,13 @@ A substitution followed by another one is a single one, which substitutes the se
 & \quad \text{if}\ \theta_3(x) = \bar x.\, B[\theta_2] \text{ for each } x \text{ such that } \theta_1(x) = \bar x.\, B \\[1em]
 & \text{⟹} &&(\mathsf{comp}_{\sigma\theta}.t) \\
 & \quad \text{and} \\
-& \qquad \theta_2(x) = \sigma(x)[\theta_1] \text{ for each } x \text{ whose telescope is empty} \\
-& \qquad \theta_2(x) = \theta_1(x) \text{ for each } x \text{ whose telescope is not empty} \\
+& \qquad \theta_2(x) = \sigma(x)[\theta_1] \text{ for each variable } x : A \\
+& \qquad \theta_2(x) = \theta_1(x) \text{ for each second-order variable } x \\
 & \quad t[\sigma][\theta_1] = t[\theta_2] \\[1em]
 & \text{⟹} &&(\mathsf{comp}_{\sigma\theta}.\Theta) \\
 & \quad \text{and} \\
-& \qquad \theta_2(x) = \sigma(x)[\theta_1] \text{ for each } x \text{ whose telescope is empty} \\
-& \qquad \theta_2(x) = \theta_1(x) \text{ for each } x \text{ whose telescope is not empty} \\
+& \qquad \theta_2(x) = \sigma(x)[\theta_1] \text{ for each variable } x : A \\
+& \qquad \theta_2(x) = \theta_1(x) \text{ for each second-order variable } x \\
 & \quad \Theta[\sigma][\theta_1] = \Theta[\theta_2]
 \end{aligned}
 ++++
