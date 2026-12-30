@@ -467,22 +467,28 @@ The fields of a constructor are strictly positive in a variable when the type of
 \end{gathered}
 ++++
 
-The codata type latexmath:[D] of the block latexmath:[\mathcal{D}'] is liftable in the signature latexmath:[\Sigma], written latexmath:[{\Sigma;\ \mathcal{D}' \vdash \mathsf{liftable}(D)}], when, at any instance, its destructors hold no other type of its block than latexmath:[D], and hold latexmath:[D] below flat codata types only, each at a parameter at which it is flat.
+The codata type latexmath:[D] of the block latexmath:[\mathcal{D}'] is liftable in the signature latexmath:[\Sigma], written latexmath:[{\Sigma;\ \mathcal{D}' \vdash \mathsf{liftable}(D)}], when its destructors latexmath:[\bar d] are liftable at any instance of the sort and grade variables of the block; they are so at one instance, written latexmath:[{\Sigma;\ \mathcal{D}' \vdash \mathsf{liftable}(D,\ \bar d)}], when their results hold no other type of the block than latexmath:[D], and hold latexmath:[D] below flat codata types only, each at a parameter at which it is flat.
+The xref:./08-syntax.adoc#nesting[nesting] of a result reads the result itself and the arguments of each instance of a type of another block that it reads, so that nothing is asked below an instance of a type of the block.
 The first condition is that of the lifting, a block of one type: the types of a block share their parameters, while the lifting of each of them has a term of this type among its parameters; https://github.com/sic-lang/rfcs/issues/178[#178] tracks the liftings of the other blocks.
 The second one is that of the evaluation of the recursor of a nested field, whose recursive result builds the results of a recursive destructor from the field observed so far, by a corecursor that starts again at each such observation: below a type with a recursive or a nested destructor, a second corecursor would start again inside the first one, from an observation that is not the field itself:
 
 [latexmath]
 ++++
 \begin{aligned}
+& \text{⟺} &&(\mathsf{liftable}_{\bar d}) \\
+& \quad \Sigma;\ \mathcal{D}' \vdash \mathsf{liftable}(D,\ \bar d) \\
+& \quad \forall B \text{ the result of a destructor of } \bar d. \\
+& \qquad \text{and} \\
+& \qquad \quad \text{each position of } \mathsf{nest}_{\mathcal{D}'}(B) \text{ holds } D \\
+& \qquad \quad \forall E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ an instance of a type of another block that } \mathsf{nest}_{\mathcal{D}'}(B) \text{ reads}. \\
+& \qquad \qquad \forall Y \text{ a parameter of } E \text{, of the argument } \bar x.\, B_Y \text{ in } \bar a. \\
+& \qquad \qquad \quad \mathsf{nest}_{\mathcal{D}'}(B_Y) \ne \bot \implies (E,\ Y) \in \mathsf{flat}_\Sigma \\[1em]
 & \text{⟺} &&(\mathsf{liftable}_D) \\
 & \quad \Sigma;\ \mathcal{D}' \vdash \mathsf{liftable}(D) \\
 & \quad \text{and} \\
 & \qquad \mathcal{D}' = \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ \dots;\ D \oplus \Pi \mathrel{≔} \bar d;\ \dots \\
-& \qquad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall B \text{ the result of a destructor of } \bar d[\bar s' / \bar s,\ \bar p' / \bar p]. \\
-& \qquad \quad \text{and} \\
-& \qquad \qquad \text{each position of } \mathsf{nest}_{\mathcal{D}'}(B) \text{ holds } D \\
-& \qquad \qquad \text{each instance of another declared type } E \text{ in } B \text{ holds } D \\
-& \qquad \qquad \quad \text{only at parameters } Y \text{ with } (E,\ Y) \in \mathsf{flat}_\Sigma
+& \qquad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\
+& \qquad \quad \Sigma;\ \mathcal{D}' \vdash \mathsf{liftable}(D,\ \bar d[\bar s' / \bar s,\ \bar p' / \bar p])
 \end{aligned}
 ++++
 
