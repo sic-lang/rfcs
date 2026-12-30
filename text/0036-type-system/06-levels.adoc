@@ -15,7 +15,7 @@ A level is latexmath:[0], a successor latexmath:[{l + 1}], the larger latexmath:
 \end{aligned}
 ++++
 
-A level is not a term: it uses no variable of a context, and appears only as the index of a sort.
+A level is not a term: it uses no variable of a context, and a term holds it as the index of a sort, among the levels of an instance of a constant or of a declared type, or as the level of an equality, of its proof by reflexivity or of a proof of the equality of two propositions.
 
 == Meaning
 
