@@ -357,7 +357,7 @@ A telescope is in it when its first type, if its nesting has no position, comput
 ++++
 
 The graph latexmath:[\mathsf{ty}(s_n)[\bar{\mathcal{O}}\]] relates likewise closed destructors latexmath:[\bar d] to the equality latexmath:[G] of the families latexmath:[\bar a] of closed abstractions for them, one abstraction latexmath:[a_d] for each destructor latexmath:[d], written latexmath:[{(\bar d,\ G) \in \mathsf{ty}(s_n)[\bar{\mathcal{O}}\]}], where latexmath:[\bar{\mathcal{O}}] gives a family latexmath:[\bar R] of relations at the position of each recursive destructor, a xref:./08-syntax.adoc#nesting[nesting] latexmath:[\lambda] that holds such a family at each of its positions at the position of each nested destructor, and latexmath:[\bot] at the others.
-Destructors are in it when the arguments latexmath:[\Theta] of the first one are a telescope in the universe latexmath:[U_n], whatever the quality latexmath:[s], and, if it is neither recursive nor nested, its result type computes at equal arguments latexmath:[\bar t], and to types of sorts that latexmath:[s_n] bounds, of exactly the quality of the sort latexmath:[\kappa_B] that it records, with an equality latexmath:[F(\bar t)] of their terms that is the same for equal arguments, and the destructors after it are for each abstraction for it, the same for equal abstractions, two abstractions being equal when they give equal results at equal arguments; if it is recursive, its results at equal arguments latexmath:[\bar t] have the relation that the family latexmath:[\bar R] at its position gives their instance latexmath:[B[\bar t / \bar x\]], the same at equal arguments, and the destructors after it are the same for every abstraction for it, on which they do not depend; if it is nested, its results at equal arguments have the equality latexmath:[F(\bar t)] that the graph latexmath:[\mathsf{ty}(s_n)[\lambda\]] of the nestings, below, gives their type at the nesting latexmath:[\lambda] at its position, the same at equal arguments, and the destructors after it are the same for every abstraction for it, on which they do not depend:
+Destructors are in it when the arguments latexmath:[\Theta] of the first one are a telescope in the universe latexmath:[U_n], whatever the quality latexmath:[s], and, if it is neither recursive nor nested, the quality latexmath:[s'] of the sort latexmath:[\kappa_B] that it records is below latexmath:[s], whether its arguments have terms or not, its result type computes at equal arguments latexmath:[\bar t], and to types of sorts that latexmath:[s_n] bounds, of exactly the quality latexmath:[s'], with an equality latexmath:[F(\bar t)] of their terms that is the same for equal arguments, and the destructors after it are for each abstraction for it, the same for equal abstractions, two abstractions being equal when they give equal results at equal arguments; if it is recursive, its results at equal arguments latexmath:[\bar t] have the relation that the family latexmath:[\bar R] at its position gives their instance latexmath:[B[\bar t / \bar x\]], the same at equal arguments, and the destructors after it are the same for every abstraction for it, on which they do not depend; if it is nested, its results at equal arguments have the equality latexmath:[F(\bar t)] that the graph latexmath:[\mathsf{ty}(s_n)[\lambda\]] of the nestings, below, gives their type at the nesting latexmath:[\lambda] at its position, the same at equal arguments, and the destructors after it are the same for every abstraction for it, on which they do not depend:
 
 [latexmath]
 ++++
@@ -371,6 +371,7 @@ Destructors are in it when the arguments latexmath:[\Theta] of the first one are
 & \quad \mathsf{ty}(s_n)[\bot,\ \bar{\mathcal{O}}] \\
 & \quad \text{and} \\
 & \qquad (\Theta,\ G_\Theta) \in \mathsf{ty}(U_n) \\
+& \qquad \kappa_B = s'_l \text{ and } s' \le s \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v.\ B[\bar t / \bar x] \Downarrow v \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v. \\
 & \qquad \quad \text{⟹} \\
@@ -497,7 +498,7 @@ A position is read in a sort of the quality of the sort of the instance it holds
 ++++
 
 The graph latexmath:[\mathsf{ty}(s_n)[\Lambda\]] relates likewise destructors latexmath:[\bar d] and a closed substitution latexmath:[\theta] of their variables to the equality latexmath:[G] of the families of closed abstractions for them, written latexmath:[{(\bar d,\ \theta,\ G) \in \mathsf{ty}(s_n)[\Lambda\]}], where latexmath:[\Lambda] gives their nestings to the variables of the destructors, those of the arguments of the parameters, and the relations of the block to its types: the destructors keep their variables, since the nesting of a result is read before the substitution replaces them.
-Its clauses are those of the destructors: a destructor whose result has no position is read as one that is not recursive, its result type computing to types of sorts of exactly the quality of the sort latexmath:[\kappa_B] that it records, and the result type of a destructor whose result has a position is read by the graph of the nestings, at its nesting, a recursive destructor being one of them, whose result is at a position of the block, as an instance of a sort of exactly the quality of latexmath:[\kappa_B], the destructors after it being the same for every abstraction for it, on which they do not depend, as those after a recursive destructor.
+Its clauses are those of the destructors: the quality latexmath:[s'] of the sort latexmath:[\kappa_B] that a destructor records is below latexmath:[s], whether its arguments have terms or not; a destructor whose result has no position is read as one that is not recursive, its result type computing to types of sorts of exactly the quality latexmath:[s'], and the result type of a destructor whose result has a position is read by the graph latexmath:[\mathsf{ty}(s'_n)[\lambda\]] of the nestings, at its nesting latexmath:[\lambda], a recursive destructor being one of them, whose result is at a position of the block, as an instance of a sort of exactly the quality latexmath:[s'], the destructors after it being the same for every abstraction for it, on which they do not depend, as those after a recursive destructor.
 The relations that a nesting holds are any relations, so that nothing ensures that an abstraction that the equality of such a result relates to another is related to itself, as an equality of the destructors after it that depended on it would ask:
 
 [latexmath]
@@ -515,6 +516,7 @@ The relations that a nesting holds are any relations, so that nothing ensures th
 & \quad \text{and} \\
 & \qquad \mathsf{nest}_\Lambda(B) = \bot \\
 & \qquad (\Theta[\theta],\ G_\Theta) \in \mathsf{ty}(U_n) \\
+& \qquad \kappa_B = s'_l \text{ and } s' \le s \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \exists v.\ B[\theta,\ \bar t / \bar x] \Downarrow v \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \forall v. \\
 & \qquad \quad \text{⟹} \\
@@ -533,8 +535,9 @@ The relations that a nesting holds are any relations, so that nothing ensures th
 & \quad \text{and} \\
 & \qquad \mathsf{nest}_\Lambda(B) \neq \bot \\
 & \qquad (\Theta[\theta],\ G_\Theta) \in \mathsf{ty}(U_n) \\
+& \qquad \kappa_B = s'_l \text{ and } s' \le s \\
 & \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ \kappa[B[\theta,\ \bar t / \bar x]] \text{ is of the quality of } \kappa_B \\
-& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ F(\bar t)) \in \mathsf{ty}(s_n)[\mathsf{nest}_\Lambda(B)] \\
+& \qquad \forall (\bar t,\ \bar t) \in G_\Theta.\ (B[\theta,\ \bar t / \bar x],\ F(\bar t)) \in \mathsf{ty}(s'_n)[\mathsf{nest}_\Lambda(B)] \\
 & \qquad \forall (\bar t_1,\ \bar t_2) \in G_\Theta.\ F(\bar t_1) = F(\bar t_2) \\
 & \qquad W = \{(a_1,\ a_2) \mid \forall (\bar t,\ \bar u) \in G_\Theta.\ (a_1[\bar t / \bar x],\ a_2[\bar u / \bar x]) \in F(\bar t)\} \\
 & \qquad \forall a.\ (\bar d,\ (\theta,\ a / d),\ G) \in \mathsf{ty}(s_n)[\Lambda]
