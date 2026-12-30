@@ -113,7 +113,7 @@ A closed term whose type is not a proposition computes to a head normal form and
 
 The xref:0036-type-system/19-erasure.adoc[erasure] compiles a term to an untyped target language, and replaces with a value latexmath:[\text{↯}] the parts whose grade is in a set of grades.
 The set of the grades whose positions a mode checks in a more erased mode gives, for the mode of run time, the program that runs, without its proofs and its specifications, as the extraction of Abel, Danielsson and Eriksson, and, for the mode of the proofs, the program that the proofs see, with its ghost code.
-A variable whose grade is in the set is absent from the erasure of a term whose usage is checked in this mode, in a signature whose names are distinct, so that the usage states what the erasure removes; the erasure follows the grades alone, and depends on no evaluation order.
+A variable whose grade is in the set of a mode is absent from the erasure of a term whose usage is checked in this mode, in a signature whose names are distinct, so that the usage states what the erasure removes; the erasure follows the grades alone, and depends on no evaluation order.
 A variable without use in total is likewise absent from the program that the proofs see, for a term checked in the mode of the proofs or in the mode of run time in such a signature, so that this program never names a variable that only the specifications and the types may name.
 A constant keeps the grades of its instance, and the target language has one copy of it for each instance of its grades, so that no grade remains at run time.
 
