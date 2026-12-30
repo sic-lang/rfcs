@@ -1,8 +1,8 @@
 = Erasure
 :stem: latexmath
 
-This annex defines the erasure, which compiles a term to an untyped target language by replacing with latexmath:[\text{↯}] the parts whose grade is in a set of grades, the usage and the ownership of the target language, and their properties.
-It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./07-sorts.adoc[sorts], by their qualities, the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], by the instances of the entries, the xref:./10-grade-vectors.adoc#vectors-of-multiplicities[vectors of multiplicities], the xref:./11-grade-sets.adoc[sets of grades], the xref:./12-prelude.adoc#positions[type of positions] of the prelude, the xref:./13-liftings.adoc[liftings], the xref:./17-usage.adoc[usage], the xref:./18-ownership.adoc[ownership], the recursive fields and the nestings of the fields of a block, which the xref:./08-syntax.adoc#fields-of-a-block[syntax] gives, and the skeletons and the shapes of the xref:./14-recursive-results.adoc#skeletons[recursive results].
+This annex defines the erasure, which compiles a term to an untyped target language by replacing with latexmath:[\text{↯}] the parts whose grade is in a set of grades, the usage and the ownership of the target language, when a term uses a variable once along each of its branches, and their properties.
+It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./07-sorts.adoc[sorts], by their qualities, the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], by the instances of the entries, the xref:./10-grade-vectors.adoc#vectors-of-multiplicities[vectors of multiplicities], the xref:./11-grade-sets.adoc[sets of grades], the xref:./12-prelude.adoc#positions[type of positions] of the prelude, the xref:./13-liftings.adoc[liftings], the xref:./17-usage.adoc[usage], the xref:./18-ownership.adoc[ownership], the recursive fields and the nestings of the fields of a block, which the xref:./08-syntax.adoc#fields-of-a-block[syntax] gives, the types and the factors of the xref:./14-recursive-results.adoc#types-of-the-results[recursive results], and their xref:./14-recursive-results.adoc#skeletons[skeletons and shapes].
 
 == Definitions
 
@@ -501,6 +501,92 @@ A variable occurs in a term of the target language when the term is the variable
 
 In latexmath:[(\mathsf{occurs}_{\bar N}.N)] and latexmath:[(\mathsf{occurs}_{\bar P}.P)], the variable latexmath:[x] is not among the variables that the branch binds, since they take names that latexmath:[x] does not use.
 
+A set latexmath:[\mathcal{X}] of variables is absent from a term or from terms of the target language when none of its variables occurs in them:
+
+[latexmath]
+++++
+\begin{aligned}
+& \mathcal{X} \text{ is absent from } M \iff \forall x \in \mathcal{X}.\ x \text{ does not occur in } M &&(\mathsf{absent}_M) \\[1em]
+& \mathcal{X} \text{ is absent from } \bar M \iff \forall x \in \mathcal{X}.\ x \text{ does not occur in } \bar M &&(\mathsf{absent}_{\bar M})
+\end{aligned}
+++++
+
+A mode latexmath:[m] gives the axis on which the uses of a variable are counted, latexmath:[{01}^{\mathsf{m}}] the uses in total and latexmath:[{11}^{\mathsf{m}}] the uses at run time: the multiplicity latexmath:[\mathsf{count}_m(p)] of a grade latexmath:[p] is the one that this mode counts, latexmath:[0] in the mode latexmath:[{00}^{\mathsf{m}}], which counts no use, so that, for the two other modes, the xref:./11-grade-sets.adoc#properties[set] latexmath:[S^m] holds the grades of which the mode counts no use:
+
+[latexmath]
+++++
+\begin{aligned}
+& \mathsf{count}_{{01}^{\mathsf{m}}}(p) = \mathsf{total}(p) &&(\mathsf{count}_m) \\
+& \mathsf{count}_{{11}^{\mathsf{m}}}(p) = \mathsf{run}(p) \\
+& \mathsf{count}_{{00}^{\mathsf{m}}}(p) = 0
+\end{aligned}
+++++
+
+The judgment latexmath:[\mathsf{once}_m(\mathcal{X},\ t)] reads: on the axis of the mode latexmath:[m], the term latexmath:[t] uses one variable of the set latexmath:[\mathcal{X}] of variables of its scope once along each of its branches; latexmath:[{\mathsf{once}_{m;\ \bar q \mathrel{◀} \bar r}(\mathcal{X},\ \bar t)}] reads the same of terms at the parameters latexmath:[{\bar q \mathrel{◀} \bar r}].
+It reads the term alone, with the grades that the signature and the syntax carry, and is defined on the terms on which the erasure is, in a signature latexmath:[\Sigma] that the notation leaves implicit.
+Its rules follow the parts that the erasure by latexmath:[S^m] keeps, and a part whose grade is in latexmath:[S^m] is left out: where one part uses latexmath:[\mathcal{X}] once, latexmath:[\mathcal{X}] is absent from the erasure of the others, except that the branches of a recursor, or those of a corecursor, of which one runs at a time, each use latexmath:[\mathcal{X}] once when one of them does.
+A corecursor uses latexmath:[\mathcal{X}] by its branches only when each of them is the branch of a destructor whose grade is not in latexmath:[S^m].
+A sort, a constant, an instance, an equality and a proof of an equality have no rule, since they use no variable.
+
+A recursive result of a branch of a recursor counts as a variable of latexmath:[\mathcal{X}]: the recursor hands the variables of its scope over to each recursion, so that a branch that uses its recursive result once and leaves the variable gives the use to the recursion that this result stands for, while a branch that used both would use the variable again at each recursion.
+It counts only when its factor counts a use on the axis, since a recursive result whose factor is in latexmath:[S^m] holds no use of the scope: the set latexmath:[{\mathsf{counted}_m(\bar z,\ \bar\pi)}] holds the variables of the recursive results latexmath:[\bar z] whose factors, given by latexmath:[\bar\pi] in the same order, are not in latexmath:[S^m]:
+
+[latexmath]
+++++
+\begin{aligned}
+& \mathsf{counted}_m(\bar z,\ \bar\pi) = \{z_j \mid \pi_j \notin S^m\} &&(\mathsf{counted}_m)
+\end{aligned}
+++++
+
+In the rules, latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], latexmath:[{\bar\Theta = (\bar x_1.\, \Theta_1 : \bar\kappa_1,\ \dots)}], the variables that a branch binds take names that latexmath:[\mathcal{X}] does not hold, and a recursor whose branches use latexmath:[\mathcal{X}] reads its recursive results latexmath:[\Theta^{\uparrow}_{ji}], whose variables are latexmath:[\bar z_{ji}], and their factors latexmath:[\bar\pi_{ji}] as its xref:./17-usage.adoc#definitions[usage] does.
+The parameters and the grades that a premise reads in an entry of latexmath:[\Sigma] are not those that their definitions give when latexmath:[\Sigma] has no such entry:
+
+[latexmath]
+++++
+\begin{gathered}
+\frac{x \in \mathcal{X}}{\mathsf{once}_m(\mathcal{X},\ x)}\;(\mathsf{once}_t.x) \\[2em]
+\frac{\begin{aligned}& \mathsf{case}_\Sigma(D.c) = i \\[0.6em] & \bar q \mathrel{◀} \bar r = \mathsf{parameters}_\Sigma(T.c)\text{, read in an entry of } \Sigma \\[0.6em] & \mathsf{once}_{m;\ \bar q \mathrel{◀} \bar r}(\mathcal{X},\ \bar t)\end{aligned}}{\mathsf{once}_m(\mathcal{X},\ T.c(\bar t))}\;(\mathsf{once}_t.c) \\[2em]
+\frac{\begin{aligned}& \mathsf{case}_\Sigma(D.d) = i \\[0.6em] & (\bar q \mathrel{◀} \bar r,\ \psi,\ \varsigma) = \mathsf{parameters}_\Sigma(T.d)\text{, read in an entry of } \Sigma \\[0.6em] & \mathsf{once}_m(\mathcal{X},\ t) \\[0.6em] & \mathcal{X} \text{ is absent from } \lfloor \bar t \rfloor_{S^m,\ \bar q \mathrel{◀} \bar r}\end{aligned}}{\mathsf{once}_m(\mathcal{X},\ t.(T.d)(\bar t))}\;(\mathsf{once}_t.\mathsf{obs}) \\[2em]
+\frac{\begin{aligned}& \mathsf{case}_\Sigma(D.d) = i \\[0.6em] & (\bar q \mathrel{◀} \bar r,\ \psi,\ \varsigma) = \mathsf{parameters}_\Sigma(T.d)\text{, read in an entry of } \Sigma \\[0.6em] & \mathcal{X} \text{ is absent from } \lfloor t \rfloor_{S^m} \\[0.6em] & \mathsf{once}_{m;\ \bar q \mathrel{◀} \bar r}(\mathcal{X},\ \bar t)\end{aligned}}{\mathsf{once}_m(\mathcal{X},\ t.(T.d)(\bar t))}\;(\mathsf{once}_t.\mathsf{args}) \\[2em]
+\frac{\mathsf{once}_m(\mathcal{X},\ u)}{\mathsf{once}_m(\mathcal{X},\ \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u))}\;(\mathsf{once}_t.\mathsf{transp}) \\[2em]
+\frac{\begin{aligned}& r \notin S^m \\[0.6em] & \mathsf{once}_m(\mathcal{X},\ t) \\[0.6em] & u_1, \dots, u_n \text{ are the terms of the branches } \bar u \\[0.6em] & \forall i.\ \mathcal{X} \text{ is absent from } \lfloor u_i \rfloor_{S^m}\end{aligned}}{\mathsf{once}_m(\mathcal{X},\ \mathsf{rec}_{r;\ \varsigma;\ \chi}\ T\ t\ \mathsf{return}\ \bar C : \kappa_C\ \mathsf{with}\ \bar u)}\;(\mathsf{once}_t.\mathsf{rec}) \\[2em]
+\frac{\begin{aligned}& \mathcal{D} \in \Sigma \\[0.6em] & {=} \\ & \quad \mathcal{D} \\ & \quad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\ & \qquad \mathsf{where} \\ & \qquad \quad D_1 \oplus \Pi_1 \mathrel{≔} \bar c_1; \\ & \qquad \quad \dots; \\ & \qquad \quad D_k \oplus \Pi_k \mathrel{≔} \bar c_k \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & {=} \\ & \quad \bar u \\ & \quad (D_1.c_{11}(\bar x;\ \bar y_{11};\ \bar z_{11} \mathrel{▶} \bar e_{11}) \Rightarrow u_{11}, \\ & \quad \phantom{(}\dots, \\ & \quad \phantom{(}D_k.c_{kn_k}(\bar x;\ \bar y_{kn_k};\ \bar z_{kn_k} \mathrel{▶} \bar e_{kn_k}) \Rightarrow u_{kn_k}) \\[0.6em] & \forall j, i.\ \Sigma \vdash \Theta'_{ji} \uparrow_{\mathsf{nest}_{\mathcal{D}}(\Theta_{ji})} = \Theta^{\uparrow}_{ji} \mathrel{\triangleright} \bar\pi_{ji} \\[0.6em] & \forall j, i.\ \mathsf{once}_m(\mathcal{X} \cup \mathsf{counted}_m(\bar z_{ji},\ \bar\pi_{ji}),\ u_{ji}) \\[0.6em] & \mathcal{X} \text{ is absent from } \lfloor t \rfloor_{S^m} \text{ if } r \notin S^m\end{aligned}}{\begin{aligned}& \mathsf{once}_m( \\ & \quad \mathcal{X}, \\ & \quad \mathsf{rec}_{r;\ \varsigma;\ \chi}\ (D_h.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a)\ t \\ & \qquad \mathsf{return}\ \bar C : \kappa_C \\ & \qquad \mathsf{with}\ \bar u)\end{aligned}}\;(\mathsf{once}_t.\mathsf{with}) \\[2em]
+\frac{\begin{aligned}& h = \mathsf{position}_\Sigma(D) \\[0.6em] & \Theta_h \text{ has the parameters } \bar q \mathrel{◀} \bar r \\[0.6em] & \mathsf{grades}_\Sigma(T.\bar g) = p_1, \dots, p_k\text{, read in an entry of } \Sigma \\[0.6em] & g_1, \dots, g_n \text{ are the terms of the branches } \bar g \\[0.6em] & \mathsf{once}_{m;\ r \cdot \bar q \mathrel{◀} \bar r}(\mathcal{X},\ \bar t) \\[0.6em] & \forall i.\ \mathcal{X} \text{ is absent from } \lfloor g_i \rfloor_{S^m} \text{ if } i \le k \text{ and } p_i \notin S^m\end{aligned}}{\mathsf{once}_m(\mathcal{X},\ \mathsf{corec}_r\ T\ \mathsf{from}\ \bar t\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ \bar g)}\;(\mathsf{once}_t.\mathsf{from}) \\[2em]
+\frac{\begin{aligned}& h = \mathsf{position}_\Sigma(D) \\[0.6em] & \Theta_h \text{ has the parameters } \bar q \mathrel{◀} \bar r \\[0.6em] & \mathsf{grades}_\Sigma(T.\bar g) = p_1, \dots, p_k\text{, read in an entry of } \Sigma \\[0.6em] & g_1, \dots, g_n \text{ are the terms of the branches } \bar g \\[0.6em] & \mathcal{X} \text{ is absent from } \lfloor \bar t \rfloor_{S^m,\ r \cdot \bar q \mathrel{◀} \bar r} \\[0.6em] & \forall i.\ i \le k \text{ and } p_i \notin S^m \\[0.6em] & \forall i.\ \mathsf{once}_m(\mathcal{X},\ g_i)\end{aligned}}{\mathsf{once}_m(\mathcal{X},\ \mathsf{corec}_r\ T\ \mathsf{from}\ \bar t\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ \bar g)}\;(\mathsf{once}_t.\mathsf{with}_{\bar g}) \\[2em]
+\frac{\begin{aligned}& p \notin S^m \\[0.6em] & \mathsf{once}_m(\mathcal{X},\ t) \\[0.6em] & \mathcal{X} \text{ is absent from } \lfloor \bar t \rfloor_{S^m,\ \bar p \mathrel{◀} \bar r}\end{aligned}}{\mathsf{once}_{m;\ (p \mathrel{◀} r,\ \bar p \mathrel{◀} \bar r)}(\mathcal{X},\ (t,\ \bar t))}\;(\mathsf{once}_{\bar t}.t) \\[2em]
+\frac{\begin{aligned}& \mathsf{once}_{m;\ \bar p \mathrel{◀} \bar r}(\mathcal{X},\ \bar t) \\[0.6em] & \mathcal{X} \text{ is absent from } \lfloor t \rfloor_{S^m} \text{ if } p \notin S^m\end{aligned}}{\mathsf{once}_{m;\ (p \mathrel{◀} r,\ \bar p \mathrel{◀} \bar r)}(\mathcal{X},\ (t,\ \bar t))}\;(\mathsf{once}_{\bar t}.\bar t)
+\end{gathered}
+++++
+
+Two terms take a use of a variable that no occurrence shows, which the judgment latexmath:[\mathsf{drop}_m(t)] states of the term latexmath:[t] itself: a recursor each of whose branches uses a recursive result whose factor counts a use, of which a recursor on a block without constructor, which has no branch, is the simplest, and a corecursor of a block without destructor, which has no branch:
+
+[latexmath]
+++++
+\begin{gathered}
+\frac{\begin{aligned}& \mathcal{D} \in \Sigma \\[0.6em] & {=} \\ & \quad \mathcal{D} \\ & \quad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\ & \qquad \mathsf{where} \\ & \qquad \quad D_1 \oplus \Pi_1 \mathrel{≔} \bar c_1; \\ & \qquad \quad \dots; \\ & \qquad \quad D_k \oplus \Pi_k \mathrel{≔} \bar c_k \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & {=} \\ & \quad \bar u \\ & \quad (D_1.c_{11}(\bar x;\ \bar y_{11};\ \bar z_{11} \mathrel{▶} \bar e_{11}) \Rightarrow u_{11}, \\ & \quad \phantom{(}\dots, \\ & \quad \phantom{(}D_k.c_{kn_k}(\bar x;\ \bar y_{kn_k};\ \bar z_{kn_k} \mathrel{▶} \bar e_{kn_k}) \Rightarrow u_{kn_k}) \\[0.6em] & \forall j, i.\ \Sigma \vdash \Theta'_{ji} \uparrow_{\mathsf{nest}_{\mathcal{D}}(\Theta_{ji})} = \Theta^{\uparrow}_{ji} \mathrel{\triangleright} \bar\pi_{ji} \\[0.6em] & \forall j, i.\ \text{a variable of } \mathsf{counted}_m(\bar z_{ji},\ \bar\pi_{ji}) \text{ occurs in } \lfloor u_{ji} \rfloor_{S^m}\end{aligned}}{\begin{aligned}& \mathsf{drop}_m( \\ & \quad \mathsf{rec}_{r;\ \varsigma;\ \chi}\ (D_h.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a)\ t \\ & \qquad \mathsf{return}\ \bar C : \kappa_C \\ & \qquad \mathsf{with}\ \bar u)\end{aligned}}\;(\mathsf{drop}_t.\mathsf{rec}) \\[2em]
+\frac{}{\mathsf{drop}_m(\mathsf{corec}_r\ T\ \mathsf{from}\ \bar t\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ ())}\;(\mathsf{drop}_t.\mathsf{corec})
+\end{gathered}
+++++
+
+The judgment latexmath:[\mathsf{drops}_m(t)] reads: the term latexmath:[t], or a part of it that its erasure by latexmath:[S^m] keeps, is one of these two terms; latexmath:[{\mathsf{drops}_{m;\ \bar q \mathrel{◀} \bar r}(\bar t)}] reads the same of terms at the parameters latexmath:[{\bar q \mathrel{◀} \bar r}]:
+
+[latexmath]
+++++
+\begin{gathered}
+\frac{\mathsf{drop}_m(t)}{\mathsf{drops}_m(t)}\;(\mathsf{drops}_t.\mathsf{drop}) \\[2em]
+\frac{\begin{aligned}& \mathsf{case}_\Sigma(D.c) = i \\[0.6em] & \bar q \mathrel{◀} \bar r = \mathsf{parameters}_\Sigma(T.c)\text{, read in an entry of } \Sigma \\[0.6em] & \mathsf{drops}_{m;\ \bar q \mathrel{◀} \bar r}(\bar t)\end{aligned}}{\mathsf{drops}_m(T.c(\bar t))}\;(\mathsf{drops}_t.c) \\[2em]
+\frac{\begin{aligned}& \mathsf{case}_\Sigma(D.d) = i \\[0.6em] & \mathsf{drops}_m(t)\end{aligned}}{\mathsf{drops}_m(t.(T.d)(\bar t))}\;(\mathsf{drops}_t.\mathsf{obs}) \\[2em]
+\frac{\begin{aligned}& \mathsf{case}_\Sigma(D.d) = i \\[0.6em] & (\bar q \mathrel{◀} \bar r,\ \psi,\ \varsigma) = \mathsf{parameters}_\Sigma(T.d)\text{, read in an entry of } \Sigma \\[0.6em] & \mathsf{drops}_{m;\ \bar q \mathrel{◀} \bar r}(\bar t)\end{aligned}}{\mathsf{drops}_m(t.(T.d)(\bar t))}\;(\mathsf{drops}_t.\mathsf{args}) \\[2em]
+\frac{\mathsf{drops}_m(u)}{\mathsf{drops}_m(\mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u))}\;(\mathsf{drops}_t.\mathsf{transp}) \\[2em]
+\frac{\begin{aligned}& r \notin S^m \\[0.6em] & \mathsf{drops}_m(t)\end{aligned}}{\mathsf{drops}_m(\mathsf{rec}_{r;\ \varsigma;\ \chi}\ T\ t\ \mathsf{return}\ \bar C : \kappa_C\ \mathsf{with}\ \bar u)}\;(\mathsf{drops}_t.\mathsf{rec}) \\[2em]
+\frac{\begin{aligned}& u_1, \dots, u_n \text{ are the terms of the branches } \bar u \\[0.6em] & \mathsf{drops}_m(u_i)\end{aligned}}{\mathsf{drops}_m(\mathsf{rec}_{r;\ \varsigma;\ \chi}\ T\ t\ \mathsf{return}\ \bar C : \kappa_C\ \mathsf{with}\ \bar u)}\;(\mathsf{drops}_t.\mathsf{with}) \\[2em]
+\frac{\begin{aligned}& h = \mathsf{position}_\Sigma(D) \\[0.6em] & \Theta_h \text{ has the parameters } \bar q \mathrel{◀} \bar r \\[0.6em] & \mathsf{drops}_{m;\ r \cdot \bar q \mathrel{◀} \bar r}(\bar t)\end{aligned}}{\mathsf{drops}_m(\mathsf{corec}_r\ T\ \mathsf{from}\ \bar t\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ \bar g)}\;(\mathsf{drops}_t.\mathsf{from}) \\[2em]
+\frac{\begin{aligned}& \mathsf{grades}_\Sigma(T.\bar g) = p_1, \dots, p_k\text{, read in an entry of } \Sigma \\[0.6em] & g_1, \dots, g_n \text{ are the terms of the branches } \bar g \\[0.6em] & i \le k \text{ and } p_i \notin S^m \\[0.6em] & \mathsf{drops}_m(g_i)\end{aligned}}{\mathsf{drops}_m(\mathsf{corec}_r\ T\ \mathsf{from}\ \bar t\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ \bar g)}\;(\mathsf{drops}_t.\mathsf{with}_{\bar g}) \\[2em]
+\frac{\begin{aligned}& p \notin S^m \\[0.6em] & \mathsf{drops}_m(t)\end{aligned}}{\mathsf{drops}_{m;\ (p \mathrel{◀} r,\ \bar p \mathrel{◀} \bar r)}((t,\ \bar t))}\;(\mathsf{drops}_{\bar t}.t) \\[2em]
+\frac{\mathsf{drops}_{m;\ \bar p \mathrel{◀} \bar r}(\bar t)}{\mathsf{drops}_{m;\ (p \mathrel{◀} r,\ \bar p \mathrel{◀} \bar r)}((t,\ \bar t))}\;(\mathsf{drops}_{\bar t}.\bar t)
+\end{gathered}
+++++
+
 A term of the target language is data when it is built of constructors and of latexmath:[\text{↯}] only, and terms are data when each of them is:
 
 [latexmath]
@@ -656,6 +742,170 @@ In the mode latexmath:[{01}^{\mathsf{m}}], it is latexmath:[(\mathsf{absent}_S)]
 ++++
 
 The condition on the mode is needed: the variable latexmath:[x] checked in the mode latexmath:[{00}^{\mathsf{m}}] uses itself with the grade latexmath:[{00}^{\mathsf{p}}], of total multiplicity latexmath:[0], but latexmath:[{\lfloor x \rfloor_{S^{{01}^{\mathsf{m}}}} = x}].
+
+A variable whose grade allows one use on an axis is used once along each branch of the term, neither fewer nor more, as a permission on the axis of the uses in total, a use being one of the variable or of a recursive result that counts as it.
+The term is checked in a mode latexmath:[m'] that counts the uses that the mode latexmath:[m] of the axis counts, latexmath:[{m' \cdot^{\mathsf{m}} m = m}]: latexmath:[{01}^{\mathsf{m}}] or latexmath:[{11}^{\mathsf{m}}] for the uses in total, and latexmath:[{11}^{\mathsf{m}}] for the uses at run time.
+The signature has distinct names, as in latexmath:[(\mathsf{absent}_S)]:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{once}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m' \\
+& \qquad m' \cdot^{\mathsf{m}} m = m \\
+& \qquad \mathsf{count}_m(\gamma(x)) = 1 \\
+& \quad \mathsf{once}_m(\{x\},\ t)
+\end{aligned}
+++++
+
+A branch of a recursor likewise uses once each field of which the recursor allows one use, by the variable of the field or by its recursive result, when it has one whose factor counts a use, since this result stands for a use of the field.
+The notations are those of the rule latexmath:[(\mathsf{rec}_{▶})] of the xref:./17-usage.adoc#definitions[usage], latexmath:[z_{jib}] being the variable of latexmath:[\bar z_{ji}] for the recursive result of the field latexmath:[y_{jib}], and latexmath:[\pi_{jib}] its factor:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{once}_{\mathsf{field}}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad m' \cdot^{\mathsf{m}} m = m \\
+& \qquad \mathcal{D} \in \Sigma \\
+& \qquad {=} \\
+& \qquad \quad \mathcal{D} \\
+& \qquad \quad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
+& \qquad \qquad \mathsf{where} \\
+& \qquad \qquad \quad D_1 \oplus \Pi_1 \mathrel{≔} \bar c_1; \\
+& \qquad \qquad \quad \dots; \\
+& \qquad \qquad \quad D_k \oplus \Pi_k \mathrel{≔} \bar c_k \\
+& \qquad \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\
+& \qquad {=} \\
+& \qquad \quad \bar u \\
+& \qquad \quad (D_1.c_{11}(\bar x;\ \bar y_{11};\ \bar z_{11} \mathrel{▶} \bar e_{11}) \Rightarrow u_{11}, \\
+& \qquad \quad \phantom{(}\dots, \\
+& \qquad \quad \phantom{(}D_k.c_{kn_k}(\bar x;\ \bar y_{kn_k};\ \bar z_{kn_k} \mathrel{▶} \bar e_{kn_k}) \Rightarrow u_{kn_k}) \\
+& \qquad \Sigma;\ \gamma \\
+& \qquad {\vdash}\ \mathsf{rec}_{r;\ \varsigma;\ \chi}\ (D_h.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a)\ t \\
+& \qquad \qquad \mathsf{return}\ \bar C : \kappa_C \\
+& \qquad \qquad \mathsf{with}\ \bar u \\
+& \qquad \mathrel{▶} m' \\
+& \qquad \Sigma \vdash \Theta'_{ji} \uparrow_{\mathsf{nest}_{\mathcal{D}}(\Theta_{ji})} = \Theta^{\uparrow}_{ji} \mathrel{\triangleright} \bar\pi_{ji} \\
+& \qquad \Theta_{ji}[\bar s' / \bar s,\ \bar p' / \bar p] \text{ has the grades } q_{ji1}, \dots, q_{jik_{ji}} \\
+& \qquad \mathsf{count}_m(r \cdot q_{jib}) = 1 \\
+& \quad \mathsf{once}_m( \\
+& \qquad \{y_{jib}\} \cup \{z_{jib} \mid \mathsf{nest}_{\mathcal{D}}(\Theta_{ji})_b \ne \bot \text{ and } \pi_{jib} \notin S^m\}, \\
+& \qquad u_{ji})
+\end{aligned}
+++++
+
+A term that uses a set of variables once has an occurrence of one of them in its erasure, unless one of the xref:#definitions[two terms] that take a use without an occurrence is the term or a part that this erasure keeps, so that no other term drops a use:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{once}_{\mathsf{occurs}}) \\
+& \quad \mathsf{once}_m(\mathcal{X},\ t) \\
+& \quad \text{or} \\
+& \qquad \text{a variable of } \mathcal{X} \text{ occurs in } \lfloor t \rfloor_{S^m} \\
+& \qquad \mathsf{drops}_m(t)
+\end{aligned}
+++++
+
+The usage accepts the two terms with a use that no occurrence shows.
+A recursor each of whose branches uses no variable of the scope, and whose recursive results count the grade of the mode at least, each grade times its factor, is used at every bound latexmath:[\delta] in the image of the mode, which may hold a use of a variable of the scope, and a recursor on a block without constructor has no branch, so that the premises on the branches hold of it.
+The corecursor of a block without destructor is used at every such bound too.
+In both, the bound latexmath:[\delta] shows no occurrence: when a term is used at a vector latexmath:[\gamma] plus every such bound latexmath:[\delta], a variable of which latexmath:[\gamma] counts no use on the axis does not occur in the erasure of the term, whatever latexmath:[\delta] gives it:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{drop}_{\mathsf{rec}}) \\
+& \quad \text{and} \\
+& \qquad \mathcal{D} \in \Sigma \\
+& \qquad {=} \\
+& \qquad \quad \mathcal{D} \\
+& \qquad \quad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
+& \qquad \qquad \mathsf{where} \\
+& \qquad \qquad \quad D_1 \oplus \Pi_1 \mathrel{≔} \bar c_1; \\
+& \qquad \qquad \quad \dots; \\
+& \qquad \qquad \quad D_k \oplus \Pi_k \mathrel{≔} \bar c_k \\
+& \qquad \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\
+& \qquad \forall j.\ \Sigma;\ {00}^{\gamma} \vdash C_j \mathrel{▶} {00}^{\mathsf{m}} \\
+& \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \odot r \\
+& \qquad \forall j, i.\ \Theta_{ji}[\bar s' / \bar s,\ \bar p' / \bar p] \text{ has the grades } q_{ji1}, \dots, q_{jik_{ji}} \\
+& \qquad {=} \\
+& \qquad \quad \bar u \\
+& \qquad \quad (D_1.c_{11}(\bar x;\ \bar y_{11};\ \bar z_{11} \mathrel{▶} \bar e_{11}) \Rightarrow u_{11}, \\
+& \qquad \quad \phantom{(}\dots, \\
+& \qquad \quad \phantom{(}D_k.c_{kn_k}(\bar x;\ \bar y_{kn_k};\ \bar z_{kn_k} \mathrel{▶} \bar e_{kn_k}) \Rightarrow u_{kn_k}) \\
+& \qquad \forall j, i.\ \Sigma \vdash \Theta'_{ji} \uparrow_{\mathsf{nest}_{\mathcal{D}}(\Theta_{ji})} = \Theta^{\uparrow}_{ji} \mathrel{\triangleright} \bar\pi_{ji} \\
+& \qquad \forall j, i. \\
+& \qquad \quad \bar e_{ji} \text{ are the grades } e_{jib} \text{ at the positions } b \\
+& \qquad \qquad \text{at which } \mathsf{nest}_{\mathcal{D}}(\Theta_{ji}) \text{ is not } \bot \text{, in order} \\
+& \qquad \forall j, i. \\
+& \qquad \quad \bar e'_{ji} \text{ are the grades } \ulcorner m \urcorner \cdot e_{jib} \text{ at the positions } b \\
+& \qquad \qquad \text{at which } \mathsf{nest}_{\mathcal{D}}(\Theta_{ji}) \text{ is not } \bot \text{, in order} \\
+& \qquad \forall j, i. \\
+& \qquad \quad \bar\pi_{ji} \text{ are the grades } \pi_{jib} \text{ at the positions } b \\
+& \qquad \qquad \text{at which } \mathsf{nest}_{\mathcal{D}}(\Theta_{ji}) \text{ is not } \bot \text{, in order} \\
+& \qquad \forall j, i, b.\ e_{jib} = \pi_{jib} = {00}^{\mathsf{p}} \text{ if } \mathsf{nest}_{\mathcal{D}}(\Theta_{ji}) \text{ is } \bot \text{ at } b \\
+& \qquad \forall j, i.\ \Sigma;\ {00}^{\gamma} \bullet {00}^{\mathsf{p}} \bullet \dots \bullet {00}^{\mathsf{p}} \bullet q'_{ji1} \bullet \dots \bullet q'_{jik_{ji}} \bullet \bar e'_{ji} \vdash u_{ji} \mathrel{▶} m \\
+& \qquad \forall j, i, b.\ \ulcorner m \urcorner \cdot r \cdot q_{jib} \le q'_{jib} + \ulcorner m \urcorner \cdot e_{jib} \cdot \pi_{jib} \cdot r \\
+& \qquad \forall j, i.\ \ulcorner m \urcorner \le \ulcorner m \urcorner \cdot e_{ji1} \cdot \pi_{ji1} + \dots + \ulcorner m \urcorner \cdot e_{jik_{ji}} \cdot \pi_{jik_{ji}} \\
+& \qquad \llcorner r \lrcorner = {11}^{\mathsf{m}} \\
+& \qquad \quad \text{if} \\
+& \qquad \qquad \text{and} \\
+& \qquad \qquad \quad m = {11}^{\mathsf{m}} \\
+& \qquad \qquad \quad \text{one of } \bar c_1, \dots, \bar c_k \text{ has two constructors or more} \\
+& \qquad m \ne {11}^{\mathsf{m}} \\
+& \qquad \quad \text{if} \\
+& \qquad \qquad \text{and} \\
+& \qquad \qquad \quad \text{the quality of } \kappa[\bar s' / \bar s,\ \bar p' / \bar p] \text{ is } \Omega \\
+& \qquad \qquad \quad \text{one of } \bar c_1, \dots, \bar c_k \text{ has a constructor} \\
+& \qquad \delta \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \delta \\
+& \quad \Sigma;\ (r \cdot^{\gamma} \gamma) +^{\gamma} \delta \\
+& \quad {\vdash}\ \mathsf{rec}_{r;\ \varsigma;\ \chi}\ (D_h.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a)\ t \\
+& \quad \qquad \mathsf{return}\ \bar C : \kappa_C \\
+& \quad \qquad \mathsf{with}\ \bar u \\
+& \quad \mathrel{▶} m \\[1em]
+& \text{⟹} &&(\mathsf{drop}_{\mathsf{corec}}) \\
+& \quad \text{and} \\
+& \qquad \mathcal{D} \in \Sigma \\
+& \qquad {=} \\
+& \qquad \quad \mathcal{D} \\
+& \qquad \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
+& \qquad \qquad \mathsf{where} \\
+& \qquad \qquad \quad D_1 \oplus \Pi_1 \mathrel{≔} \bar d_1; \\
+& \qquad \qquad \quad \dots; \\
+& \qquad \qquad \quad D_k \oplus \Pi_k \mathrel{≔} \bar d_k \\
+& \qquad \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p \\
+& \qquad \forall j.\ \Sigma;\ {00}^{\gamma} \vdash \Theta_j \mathrel{▶} {00}^{\mathsf{m}} \\
+& \qquad \forall j.\ \Theta_j \text{ has the grades } q_{j1}, \dots, q_{jn_j} \\
+& \qquad \Sigma;\ \gamma \vdash \bar t \mathrel{▶} q_{h1}, \dots, q_{hn_h};\ m \odot r \\
+& \qquad \text{none of } \bar d_1, \dots, \bar d_k \text{ has a destructor} \\
+& \qquad \delta \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \delta \\
+& \quad \Sigma;\ (r \cdot^{\gamma} \gamma) +^{\gamma} \delta \\
+& \quad {\vdash}\ \mathsf{corec}_r\ (D_h.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\
+& \quad \qquad \mathsf{from}\ \bar t \\
+& \quad \qquad \mathsf{return}\ \bar\Theta \\
+& \quad \qquad \mathsf{with}\ () \\
+& \quad \mathrel{▶} m \\[1em]
+& \text{⟹} &&(\mathsf{drop}_{\mathsf{absent}}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad m' \cdot^{\mathsf{m}} m = m \\
+& \qquad \forall \delta.\ \delta \le^{\gamma} \ulcorner m' \urcorner \cdot^{\gamma} \delta \implies \Sigma;\ \gamma +^{\gamma} \delta \vdash t \mathrel{▶} m' \\
+& \qquad \gamma(x) \in S^m \\
+& \quad x \text{ does not occur in } \lfloor t \rfloor_{S^m}
+\end{aligned}
+++++
+
+The statement latexmath:[(\mathsf{drop}_{\mathsf{rec}})] gives a condition that suffices for a recursor to take a use without an occurrence, not a condition that every such recursor meets: a recursor each of whose branches uses a recursive result may be used at some of these bounds only, and latexmath:[(\mathsf{once}_{\mathsf{occurs}})] covers it too.
+
+These statements say what the two terms allow and what they do not: a permission that a term may use once is absent from its erasure only when one of them is the term or a part that the erasure keeps, and it never occurs twice along a branch, below them or elsewhere, since latexmath:[(\mathsf{once})] has no exception, and wherever one part of a term uses the variable, the rules of latexmath:[\mathsf{once}_m] leave it absent from the others.
+The elimination of a type of a block without constructor may thus drop a permission: it is an impossible case, which has no branch, and imposing a use there would serve nothing.
+The usage gives it no rule of its own: the rule of the recursor applies to a block without constructor as to any other, and it also accepts the recursors whose branches all give the use to a recursion.
+The corecursor of a type of a block without destructor has no branch either, and takes the use in a value that no destructor observes.
 
 The erasure at run time keeps the usage: a term checked in the mode latexmath:[{11}^{\mathsf{m}}] in a signature whose names are distinct, so that the usage and the erasure read the grades of the fields, of the arguments and of the branches in the same entry, and that xref:./13-liftings.adoc#signatures[declares its liftings in order], so that the factor of the shape that the erasure gives a nested result is the factor of the lifting that the usage reads, has an erasure that reads its variables as the run-time multiplicities of their grades allow:
 
