@@ -1,7 +1,7 @@
 = Evaluation
 :stem: latexmath
 
-This annex defines the evaluation of the target language of the erasure, the calling convention of Sic, the extension of the heaps, the demands and the reaches of the values and of the environments, the annotations of the heaps and the claims of the values, and their properties, among which the conservation of the bindings, the ownership of the program of a signature and the uniqueness at run time.
+This annex defines the evaluation of the target language of the erasure, the calling convention of Sic, the extension of the heaps, the demands and the reaches of the values and of the environments, the annotations of the heaps, the claims of the values and the scopes that the closures that resume share, and their properties, among which the conservation of the bindings, the ownership of the program of a signature and the uniqueness at run time.
 It builds on the xref:./03-multiplicities.adoc[multiplicities], the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], the xref:./10-grade-vectors.adoc#vectors[vectors], the xref:./12-prelude.adoc#positions[type of positions] of the prelude, the xref:./18-ownership.adoc[ownership], the xref:./19-erasure.adoc[erasure], its xref:./19-erasure.adoc#definitions[usage] and its xref:./19-erasure.adoc#definitions[ownership].
 
 == Definitions
@@ -268,6 +268,42 @@ A term that owns the variables of the environment latexmath:[E] as latexmath:[\v
 & \qquad \qquad \mathsf{factor}(\varkappa) \ne 0 \implies \nu_\ell \le^{\nu} 0^{\nu} \\
 & \qquad \quad \mathcal{A}(\ell) = (\varphi_\ell,\ \nu_\ell) \\[1em]
 & \vdash \mathcal{P} \mathrel{◀} \varphi_\Sigma \iff \forall f, \bar s, \bar p, M.\ \mathcal{P}(f.\{\bar s;\ \bar p\}) = M \implies \varphi_\Sigma;\ 0^{\nu} \vdash M \mathrel{◀} \varphi_\Sigma(f) &&(\mathsf{own}_{\mathcal{P}})
+\end{aligned}
+++++
+
+A closure that resumes shares its scope with the closures that its resumption builds, so that a run also keeps an invariant beside the validity of the annotation, which checks the ownership and the usage of the branches each on its own: no closure that resumes owns alone a variable of its scope that it uses.
+The branches latexmath:[\bar P] of a corecursor share their scope, of the ownership latexmath:[\varphi] and of the usage latexmath:[\nu], written latexmath:[{\bar P \text{ shares } \varphi;\ \nu}], when, for each branch whose resumption has a xref:./19-erasure.adoc#definitions[factor] other than latexmath:[0], each variable of the scope of the ownership latexmath:[1] has the usage latexmath:[0].
+A heap latexmath:[H] annotated by latexmath:[\mathcal{A}] shares the scopes of its closures that resume, written latexmath:[{H \text{ shares } \mathcal{A}}], when the branches of each closure and of each resumed value share their scope at the ownership and at the usage that latexmath:[\mathcal{A}] gives, and, for each resumed value whose resumption has a factor other than latexmath:[0], each variable of its scope of the ownership latexmath:[1] has the usage latexmath:[0]; the empty heap, which holds no closure, does so under every annotation:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟺} &&(\mathsf{shared}_{\bar P}) \\
+& \quad \bar P \text{ shares } \varphi;\ \nu \\
+& \quad \forall i, \varkappa, x. \\
+& \qquad \text{⟹} \\
+& \qquad \quad \text{and} \\
+& \qquad \qquad \varkappa \text{ is the resumption of the branch } i \text{ of } \bar P \\
+& \qquad \qquad \mathsf{factor}(\varkappa) \ne 0 \\
+& \qquad \qquad \varphi(x) = 1 \\
+& \qquad \quad \nu(x) = 0 \\[1em]
+& \text{⟺} &&(\mathsf{shared}_{\mathcal{A}}) \\
+& \quad H \text{ shares } \mathcal{A} \\
+& \quad \text{and} \\
+& \qquad \forall \ell, E, \bar P, \bar\ell, \bar\pi, \bar\varrho, \varphi_\ell, \nu_\ell. \\
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad \text{and} \\
+& \qquad \qquad \quad H(\ell) = \langle E;\ \bar P;\ \bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho \rangle \\
+& \qquad \qquad \quad \mathcal{A}(\ell) = (\varphi_\ell,\ \nu_\ell) \\
+& \qquad \qquad \bar P \text{ shares } \varphi_\ell;\ \nu_\ell \\
+& \qquad \forall \ell, E, \bar P, \varkappa, \ell_0, \varphi_\ell, \nu_\ell. \\
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad \text{and} \\
+& \qquad \qquad \quad H(\ell) = \langle E;\ \bar P \rangle \circlearrowleft_\varkappa \ell_0 \\
+& \qquad \qquad \quad \mathcal{A}(\ell) = (\varphi_\ell,\ \nu_\ell) \\
+& \qquad \qquad \text{and} \\
+& \qquad \qquad \quad \bar P \text{ shares } \varphi_\ell;\ \nu_\ell \\
+& \qquad \qquad \quad \mathsf{factor}(\varkappa) \ne 0 \implies \forall x.\ \varphi_\ell(x) = 1 \implies \nu_\ell(x) = 0
 \end{aligned}
 ++++
 
@@ -546,7 +582,7 @@ The program of a signature has its ownership, when the names of the signature ar
 \end{aligned}
 ++++
 
-The references are kept: a run of a term that has an ownership latexmath:[o] under the ownership latexmath:[\varphi] of its scope and a usage latexmath:[\nu], in a program whose bodies have their ownerships and are well used, in a heap whose annotation is valid, in an environment of the reach latexmath:[\mu_E] for latexmath:[\nu], gives a value that has a reach latexmath:[\mu], under an annotation that extends that of the heap and is valid for the heap of its end, which refers to no address of the heap that the environment does not refer to.
+The references are kept: a run of a term that has an ownership latexmath:[o] under the ownership latexmath:[\varphi] of its scope and a usage latexmath:[\nu], in a program whose bodies have their ownerships and are well used, in a heap whose annotation is valid and whose closures that resume share their scopes, latexmath:[(\mathsf{shared}_{\mathcal{A}})], in an environment of the reach latexmath:[\mu_E] for latexmath:[\nu], gives a value that has a reach latexmath:[\mu], under an annotation that extends that of the heap and is valid for the heap of its end, whose closures that resume share their scopes under it too; this reach refers to no address of the heap that the environment does not refer to.
 A frame latexmath:[\mu'] is a reach of the heap, which counts the references of what the rest of a program still uses, and refers to no later address: when the frame and the environment together refer once at most to each address that the term claims through its environment, and the term is owned alone, the frame and the value together refer once at most to each address that the value claims:
 
 [latexmath]
@@ -559,6 +595,7 @@ A frame latexmath:[\mu'] is a reach of the heap, which counts the references of 
 & \qquad \varphi_\Sigma;\ \varphi \vdash M \mathrel{◀} o \\
 & \qquad \nu \vdash M \mathrel{▶} \\
 & \qquad \vdash_{\varphi_\Sigma} H \mathrel{◀} \mathcal{A} \\
+& \qquad H \text{ shares } \mathcal{A} \\
 & \qquad H;\ \mathcal{A} \vdash E \mathrel{⇝}_\nu \mu_E \\
 & \qquad \forall \ell'.\ |H| < \ell' \implies \mu'(\ell') = 0 \\
 & \qquad \forall \ell'.\ H;\ \mathcal{A} \vdash E \mathrel{⊳}_{\varphi;\nu} \ell' \implies \mu'(\ell') + \mu_E(\ell') \ne \omega \\
@@ -567,13 +604,14 @@ A frame latexmath:[\mu'] is a reach of the heap, which counts the references of 
 & \qquad \text{and} \\
 & \qquad\quad \mathcal{A} \sqsubseteq_H \mathcal{A}' \\
 & \qquad\quad \vdash_{\varphi_\Sigma} H' \mathrel{◀} \mathcal{A}' \\
+& \qquad\quad H' \text{ shares } \mathcal{A}' \\
 & \qquad\quad H';\ \mathcal{A}' \vdash \ell \mathrel{⇝} \mu \\
 & \qquad\quad \forall \ell' \le |H|.\ \mu_E(\ell') = 0 \implies \mu(\ell') = 0 \\
 & \qquad\quad o = 1 \implies \forall \ell'.\ H';\ \mathcal{A}' \vdash \ell \mathrel{⊳} \ell' \implies \mu'(\ell') + \mu(\ell') \ne \omega
 \end{aligned}
 ++++
 
-The value of a term owned alone is unique at run time: no frame refers to it, so that nothing that the rest of the program still uses reaches the value, which its term holds alone:
+Under the same hypotheses, the value of a term owned alone is unique at run time: no frame refers to it, so that nothing that the rest of the program still uses reaches the value, which its term holds alone:
 
 [latexmath]
 ++++
@@ -585,6 +623,7 @@ The value of a term owned alone is unique at run time: no frame refers to it, so
 & \qquad \varphi_\Sigma;\ \varphi \vdash M \mathrel{◀} 1 \\
 & \qquad \nu \vdash M \mathrel{▶} \\
 & \qquad \vdash_{\varphi_\Sigma} H \mathrel{◀} \mathcal{A} \\
+& \qquad H \text{ shares } \mathcal{A} \\
 & \qquad H;\ \mathcal{A} \vdash E \mathrel{⇝}_\nu \mu_E \\
 & \qquad \forall \ell'.\ |H| < \ell' \implies \mu'(\ell') = 0 \\
 & \qquad \forall \ell'.\ H;\ \mathcal{A} \vdash E \mathrel{⊳}_{\varphi;\nu} \ell' \implies \mu'(\ell') + \mu_E(\ell') \ne \omega \\
