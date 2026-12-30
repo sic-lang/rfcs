@@ -473,7 +473,8 @@ The term latexmath:[{f.\{\bar s;\ \bar p\}}] of the target language thus names t
 
 The grades of the positions that a term checked in the mode latexmath:[m] checks in a more erased mode form the xref:./11-grade-sets.adoc#definitions[set] latexmath:[S^m]: these positions have no use at run time in the mode latexmath:[{11}^{\mathsf{m}}], and no use at all in the mode latexmath:[{01}^{\mathsf{m}}].
 
-The erasure latexmath:[\lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}}] is thus the extraction latexmath:[t^\bullet] of https://doi.org/10.1145/3607862[Abel&#44; Danielsson and Eriksson], which removes what has no use at run time, and latexmath:[\lfloor t \rfloor_{S^{{01}^{\mathsf{m}}}}] keeps the proofs, the ghost terms and the permissions that the extraction removes, as the ghost code of https://doi.org/10.1145/3586037[Verus] is checked but never run.
+The erasure latexmath:[\lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}}] is thus the extraction latexmath:[t^\bullet] of https://doi.org/10.1145/3607862[Abel&#44; Danielsson and Eriksson], which removes what has no use at run time, and latexmath:[\lfloor t \rfloor_{S^{{01}^{\mathsf{m}}}}] keeps the positions that have a use in total, among them the proofs, the ghost terms and the permissions that the extraction removes, as the ghost code of https://doi.org/10.1145/3586037[Verus] is checked but never run.
+Every erasure replaces with latexmath:[\text{↯}] the proofs by reflexivity, the proofs of the equality of two propositions, the projections and the proofs by coinduction, whatever the position that holds them.
 
 A variable occurs in a term of the target language when the term is the variable, or when the variable occurs in one of its subterms, a field of a constructor, the term or a branch of a recursor, the term or an argument of an observation, the state or a branch of a corecursor; it occurs in arguments or in branches when it occurs in one of them:
 
