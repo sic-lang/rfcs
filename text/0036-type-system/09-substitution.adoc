@@ -197,7 +197,8 @@ A context latexmath:[\Gamma] extended by a telescope latexmath:[\Theta] in its s
 
 === Renamings
 
-A renaming latexmath:[\alpha] of a scope latexmath:[\Gamma] in a scope latexmath:[\Gamma'] gives each variable latexmath:[x] of latexmath:[\Gamma] a variable latexmath:[\alpha(x)] of latexmath:[\Gamma'] with the same telescope, and renames a term latexmath:[t] to latexmath:[t[\alpha\]], the substitution of the second order that gives each variable latexmath:[x] the abstraction latexmath:[{\bar y.\, \alpha(x)[\bar y\]}].
+A renaming latexmath:[\alpha] of a scope latexmath:[\Gamma] in a scope latexmath:[\Gamma'] gives each variable latexmath:[x] of latexmath:[\Gamma] a variable latexmath:[\alpha(x)] of latexmath:[\Gamma'] of the same kind, and renames a term latexmath:[t] to latexmath:[t[\alpha\]], the substitution of the second order that gives each variable latexmath:[x] the abstraction latexmath:[{\bar y.\, \alpha(x)[\bar y\]}].
+A variable latexmath:[x : A] is given a variable latexmath:[y : B], and a second-order variable a second-order variable whose telescope has as many entries, with the same grades and the same requirements, and whose result has the same ownership.
 It may rename two variables to the same one.
 
 === Closed Substitutions
