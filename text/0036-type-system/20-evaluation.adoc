@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the evaluation of the target language of the erasure, the calling convention of Sic, the extension of the heaps, the demands and the reaches of the values and of the environments, the annotations of the heaps, the claims of the values and the scopes that the closures that resume share, and their properties, among which the conservation of the bindings, the ownership of the program of a signature and the uniqueness at run time.
-It builds on the xref:./03-multiplicities.adoc[multiplicities], the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], the xref:./10-grade-vectors.adoc#vectors[vectors], the xref:./12-prelude.adoc#positions[type of positions] of the prelude, the xref:./18-ownership.adoc[ownership], the xref:./19-erasure.adoc[erasure], its xref:./19-erasure.adoc#definitions[usage] and its xref:./19-erasure.adoc#definitions[ownership].
+It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], the xref:./10-grade-vectors.adoc#vectors[vectors], the xref:./11-grade-sets.adoc[sets of grades], the xref:./12-prelude.adoc#positions[type of positions] of the prelude, the xref:./13-liftings.adoc[liftings], the shapes of the xref:./14-recursive-results.adoc#shapes-of-the-nested-fields[recursive results], the xref:./17-usage.adoc[usage], the xref:./18-ownership.adoc[ownership], the xref:./19-erasure.adoc[erasure], its xref:./19-erasure.adoc#definitions[usage] and its xref:./19-erasure.adoc#definitions[ownership].
 
 == Definitions
 

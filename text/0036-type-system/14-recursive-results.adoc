@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the recursive results of the fields of a constructor, which a branch of a recursor binds after its fields: their types (the motive of its type for a recursive field and the type of the field lifted for a field nested below a codata type), their factors, and the terms that the computation of a recursor gives them, with their properties, and the skeletons of the data types and the shapes of the recursive results, which the ownership and the erasure of a recursor read.
-It builds on the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./08-syntax.adoc[syntax], with the xref:./08-syntax.adoc#nesting[nesting] of the fields of a block and the xref:./08-syntax.adoc#cases[cases], the xref:./09-substitution.adoc[substitution] and the xref:./13-liftings.adoc[liftings].
+It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./07-sorts.adoc[sorts], the xref:./08-syntax.adoc[syntax], with the xref:./08-syntax.adoc#nesting[nesting] of the fields of a block and the xref:./08-syntax.adoc#cases[cases], the xref:./09-substitution.adoc[substitution], the xref:./12-prelude.adoc[prelude], by its xref:./12-prelude.adoc#positions[positions], and the xref:./13-liftings.adoc[liftings].
 
 == Definitions
 

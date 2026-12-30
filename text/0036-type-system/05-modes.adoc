@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the modes, the settings in which the usage of a term is checked, with their structure on the grades.
-It builds on the xref:./04-grades.adoc[grades].
+It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities] and the xref:./04-grades.adoc[grades].
 
 == Definitions
 
@@ -63,7 +63,7 @@ The product of two modes is the more erased of the two:
 
 == Properties
 
-The three modes form a mode structure of the https://github.com/graded-type-theory/graded-type-theory[formalization] of Abel, Danielsson and Eriksson over the grades, in which the grade of a product of modes is the product of their grades, and the mode of a sum or of a meet of grades is no more erased than the mode of each of them:
+The three modes form a mode structure of the https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/Graded/Mode.agda#L82-L160[formalization] of Abel, Danielsson and Eriksson over the grades, in which the grade of a product of modes is the product of their grades, and the mode of a sum or of a meet of grades is no more erased than the mode of each of them:
 
 [latexmath]
 ++++

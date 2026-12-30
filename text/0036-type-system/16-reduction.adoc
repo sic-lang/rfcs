@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the weak head reduction, its head normal forms and the computation of the closed terms, and their properties.
-It builds on the xref:./06-levels.adoc[levels], by their equality, on the xref:./07-sorts.adoc[sorts], by their qualities, on the xref:./08-syntax.adoc[syntax], on the xref:./09-substitution.adoc#instances-of-the-entries[instances of the entries], on the xref:./12-prelude.adoc#positions[resumption] of the positions, on the xref:./14-recursive-results.adoc[recursive results] of the terms of the fields of a constructor and on the xref:./15-typing.adoc[typing], by the existence of these results, by the notations of its projections and by the rules of its equal terms, of which every step is an instance.
+It builds on the xref:./01-notation.adoc[notation], on the xref:./04-grades.adoc[grades], on the xref:./06-levels.adoc[levels], by their equality, on the xref:./07-sorts.adoc[sorts], by their qualities, on the xref:./08-syntax.adoc[syntax], on the xref:./09-substitution.adoc#instances-of-the-entries[instances of the entries], on the xref:./12-prelude.adoc#positions[resumption] of the positions, on the xref:./13-liftings.adoc[liftings], by the block lifted that a recursor fixes, on the xref:./14-recursive-results.adoc[recursive results] of the terms of the fields of a constructor and on the xref:./15-typing.adoc[typing], by the existence of these results, by the notations of its projections and by the rules of its equal terms, of which every step is an instance.
 
 == Definitions
 

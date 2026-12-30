@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the grades, which count uses at run time and in total, with their operations, their order, their projections on the run-time multiplicity and on the total multiplicity, their meaning and their properties.
-It builds on the xref:./02-modalities.adoc[modalities] and the xref:./03-multiplicities.adoc[multiplicities].
+It builds on the xref:./01-notation.adoc[notation], the xref:./02-modalities.adoc[modalities] and the xref:./03-multiplicities.adoc[multiplicities].
 
 == Definitions
 

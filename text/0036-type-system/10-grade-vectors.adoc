@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the vectors of the elements of a modality, with their operations, their order and their properties, then the vectors of grades, which give a grade to each variable of a scope, with their renaming, and the vectors of multiplicities, which give a multiplicity to each variable of a term of the target language, with the projection of a vector of grades on its multiplicities at run time.
-It builds on the xref:./02-modalities.adoc[modalities], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./08-syntax.adoc[syntax] and the xref:./09-substitution.adoc[substitution].
+It builds on the xref:./01-notation.adoc[notation], the xref:./02-modalities.adoc[modalities], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./08-syntax.adoc[syntax] and the xref:./09-substitution.adoc[substitution].
 
 == Vectors
 
@@ -55,7 +55,7 @@ The vector latexmath:[\mu \bullet \xi] over latexmath:[I] extended by an index l
 
 === Properties of the Vectors
 
-The vectors satisfy on each index the laws of the modality, as the vectors of the https://github.com/graded-type-theory/graded-type-theory[formalization] of Abel, Danielsson and Eriksson do: the addition and the multiplication by an element make them a module over the modality, and the operations are monotone:
+The vectors satisfy on each index the laws of the modality, as the vectors of the https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/Graded/Context/Properties.agda[formalization] of Abel, Danielsson and Eriksson do: the addition and the multiplication by an element make them a module over the modality, and the operations are monotone:
 
 [latexmath]
 ++++
