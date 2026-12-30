@@ -10,7 +10,7 @@ This section gives the judgments, then their rules, by the objects they check: t
 
 === Judgments
 
-The judgments are those of Martin-Löf type theory, as https://intuitionistic.wordpress.com/wp-content/uploads/2010/07/nordstrom-et-al-type-theory.pdf[Nordström&#44; Petersson and Smith] present them, with judgments for the signatures and their entries, the contexts, the arguments and the telescopes in a sort:
+The judgments are those of Martin-Löf type theory, as https://www.cse.chalmers.se/research/group/logic/book/book.pdf[Nordström&#44; Petersson and Smith] present them (chapter 4), with judgments for the signatures and their entries, the contexts, the arguments and the telescopes in a sort:
 
 [cols=",",options="header",]
 |===
