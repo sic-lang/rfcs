@@ -136,7 +136,7 @@ A nested destructor holds such a back-reference below the lifting of the type of
 \end{aligned}
 ++++
 
-The factor latexmath:[\mathsf{factor}(\Xi)] of a shape is the multiplicity by which the uses of the scope of the recursor by the result that it shapes are multiplied, as the xref:./13-liftings.adoc#factors[factor] of a lifting is: the meet of the multiplicities at run time of its destructors times the factors of their results, latexmath:[0] without destructor, since the result is then never observed, latexmath:[1] for the recursor itself, and latexmath:[\omega] for a back-reference, since the lifting may be observed again any number of times; an open shape has the factor of its shape:
+The factor latexmath:[\mathsf{factor}(\Xi)] of a shape is the multiplicity by which the uses of the scope of the recursor by the result that it shapes are multiplied, as the xref:./13-liftings.adoc#factors[factor] of a lifting is: the meet of the multiplicities at run time of its destructors times the factors of their results, latexmath:[0] without destructor, since the result is then never observed, latexmath:[1] for the recursor itself, and latexmath:[\omega] for a back-reference, which allows any number of observations of the lifting whatever the grades of its destructors are; an open shape has the factor of its shape:
 
 [latexmath]
 ++++

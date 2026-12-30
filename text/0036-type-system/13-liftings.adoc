@@ -104,7 +104,7 @@ No theorem is lost, since an induction whose motive is a proposition goes throug
 ++++
 
 Here latexmath:[\Pi_D] are the parameters in which the block declares latexmath:[D] strictly positive.
-The block that the declaration lifts, written latexmath:[\mathcal{B}_{D^\Pi}], gives latexmath:[D] its instance at the parameters themselves, the motive latexmath:[{(\bar x,\ z).\, D^\Pi.\{\bar s, s_C;\ \bar l, \bar l_\Pi;\ \bar p, r, \varsigma, \overline{\pi, \chi}_\Pi\}\ (\bar x_{\Delta_{\mathsf{u}} \uparrow},\ \bar x,\ z)}], of the level of the sort of the lifting, the factor latexmath:[{\omega\omega}^{\mathsf{p}}], since an observation of the lifting may observe its recursive results any number of times, and the ownership latexmath:[{11}^{\mathsf{p}}], since such a result is a new value, a corecursor.
+The block that the declaration lifts, written latexmath:[\mathcal{B}_{D^\Pi}], gives latexmath:[D] its instance at the parameters themselves, the motive latexmath:[{(\bar x,\ z).\, D^\Pi.\{\bar s, s_C;\ \bar l, \bar l_\Pi;\ \bar p, r, \varsigma, \overline{\pi, \chi}_\Pi\}\ (\bar x_{\Delta_{\mathsf{u}} \uparrow},\ \bar x,\ z)}], of the level of the sort of the lifting, the factor latexmath:[{\omega\omega}^{\mathsf{p}}], a closed form that allows any number of observations of its recursive results whatever the grades of its destructors are, and the ownership latexmath:[{11}^{\mathsf{p}}], since such a result is a new value, a corecursor.
 
 === Types
 
