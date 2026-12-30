@@ -176,6 +176,8 @@ None of these rules checks the parts that every erasure removes, as the rule of 
 \end{gathered}
 ++++
 
+The usage of Abel, Danielsson and Eriksson likewise counts nothing for an erased identity type, in the https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/Graded/Usage.agda#L494-L498[rule `Id₀ₘ`], and only the term transported for an elimination whose other parts are erased, in the https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/Graded/Usage.agda#L523-L530[rule `J₀ₘ₂`].
+
 A term may be given an ownership lower than its own, which states less:
 
 [latexmath]
