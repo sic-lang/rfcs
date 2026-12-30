@@ -264,8 +264,9 @@ The shapes are read in the mode latexmath:[{11}^{\mathsf{m}}] on the axis latexm
 \end{aligned}
 ++++
 
-The resumed types latexmath:[\mathsf{resumed}_\Sigma(T)] of an instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}] give, for each destructor of the block of latexmath:[D], in the order of the declaration, the resumed nesting latexmath:[\mathsf{res}_\Lambda] of its result, where latexmath:[\Lambda] gives each type of the block its position in the block: this position, when the destructor is recursive, the resumptions through the maps of the declared types above the positions of its result, when it is nested, of the syntax of the resumptions latexmath:[\varkappa] whose leaves are positions in the block, a destructor or a field without use at run time resuming nothing, or latexmath:[\bot], at the instance latexmath:[\bar s], latexmath:[\bar p], in the last entry of latexmath:[\Sigma] that declares a type latexmath:[D] and as many sort and grade variables as latexmath:[\bar s] and latexmath:[\bar p], and none when latexmath:[\Sigma] has no such entry.
-The resumed nesting of an instance whose xref:./08-syntax.adoc#nesting[nesting] is that of its arguments reads the declaration of its type, in which latexmath:[\Lambda_{\bar a}] gives to each parameter the resumed nesting of its argument in latexmath:[\bar a], if this argument has a position, below one more map, and to the type at the position latexmath:[j'] of its block the back-reference latexmath:[\circlearrowleft_{0, j'}], since the map resumes this type again by itself:
+The resumed types latexmath:[\mathsf{resumed}_\Sigma(T)] of an instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}] give, for each destructor of the block of latexmath:[D], in the order of the declaration, the resumed nesting latexmath:[{\mathsf{res}_{\Sigma';\ \Lambda}}] of its result, read in the signature latexmath:[\Sigma'] of the entries before the one that declares the block, where latexmath:[\Lambda] gives each type of the block its position in the block: this position, when the destructor is recursive, the resumptions through the maps of the declared types above the positions of its result, when it is nested, of the syntax of the resumptions latexmath:[\varkappa] whose leaves are positions in the block, a destructor or a field without use at run time resuming nothing, or latexmath:[\bot], at the instance latexmath:[\bar s], latexmath:[\bar p], in the last entry of latexmath:[\Sigma] that declares a codata type latexmath:[D] and as many sort and grade variables as latexmath:[\bar s] and latexmath:[\bar p], and none when latexmath:[\Sigma] has no such entry.
+The resumed nesting latexmath:[{\mathsf{res}_{\Sigma;\ \Lambda}}] of an instance whose xref:./08-syntax.adoc#nesting[nesting] is that of its arguments reads the last entry of latexmath:[\Sigma] that declares its type and as many sort and grade variables as the instance has, whose results and fields have their resumed nestings in the signature latexmath:[\Sigma'] of the entries before it, and is a map without case when latexmath:[\Sigma] has no such entry.
+In this entry, latexmath:[\Lambda_{\bar a}] gives to each parameter the resumed nesting of its argument in latexmath:[\bar a], if this argument has a position, below one more map, and to the type at the position latexmath:[j'] of its block the back-reference latexmath:[\circlearrowleft_{0, j'}], since the map resumes this type again by itself:
 
 [latexmath]
 ++++
@@ -273,38 +274,52 @@ The resumed nesting of an instance whose xref:./08-syntax.adoc#nesting[nesting] 
 & \mathsf{resumed}_\Sigma(T) = h_1, \dots, h_n &&(\mathsf{resumed}_d) \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
+& \qquad \quad \mathcal{D} \text{ is this entry} \\
+& \qquad \quad \Sigma' \text{ is the signature of the entries of } \Sigma \text{ before } \mathcal{D} \\
 & \qquad \quad d_1 : (\Theta_1 : \bar\kappa_1 \vdash B_1 : \kappa_{B_1} \mathrel{◀} \psi_1), \\
 & \qquad \quad \dots, \\
 & \qquad \quad d_n : (\Theta_n : \bar\kappa_n \vdash B_n : \kappa_{B_n} \mathrel{◀} \psi_n) \\
-& \qquad \qquad \text{are the destructors of this entry} \\
-& \qquad \quad h_i = \mathsf{res}_\Lambda(B_i) \\
+& \qquad \qquad \text{are the destructors of } \mathcal{D} \\
+& \qquad \quad h_i = \mathsf{res}_{\Sigma';\ \Lambda}(B_i) \\
 & \qquad \quad \Lambda \text{ gives the position } h \text{ to the type at the position } h \text{ of } \mathcal{D} \\[1em]
 & \mathsf{resumed}_\Sigma(T) = () \text{ if } \Sigma \text{ has no such entry} \\[1em]
-& \mathsf{res}_\Lambda(A) = \bot \text{ if } \mathsf{nest}_\Lambda(A) = \bot &&(\mathsf{resumed}_\lambda) \\
-& \mathsf{res}_\Lambda(A) = \varkappa \text{ if } \mathsf{nest}_\Lambda(A) = \varkappa \\
+& \mathsf{res}_{\Sigma;\ \Lambda}(A) = \bot \text{ if } \mathsf{nest}_\Lambda(A) = \bot &&(\mathsf{resumed}_\lambda) \\
+& \mathsf{res}_{\Sigma;\ \Lambda}(A) = \varkappa \text{ if } \mathsf{nest}_\Lambda(A) = \varkappa \\
 & {=} \text{ if} \\
-& \quad \mathsf{res}_\Lambda(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\
+& \quad \mathsf{res}_{\Sigma;\ \Lambda}(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\
 & \quad \nu_j(\bar\jmath;\ \bar\varkappa \mathrel{▶} \bar\rho) \\
 & \quad \text{and} \\
 & \qquad \mathsf{nest}_\Lambda(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) = (\bar\lambda) \\
-& \qquad E \text{ is the type at the position } j \text{ of a block } \mathcal{D}' \text{ of codata types of } \Sigma \\
+& \qquad \mathcal{D}' \text{ is the last entry of } \Sigma \text{ that declares a type } E \\
+& \qquad \quad \text{and as many sort and grade variables as } \bar s',\ \bar p' \\
+& \qquad \Sigma' \text{ is the signature of the entries of } \Sigma \text{ before } \mathcal{D}' \\
+& \qquad E \text{ is the type at the position } j \text{ of } \mathcal{D}' \text{, a block of codata types} \\
 & \qquad \bar\jmath \text{ gives each destructor of } \mathcal{D}' \text{ the position of its type in } \mathcal{D}' \\
 & \qquad \bar\rho \text{ gives each destructor } e \text{ of the grade } p_e \text{ the multiplicity } \mathsf{run}(p_e) \\
 & \qquad \bar\varkappa \text{ gives each destructor } e \text{ of the grade } p_e \text{ and the result } B_e \text{ of } \mathcal{D}' \\
 & \qquad \quad \bot \text{ if } \mathsf{run}(p_e) = 0 \\
-& \qquad \quad \mathsf{res}_{\Lambda_{\bar a}}(B_e) \text{ otherwise} \\
+& \qquad \quad \mathsf{res}_{\Sigma';\ \Lambda_{\bar a}}(B_e) \text{ otherwise} \\
 & {=} \text{ if} \\
-& \quad \mathsf{res}_\Lambda(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\
+& \quad \mathsf{res}_{\Sigma;\ \Lambda}(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\
 & \quad \mu_j(\bar\jmath;\ \bar{\bar\varkappa} \mathrel{▶} \bar{\bar\rho}) \\
 & \quad \text{and} \\
 & \qquad \mathsf{nest}_\Lambda(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) = (\bar\lambda) \\
-& \qquad E \text{ is the type at the position } j \text{ of a block } \mathcal{D}' \text{ of data types of } \Sigma \\
+& \qquad \mathcal{D}' \text{ is the last entry of } \Sigma \text{ that declares a type } E \\
+& \qquad \quad \text{and as many sort and grade variables as } \bar s',\ \bar p' \\
+& \qquad \Sigma' \text{ is the signature of the entries of } \Sigma \text{ before } \mathcal{D}' \\
+& \qquad E \text{ is the type at the position } j \text{ of } \mathcal{D}' \text{, a block of data types} \\
 & \qquad \bar\jmath \text{ gives each constructor of } \mathcal{D}' \text{ the position of its type in } \mathcal{D}' \\
 & \qquad \bar{\bar\rho} \text{ gives each field } b \text{ of the grade } p_b \text{ the multiplicity } \mathsf{run}(p_b) \\
 & \qquad \bar{\bar\varkappa} \text{ gives each field } b \text{ of the grade } p_b \text{ and the type } A_b \text{ of each constructor of } \mathcal{D}' \\
 & \qquad \quad \bot \text{ if } \mathsf{run}(p_b) = 0 \\
-& \qquad \quad \mathsf{res}_{\Lambda_{\bar a}}(A_b) \text{ otherwise} \\[1em]
-& \Lambda_{\bar a}(Y) = \mathsf{shift}(\mathsf{res}_\Lambda(A)) \text{ if the argument of } Y \text{ in } \bar a \text{ is } \bar x.\, A &&(\mathsf{resumed}_\Lambda) \\
+& \qquad \quad \mathsf{res}_{\Sigma';\ \Lambda_{\bar a}}(A_b) \text{ otherwise} \\
+& {=} \text{ if} \\
+& \quad \mathsf{res}_{\Sigma;\ \Lambda}(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\
+& \quad \nu_1(();\ () \mathrel{▶} ()) \\
+& \quad \text{and} \\
+& \qquad \mathsf{nest}_\Lambda(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) = (\bar\lambda) \\
+& \qquad \Sigma \text{ has no such entry} \\[1em]
+& \Lambda_{\bar a}(Y) = \mathsf{shift}(\mathsf{res}_{\Sigma;\ \Lambda}(A)) \text{ if the argument of } Y \text{ in } \bar a \text{ is } \bar x.\, A &&(\mathsf{resumed}_\Lambda) \\
 & \Lambda_{\bar a}(D') = \circlearrowleft_{0, j'} \text{ if } D' \text{ is the type at the position } j' \text{ of } \mathcal{D}'
 \end{aligned}
 ++++
