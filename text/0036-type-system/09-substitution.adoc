@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the substitutions of the first order, which give terms to variables, the substitutions of the second order, which give abstractions to variables, the renamings, which give variables to variables, the closed substitutions, the instantiation of the level variables, the instances of the entries, and their properties.
-It builds on the xref:./08-syntax.adoc[syntax].
+It builds on the xref:./06-levels.adoc[levels], the xref:./07-sorts.adoc[sorts] and the xref:./08-syntax.adoc[syntax].
 
 == Definitions
 

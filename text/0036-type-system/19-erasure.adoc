@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the erasure, which compiles a term to an untyped target language by replacing with latexmath:[\text{↯}] the parts whose grade is in a set of grades, the usage and the ownership of the target language, and their properties.
-It builds on the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./08-syntax.adoc[syntax], the xref:./10-grade-vectors.adoc#vectors-of-multiplicities[vectors of multiplicities], the xref:./11-grade-sets.adoc[sets of grades], the xref:./17-usage.adoc[usage], the xref:./18-ownership.adoc[ownership], the recursive fields and the nestings of the fields of a block, which the xref:./08-syntax.adoc#fields-of-a-block[syntax] gives, and the skeletons and the shapes of the xref:./14-recursive-results.adoc#skeletons[recursive results].
+It builds on the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./07-sorts.adoc[sorts], by their qualities, the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], by the instances of the entries, the xref:./10-grade-vectors.adoc#vectors-of-multiplicities[vectors of multiplicities], the xref:./11-grade-sets.adoc[sets of grades], the xref:./12-prelude.adoc#positions[type of positions] of the prelude, the xref:./13-liftings.adoc[liftings], the xref:./17-usage.adoc[usage], the xref:./18-ownership.adoc[ownership], the recursive fields and the nestings of the fields of a block, which the xref:./08-syntax.adoc#fields-of-a-block[syntax] gives, and the skeletons and the shapes of the xref:./14-recursive-results.adoc#skeletons[recursive results].
 
 == Definitions
 

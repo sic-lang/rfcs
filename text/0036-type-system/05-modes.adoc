@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the modes, the settings in which the usage of a term is checked, with their structure on the grades.
-It builds on the xref:./04-grades.adoc[grades].
+It builds on the xref:./03-multiplicities.adoc[multiplicities] and the xref:./04-grades.adoc[grades].
 
 == Definitions
 
