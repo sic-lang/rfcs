@@ -6,8 +6,7 @@ It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities
 
 == Definitions
 
-A term checked in the mode latexmath:[m] checks a position of grade latexmath:[p] in the mode latexmath:[{m \odot p}], and the grades of the positions that it checks in a more erased mode form the set latexmath:[S^m].
-These positions have no use at run time in the mode latexmath:[{11}^{\mathsf{m}}], which still counts their uses in total, and no use at all in the mode latexmath:[{01}^{\mathsf{m}}], while a term checked in the mode latexmath:[{00}^{\mathsf{m}}] has no such position:
+A term checked in the mode latexmath:[m] checks a position of grade latexmath:[p] in the mode latexmath:[{m \odot p}], and the grades of the positions that it checks in a more erased mode form the set latexmath:[S^m]:
 
 [latexmath]
 ++++
@@ -15,6 +14,8 @@ These positions have no use at run time in the mode latexmath:[{11}^{\mathsf{m}}
 & S^m = \{p \mid m \odot p \ne m\} &&(\mathsf{uncounted}_m)
 \end{aligned}
 ++++
+
+These positions have no use at run time in the mode latexmath:[{11}^{\mathsf{m}}], which still counts their uses in total, and no use at all in the mode latexmath:[{01}^{\mathsf{m}}], while a term checked in the mode latexmath:[{00}^{\mathsf{m}}] has no such position.
 
 A set latexmath:[S] of grades is erasable in the mode latexmath:[m] when it erases neither the grade latexmath:[\ulcorner m \urcorner], with which a variable checked in the mode latexmath:[m] uses itself, nor a grade above one that it keeps, nor a part of a sum that it erases, when it erases the second factor of a product that it erases whose first factor it keeps, and every product of which it erases a factor, and when a grade that it keeps keeps the mode, in which the term of a field of this grade is checked:
 
