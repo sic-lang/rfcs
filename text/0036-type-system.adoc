@@ -581,6 +581,10 @@ Such a type has a map but no lifting, since the types of a block share their par
 The motives of the lifting of such a type are types, since the type of the positions of a nested destructor is a type of a universe; the induction goes through a box, a codata type whose one destructor gives the proof, and https://github.com/sic-lang/rfcs/issues/176[#176] tracks the motives that are propositions.
 * What is the map of a data type with a field nested below a recursive codata type, or below one with a nested destructor?
 Such a data type has none, so that no destructor nests its block below it, since the corecursor that resumes the field would need a state that holds the field and its recursive result together; https://github.com/sic-lang/rfcs/issues/179[#179] tracks it.
+* How does the map of a data type resume a nested field by a corecursor whose branches all have the type that its typing asks?
+The clause latexmath:[(\mathsf{map}_{\lambda|})] of the xref:0036-type-system/14-recursive-results.adoc#maps[maps] gives this corecursor, of a flat codata type, an empty state, and branches that read the field, while the xref:0036-type-system/15-typing.adoc#terms[typing] asks for each branch at the variables of the parameters that vary.
+A branch of the flat type reads the field at the arguments of its instance, so that it has another type than the one asked when a parameter that varies occurs in the arguments or in the result of its destructor.
+A branch of another type of the block, which may not be flat, is the field itself, which no rule types there.
 * How is the equality of two terms of a codata type proved by coinduction through a nesting, and does a map depend on the terms that it maps?
 The coinduction compares the observations by a nested destructor by the equality of their type, which needs no relation through the declared types above its positions; a relation through them needs binary liftings of these types.
 * Does the type system embrace duality all the way, and which statements would show it?
