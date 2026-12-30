@@ -1410,7 +1410,7 @@ Fields live in a sort in a context latexmath:[\Gamma] of the parameters latexmat
 & \text{⟺} &&({\vDash}\mathsf{fields}_{\mathsf{rec}}) \\
 & \quad \Sigma \vDash^{(D,\ \bar\lambda)}_{\mathcal{I},\ \mathcal{I}'} (x : A_1 \mathrel{▶} p;\ q_1 \mathrel{◀} r,\ \Theta_1) \equiv (x : A_2 \mathrel{▶} p;\ q_2 \mathrel{◀} r,\ \Theta_2) : (\kappa_1,\ \bar\kappa) \preceq \kappa \\
 & \quad \text{and} \\
-& \qquad \kappa_1 = \kappa \\
+& \qquad \kappa_1 = \kappa \text{, written alike} \\
 & \qquad (A_1,\ A_2) \in \mathcal{I}'(D) \\
 & \qquad \forall a_1,\ a_2.\ \Sigma \vDash^{\bar\lambda}_{\mathcal{I},\ \mathcal{I}'} \Theta_1[a_1 / x] \equiv \Theta_2[a_2 / x] : \bar\kappa \preceq \kappa \\[1em]
 & \text{⟺} &&({\vDash}\mathsf{fields}_\lambda) \\
@@ -1539,7 +1539,7 @@ A nested destructor is read as a xref:#fields-of-a-block[nested field] is, at th
 & \quad \Sigma \vDash^{(D,\ \bar\lambda)}_{\mathcal{I},\ \mathcal{I}';\ \theta_1,\ \theta_2} (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) : \kappa \\
 & \quad \text{and} \\
 & \qquad \Sigma \vDash \Theta[\theta_1] \equiv \Theta[\theta_2] : \bar\kappa \le l \text{ where } l \text{ is the level of } \kappa \\
-& \qquad \kappa_B = \kappa \\
+& \qquad \kappa_B = \kappa \text{, written alike} \\
 & \qquad \forall (\sigma_1,\ \sigma_2) \in \mathsf{eq}(\Theta[\theta_1]).\ (B[\theta_1,\ \sigma_1],\ B[\theta_2,\ \sigma_2]) \in \mathcal{I}'(D) \\
 & \qquad \forall \bar x.\, B_1,\ \bar x.\, B_2.\ \Sigma \vDash^{\bar\lambda}_{\mathcal{I},\ \mathcal{I}';\ (\theta_1,\ \bar x.\, B_1),\ (\theta_2,\ \bar x.\, B_2)} \bar d : \kappa \\[1em]
 & \text{⟺} &&({\vDash}\Gamma_{\bar d}) \\
