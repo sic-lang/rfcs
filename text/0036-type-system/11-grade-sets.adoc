@@ -1,12 +1,13 @@
 = Grade Sets
 :stem: latexmath
 
-This annex defines the sets of grades that a mode does not count, which the erasure replaces, and the condition on a set of grades to erase only what a mode does not count, then states the greatest lower bounds of the sets of grades and the values of the sets that the modes do not count.
+This annex defines, for each mode, the set of the grades of the positions that a term checked in this mode checks in a more erased mode, which the erasure replaces, and the condition on a set of grades to be erasable in a mode, then states the greatest lower bounds of the sets of grades and the values of the sets of the modes.
 It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades] and the xref:./05-modes.adoc[modes].
 
 == Definitions
 
-A term checked in the mode latexmath:[m] checks a position of grade latexmath:[p] in the mode latexmath:[{m \odot p}], and does not count the uses of the positions that it checks in a more erased mode, whose grades form the set latexmath:[S^m]:
+A term checked in the mode latexmath:[m] checks a position of grade latexmath:[p] in the mode latexmath:[{m \odot p}], and the grades of the positions that it checks in a more erased mode form the set latexmath:[S^m].
+These positions have no use at run time in the mode latexmath:[{11}^{\mathsf{m}}], which still counts their uses in total, and no use at all in the mode latexmath:[{01}^{\mathsf{m}}], while the mode latexmath:[{00}^{\mathsf{m}}] has none:
 
 [latexmath]
 ++++
@@ -15,7 +16,7 @@ A term checked in the mode latexmath:[m] checks a position of grade latexmath:[p
 \end{aligned}
 ++++
 
-A set latexmath:[S] of grades erases only what the mode latexmath:[m] does not count when it erases neither the grade latexmath:[\ulcorner m \urcorner], with which a variable checked in the mode latexmath:[m] uses itself, nor a grade above one that it keeps, nor a part of a sum that it erases, when it erases the second factor of a product that it erases whose first factor it keeps, and every product of which it erases a factor, and when a grade that it keeps keeps the mode, in which the term of a field of this grade is checked:
+A set latexmath:[S] of grades is erasable in the mode latexmath:[m] when it erases neither the grade latexmath:[\ulcorner m \urcorner], with which a variable checked in the mode latexmath:[m] uses itself, nor a grade above one that it keeps, nor a part of a sum that it erases, when it erases the second factor of a product that it erases whose first factor it keeps, and every product of which it erases a factor, and when a grade that it keeps keeps the mode, in which the term of a field of this grade is checked:
 
 [latexmath]
 ++++
@@ -53,7 +54,7 @@ https://doi.org/10.1145/3828677[Eriksson&#44; Abel and Danielsson] require the s
 \end{aligned}
 ++++
 
-The set latexmath:[S^m] is, for the mode latexmath:[{11}^{\mathsf{m}}] of run time, the grades without use at run time, for the mode latexmath:[{01}^{\mathsf{m}}], the grade without any use, and, for the mode latexmath:[{00}^{\mathsf{m}}], which counts no use, empty, and it erases only what its mode does not count:
+The set latexmath:[S^m] is, for the mode latexmath:[{11}^{\mathsf{m}}] of run time, the grades without use at run time, for the mode latexmath:[{01}^{\mathsf{m}}], the grade without any use, and, for the mode latexmath:[{00}^{\mathsf{m}}], which counts no use, empty, and it is erasable in its mode:
 
 [latexmath]
 ++++
@@ -62,6 +63,6 @@ The set latexmath:[S^m] is, for the mode latexmath:[{11}^{\mathsf{m}}] of run ti
 & \quad p \in S^{{11}^{\mathsf{m}}} \iff \mathsf{run}(p) = 0 \\
 & \quad p \in S^{{01}^{\mathsf{m}}} \iff p = {00}^{\mathsf{p}} \\
 & \quad p \notin S^{{00}^{\mathsf{m}}} \\[1em]
-& S^m \text{ erases only what } m \text{ does not count} &&(\mathsf{erases}_m)
+& S^m \text{ is erasable in } m &&(\mathsf{erases}_m)
 \end{aligned}
 ++++

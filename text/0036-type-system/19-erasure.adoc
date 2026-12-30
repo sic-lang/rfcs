@@ -471,7 +471,7 @@ A recursor whose grade is in latexmath:[S] eliminates a term that the erasure re
 A constant keeps the qualities and the grades of its instance and loses its levels: the positions of its body that the erasure removes depend on the grades of the fields, of the arguments and of the destructors at the instances that its body names, which depend on its grade variables and on its sort variables, as the grade of the term already built of a position, latexmath:[{01}^{\mathsf{p}}] in a universe of propositions, and on nothing else, since the erasure follows the grades alone.
 The term latexmath:[{f.\{\bar s;\ \bar p\}}] of the target language thus names the copy of latexmath:[f] compiled for the qualities latexmath:[\bar s] and the grades latexmath:[\bar p], the erasure of its body for this instance, as the https://github.com/rocq-prover/rocq/blob/3e800caf0b3145ea62d022de123cf5a8ecde45dc/plugins/extraction/miniml.ml#L15-L74[extraction of Rocq] makes a copy of a sort-polymorphic constant for each choice of the sort variables that are informative and of those that are erased, so that no grade remains at run time: if the body of latexmath:[f] checks with its grade variable latexmath:[p] a position that computes from its parameter, the extraction erases this position in latexmath:[f.\{{00}^{\mathsf{p}}\}] and keeps it in latexmath:[f.\{{11}^{\mathsf{p}}\}], when latexmath:[f] has no sort variable.
 
-A term checked in the mode latexmath:[m] does not count the uses of the positions that it checks in a more erased mode, whose grades form the xref:./11-grade-sets.adoc#definitions[set] latexmath:[S^m].
+The grades of the positions that a term checked in the mode latexmath:[m] checks in a more erased mode form the xref:./11-grade-sets.adoc#definitions[set] latexmath:[S^m]: these positions have no use at run time in the mode latexmath:[{11}^{\mathsf{m}}], and no use at all in the mode latexmath:[{01}^{\mathsf{m}}].
 
 The erasure latexmath:[\lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}}] is thus the extraction latexmath:[t^\bullet] of https://doi.org/10.1145/3607862[Abel&#44; Danielsson and Eriksson], which removes what has no use at run time, and latexmath:[\lfloor t \rfloor_{S^{{01}^{\mathsf{m}}}}] keeps the proofs, the ghost terms and the permissions that the extraction removes, as the ghost code of https://doi.org/10.1145/3586037[Verus] is checked but never run.
 
@@ -619,7 +619,7 @@ In the rules, latexmath:[o \cdot \bar\chi], latexmath:[\mathsf{own}_{o'}(\bar w)
 
 == Properties
 
-A variable whose grade is in a set latexmath:[S] is absent from the erasure by latexmath:[S] of a term checked in a mode whose uses latexmath:[S] does not erase, in a signature whose names are distinct, so that the usage and the erasure of a constructor read the grades of its fields in the same entry, and the erasure by a larger set is less defined, so that the extraction is the program that the proofs see with more parts erased:
+A variable whose grade is in a set latexmath:[S] is absent from the erasure by latexmath:[S] of a term checked in a mode in which latexmath:[S] is xref:./11-grade-sets.adoc#definitions[erasable], in a signature whose names are distinct, so that the usage and the erasure of a constructor read the grades of its fields in the same entry, and the erasure by a larger set is less defined, so that the extraction is the program that the proofs see with more parts erased:
 
 [latexmath]
 ++++
@@ -627,7 +627,7 @@ A variable whose grade is in a set latexmath:[S] is absent from the erasure by l
 & \text{⟹} &&(\mathsf{absent}_S) \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
-& \qquad S \text{ erases only what } m \text{ does not count} \\
+& \qquad S \text{ is erasable in } m \\
 & \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \\
 & \qquad \gamma(x) \in S \\
 & \quad x \text{ does not occur in } \lfloor t \rfloor_S \\[1em]
@@ -638,7 +638,7 @@ A variable whose grade is in a set latexmath:[S] is absent from the erasure by l
 The condition on the mode is needed: the variable latexmath:[x] checked in the mode latexmath:[{01}^{\mathsf{m}}] uses itself with the grade latexmath:[{01}^{\mathsf{p}}], which is in latexmath:[S^{{11}^{\mathsf{m}}}], but latexmath:[{\lfloor x \rfloor_{S^{{11}^{\mathsf{m}}}} = x}]; Abel, Danielsson and Eriksson likewise state the absence for their mode `𝟙ᵐ` only, as https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/Graded/Erasure/Extraction/Properties/Usage.agda#L417-L423[`erased-hasX`].
 
 On the total axis, a variable whose grade has the total multiplicity latexmath:[0] is absent from the erasure by latexmath:[S^{{01}^{\mathsf{m}}}] of a term checked in the mode latexmath:[{01}^{\mathsf{m}}] or latexmath:[{11}^{\mathsf{m}}], in a signature whose names are distinct, as in latexmath:[(\mathsf{absent}_S)], so that a proof never uses a variable that only the specifications and the types may name.
-In the mode latexmath:[{01}^{\mathsf{m}}], it is latexmath:[(\mathsf{absent}_S)] at latexmath:[S^{{01}^{\mathsf{m}}}], whose only grade, latexmath:[{00}^{\mathsf{p}}], is the only one of total multiplicity latexmath:[0]; in the mode latexmath:[{11}^{\mathsf{m}}], latexmath:[(\mathsf{absent}_S)] does not apply, since latexmath:[S^{{01}^{\mathsf{m}}}] keeps the grade latexmath:[{01}^{\mathsf{p}}], whose positions this mode checks in the mode latexmath:[{01}^{\mathsf{m}}], so that it does not erase only what this mode does not count:
+In the mode latexmath:[{01}^{\mathsf{m}}], it is latexmath:[(\mathsf{absent}_S)] at latexmath:[S^{{01}^{\mathsf{m}}}], whose only grade, latexmath:[{00}^{\mathsf{p}}], is the only one of total multiplicity latexmath:[0]; in the mode latexmath:[{11}^{\mathsf{m}}], latexmath:[(\mathsf{absent}_S)] does not apply, since latexmath:[S^{{01}^{\mathsf{m}}}] keeps the grade latexmath:[{01}^{\mathsf{p}}], whose positions this mode checks in the mode latexmath:[{01}^{\mathsf{m}}], so that it is not erasable in this mode:
 
 [latexmath]
 ++++
