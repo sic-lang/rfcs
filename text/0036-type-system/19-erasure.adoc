@@ -271,18 +271,19 @@ In this entry, latexmath:[\Lambda_{\bar a}] gives to each parameter the resumed 
 [latexmath]
 ++++
 \begin{aligned}
-& \mathsf{resumed}_\Sigma(T) = h_1, \dots, h_n &&(\mathsf{resumed}_d) \\
+& \mathsf{resumed}_\Sigma(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a) = h_1, \dots, h_n &&(\mathsf{resumed}_d) \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
-& \qquad \quad \mathcal{D} \text{ is this entry} \\
+& \qquad \quad \mathcal{D} \text{ is the last entry of } \Sigma \text{ that declares a codata type } D \\
+& \qquad \qquad \text{and as many sort and grade variables as } \bar s,\ \bar p \\
 & \qquad \quad \Sigma' \text{ is the signature of the entries of } \Sigma \text{ before } \mathcal{D} \\
 & \qquad \quad d_1 : (\Theta_1 : \bar\kappa_1 \vdash B_1 : \kappa_{B_1} \mathrel{◀} \psi_1), \\
 & \qquad \quad \dots, \\
 & \qquad \quad d_n : (\Theta_n : \bar\kappa_n \vdash B_n : \kappa_{B_n} \mathrel{◀} \psi_n) \\
-& \qquad \qquad \text{are the destructors of } \mathcal{D} \\
+& \qquad \qquad \text{are the destructors of } \mathcal{D} \text{ at the instance} \\
 & \qquad \quad h_i = \mathsf{res}_{\Sigma';\ \Lambda}(B_i) \\
 & \qquad \quad \Lambda \text{ gives the position } h \text{ to the type at the position } h \text{ of } \mathcal{D} \\[1em]
-& \mathsf{resumed}_\Sigma(T) = () \text{ if } \Sigma \text{ has no such entry} \\[1em]
+& \mathsf{resumed}_\Sigma(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a) = () \text{ if } \Sigma \text{ has no such entry} \\[1em]
 & \mathsf{res}_{\Sigma;\ \Lambda}(A) = \bot \text{ if } \mathsf{nest}_\Lambda(A) = \bot &&(\mathsf{resumed}_\lambda) \\
 & \mathsf{res}_{\Sigma;\ \Lambda}(A) = \varkappa \text{ if } \mathsf{nest}_\Lambda(A) = \varkappa \\
 & {=} \text{ if} \\
