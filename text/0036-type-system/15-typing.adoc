@@ -480,7 +480,7 @@ The second one is that of the evaluation of the recursor of a nested field, whos
 & \quad \forall B \text{ the result of a destructor of } \bar d. \\
 & \qquad \text{and} \\
 & \qquad \quad \text{each position of } \mathsf{nest}_{\mathcal{D}'}(B) \text{ holds } D \\
-& \qquad \quad \forall E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ an instance of a type of another block that } \mathsf{nest}_{\mathcal{D}'}(B) \text{ reads}. \\
+& \qquad \quad \forall E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ that } \mathsf{nest}_{\mathcal{D}'}(B) \text{ reads, of a type } E \text{ of another block}. \\
 & \qquad \qquad \forall Y \text{ a parameter of } E \text{, of the argument } \bar x.\, B_Y \text{ in } \bar a. \\
 & \qquad \qquad \quad \mathsf{nest}_{\mathcal{D}'}(B_Y) \ne \bot \implies (E,\ Y) \in \mathsf{flat}_\Sigma \\[1em]
 & \text{⟺} &&(\mathsf{liftable}_D) \\
