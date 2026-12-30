@@ -814,7 +814,7 @@ A term that uses a set of variables once has an occurrence of one of them in its
 The usage accepts the two terms with a use that no occurrence shows.
 A recursor each of whose branches uses no variable of the scope, and whose recursive results count the grade of the mode at least, each grade times its factor, is used at every bound latexmath:[\delta] in the image of the mode, which may hold a use of a variable of the scope, and a recursor on a block without constructor has no branch, so that the premises on the branches hold of it.
 The corecursor of a block without destructor is used at every such bound too.
-In both, the bound latexmath:[\delta] shows no occurrence: a variable of which the other uses of a term used at every such bound count none does not occur in its erasure, whatever the bound holds:
+In both, the bound latexmath:[\delta] shows no occurrence: when a term is used at a vector latexmath:[\gamma] plus every such bound latexmath:[\delta], a variable of which latexmath:[\gamma] counts no use on the axis does not occur in the erasure of the term, whatever latexmath:[\delta] gives it:
 
 [latexmath]
 ++++
