@@ -139,7 +139,7 @@ A heap latexmath:[H'] extends a heap latexmath:[H], written latexmath:[{H \sqsub
 ++++
 
 The guarantees on the uses at run time compare the cells that a run reads with a demand, the reads that remain to be done.
-A demand latexmath:[\mu] is a vector over the addresses of the heaps whose elements are xref:./03-multiplicities.adoc[multiplicities], latexmath:[\mu(\ell)] bounding the reads of the cell at the address latexmath:[\ell]; its zero latexmath:[0^{\mu}] gives each address the multiplicity latexmath:[0], and its operations and its order are those of the vectors, written latexmath:[{+^{\mu}}], latexmath:[{\cdot^{\mu}}] and latexmath:[{\le^{\mu}}].
+A demand latexmath:[\mu] gives a xref:./03-multiplicities.adoc[multiplicity] latexmath:[\mu(\ell)] to each address latexmath:[\ell] of the heaps, which bounds the reads of the cell at this address; its zero latexmath:[0^{\mu}] gives each address the multiplicity latexmath:[0], and its operations and its order are those of the vectors, written latexmath:[{+^{\mu}}], latexmath:[{\cdot^{\mu}}] and latexmath:[{\le^{\mu}}].
 The demand latexmath:[[\ell\]] is one read of the cell at the address latexmath:[\ell], and the uses latexmath:[\#\mathcal{T}] of a trace latexmath:[\mathcal{T}] give each address the multiplicity of the number of its reads in latexmath:[\mathcal{T}], latexmath:[\omega] for more than one:
 
 [latexmath]

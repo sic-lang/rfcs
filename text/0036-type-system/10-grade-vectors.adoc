@@ -10,7 +10,7 @@ This section defines the vectors over any modality, whose operations act on each
 
 === Definitions of the Vectors
 
-A vector latexmath:[\mu] over a set of indices latexmath:[I], finite for the variables of a scope, or the addresses of the heaps for the demands of the evaluation, gives an element latexmath:[\mu(i)] of a xref:./02-modalities.adoc[modality] latexmath:[\mathcal{M}] to each index latexmath:[i] of latexmath:[I], and two vectors over latexmath:[I] are equal when they give each index the same element:
+A vector latexmath:[\mu] over a finite set of indices latexmath:[I], such as the variables of a scope, gives an element latexmath:[\mu(i)] of a xref:./02-modalities.adoc[modality] latexmath:[\mathcal{M}] to each index latexmath:[i] of latexmath:[I], and two vectors over latexmath:[I] are equal when they give each index the same element:
 
 [latexmath]
 ++++
@@ -40,6 +40,8 @@ The vectors are ordered by the xref:./02-modalities.adoc#definitions[order] of t
 & \mu_1 \le^{\mu} \mu_2 \iff \forall i.\ \mu_1(i) \le \mu_2(i) &&(\mathsf{order}_\mu)
 \end{aligned}
 ++++
+
+This equality, these operations and this order are also, with their laws, those of the functions that give an element of the modality to each index of any set, such as the addresses of the heaps for the demands of the evaluation; the extension and the update below, and the decidability, are those of the vectors only.
 
 The vector latexmath:[\mu \bullet \xi] over latexmath:[I] extended by an index latexmath:[i] gives latexmath:[i] the element latexmath:[\xi] and each other index its element in latexmath:[\mu], and the vector latexmath:[{(\mu,\ i \mathrel{≔} \xi)}] over the indices of latexmath:[\mu] gives the element latexmath:[\xi] to its index latexmath:[i] instead:
 
@@ -90,7 +92,7 @@ The extension commutes with the operations, whatever the laws of the modality:
 \end{aligned}
 ++++
 
-The equality and the order of two vectors over a finite set of indices are decidable when the equality of the modality is, since the order of the modality is an equality:
+The equality and the order of two vectors are decidable when the equality of the modality is, since the order of the modality is an equality:
 
 [latexmath]
 ++++
