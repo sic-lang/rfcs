@@ -297,30 +297,33 @@ The shapes latexmath:[\Lambda_\Sigma(\mathcal{D}.\{\bar s';\ \bar p'\})] of the 
 \end{aligned}
 ++++
 
-The shapes latexmath:[{\mathsf{shapes}^\Lambda_{\Sigma; m; \beta}(\Theta,\ \bar\lambda)}] of the nested fields of the telescope latexmath:[\Theta], whose nestings are latexmath:[\bar\lambda], are, for each field, in order, the shape latexmath:[\Xi] of the lifting of its type when it has one, and latexmath:[\bot] otherwise: a field without position has no shape, and the shape of a recursive field is latexmath:[\star_Z], the recursor itself, which is not the shape of a lifting:
+The shapes latexmath:[{\mathsf{shapes}^\Lambda_{\Sigma; m; \beta}(\mathcal{D},\ \Theta)}] of the nested fields of the telescope latexmath:[\Theta] in the block latexmath:[\mathcal{D}], where latexmath:[\Lambda] gives no position to the variables, are, for each field, in order, the shape latexmath:[\Xi] of the lifting of its type, open or not, when its type has one at its xref:./08-syntax.adoc#fields-of-a-block[nesting] in latexmath:[\mathcal{D}], and latexmath:[\bot] otherwise: a field without position has no shape, and the shape of a recursive field is latexmath:[\star_Z], the recursor itself, which is not the shape of a lifting:
 
 [latexmath]
 ++++
 \begin{aligned}
-& \mathsf{shapes}^\Lambda_{\Sigma; m; \beta}(\varepsilon,\ ()) = () &&(\mathsf{shapes}_\Theta) \\
-& {=} \\
-& \quad \mathsf{shapes}^\Lambda_{\Sigma; m; \beta}((x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta),\ (\lambda,\ \bar\lambda)) \\
-& \quad (\Xi,\ \mathsf{shapes}^\Lambda_{\Sigma; m; \beta}(\Theta,\ \bar\lambda)) \\
-& \quad \text{if } \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(A,\ \lambda) = \Xi;\ \pi;\ \chi' \\
+& \mathsf{shapes}^\Lambda_{\Sigma; m; \beta}(\mathcal{D},\ \varepsilon) = () &&(\mathsf{shapes}_\Theta) \\
+& {=} \text{ if} \\
+& \quad \mathsf{shapes}^\Lambda_{\Sigma; m; \beta}(\mathcal{D},\ (x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta)) \\
+& \quad (\Xi,\ \mathsf{shapes}^\Lambda_{\Sigma; m; \beta}(\mathcal{D},\ \Theta)) \\
+& \quad \text{and} \\
+& \qquad \mathsf{shape}^\Lambda_{\Sigma; m; \beta}(A,\ \mathsf{nest}_{\mathcal{D}}(A)) = \Upsilon;\ \pi;\ \chi' \\
+& \qquad \Upsilon = \Xi \text{ or } \Upsilon = \mathsf{open}(\Xi) \\
 & {=} \text{ otherwise} \\
-& \quad \mathsf{shapes}^\Lambda_{\Sigma; m; \beta}((x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta),\ (\lambda,\ \bar\lambda)) \\
-& \quad (\bot,\ \mathsf{shapes}^\Lambda_{\Sigma; m; \beta}(\Theta,\ \bar\lambda))
+& \quad \mathsf{shapes}^\Lambda_{\Sigma; m; \beta}(\mathcal{D},\ (x : A \mathrel{▶} p;\ q \mathrel{◀} r',\ \Theta)) \\
+& \quad (\bot,\ \mathsf{shapes}^\Lambda_{\Sigma; m; \beta}(\mathcal{D},\ \Theta)) \\
+& \text{where } \Lambda(y) = \bot \text{ for each variable } y
 \end{aligned}
 ++++
 
-The shapes latexmath:[{\mathsf{shapes}_{\Sigma; m; \beta}(\mathcal{D}.\{\bar s';\ \bar p'\},\ \Theta)}] of the nested fields of a constructor latexmath:[{c : \Theta : \bar\kappa}] of the block latexmath:[\mathcal{D}] at the instance latexmath:[\bar s'], latexmath:[\bar p'] are those of its fields at this instance, at their xref:./08-syntax.adoc#fields-of-a-block[nestings] latexmath:[\mathsf{nest}_{\mathcal{D}}(\Theta)], where the types of the block have their shapes latexmath:[\Lambda_\Sigma(\mathcal{D}.\{\bar s';\ \bar p'\})]:
+The shapes latexmath:[{\mathsf{shapes}_{\Sigma; m; \beta}(\mathcal{D}.\{\bar s';\ \bar p'\},\ \Theta)}] of the nested fields of a constructor latexmath:[{c : \Theta : \bar\kappa}] of the block latexmath:[\mathcal{D}] at the instance latexmath:[\bar s'], latexmath:[\bar p'] are those of its fields at this instance, where the types of the block have their shapes latexmath:[\Lambda_\Sigma(\mathcal{D}.\{\bar s';\ \bar p'\})]:
 
 [latexmath]
 ++++
 \begin{aligned}
 & {=} &&(\mathsf{shapes}_c) \\
 & \quad \mathsf{shapes}_{\Sigma; m; \beta}(\mathcal{D}.\{\bar s';\ \bar p'\},\ \Theta) \\
-& \quad \mathsf{shapes}^{\Lambda_\Sigma(\mathcal{D}.\{\bar s';\ \bar p'\})}_{\Sigma; m; \beta}(\Theta[\bar s' / \bar s,\ \bar p' / \bar p],\ \mathsf{nest}_{\mathcal{D}}(\Theta))
+& \quad \mathsf{shapes}^{\Lambda_\Sigma(\mathcal{D}.\{\bar s';\ \bar p'\})}_{\Sigma; m; \beta}(\mathcal{D},\ \Theta[\bar s' / \bar s,\ \bar p' / \bar p])
 \end{aligned}
 ++++
 
