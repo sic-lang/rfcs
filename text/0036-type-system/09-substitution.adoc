@@ -144,15 +144,11 @@ A substitution latexmath:[\theta] of the second order gives each variable latexm
 & ()[\theta] = () &&(\mathsf{subst}_\theta.\bar g) \\
 & ((\bar x;\ \bar y;\ \bar z).\, g,\ \bar g)[\theta] = ((\bar x;\ \bar y;\ \bar z).\, g[\theta],\ \bar g[\theta]) \\[1em]
 & \varepsilon[\theta] = \varepsilon &&(\mathsf{subst}_\theta.\Theta) \\
-& (x : A \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta)[\theta] = (x : A[\theta] \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta[\theta]) \\[1em]
-& \varepsilon[\theta] = \varepsilon &&(\mathsf{subst}_\theta.\bar d) \\[1em]
-& {=} \\
-& \quad (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d)[\theta] \\
-& \quad (d : (\Theta[\theta] : \bar\kappa \vdash B[\theta] : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d[\theta])
+& (x : A \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta)[\theta] = (x : A[\theta] \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta[\theta])
 \end{aligned}
 ++++
 
-Under the variables that an abstraction, a motive, a branch, a state, a telescope, a proof of the equality of two propositions or a proof by coinduction binds, latexmath:[\theta] gives each of them itself, as a term, since their telescopes are empty, and under the destructors before a destructor, each of them the abstraction latexmath:[{\bar x.\, d[\bar x\]}] of the identity.
+Under the variables that an abstraction, a motive, a branch, a state, a telescope, a proof of the equality of two propositions or a proof by coinduction binds, latexmath:[\theta] gives each of them itself, as a term, since their telescopes are empty.
 The identity gives each variable latexmath:[x] the abstraction latexmath:[{\bar x.\, x[\bar x\]}]:
 
 [latexmath]
@@ -173,6 +169,9 @@ The substitution latexmath:[[\bar a / \Delta\]] of the arguments of an instance 
 & [(\bar a,\ B) / (\Delta,\ x : A)](y) = [\bar a / \Delta](y) \text{ if } y \ne x
 \end{aligned}
 ++++
+
+The substitution latexmath:[{(\theta,\ a / d)}] gives the abstraction latexmath:[a] to a second-order variable latexmath:[d] that extends the scope of latexmath:[\theta], and to each variable of this scope what latexmath:[\theta] gives it.
+What reads the destructors of a codata type at a substitution latexmath:[\theta] of their variables keeps the destructors and the substitution apart: it substitutes in the telescope and in the result of a destructor latexmath:[d], and reads the destructors after it at latexmath:[{(\theta,\ a / d)}], for an abstraction latexmath:[a].
 
 The telescope and the result of a destructor of a codata type are in the scope of the parameters latexmath:[\Delta] of its type declaration extended by the destructors latexmath:[\bar d_1] before it, as second-order variables; the substitution latexmath:[{[\bar a / \Delta,\ t.T / \bar d_1\]}] gives each parameter its argument in latexmath:[\bar a], as latexmath:[[\bar a / \Delta\]] does, and each destructor latexmath:[d'] of latexmath:[\bar d_1] the observation latexmath:[{\bar x.\, t.(T.d')(\bar x)}] of the term latexmath:[t] of the instance latexmath:[T] by latexmath:[d'], over the variables latexmath:[\bar x] of its telescope, the first destructor first:
 
