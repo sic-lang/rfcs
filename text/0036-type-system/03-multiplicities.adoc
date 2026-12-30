@@ -141,7 +141,7 @@ The multiplicities form a xref:./02-modalities.adoc[modality], whose laws and pr
 \end{aligned}
 ++++
 
-The subtraction leaves the least multiplicity latexmath:[\pi] such that latexmath:[{\pi_1 \le \pi + \pi_2}], when one does, as the subtraction of https://doi.org/10.1145/3828677[Abel&#44; Danielsson and Eriksson]: the uses of latexmath:[\pi_1] left once latexmath:[\pi_2] of them are taken:
+The subtraction leaves the least multiplicity latexmath:[\pi] such that latexmath:[{\pi_1 \le \pi + \pi_2}], when one does, as the subtraction of https://doi.org/10.1145/3828677[Eriksson&#44; Abel and Danielsson] (section 4.1): the uses of latexmath:[\pi_1] left once latexmath:[\pi_2] of them are taken:
 
 [latexmath]
 ++++
