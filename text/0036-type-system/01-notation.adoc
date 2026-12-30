@@ -50,6 +50,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[\Sigma] |Signatures
 |latexmath:[{\lambda, \Lambda}] |Nestings of the types, and the nestings latexmath:[\Lambda] of the variables of a scope
 |latexmath:[\mathcal{O}] |Objects that a nesting holds at its positions
+|latexmath:[\mathcal{H}] |Truth values that tell whether the result of a destructor holds a parameter of its type at a position, latexmath:[\bar{\mathcal{H}}] being those of several destructors, in order
 |latexmath:[\iota] |Interpretations of the constant declarations
 |latexmath:[\sigma] |Substitutions of the first order
 |latexmath:[\theta] |Substitutions of the second order

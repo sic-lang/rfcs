@@ -399,6 +399,16 @@ The nesting latexmath:[\mathsf{nest}_\Lambda(A)] of a type latexmath:[A] is read
 \end{aligned}
 ++++
 
+The nesting latexmath:[\mathsf{nest}_\Lambda(\Theta)] of a telescope gives the nesting of the type of each entry, in order, the variables that the entries bind having no position:
+
+[latexmath]
+++++
+\begin{aligned}
+& \mathsf{nest}_\Lambda(\varepsilon) = () &&(\mathsf{nest}_{\Lambda\Theta}) \\
+& \mathsf{nest}_\Lambda(x : A \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta) = (\mathsf{nest}_\Lambda(A),\ \mathsf{nest}_\Lambda(\Theta))
+\end{aligned}
+++++
+
 The nestings latexmath:[\bar\lambda] of the arguments of an instance give their nestings to the parameters latexmath:[\Delta] of its type, in order, written latexmath:[{\Delta \mapsto \bar\lambda}]:
 
 [latexmath]
@@ -461,21 +471,20 @@ A destructor of a codata type of a block of codata types latexmath:[\mathcal{D}]
 \end{aligned}
 ++++
 
-A destructor is nested when its result is no instance of a type of the block, and the types of the block occur in it below instances of other declared types, as in a nested field: its xref:#fields-of-a-block[nesting] latexmath:[\mathsf{nest}_{\mathcal{D}}(B)] is that of an instance, latexmath:[(\bar\lambda)].
+A destructor is nested when its result is no instance of a type of the block, and the types of the block occur in it below instances of other declared types, as in a nested field: its xref:#fields-of-a-block[nesting] latexmath:[\mathsf{nest}_{\mathcal{D}}(B)] is that of an instance, latexmath:[(\bar\lambda)], while that of the result of a recursive destructor is the type of the block; latexmath:[\mathsf{nest}_{\mathcal{D}}(\bar d)] gives the nesting of the result of each destructor, in order.
 The xref:#nesting[nesting] latexmath:[\mathsf{nest}_\Pi(B)] of the result of a destructor of a codata type that is strictly positive in the parameters latexmath:[\Pi] gives the positions of these parameters in it, each of which holds its parameter, and no position to the other variables.
-The nesting latexmath:[\mathsf{nest}_{\mathcal{D};\ \Pi}(B)] of the result of a destructor is the type of the block if the destructor is recursive, and otherwise the nesting of its result that gives the positions of both the types of the block and the parameters of latexmath:[\Pi], each of which holds the name of its type or its parameter; latexmath:[\mathsf{nest}_{\mathcal{D};\ \Pi}(\bar d)] gives it for each destructor, in order:
+The truth value latexmath:[\mathsf{holds}_\Pi(B)] tells whether the result of a destructor holds a parameter of latexmath:[\Pi] at a position, which is all that the rules read of this nesting; latexmath:[\mathsf{holds}_\Pi(\bar d)] gives it for each destructor, in order:
 
 [latexmath]
 ++++
 \begin{aligned}
+& \mathsf{nest}_{\mathcal{D}}(\varepsilon) = () &&(\mathsf{nest}_{\mathcal{D}\bar d}) \\
+& \mathsf{nest}_{\mathcal{D}}(d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) = (\mathsf{nest}_{\mathcal{D}}(B),\ \mathsf{nest}_{\mathcal{D}}(\bar d)) \\[1em]
 & \mathsf{nest}_\Pi(B) = \mathsf{nest}_\Lambda(B) &&(\mathsf{nest}_\Pi) \\
 & \quad \text{where } \Lambda \text{ gives a position that holds it to each parameter of } \Pi \text{ alone} \\[1em]
-& \mathsf{nest}_{\mathcal{D};\ \Pi}(B) = \mathsf{rec}_{\mathcal{D}}(B) \text{ if } \mathsf{rec}_{\mathcal{D}}(B) \ne \bot &&(\mathsf{nest}_B) \\
-& \mathsf{nest}_{\mathcal{D};\ \Pi}(B) = \mathsf{nest}_\Lambda(B) \text{ otherwise} \\
-& \quad \text{where } \Lambda \text{ gives its name to each type of } \mathcal{D} \\
-& \qquad \text{and a position that holds it to each parameter of } \Pi \text{ alone} \\[1em]
-& \mathsf{nest}_{\mathcal{D};\ \Pi}(\varepsilon) = () &&(\mathsf{nest}_{\bar d}) \\
-& \mathsf{nest}_{\mathcal{D};\ \Pi}(d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) = (\mathsf{nest}_{\mathcal{D};\ \Pi}(B),\ \mathsf{nest}_{\mathcal{D};\ \Pi}(\bar d))
+& \mathsf{holds}_\Pi(B) \iff \mathsf{nest}_\Pi(B) \ne \bot &&(\mathsf{nest}_B) \\[1em]
+& \mathsf{holds}_\Pi(\varepsilon) = () &&(\mathsf{nest}_{\bar d}) \\
+& \mathsf{holds}_\Pi(d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) = (\mathsf{holds}_\Pi(B),\ \mathsf{holds}_\Pi(\bar d))
 \end{aligned}
 ++++
 
