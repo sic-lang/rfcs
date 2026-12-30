@@ -28,7 +28,7 @@ Their meaning is an abstract interpretation of the numbers of uses: each grade s
 The multiplicity of a grade on each axis allows every number of uses on this axis that the grade allows, though not always only those, so that each projection is sound but not exact.
 
 The usage and the ownership of a term are checked in one of three xref:0036-type-system/05-modes.adoc[modes]: no use, the uses in total but none at run time, and the uses in total and at run time.
-The theory of Abel, Danielsson and Eriksson has only the first and the last; the mode in between is added so that the usage still counts the uses that an erased term, such as a proof, makes, and refuses a proof that drops or duplicates a permission that may be used once.
+The theory of Abel, Danielsson and Eriksson has only the first and the last in their paper of https://doi.org/10.1145/3607862[2023] (section 8), while their formalization takes any https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/Graded/Mode.agda#L82-L160[structure of modes], such as https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/README/Recursion.agda#L186-L190[one with as many modes as grades]; the mode in between is added so that the usage still counts the uses that an erased term, such as a proof, makes, and refuses a proof that drops or duplicates a permission that may be used once.
 
 === Levels and Sorts
 
