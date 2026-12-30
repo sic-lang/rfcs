@@ -55,7 +55,7 @@ The vector latexmath:[\mu \bullet \xi] over latexmath:[I] extended by an index l
 
 === Properties of the Vectors
 
-The vectors satisfy on each index the laws of the modality, as the vectors of the https://github.com/graded-type-theory/graded-type-theory[formalization] of Abel, Danielsson and Eriksson do: the addition and the multiplication by an element make them a module over the modality, and the operations are monotone:
+The vectors satisfy on each index the laws of the modality, as the vectors of the https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/Graded/Context/Properties.agda[formalization] of Abel, Danielsson and Eriksson do: the addition and the multiplication by an element make them a module over the modality, and the operations are monotone:
 
 [latexmath]
 ++++
