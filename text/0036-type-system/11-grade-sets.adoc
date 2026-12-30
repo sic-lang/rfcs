@@ -43,7 +43,7 @@ Every non-empty decidable set latexmath:[S] of grades has a greatest lower bound
 ++++
 
 For all families latexmath:[{(p_i)_{i \in I}}] and latexmath:[{(q_i)_{i \in I}}] of grades indexed by a set latexmath:[I], the greatest lower bound is superadditive when the two families and the family of their sums have one, and the multiplication by a grade commutes with it when the family has one and latexmath:[I] is not empty; a family has a greatest lower bound when latexmath:[I] is not empty and its set of values is decidable.
-https://doi.org/10.1145/3828677[Eriksson&#44; Abel and Danielsson] require the second of well-behaved greatest lower bounds, for the sequences of grades, and the first for the sequences of their recursion on the natural numbers alone (definition 5.1), while it holds here for every family:
+https://doi.org/10.1145/3828677[Eriksson&#44; Abel and Danielsson] require the second of well-behaved greatest lower bounds, for the sequences of grades, and the first for the sequences of their recursion on the natural numbers alone (definition 5.1), while it holds here for all the families that have these bounds:
 
 [latexmath]
 ++++
