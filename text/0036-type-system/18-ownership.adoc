@@ -188,7 +188,7 @@ A term may be given an ownership lower than its own, which states less:
 \frac{\begin{aligned}& \Sigma;\ \varphi \vdash t \mathrel{◀} p;\ m \\[0.6em] & q \le p\end{aligned}}{\Sigma;\ \varphi \vdash t \mathrel{◀} q;\ m}\;(\mathsf{sub}_{◀})
 ++++
 
-Clean has the same rule, by which a unique value may be used as one that is not (definition 7.5).
+Clean has this rule, by which a unique value may be used as one that is not (definition 7.5), except for a function, which never loses its uniqueness (definition 7.6), while a corecursor may lose its own here, since each destructor states the ownership that it requires of the corecursor, at which its branch sees what the corecursor captures.
 
 The values of the entries of a signature have their ownerships when, at each instance of its sort and grade variables, the value of the body of each constant definition has the ownership of the definition, in its mode, without variable, and the ownership latexmath:[\psi] of the result of each recursive destructor of a block of codata types is a constant latexmath:[\chi], which the ownerships of its arguments do not change, at each instance, so that the erasure keeps a constant at every instance of a corecursor, and, at each instance that the constraint latexmath:[\Phi] of the block admits, below the ownership latexmath:[{11}^{\mathsf{p}}] of a new value, which an observation that xref:./12-prelude.adoc#positions[resumes] the corecursor gives; a constant declaration has no body, and the constructors of a block of data types give the ownerships of their values.
 Each entry is checked in the signature before it, as its formation is:
