@@ -433,7 +433,7 @@ What the shape of a nested field gives the requirement of the recursion, latexma
 
 The xref:./12-prelude.adoc#positions[resumption] latexmath:[{\mathsf{resume}_{B;\ r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g)}] of the term latexmath:[t] of the branch of a xref:./08-syntax.adoc#destructors-of-a-block[nested] destructor, whose result latexmath:[B] has the nesting latexmath:[\lambda], is its resumption latexmath:[\mathsf{resume}^\lambda_r] through this nesting, at the type latexmath:[T] of the result, by the corecursor of the grade latexmath:[r] with the states latexmath:[\bar\Theta] and the branches latexmath:[\bar g] of a block of codata types latexmath:[\mathcal{D}].
 The resumption through a nesting resumes each position, at the ownership latexmath:[{11}^{\mathsf{p}}] of its type, keeps a term without position, and resumes a term of an instance of another declared type through the map of this type, derived from its declaration, which the strict positivity of the result of the destructor asks for; latexmath:[\kappa] stays the sort of the block of the corecursor, that of its positions.
-The map of a declared type resumes the types of its own block itself, so that the nesting at which a term is resumed has two more kinds of positions, which hold the nestings latexmath:[\bar\lambda] of the arguments of an instance of a type of this block: latexmath:[\mathsf{map}_\nu(\bar\lambda)], at which the map of a codata type takes the term as a new state, and latexmath:[\mathsf{map}_\mu(\bar\lambda)], at which the map of a data type has the recursive result of the term.
+The map of a declared type resumes the types of its own block itself, so that the nesting at which a term is resumed has one more kind of position, latexmath:[\mathsf{map}_\nu(\bar\lambda)], which holds the nestings latexmath:[\bar\lambda] of the arguments of an instance of a type of this block, and at which the map of a codata type takes the term as a new state.
 The nesting latexmath:[\mathsf{given}(\lambda)] of the term resumed has the nesting of an instance at these positions, so that this term has the type latexmath:[{\mathsf{pos}^{\mathsf{given}(\lambda)}_{\bar\Theta;\ r}(T : \kappa)}]; the type latexmath:[{\mathsf{goal}^\lambda_{\bar\Theta;\ r}(T : \kappa)}] of its resumption is latexmath:[T] in which each instance at a position latexmath:[\mathsf{map}_\nu(\bar\lambda)] is replaced by the type of the positions of the map, whose state latexmath:[z] is a term of this instance, latexmath:[\kappa_T] being the sort of the instance latexmath:[T]; and the term latexmath:[{\mathsf{again}^{\bar\lambda}_{\bar\Theta;\ r;\ \chi}(t,\ T : \kappa)}] is the position that takes the term latexmath:[t] as a new state of the map, whose terms already built the ownership latexmath:[\chi] requires:
 
 [latexmath]
@@ -441,11 +441,10 @@ The nesting latexmath:[\mathsf{given}(\lambda)] of the term resumed has the nest
 \begin{aligned}
 & \mathsf{given}(\bot) = \bot &&(\mathsf{given}_\lambda) \\
 & \mathsf{given}(D_j) = D_j \\
-& \mathsf{given}((\bar\lambda)) = \mathsf{given}(\mathsf{map}_\nu(\bar\lambda)) = \mathsf{given}(\mathsf{map}_\mu(\bar\lambda)) = (\mathsf{given}(\bar\lambda)) \\[1em]
+& \mathsf{given}((\bar\lambda)) = \mathsf{given}(\mathsf{map}_\nu(\bar\lambda)) = (\mathsf{given}(\bar\lambda)) \\[1em]
 & \mathsf{goal}^\bot_{\bar\Theta;\ r}(A : \kappa) = A &&(\mathsf{goal}_\lambda) \\
 & \mathsf{goal}^{D_j}_{\bar\Theta;\ r}(T : \kappa) = T \\
 & \mathsf{goal}^{(\bar\lambda)}_{\bar\Theta;\ r}(E.\{\bar s;\ \bar l;\ \bar p\}\ \bar a : \kappa) = E.\{\bar s;\ \bar l;\ \bar p\}\ \mathsf{goal}^{\bar\lambda}_{\bar\Theta;\ r}(\bar a : \kappa) \\
-& \mathsf{goal}^{\mathsf{map}_\mu(\bar\lambda)}_{\bar\Theta;\ r}(T : \kappa) = \mathsf{goal}^{(\bar\lambda)}_{\bar\Theta;\ r}(T : \kappa) \\
 & {=} \\
 & \quad \mathsf{goal}^{\mathsf{map}_\nu(\bar\lambda)}_{\bar\Theta;\ r}(T : \kappa) \\
 & \quad \mathsf{pos}_{{11}^{\mathsf{p}};\ {11}^{\mathsf{p}}}(\mathsf{state}^{\bar\lambda}_{\bar\Theta;\ r}(T : \kappa) : \kappa_T,\ \mathsf{goal}^{(\bar\lambda)}_{\bar\Theta;\ r}(T : \kappa) : \kappa_T) \\[1em]
@@ -503,8 +502,11 @@ It also asks that the nesting of latexmath:[B_e], at the nestings of the argumen
 \end{aligned}
 ++++
 
-The map of a data type latexmath:[E] is the recursor of the grade and of the ownerships latexmath:[{11}^{\mathsf{p}}] of its block on the term, whose motive is, for each type of the block, the type of the resumption of this type at the arguments of the instance, its parameters that vary bound; it asks that every type of the block declare strictly positive each parameter whose argument has a position, a uniform parameter; its branch of each constructor rebuilds the constructor from its fields, each recursive result with the grade of its field: a field without position itself, a field whose nesting latexmath:[\lambda_b] has a position and which nests no type of the block latexmath:[\mathcal{D}_E] of latexmath:[E] its resumption at it, a recursive field its recursive result, its type having the nestings of the arguments of the instance, and a nested field, whose type is an instance of a codata type none of whose destructors is recursive or nested, the corecursor of this type from the empty state of each type of its block, latexmath:[\bar\Theta_\varepsilon], that resumes the field at the positions of the parameters and reads its recursive result, a term of the xref:./13-liftings.adoc[lifting] of its type, at the positions of the block, written latexmath:[\mathsf{resume}^{\lambda_b}_r(y_b \mid z_b,\ \dots)].
-The nesting latexmath:[\lambda_b] of the field latexmath:[b] of the type latexmath:[A_b] is latexmath:[\mathsf{nest}_{\Lambda_b}(A_b)], where latexmath:[\Lambda_b] gives the position latexmath:[\mathsf{map}_\mu(\bar\lambda)] to each type of the block of latexmath:[E], and to each parameter of the block, the parameters of latexmath:[E'] included, the nesting of the argument of latexmath:[E] in latexmath:[\bar\lambda]; the four cases of a field are disjoint, the second one asking, as the rule latexmath:[(\mathsf{fields}_\Pi)] does, that the type of the field nest no type of the block:
+The map of a data type latexmath:[E] is the recursor of the grade and of the ownerships latexmath:[{11}^{\mathsf{p}}] of its block on the term, whose motive is, for each type of the block, the type of the resumption of this type at the arguments of the instance, its parameters that vary bound.
+It asks that every type of the block latexmath:[\mathcal{D}_E] of latexmath:[E] declare strictly positive each parameter whose argument has a position, a uniform parameter that occurs in the types of the fields only at its positions, and that no field of a constructor of the block be nested, at any instance of its sort and grade variables.
+Its branch of each constructor rebuilds the constructor from its fields, each recursive result with the grade of its field: a field without position itself, a field whose nesting latexmath:[\lambda_b] has a position and which is not recursive its resumption at it, and a recursive field its recursive result, the type of the field having the nestings of the arguments of the instance.
+The nesting latexmath:[\lambda_b] of the field latexmath:[b] of the type latexmath:[A_b] is read at the nestings latexmath:[\bar\lambda] of the arguments of the parameters, and without position at the types of the block.
+A data type of a block with a nested field has no map: to rebuild such a field, the map would need a term that reads the field and its recursive result together, which this RFC does not give:
 
 [latexmath]
 ++++
@@ -518,38 +520,27 @@ The nesting latexmath:[\lambda_b] of the field latexmath:[b] of the type latexma
 & \qquad T_{E'} = E'.\{\bar s';\ \bar l';\ \bar p'\}\ (\bar a_{\mathsf{u}},\ \bar x) \text{ for each type } E' \text{ of } \mathcal{D}_E \\
 & \qquad \text{each type } E' \text{ of } \mathcal{D}_E \text{ declares strictly positive} \\
 & \qquad \quad \text{each parameter whose argument has a position in } \bar\lambda \\
+& \qquad \forall \bar s'',\ \bar p'' \text{ as many as } \bar s',\ \bar p'. \\
+& \qquad \quad \forall A \text{ the type of a field of a constructor of } \mathcal{D}_E \text{ at } \bar s'',\ \bar p''. \\
+& \qquad \qquad \mathsf{nest}_{\mathcal{D}_E}(A) = \bot \text{ or } \mathsf{rec}_{\mathcal{D}_E}(A) \ne \bot \\
 & \qquad \bar C \text{ gives each type } E' \text{ of } \mathcal{D}_E \text{ the motive} \\
 & \qquad \quad (\bar x,\ z).\, \mathsf{goal}^{(\bar\lambda)}_{\bar\Theta;\ r}(T_{E'} : \kappa) \\
 & \qquad \bar u \text{ gives each constructor } c : \Theta_c : \bar\kappa_c \text{ of each type } E' \text{ of } \mathcal{D}_E \text{ the branch} \\
 & \qquad \quad (\bar x;\ \bar y;\ \bar z \mathrel{▶} \bar e).\, (\mathsf{goal}^{(\bar\lambda)}_{\bar\Theta;\ r}(T_{E'} : \kappa)).c(\bar w) \\
 & \qquad \quad \text{where} \\
-& \qquad \qquad \bar e \text{ are the grades of the recursive and the nested fields of } \Theta_c \\
-& \qquad \qquad w_b = y_b \text{ if } \lambda_b = \bot \\
-& \qquad \qquad w_b = \mathsf{resume}^{\lambda_b}_r(y_b,\ A_b : \kappa,\ \bar\Theta,\ \bar g) \text{ if } \lambda_b \ne \bot \text{ and } \mathsf{nest}_{\mathcal{D}_E}(A_b) = \bot \\
-& \qquad \qquad w_b = z_b \text{ if } \mathsf{rec}_{\mathcal{D}_E}(A_b) \ne \bot \text{, with } z_b \text{ its recursive result} \\
-& \qquad \qquad \quad \text{and } \mathsf{nest}_{\Delta \mapsto \mathsf{given}(\bar\lambda)}(A_b) = \mathsf{given}(\lambda_b) \\
-& \qquad \qquad {=} \text{ if } \mathsf{rec}_{\mathcal{D}_E}(A_b) = \bot \text{ and } \mathsf{nest}_{\mathcal{D}_E}(A_b) \ne \bot \\
+& \qquad \qquad \bar e \text{ are the grades of the recursive fields of } \Theta_c \\
+& \qquad \qquad w_b = y_b \text{ if } \lambda_b = \bot \text{ and } \mathsf{rec}_{\mathcal{D}_E}(A_b) = \bot \\
+& \qquad \qquad {=} \text{ if } \lambda_b \ne \bot \text{ and } \mathsf{rec}_{\mathcal{D}_E}(A_b) = \bot \\
 & \qquad \qquad \quad w_b \\
-& \qquad \qquad \quad \mathsf{resume}^{\lambda_b}_r(y_b \mid z_b,\ A_b : \kappa,\ \bar\Theta,\ \bar g) \\[1em]
-& \mathsf{resume}^{\mathsf{map}_\mu(\bar\lambda)}_r(t \mid u,\ T : \kappa,\ \bar\Theta,\ \bar g) = u &&(\mathsf{map}_{\lambda|}) \\
-& {=} \text{ if} \\
-& \quad \mathsf{resume}^{(\bar\lambda')}_r(t \mid u,\ A : \kappa,\ \bar\Theta,\ \bar g) \\
-& \quad \mathsf{corec}_{{11}^{\mathsf{p}}}\ \mathsf{goal}^{(\bar\lambda')}_{\bar\Theta;\ r}(A : \kappa)\ \mathsf{from}\ ()\ \mathsf{return}\ \bar\Theta_\varepsilon\ \mathsf{with}\ \bar g' \\
-& \quad \text{and} \\
-& \qquad (\bar\lambda') \text{ has a position that holds } \mathsf{map}_\mu(\bar\lambda) \\
-& \qquad A = E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is an instance of a codata type of } \Sigma \\
-& \qquad \text{no destructor of } E \text{ is recursive or nested} \\
-& \qquad \bar g' \text{ gives each destructor } e : (\Theta_e : \bar\kappa_e \vdash B_e : \kappa_e \mathrel{◀} \psi_e) \text{ of } E \\
-& \qquad \quad \text{after the destructors } \bar d_e \text{ the branch} \\
-& \qquad \quad (\bar x;\ ;\ \bar z).\, \mathsf{resume}^{\lambda_e}_r(t_e \mid u_e,\ T_e : \kappa,\ \bar\Theta,\ \bar g) \\
-& \qquad \quad \text{where} \\
-& \qquad \qquad t_e = t.((\mathsf{pos}^{(\mathsf{given}(\bar\lambda'))}_{\bar\Theta;\ r}(A : \kappa)).e)(\bar z) \\
-& \qquad \qquad u_e \text{ is the observation of } u \text{ by the destructor of the lifting that lifts } e \\
-& \qquad \qquad T_e = B_e[\bar a / \Delta,\ t.A / \bar d_e,\ \bar z / \bar x_e] \\
-& \qquad \qquad \lambda_e = \mathsf{nest}_{\Delta \mapsto \bar\lambda'}(B_e) \\
-& \qquad \bar g' \text{ gives each destructor of the other types of the block of } E \\
-& \qquad \quad \text{the branch } (\bar x;\ ;\ \bar z).\, t \\[1em]
-& \mathsf{resume}^\lambda_r(t \mid u,\ A : \kappa,\ \bar\Theta,\ \bar g) = \mathsf{resume}^\lambda_r(t,\ A : \kappa,\ \bar\Theta,\ \bar g) \text{ otherwise}
+& \qquad \qquad \quad \mathsf{resume}^{\lambda_b}_r(y_b,\ A_b[(\bar a_{\mathsf{u}},\ \bar x) / \Delta] : \kappa,\ \bar\Theta,\ \bar g) \\
+& \qquad \qquad w_b = z_b \text{ if } \mathsf{rec}_{\mathcal{D}_E}(A_b) \ne \bot \text{, with } z_b \text{ its recursive result} \\
+& \qquad \qquad \lambda_b = \mathsf{nest}_{\Delta \mapsto \bar\lambda}(A_b) \\
+& \qquad \quad \text{and} \\
+& \qquad \qquad \mathsf{rec}_{\mathcal{D}_E}(A_b) \ne \bot \implies \lambda_b = (\bar\lambda) \\
+& \qquad \qquad \forall Y \in \Delta. \\
+& \qquad \qquad \quad \text{⟹} \\
+& \qquad \qquad \qquad (\Delta \mapsto \bar\lambda)(Y) \ne \bot \\
+& \qquad \qquad \qquad Y \text{ occurs in each } A_b \text{ only at its positions in } \mathsf{nest}_{\{Y\}}(A_b)
 \end{aligned}
 ++++
 
