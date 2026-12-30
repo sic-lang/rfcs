@@ -511,7 +511,7 @@ The map of a data type latexmath:[E] is the recursor of the grade and of the own
 It asks that every type of the block latexmath:[\mathcal{D}_E] of latexmath:[E] declare strictly positive each parameter whose argument has a position, a uniform parameter that occurs in the types of the fields only at its positions, and that no field of a constructor of the block be nested, at any instance of its sort and grade variables.
 Its branch of each constructor rebuilds the constructor from its fields, each recursive result with the grade of its field: a field without position itself, a field whose nesting latexmath:[\lambda_b] has a position and which is not recursive its resumption at it, and a recursive field its recursive result, the type of the field having the nestings of the arguments of the instance.
 The nesting latexmath:[\lambda_b] of the field latexmath:[b] of the type latexmath:[A_b] is read at the nestings latexmath:[\bar\lambda] of the arguments of the parameters, and without position at the types of the block.
-A data type of a block with a nested field has no map: to rebuild such a field, the map would need a term that reads the field and its recursive result together, which this RFC does not give:
+A data type of a block with a nested field has no map: to rebuild such a field, the map would need a term that reads the field and its recursive result together, which this RFC does not give; https://github.com/sic-lang/rfcs/issues/179[#179] tracks it:
 
 [latexmath]
 ++++
