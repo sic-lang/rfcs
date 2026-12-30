@@ -82,8 +82,7 @@ The total multiplicity of a grade, which counts its uses in total, is its other 
 [latexmath]
 ++++
 \begin{aligned}
-& \mathsf{total}(\langle \pi_1, \pi_2 \rangle) = \pi_2 &&(\mathsf{total}_p) \\[1em]
-& \beta \mathrel{::=} \mathsf{run} \mid \mathsf{total} &&(\mathsf{syntax}_\beta)
+& \mathsf{total}(\langle \pi_1, \pi_2 \rangle) = \pi_2 &&(\mathsf{total}_p)
 \end{aligned}
 ++++
 
