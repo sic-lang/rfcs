@@ -247,7 +247,7 @@ The element of a destructor is read from the destructor that the lifting lifts, 
 \end{aligned}
 ++++
 
-The shape latexmath:[{\mathsf{shape}_{\Sigma; m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') = \Xi;\ \pi}] of the lifting of the type latexmath:[D] at the instance latexmath:[\bar s'], latexmath:[\bar p'], at the shapes latexmath:[\bar\lambda'] of its parameters, latexmath:[\bot] for a parameter that is not lifted, is read in the last entry of latexmath:[\Sigma] that declares the lifting of latexmath:[D] at the parameters lifted: it is the shape of the destructors of latexmath:[D] at this instance, where each parameter lifted has its shape, in the last entry before the lifting that declares a codata type latexmath:[D] and as many sort and grade variables as latexmath:[\bar s'] and latexmath:[\bar p'], with the factor latexmath:[{00}^{\mathsf{p}}] when the lifting has no destructor.
+The shape latexmath:[{\mathsf{shape}_{\Sigma; m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') = \Xi;\ \pi}] of the lifting of the type latexmath:[D] at the instance latexmath:[\bar s'], latexmath:[\bar p'], at the shapes latexmath:[\bar\lambda'] of its parameters, latexmath:[\bot] for a parameter that is not lifted, is read at the last entry of latexmath:[\Sigma] that is a type declaration whose only type has the name latexmath:[D^{\Pi'}] of the lifting of latexmath:[D] at the parameters lifted latexmath:[\Pi'], which is this lifting in a well-formed signature: it is the shape of the destructors of latexmath:[D] at this instance, where each parameter lifted has its shape, in the last entry before the lifting that declares a codata type latexmath:[D] and as many sort and grade variables as latexmath:[\bar s'] and latexmath:[\bar p'], with the factor latexmath:[{00}^{\mathsf{p}}] when the lifting has no destructor.
 The result of a destructor of a lifting is a motive, an instance of the lifting itself, whose shape is the back-reference latexmath:[\mathsf{self}], or an instance of a lifting that the signature declares before it, since the signature xref:./13-liftings.adoc#signatures[declares its liftings in order], so that the shape of a lifting reads, for the shapes of the results of its destructors, only the entries before it, without a bound on the depth, and it reads the declaration of the type lifted and its cases in these entries too, which a well-formed signature declares before the lifting, so that the shape of a lifting does not depend on the entries after it, which a signature with more entries adds.
 The shape is a function on the syntax, which the erasure computes in the mode latexmath:[{11}^{\mathsf{m}}] on the axis latexmath:[\mathsf{run}], and an instance of a lifting that the signature does not declare has none:
 
@@ -260,7 +260,7 @@ The shape is a function on the syntax, which the erasure computes in the mode la
 & \quad \Xi;\ \pi \\
 & \quad \text{if} \\
 & \qquad \text{and} \\
-& \qquad \quad \mathcal{E} = \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \text{ for some } \mathcal{D}' \text{ and } \bar d'' \\
+& \qquad \quad \mathcal{E} \text{ is a type declaration whose only type is named } D^{\Pi'} \\
 & \qquad \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\
 & \qquad \qquad \mathsf{where} \\
 & \qquad \qquad \quad \dots;\ D \oplus \Pi \mathrel{≔} \bar d;\ \dots \\
@@ -274,7 +274,7 @@ The shape is a function on the syntax, which the erasure computes in the mode la
 & {=} \\
 & \quad \mathsf{shape}_{(\Sigma,\ \mathcal{E}); m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \\
 & \quad \mathsf{shape}_{\Sigma; m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \\
-& \quad \text{if } \mathcal{E} \text{ is not a lifting of } D \text{ at } \Pi' \\
+& \quad \text{if } \mathcal{E} \text{ is not a type declaration whose only type is named } D^{\Pi'} \\
 & \mathsf{shape}_{(\Sigma,\ \mathcal{E}); m; \beta}(D.\{\bar s';\ \bar p'\},\ \bar\lambda') \text{ is not defined otherwise}
 \end{aligned}
 ++++
