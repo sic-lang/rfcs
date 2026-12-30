@@ -15,7 +15,7 @@ The xref:./08-syntax.adoc#fields-of-a-block[nesting] of each field, which its de
 === Types of the Results
 
 The relation latexmath:[{\Sigma \vdash \Theta \uparrow_{\bar\lambda} = \Theta^{\uparrow} \mathrel{\triangleright} \bar\pi}] reads: the recursive results latexmath:[\Theta^{\uparrow}] are those of the fields latexmath:[\Theta], whose nestings are latexmath:[\bar\lambda], a variable latexmath:[y] with its type for each field whose nesting has a position, in order, and latexmath:[\bar\pi] are their factors, one for each result, in the same order, which multiply the uses of the scope by each use of the result.
-A field without position has no result; the result of a recursive field latexmath:[x], whose position holds the type latexmath:[D] of the block lifted, has the motive of latexmath:[D] at the arguments that vary of this instance and at the field, and the factor latexmath:[{11}^{\mathsf{p}}], since it runs the recursor once, on the field; the result of a nested field latexmath:[{x : A}] has the type latexmath:[A] xref:./13-liftings.adoc#types[lifted] at the field, and the factor that the lifting gives it:
+A field without position has no result; the result of a recursive field latexmath:[x], whose position holds the type latexmath:[D] of the block lifted, has the motive of latexmath:[D] at the arguments that vary of this instance and at the field, and the factor latexmath:[{11}^{\mathsf{p}}], since it is the recursor on the field, a use of which uses the scope within the bound of one use of the recursor; the result of a nested field latexmath:[{x : A}] has the type latexmath:[A] xref:./13-liftings.adoc#types[lifted] at the field, and the factor that the lifting gives it:
 
 [latexmath]
 ++++
