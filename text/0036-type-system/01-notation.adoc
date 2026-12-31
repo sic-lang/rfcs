@@ -62,6 +62,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[Z] |Skeletons of the data types
 |latexmath:[{\Xi, \Upsilon}] |Shapes of the nested fields and of their results
 |latexmath:[\mathcal{K}] |Marks of the strict positivity, latexmath:[\mathsf{flat}] or latexmath:[\mathsf{maps}], the declared types of a signature through which a type is read strictly positive in a parameter
+|latexmath:[\mathcal{R}] |Rules of the judgments
 |latexmath:[{\rho, \varrho, \varpi}] |Multiplicities at run time, latexmath:[\rho] being that of a recursor or of a case of a resumption through a map, latexmath:[\varrho] the requirement of an entry, and latexmath:[\varpi] the value of an ownership on an axis or the weight of the evaluation
 |latexmath:[\varphi] |Ownerships of the variables of a scope, one grade per variable whose telescope is empty, and the ownerships latexmath:[\varphi_\Sigma] of the constants of a signature
 |latexmath:[L] |Families of sets of pairs of multiplicities, one set per axis of the grades

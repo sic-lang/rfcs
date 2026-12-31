@@ -115,8 +115,7 @@ It is built within the depth latexmath:[k] of the number of the types of the blo
 ++++
 
 In the skeleton of a constructor latexmath:[{c : \Theta : \bar\kappa}], latexmath:[Z_b] is latexmath:[\mathsf{skeleton}^n(D')] when the element latexmath:[b] of latexmath:[\mathsf{rec}_{\mathcal{D}}(\Theta)], defined with the xref:./08-syntax.adoc#fields-of-a-block[fields of a block], is a type latexmath:[D'] of the block, and latexmath:[\square] when it is latexmath:[\bot].
-When the constant declarations of the signature have a meaning, the depth is reached only on a type without closed term: a closed term of a type then gives closed terms to the recursive fields of one of its constructors, and so on along paths that all end, while a type of the block that came twice along a path of the skeleton, each type of which has one constructor, would give a path without end.
-A constant declaration without meaning may give a closed term to a type on which the depth is reached.
+The depth ends the construction on a type that comes back below itself along the recursive fields of constructors that are each the only one of their type.
 
 === Shapes
 

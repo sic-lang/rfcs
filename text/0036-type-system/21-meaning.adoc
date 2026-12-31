@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the meaning of the judgments of the typing, with the interpretation of the constant declarations, the equality of the canonical terms of the sorts and their relations of run time, and its properties.
-It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels], the xref:./07-sorts.adoc[sorts], the xref:./08-syntax.adoc[syntax], with the nesting, the parameters themselves and the cases, the xref:./09-substitution.adoc[substitution], the xref:./11-grade-sets.adoc[sets of grades], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings], the xref:./14-recursive-results.adoc#maps[maps] of the declared types, the xref:./15-typing.adoc[typing], the xref:./16-reduction.adoc[reduction], the xref:./19-erasure.adoc[erasure] and the xref:./20-evaluation.adoc[evaluation].
+It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels], the xref:./07-sorts.adoc[sorts], the xref:./08-syntax.adoc[syntax], with the nesting, the parameters themselves and the cases, the xref:./09-substitution.adoc[substitution], the xref:./11-grade-sets.adoc[sets of grades], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings], the xref:./14-recursive-results.adoc#maps[maps] of the declared types and the xref:./14-recursive-results.adoc#skeletons[skeletons] of the data types, the xref:./15-typing.adoc[typing], the xref:./16-reduction.adoc[reduction], the xref:./19-erasure.adoc[erasure] and the xref:./20-evaluation.adoc[evaluation].
 
 The judgments mean what the meaning explanations of Martin-Löf type theory say of them, as https://www.cse.chalmers.se/research/group/logic/book/book.pdf[Nordström&#44; Petersson and Smith] present them (chapter 4): a judgment is true when its terms compute as it says.
 Like the typing, no rule of which has a premise of the usage or of the ownership, the meaning of the judgments asks nothing of the usage or of the ownership of a term, and it ignores the modes.
@@ -1245,7 +1245,7 @@ A judgment in a context requires the context to be meaningful, and holds under e
 === Telescopes in a Sort
 
 Two closed telescopes are equal in a sort latexmath:[\kappa] when their first entries have the same grade latexmath:[p] and the same requirement latexmath:[r], as the rule latexmath:[(\mathsf{tel}_{\kappa,\equiv})] gives them, their first types are equal types of a sort that latexmath:[\kappa] bounds, a universe when run time uses the entry, as the rules latexmath:[{(\mathsf{tel}_{\kappa,})}] and latexmath:[(\mathsf{tel}_{\kappa,\equiv})] check, and the rest of them are equal for every pair of equal terms of these types.
-The condition on run time then holds for both sides, so that the equality stays symmetric, and the grades latexmath:[q_1] and latexmath:[q_2], which the meaning does not read, may differ.
+The condition on run time then holds for both sides, and the grades latexmath:[q_1] and latexmath:[q_2], which the meaning does not read, may differ.
 Two closed telescopes are equal in the sorts latexmath:[\bar\kappa] below the level latexmath:[l], one sort for each entry, when the types of each entry are equal types of its sort itself, as the rule latexmath:[(\mathsf{tel}_{\bar\kappa,})] checks a telescope in these sorts, on the same condition: the arguments of a destructor are read so, at the sorts that it records.
 Two telescopes are equal in a sort, or in the sorts latexmath:[\bar\kappa] below a level, in a context when their instances by equal closed substitutions of the context are, and a telescope lives in a sort, or in these sorts, when it is equal to itself in it, or in them:
 
@@ -1902,6 +1902,16 @@ The positions of a well-formed signature are independent and placed, since the x
 
 The formulas that read the equality of two types rest on the properties of the structural equality: latexmath:[(\vDash_{\mathsf{type}\equiv})] gives two equal closed types the same equality of terms by latexmath:[(\mathsf{struct}.\mathsf{eq})], and the same relation of run time by latexmath:[(\mathsf{struct}.\circledR)] in a program in which both have one, which latexmath:[(\mathsf{ty}_U)] gives two equal terms of a universe in every program, and the equality of the terms of a universe is a partial equivalence relation by latexmath:[(\mathsf{per}_{\mathsf{struct}}.\mathsf{symm})] and latexmath:[(\mathsf{per}_{\mathsf{struct}}.\mathsf{trans})].
 
+The equality of two closed telescopes, in a sort or in one sort for each entry, is symmetric, since the equality of the types and that of the terms of their entries are, and since both telescopes have the same grades, so that run time uses an entry of both or of neither:
+
+[latexmath]
+++++
+\begin{aligned}
+& \Sigma \vDash \Theta_1 \equiv \Theta_2 : \kappa \implies \Sigma \vDash \Theta_2 \equiv \Theta_1 : \kappa &&({\vDash}\mathsf{tel}_\kappa.\mathsf{symm}) \\[1em]
+& \Sigma \vDash \Theta_1 \equiv \Theta_2 : \bar\kappa \le l \implies \Sigma \vDash \Theta_2 \equiv \Theta_1 : \bar\kappa \le l &&({\vDash}\mathsf{tel}_{\bar\kappa}.\mathsf{symm})
+\end{aligned}
+++++
+
 The two types that a xref:./15-typing.adoc#terms[projection] equates are structurally equal when the two instances of a declared type that its proof equates are, at its direction in the typing: at two closed instances latexmath:[T_1] and latexmath:[T_2] of a type latexmath:[D_j] that latexmath:[\mathsf{struct}(U_n)] relates, the types of a field at equal terms latexmath:[\bar b_1] and latexmath:[\bar b_2] of the fields before it are structurally equal, and so are the types of an argument of a destructor at equal terms of the arguments before it, at the second instance and at the first, and its results at equal arguments, at the first instance and at the second, the destructors before it observing at the two instances two equal terms latexmath:[u_1] and latexmath:[u_2].
 The structural equality is that of the sort that the declaration records at the first instance, whose level has the same value at the second.
 As in the rules latexmath:[(\mathsf{proj}_c)], latexmath:[(\mathsf{proj}_{d.i})] and latexmath:[(\mathsf{proj}_d)] of the typing, latexmath:[A_{ki}] is the type of the entry latexmath:[i] of the telescope latexmath:[\Theta_k], latexmath:[\kappa_{ki}] the sort of latexmath:[\bar\kappa_k] for this entry and latexmath:[\Theta_{k<i}] the entries before it:
@@ -2112,5 +2122,53 @@ The equality of the canonical terms of a data type relates its constructors alon
 & \qquad \Sigma;\ \varepsilon \vdash t : A \\
 & \qquad A[\eta] \Downarrow \kappa \\
 & \quad \text{not } t[\eta] \Downarrow T.c(\bar t)
+\end{aligned}
+++++
+
+A type or a proposition without constructor has no closed term, which is the consistency of the typing: under an interpretation that interprets its signature, the type of a term in the empty context computes, at no assignment of its level variables, to an instance of a data type without constructor, whether this instance is a type of a universe or a proposition, and whatever the constructors of the other types of its block.
+Every interpretation interprets a signature without constant declaration, in which an instance of a data type without constructor is then the type of no term in the empty context, without a hypothesis on an interpretation:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{consistent}_\iota) \\
+& \quad \text{and} \\
+& \qquad \iota \text{ interprets } \Sigma \\
+& \qquad \Sigma;\ \varepsilon \vdash t : A \\
+& \qquad D \text{ is a data type of } \Sigma \\
+& \qquad D \text{ has no constructor} \\
+& \quad \text{not } A[\eta] \Downarrow D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \\[1em]
+& \text{⟹} &&(\mathsf{consistent}_\Sigma) \\
+& \quad \text{and} \\
+& \qquad \Sigma \text{ has no constant declaration} \\
+& \qquad D \text{ is a data type of } \Sigma \\
+& \qquad D \text{ has no constructor} \\
+& \quad \text{not } \Sigma;\ \varepsilon \vdash t : D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a
+\end{aligned}
+++++
+
+The depth within which the xref:./14-recursive-results.adoc#skeletons[skeleton] of a data type is built, the number latexmath:[k] of the types of its block, is never reached on a type with a closed term, in the meaning: a path of latexmath:[n] steps along which this skeleton unfolds, each from a type to the type of a recursive field of its only constructor, has fewer steps than this depth.
+A closed term of a type gives closed terms to the recursive fields of one of its constructors, and so on along paths that all end, while a type of the block that came twice along a path of the skeleton would give a path without end.
+The term is one of the meaning: a constant declaration without meaning may give a closed term to a type on which the depth is reached:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{depth}_{\mathsf{skeleton}}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \mathcal{D} \in \Sigma \text{ is a block of data types} \\
+& \qquad \Phi \text{ is the constraint of } \mathcal{D} \text{ and } \Delta \text{ its parameters} \\
+& \qquad D_1, \dots, D_k \text{ are the types of } \mathcal{D} \text{, of constructors } \bar c_1, \dots, \bar c_k \\
+& \qquad \Sigma \vDash \mathcal{D} \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad (\bar a,\ \bar a) \in \mathsf{eq}(\Delta[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p]) \\
+& \qquad T = D_{j_0}.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance} \\
+& \qquad \Sigma \vDash t : T \\
+& \qquad \forall i < n.\ \exists c,\ \Theta,\ \bar\kappa. \\
+& \qquad \quad \text{and} \\
+& \qquad \qquad \bar c_{j_i} = (c : \Theta : \bar\kappa) \\
+& \qquad \qquad D_{j_{i + 1}} \text{ is an element of } \mathsf{rec}_{\mathcal{D}}(\Theta[\bar s' / \bar s,\ \bar p' / \bar p]) \\
+& \quad n < k
 \end{aligned}
 ++++
