@@ -239,10 +239,12 @@ Below a recursor, an observation or a cast, the premises of the step of the part
 \end{aligned}
 ++++
 
-The form of the rules limits the steps of which this property speaks in two ways, at every type, since an equal type changes no part of the term:
+The form of the rules limits in two ways the steps at the head of a term of which this property speaks, at every type, since an equal type changes no part of the term:
 
-* A constructor that is eliminated or cast, and an observation of a corecursor or of a cast, carry in the rules the instance of the recursor, of the corecursor or of the cast, which the step does not read: the property says nothing of a step of a term that carries another instance there, even an equal one.
-* The rule latexmath:[(\mathsf{transp}_d)] writes one sort latexmath:[U_l] for the type of the cast that is observed and for the sort of its motive, since the types of the arguments and of the result of the observation hold the cast, while the step latexmath:[(\mathsf{transp}_{d\longrightarrow})] accepts two equal levels latexmath:[l'] and latexmath:[l]: the property says nothing of the observation of a cast whose two sorts are written differently.
-The rule latexmath:[(\mathsf{transp}_c)] writes one sort too, but its types do not hold the cast, so that the property holds of the cast of a constructor at two equal levels written differently.
+* The rules that compute a recursor or a cast on a constructor, or an observation of a corecursor or of a cast, write the constructor or the observation at the instance of the recursor, of the corecursor or of the cast, which the step does not read: the property says nothing of such a step when the term carries another instance there, even an equal one.
+* The rule latexmath:[(\mathsf{transp}_d)] writes one sort latexmath:[U_l] for the type of the cast that is observed and for the sort of its motive, since the types of the arguments and of the result of the observation hold the cast, while the step latexmath:[(\mathsf{transp}_{d\longrightarrow})] accepts two equal levels latexmath:[l'] and latexmath:[l]: the property says nothing of this step when the two sorts of the cast are written differently.
+The rule latexmath:[(\mathsf{transp}_c)] writes one sort too, but its types do not hold the cast, so that the property holds of the step latexmath:[(\mathsf{transp}_{c\longrightarrow})] at two equal levels written differently.
+
+A step below a recursor, an observation or a cast has neither limit of its own: only the step of its part may have one.
 
 The property gives the reduct a type only under these premises: the reduction claims nothing of the types of the terms that a step gives, nor that the typing of a term gives the premises of its steps.
