@@ -2147,7 +2147,7 @@ Every interpretation interprets a signature without constant declaration, in whi
 \end{aligned}
 ++++
 
-The depth within which the xref:./14-recursive-results.adoc#skeletons[skeleton] of a data type is built, the number latexmath:[k] of the types of its block, is never reached on a type with a closed term, in the meaning: a path of latexmath:[n] types along which this skeleton unfolds, from each type to the type of a recursive field of its only constructor, has fewer steps than this depth.
+The depth within which the xref:./14-recursive-results.adoc#skeletons[skeleton] of a data type is built, the number latexmath:[k] of the types of its block, is never reached on a type with a closed term, in the meaning: a path of latexmath:[n] steps along which this skeleton unfolds, each from a type to the type of a recursive field of its only constructor, has fewer steps than this depth.
 A closed term of a type gives closed terms to the recursive fields of one of its constructors, and so on along paths that all end, while a type of the block that came twice along a path of the skeleton would give a path without end.
 The term is one of the meaning: a constant declaration without meaning may give a closed term to a type on which the depth is reached:
 
