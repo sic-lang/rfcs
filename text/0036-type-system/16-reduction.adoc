@@ -213,7 +213,8 @@ Below a recursor, an observation or a cast, the premises of the step of the part
 & \qquad \text{and} \\
 & \qquad \quad \Sigma;\ \Gamma \vdash B \equiv A \\
 & \qquad \quad \mathcal{R} \text{ is the rule of the step of } t \\
-& \qquad \quad t : B \text{ is the first term of the conclusion of } \mathcal{R} \text{ in } \Sigma;\ \Gamma \text{, with its type} \\
+& \qquad \quad t \text{ is the first term of the conclusion of } \mathcal{R} \text{ in } \Sigma;\ \Gamma \\
+& \qquad \quad B \text{ is the type of this conclusion} \\
 & \qquad \quad \text{the premises of } \mathcal{R} \text{ hold, with} \\
 & \qquad \qquad \mathsf{premises}_{\Sigma;\ \Gamma}(t_1 : A_1) \\
 & \qquad \qquad \text{in place of} \\
