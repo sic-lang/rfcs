@@ -197,11 +197,11 @@ In a signature whose names are xref:./08-syntax.adoc[distinct], as those of a we
 \end{aligned}
 ++++
 
-The two terms of a step are equal terms, at the type of the conclusion of the rule of the xref:./15-typing.adoc#equal-terms[equal terms] that the step follows, when the premises of this rule hold.
+The two terms of a step are equal terms, at the type of the conclusion of the rule of the xref:./15-typing.adoc#equal-terms[equal terms] that the step follows and at every type equal to it, when the premises of this rule hold.
 A step at the head of a term follows the rule that computes this head, latexmath:[(\mathsf{transp}_\mathsf{same})] for the step between two sorts, and a step below a recursor, an observation or a cast follows the rule that equates two recursors, two observations or two transports.
 A step asks only for what it reads, so that its rule has premises that the step does not give: its judgments of the typing, and conditions such as the constraint latexmath:[\Phi] of the declaration, the declaration of the prelude for a corecursor, or that the motives of a recursor are propositions on a block of propositions that has a constructor.
 
-The premises of the step of a term latexmath:[t] at the type latexmath:[A], written latexmath:[{\mathsf{premises}_{\Sigma;\ \Gamma}(t : A)}], are those of the rule whose conclusion gives latexmath:[t], as its first term, the type latexmath:[A].
+The premises of the step of a term latexmath:[t] at the type latexmath:[A], written latexmath:[{\mathsf{premises}_{\Sigma;\ \Gamma}(t : A)}], are those of the rule whose conclusion gives latexmath:[t], as its first term, the type latexmath:[A] or a type equal to it.
 Below a recursor, an observation or a cast, the premises of the step of the part that steps, at the type at which the rule equates it, stand for the premise that equates this part with its reduct, and the other parts, which the step keeps, are equal to themselves:
 
 [latexmath]
@@ -209,14 +209,16 @@ Below a recursor, an observation or a cast, the premises of the step of the part
 \begin{aligned}
 & \text{⟺} &&(\mathsf{premises}_{\longrightarrow}) \\
 & \quad \mathsf{premises}_{\Sigma;\ \Gamma}(t : A) \\
-& \quad \text{and} \\
-& \qquad \mathcal{R} \text{ is the rule of the step of } t \\
-& \qquad t : A \text{ is the first term of the conclusion of } \mathcal{R} \text{ in } \Sigma;\ \Gamma \text{, with its type} \\
-& \qquad \text{the premises of } \mathcal{R} \text{ hold, with} \\
-& \qquad \quad \mathsf{premises}_{\Sigma;\ \Gamma}(t_1 : B) \\
-& \qquad \quad \text{in place of} \\
-& \qquad \qquad \Sigma;\ \Gamma \vdash t_1 \equiv t_2 : B \\
-& \qquad \quad \text{for the part } t_1 \text{ of } t \text{ that steps to } t_2 \\
+& \quad \exists B. \\
+& \qquad \text{and} \\
+& \qquad \quad \Sigma;\ \Gamma \vdash B \equiv A \\
+& \qquad \quad \mathcal{R} \text{ is the rule of the step of } t \\
+& \qquad \quad t : B \text{ is the first term of the conclusion of } \mathcal{R} \text{ in } \Sigma;\ \Gamma \text{, with its type} \\
+& \qquad \quad \text{the premises of } \mathcal{R} \text{ hold, with} \\
+& \qquad \qquad \mathsf{premises}_{\Sigma;\ \Gamma}(t_1 : A_1) \\
+& \qquad \qquad \text{in place of} \\
+& \qquad \qquad \quad \Sigma;\ \Gamma \vdash t_1 \equiv t_2 : A_1 \\
+& \qquad \qquad \text{for the part } t_1 \text{ of } t \text{ that steps to } t_2 \\
 & \quad \text{where the rule of a step is} \\
 & \qquad (\delta) \text{ for } (\delta_{\longrightarrow}) \\
 & \qquad (\iota) \text{ for } (\iota_{\longrightarrow}) \\
@@ -236,11 +238,10 @@ Below a recursor, an observation or a cast, the premises of the step of the part
 \end{aligned}
 ++++
 
-The form of the rules limits the steps of which this property speaks in three ways:
+The form of the rules limits the steps of which this property speaks in two ways, at every type, since an equal type changes no part of the term:
 
-* A constructor that is eliminated or cast, and an observation of a corecursor or of a cast, carry in the rules the instance of the recursor, of the corecursor or of the cast, which the step does not read: the property says nothing of a step of a term that carries another instance there.
+* A constructor that is eliminated or cast, and an observation of a corecursor or of a cast, carry in the rules the instance of the recursor, of the corecursor or of the cast, which the step does not read: the property says nothing of a step of a term that carries another instance there, even an equal one.
 * The rule latexmath:[(\mathsf{transp}_d)] writes one sort latexmath:[U_l] for the type of the cast that is observed and for the sort of its motive, since the types of the arguments and of the result of the observation hold the cast, while the step latexmath:[(\mathsf{transp}_{d\longrightarrow})] accepts two equal levels latexmath:[l'] and latexmath:[l]: the property says nothing of the observation of a cast whose two sorts are written differently.
 The rule latexmath:[(\mathsf{transp}_c)] writes one sort too, but its types do not hold the cast, so that the property holds of the cast of a constructor at two equal levels written differently.
-* The rule of a step below a recursor, an observation or a cast writes the type of the part that steps, and the premises of the step of this part are taken at this type, while the rule that this step follows gives the part a type of its own: the property says nothing of the step when the two types are equal but written differently.
 
 The property gives the reduct a type only under these premises: the reduction claims nothing of the types of the terms that a step gives, nor that the typing of a term gives the premises of its steps.
