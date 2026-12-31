@@ -2,14 +2,14 @@
 :stem: latexmath
 
 This annex defines the weak head reduction, its head normal forms and the computation of the closed terms, and their properties.
-It builds on the xref:./01-notation.adoc[notation], on the xref:./04-grades.adoc[grades], on the xref:./06-levels.adoc[levels], by their equality, on the xref:./07-sorts.adoc[sorts], by their qualities, on the xref:./08-syntax.adoc[syntax], on the xref:./09-substitution.adoc#instances-of-the-entries[instances of the entries], on the xref:./12-prelude.adoc#positions[resumption] of the positions, on the xref:./13-liftings.adoc[liftings], by the block lifted that a recursor fixes, on the xref:./14-recursive-results.adoc[recursive results] of the terms of the fields of a constructor and on the xref:./15-typing.adoc[typing], by the existence of these results, by the notations of its projections and by the rules of its equal terms, of which every step is an instance.
+It builds on the xref:./01-notation.adoc[notation], on the xref:./04-grades.adoc[grades], on the xref:./06-levels.adoc[levels], by their equality, on the xref:./07-sorts.adoc[sorts], by their qualities, on the xref:./08-syntax.adoc[syntax], on the xref:./09-substitution.adoc#instances-of-the-entries[instances of the entries], on the xref:./12-prelude.adoc#positions[resumption] of the positions, on the xref:./13-liftings.adoc[liftings], by the block lifted that a recursor fixes, on the xref:./14-recursive-results.adoc[recursive results] of the terms of the fields of a constructor and on the xref:./15-typing.adoc[typing], by the existence of these results, by the notations of its projections and by the rules of its equal terms, one of which each step follows.
 
 == Definitions
 
 The judgment latexmath:[{\Sigma \vdash t \longrightarrow u}] reads: in the signature latexmath:[\Sigma], the term latexmath:[t] reduces to latexmath:[u] in one step of weak head reduction.
 The reduction is untyped, and defined on the terms of every scope, with their level variables.
 A step at a constant, a recursor, an observation or a transport asks that the sort that its head carries or records have the quality latexmath:[U]: the typing checks this sort to be the sort of the type of the term, so that the reduction reads on the syntax and the signature alone whether this type is a proposition, and steps no head that marks its term as a proof.
-Every step is an instance of a rule of the xref:./15-typing.adoc#equal-terms[equal terms] of the typing, which the xref:#properties[properties] list.
+Each step follows a rule of the xref:./15-typing.adoc#equal-terms[equal terms] of the typing, by which its two terms are equal when the premises of this rule hold, as the xref:#properties[properties] state.
 
 The reduction unfolds a constant definition to its body at the instance of its variables when the sort that its entry records has the quality latexmath:[U] at this instance; it steps a recursor whose sort latexmath:[\kappa_C] has the quality latexmath:[U], on a constructor applied to the terms of its fields, to the branch of the constructor, the arguments that vary of the instance of the recursor substituted for the xref:./08-syntax.adoc#entries-and-signatures[parameters that vary], the terms for the variables of the fields and their xref:./14-recursive-results.adoc#terms-of-the-results[recursive results] latexmath:[\bar t'] for those of the recursive results, and reduces the term that such a recursor eliminates; the block latexmath:[\mathcal{D}], written as in the xref:./15-typing.adoc#terms[typing], gives the constructor its branch, at the position of the constructor in the block.
 The recursive results are those of the terms of the fields latexmath:[{\Theta''_{hi} = \Theta_{hi}[\bar s'' / \bar s,\ \bar l'' / \bar l,\ \bar p'' / \bar p\][\bar a'' / \Delta\]}] of the constructor at the instance of the recursor, the instance that the constructor carries playing no part, and the recursor fixes the variables of their definitions as in the typing: the block lifted gives each type latexmath:[D_j] its instance latexmath:[{D_j.\{\bar s'';\ \bar l'';\ \bar p''\}\ (\bar a''_{\mathsf{u}},\ \bar x)}] at the variables of the parameters that vary and the motive latexmath:[{(\bar x,\ z).\, C_j}], at the level of latexmath:[\kappa_C], the factor latexmath:[{11}^{\mathsf{p}}] and the ownership latexmath:[\chi], no parameter is lifted, latexmath:[s_C] is the quality of latexmath:[\kappa_C], and latexmath:[r], latexmath:[\varsigma] and latexmath:[\chi] are those of the recursor; the result of the term of a recursive field is the recursor on it, at the instance of the field, which has the uniform arguments of the recursor, and that of the term of a nested field the corecursor of a lifting.
@@ -197,24 +197,49 @@ In a signature whose names are xref:./08-syntax.adoc[distinct], as those of a we
 \end{aligned}
 ++++
 
-Every step is an instance of a rule of the xref:./15-typing.adoc#equal-terms[equal terms]: its two terms are the two sides of the conclusion of the rule, and the premises of the rule that are neither judgments of the typing nor the constraint latexmath:[\Phi] of the declaration, which the typing of its instances asks by the rule latexmath:[(D)], are premises of the step, up to the instance that a constructor or an observation carries, which a step does not read and the rule writes as the instance of its recursor, of its corecursor or of its cast, and up to the level of the type of a cast, which the rules latexmath:[(\mathsf{transp}_c)] and latexmath:[(\mathsf{transp}_d)] write as that of the sort of its motive and the step as an equal one.
-A step below a recursor, an observation or a cast is an instance of the rule that equates two recursors, two observations or two transports, at the step of its part; the step between two sorts is an instance of latexmath:[(\mathsf{transp}_\mathsf{same})], whose premise that the two instances of the motive are equal latexmath:[(U_\equiv)] or latexmath:[(\Omega_\equiv)] gives at equal levels.
-The reduction thus has no step that the equal terms do not give, and claims nothing of the types of the terms that a step gives, which the rules of the equal terms give only with their premises of typing:
+The two terms of a step are equal terms, at the type of the conclusion of the rule of the xref:./15-typing.adoc#equal-terms[equal terms] that the step follows, when the premises of this rule hold.
+A step at the head of a term follows the rule that computes this head, latexmath:[(\mathsf{transp}_\mathsf{same})] for the step between two sorts, and a step below a recursor, an observation or a cast follows the rule that equates two recursors, two observations or two transports.
+A step asks only for what it reads, so that its rule has premises that the step does not give: its judgments of the typing, and conditions such as the constraint latexmath:[\Phi] of the declaration, the declaration of the prelude for a corecursor, or that the motives of a recursor are propositions on a block of propositions that has a constructor.
+
+The premises of the step of a term latexmath:[t] at the type latexmath:[A], written latexmath:[{\mathsf{premises}_{\Sigma;\ \Gamma}(t : A)}], are those of the rule whose conclusion gives latexmath:[t], as its first term, the type latexmath:[A].
+Below a recursor, an observation or a cast, the premises of the step of the part that steps, at the type at which the rule equates it, stand for the premise that equates this part with its reduct, and the other parts, which the step keeps, are equal to themselves:
 
 [latexmath]
 ++++
 \begin{aligned}
-& (\delta_{\longrightarrow}) \text{ is an instance of } (\delta) &&(\mathsf{instance}_{\longrightarrow}) \\
-& (\iota_{\longrightarrow}) \text{ is an instance of } (\iota) \\
-& (\mathsf{rec}_{\longrightarrow}) \text{ is an instance of } (\mathsf{rec}_\equiv) \\
-& (\beta_{\longrightarrow}) \text{ is an instance of } (\beta) \\
-& (d_{\longrightarrow}) \text{ is an instance of } (d_\equiv) \\
-& (\mathsf{transp}_{U\longrightarrow}) \text{ is an instance of } (\mathsf{transp}_U) \\
-& (\mathsf{transp}_{T_1\longrightarrow}) \text{ is an instance of } (\mathsf{transp}_\equiv) \\
-& (\mathsf{transp}_{T_2\longrightarrow}) \text{ is an instance of } (\mathsf{transp}_\equiv) \\
-& (\mathsf{transp}_{u\longrightarrow}) \text{ is an instance of } (\mathsf{transp}_\equiv) \\
-& (\mathsf{transp}_{\kappa\longrightarrow}) \text{ is an instance of } (\mathsf{transp}_\mathsf{same}) \\
-& (\mathsf{transp}_{c\longrightarrow}) \text{ is an instance of } (\mathsf{transp}_c) \\
-& (\mathsf{transp}_{d\longrightarrow}) \text{ is an instance of } (\mathsf{transp}_d)
+& \text{⟺} &&(\mathsf{premises}_{\longrightarrow}) \\
+& \quad \mathsf{premises}_{\Sigma;\ \Gamma}(t : A) \\
+& \quad \text{and} \\
+& \qquad \mathcal{R} \text{ is the rule of the step of } t \\
+& \qquad t : A \text{ is the first term of the conclusion of } \mathcal{R} \text{ in } \Sigma;\ \Gamma \text{, with its type} \\
+& \qquad \text{the premises of } \mathcal{R} \text{ hold, with} \\
+& \qquad \quad \mathsf{premises}_{\Sigma;\ \Gamma}(t_1 : B) \\
+& \qquad \quad \text{in place of} \\
+& \qquad \qquad \Sigma;\ \Gamma \vdash t_1 \equiv t_2 : B \\
+& \qquad \quad \text{for the part } t_1 \text{ of } t \text{ that steps to } t_2 \\
+& \quad \text{where the rule of a step is} \\
+& \qquad (\delta) \text{ for } (\delta_{\longrightarrow}) \\
+& \qquad (\iota) \text{ for } (\iota_{\longrightarrow}) \\
+& \qquad (\mathsf{rec}_\equiv) \text{ for } (\mathsf{rec}_{\longrightarrow}) \\
+& \qquad (\beta) \text{ for } (\beta_{\longrightarrow}) \\
+& \qquad (d_\equiv) \text{ for } (d_{\longrightarrow}) \\
+& \qquad (\mathsf{transp}_U) \text{ for } (\mathsf{transp}_{U\longrightarrow}) \\
+& \qquad (\mathsf{transp}_\equiv) \text{ for } (\mathsf{transp}_{T_1\longrightarrow}),\ (\mathsf{transp}_{T_2\longrightarrow}) \text{ and } (\mathsf{transp}_{u\longrightarrow}) \\
+& \qquad (\mathsf{transp}_\mathsf{same}) \text{ for } (\mathsf{transp}_{\kappa\longrightarrow}) \\
+& \qquad (\mathsf{transp}_c) \text{ for } (\mathsf{transp}_{c\longrightarrow}) \text{, up to } l' = l \\
+& \qquad (\mathsf{transp}_d) \text{ for } (\mathsf{transp}_{d\longrightarrow}) \\[1em]
+& \text{⟹} &&(\mathsf{equal}_{\longrightarrow}) \\
+& \quad \text{and} \\
+& \qquad \Sigma \vdash t \longrightarrow u \\
+& \qquad \mathsf{premises}_{\Sigma;\ \Gamma}(t : A) \\
+& \quad \Sigma;\ \Gamma \vdash t \equiv u : A
 \end{aligned}
 ++++
+
+The form of the rules limits the steps of which this property speaks in two ways:
+
+* A constructor that is eliminated or cast, and an observation of a corecursor or of a cast, carry in the rules the instance of the recursor, of the corecursor or of the cast, which the step does not read: the property says nothing of a step of a term that carries another instance there.
+* The rule latexmath:[(\mathsf{transp}_d)] writes one sort latexmath:[U_l] for the type of the cast that is observed and for the sort of its motive, since the types of the arguments and of the result of the observation hold the cast, while the step latexmath:[(\mathsf{transp}_{d\longrightarrow})] accepts two equal levels latexmath:[l'] and latexmath:[l]: the property says nothing of the observation of a cast whose two sorts are written differently.
+The rule latexmath:[(\mathsf{transp}_c)] writes one sort too, but its types do not hold the cast, so that the property holds of the cast of a constructor at two equal levels written differently.
+
+The property gives the reduct a type only under these premises: the reduction claims nothing of the types of the terms that a step gives, nor that the typing of a term gives the premises of its steps.
