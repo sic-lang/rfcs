@@ -171,7 +171,7 @@ The value latexmath:[\text{↯}] reads no cell, a constructor passes on the read
 \end{gathered}
 ++++
 
-The cells that a run allocates, latexmath:[\mathsf{new}_H(H,\ H')], give each address of a cell of latexmath:[H'] beyond latexmath:[H] the multiplicity of the cell, and every other address latexmath:[0]; a program reads its variables as its usage allows, latexmath:[{\vdash \mathcal{P} \mathrel{▶}}], when each of its bodies, a closed term, does so for the vector latexmath:[0^{\nu}] of no variable; a value holds no closure, latexmath:[{H \vdash \mathsf{data}(\ell)}], when it is latexmath:[\text{↯}] or a constructor whose fields hold no closure, a resumed value holding the closure of its resumption:
+The cells that a run allocates, latexmath:[\mathsf{new}_H(H,\ H')], give each address of a cell of latexmath:[H'] beyond latexmath:[H] the multiplicity of the cell, and every other address latexmath:[0]; a program reads its variables as its usage allows, latexmath:[{\vdash \mathcal{P} \mathrel{▶}}], when each of its bodies, a closed term, does so for the vector latexmath:[0^{\nu}] of no variable; a value holds no closure at a position that run time uses, latexmath:[{H \vdash \mathsf{data}(\ell)}], when it is latexmath:[\text{↯}] or a constructor whose fields of a multiplicity other than latexmath:[0] hold none at such a position, since no run reads a field of the multiplicity latexmath:[0], and a resumed value holds the closure of its resumption:
 
 [latexmath]
 ++++
@@ -185,7 +185,7 @@ The cells that a run allocates, latexmath:[\mathsf{new}_H(H,\ H')], give each ad
 ++++
 \begin{gathered}
 \frac{H(\ell) = \text{↯}}{H \vdash \mathsf{data}(\ell)}\;(\mathsf{data}_\ell.\text{↯}) \\[2em]
-\frac{H(\ell) = c_i(\bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho) \quad \forall \ell' \in \bar\ell.\ H \vdash \mathsf{data}(\ell')}{H \vdash \mathsf{data}(\ell)}\;(\mathsf{data}_\ell.c)
+\frac{H(\ell) = c_i(\bar\ell \mathrel{▶} \bar\pi \mathrel{◀} \bar\varrho) \quad \forall k.\ \pi_k \ne 0 \implies H \vdash \mathsf{data}(\ell_k)}{H \vdash \mathsf{data}(\ell)}\;(\mathsf{data}_\ell.c)
 \end{gathered}
 ++++
 
@@ -542,7 +542,7 @@ The bindings are conserved: a run at a weight latexmath:[\varpi] other than late
 \end{aligned}
 ++++
 
-A closed term run at the weight latexmath:[1] in the empty heap therefore reads each cell of its heap as the multiplicity of the cell allows, once the reads that its value can still do are counted: since latexmath:[{1 \le \pi}] only for latexmath:[{\pi = 1}], and latexmath:[{0 \le \pi}] only for latexmath:[{\pi = 0}], a cell of the multiplicity latexmath:[1] is read once, or not read and left to the value, and a cell of the multiplicity latexmath:[0] is never read; a value that holds no closure has only the demand latexmath:[0^{\mu}], so that each cell of the multiplicity latexmath:[1] is then read exactly once:
+A closed term run at the weight latexmath:[1] in the empty heap therefore reads each cell of its heap as the multiplicity of the cell allows, once the reads that its value can still do are counted: since latexmath:[{1 \le \pi}] only for latexmath:[{\pi = 1}], and latexmath:[{0 \le \pi}] only for latexmath:[{\pi = 0}], a cell of the multiplicity latexmath:[1] is read once, or not read and left to the value, and a cell of the multiplicity latexmath:[0] is never read; a value that holds no closure at a position that run time uses has only the demand latexmath:[0^{\mu}], so that each cell of the multiplicity latexmath:[1] is then read exactly once:
 
 [latexmath]
 ++++
