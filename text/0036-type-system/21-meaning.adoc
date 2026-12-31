@@ -8,7 +8,8 @@ The judgments mean what the meaning explanations of Martin-Löf type theory say 
 Like the typing, no rule of which has a premise of the usage or of the ownership, the meaning of the judgments asks nothing of the usage or of the ownership of a term, and it ignores the modes.
 It reads the grades, those of the ownerships included, only in these places:
 
-* the entries of the signature, which it reads at the grades of an instance, on which the types, the terms and the sorts that an entry gives may depend: the computation of a closed term takes there the body or the interpretation of a constant, and the quality of the sort that a declaration records for the result of an observation, and the constraint of a block tells at which grades its declaration is read, and an instance of one of its types may be a type or a proposition;
+* the entries of the signature, which it reads at the grades of an instance, on which the types, the terms and the sorts that an entry gives may depend: the computation of a closed term takes there the body or the interpretation of a constant, and the quality of the sort that a declaration records for the result of an observation;
+* the constraint of a block, which tells at which grades its declaration is read, and at which an instance of one of its types may be a type or a proposition;
 * the casts between two instances of a declared type, which compute, or are canonical terms, only when the two instances have the same grades;
 * the relations of run time, which tell by the grades which positions the erasure keeps, and with which multiplicities and ownerships a run stores and passes them;
 * the equality of the types, which compares the grades of two instances of a declared type in a universe, and those that their fields or their destructors carry, so that two instances at grades that erase a field in one and keep it in the other are different types;
