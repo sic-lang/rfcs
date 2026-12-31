@@ -2,7 +2,7 @@
 :stem: latexmath
 
 This annex defines the meaning of the judgments of the typing, with the interpretation of the constant declarations, the equality of the canonical terms of the sorts and their relations of run time, and its properties.
-It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels], the xref:./07-sorts.adoc[sorts], the xref:./08-syntax.adoc[syntax], with the nesting, the parameters themselves and the cases, the xref:./09-substitution.adoc[substitution], the xref:./11-grade-sets.adoc[sets of grades], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings], the xref:./14-recursive-results.adoc#maps[maps] of the declared types, the xref:./15-typing.adoc[typing], the xref:./16-reduction.adoc[reduction], the xref:./19-erasure.adoc[erasure] and the xref:./20-evaluation.adoc[evaluation].
+It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels], the xref:./07-sorts.adoc[sorts], the xref:./08-syntax.adoc[syntax], with the nesting, the parameters themselves and the cases, the xref:./09-substitution.adoc[substitution], the xref:./11-grade-sets.adoc[sets of grades], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings], the xref:./14-recursive-results.adoc#maps[maps] of the declared types and the xref:./14-recursive-results.adoc#skeletons[skeletons] of the data types, the xref:./15-typing.adoc[typing], the xref:./16-reduction.adoc[reduction], the xref:./19-erasure.adoc[erasure] and the xref:./20-evaluation.adoc[evaluation].
 
 The judgments mean what the meaning explanations of Martin-Löf type theory say of them, as https://www.cse.chalmers.se/research/group/logic/book/book.pdf[Nordström&#44; Petersson and Smith] present them (chapter 4): a judgment is true when its terms compute as it says.
 Like the typing, no rule of which has a premise of the usage or of the ownership, the meaning of the judgments asks nothing of the usage or of the ownership of a term, and it ignores the modes.
@@ -2134,5 +2134,30 @@ Every interpretation interprets a signature without constant declaration, in whi
 & \qquad D \text{ is a data type of } \Sigma \\
 & \qquad D \text{ has no constructor} \\
 & \quad \text{not } \Sigma;\ \varepsilon \vdash t : D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a
+\end{aligned}
+++++
+
+The depth within which the xref:./14-recursive-results.adoc#skeletons[skeleton] of a data type is built, the number latexmath:[k] of the types of its block, is never reached on a type with a closed term, in the meaning: a path of latexmath:[n] types along which this skeleton unfolds, from each type to the type of a recursive field of its only constructor, has fewer steps than this depth.
+A closed term of a type gives closed terms to the recursive fields of one of its constructors, and so on along paths that all end, while a type of the block that came twice along a path of the skeleton would give a path without end.
+The term is one of the meaning: a constant declaration without meaning may give a closed term to a type on which the depth is reached:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{depth}_{\mathsf{skeleton}}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \mathcal{D} \in \Sigma \text{ is a block of data types, of constraint } \Phi \text{ and of parameters } \Delta \\
+& \qquad D_1, \dots, D_k \text{ are the types of } \mathcal{D} \text{, of constructors } \bar c_1, \dots, \bar c_k \\
+& \qquad \Sigma \vDash \mathcal{D} \\
+& \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad (\bar a,\ \bar a) \in \mathsf{eq}(\Delta[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p]) \\
+& \qquad T = D_{j_0}.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance} \\
+& \qquad \Sigma \vDash t : T \\
+& \qquad \forall i < n.\ \exists c,\ \Theta,\ \bar\kappa. \\
+& \qquad \quad \text{and} \\
+& \qquad \qquad \bar c_{j_i} = (c : \Theta : \bar\kappa) \\
+& \qquad \qquad D_{j_{i + 1}} \text{ is an element of } \mathsf{rec}_{\mathcal{D}}(\Theta[\bar s' / \bar s,\ \bar p' / \bar p]) \\
+& \quad n < k
 \end{aligned}
 ++++
