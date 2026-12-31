@@ -1245,7 +1245,7 @@ A judgment in a context requires the context to be meaningful, and holds under e
 === Telescopes in a Sort
 
 Two closed telescopes are equal in a sort latexmath:[\kappa] when their first entries have the same grade latexmath:[p] and the same requirement latexmath:[r], as the rule latexmath:[(\mathsf{tel}_{\kappa,\equiv})] gives them, their first types are equal types of a sort that latexmath:[\kappa] bounds, a universe when run time uses the entry, as the rules latexmath:[{(\mathsf{tel}_{\kappa,})}] and latexmath:[(\mathsf{tel}_{\kappa,\equiv})] check, and the rest of them are equal for every pair of equal terms of these types.
-The condition on run time then holds for both sides, so that the equality stays symmetric, and the grades latexmath:[q_1] and latexmath:[q_2], which the meaning does not read, may differ.
+The condition on run time then holds for both sides, and the grades latexmath:[q_1] and latexmath:[q_2], which the meaning does not read, may differ.
 Two closed telescopes are equal in the sorts latexmath:[\bar\kappa] below the level latexmath:[l], one sort for each entry, when the types of each entry are equal types of its sort itself, as the rule latexmath:[(\mathsf{tel}_{\bar\kappa,})] checks a telescope in these sorts, on the same condition: the arguments of a destructor are read so, at the sorts that it records.
 Two telescopes are equal in a sort, or in the sorts latexmath:[\bar\kappa] below a level, in a context when their instances by equal closed substitutions of the context are, and a telescope lives in a sort, or in these sorts, when it is equal to itself in it, or in them:
 
@@ -1901,6 +1901,16 @@ The positions of a well-formed signature are independent and placed, since the x
 ++++
 
 The formulas that read the equality of two types rest on the properties of the structural equality: latexmath:[(\vDash_{\mathsf{type}\equiv})] gives two equal closed types the same equality of terms by latexmath:[(\mathsf{struct}.\mathsf{eq})], and the same relation of run time by latexmath:[(\mathsf{struct}.\circledR)] in a program in which both have one, which latexmath:[(\mathsf{ty}_U)] gives two equal terms of a universe in every program, and the equality of the terms of a universe is a partial equivalence relation by latexmath:[(\mathsf{per}_{\mathsf{struct}}.\mathsf{symm})] and latexmath:[(\mathsf{per}_{\mathsf{struct}}.\mathsf{trans})].
+
+The equality of two closed telescopes, in a sort or in one sort for each entry, is symmetric, since the equality of the types and that of the terms of their entries are, and since both telescopes have the same grades, so that run time uses an entry of both or of neither:
+
+[latexmath]
+++++
+\begin{aligned}
+& \Sigma \vDash \Theta_1 \equiv \Theta_2 : \kappa \implies \Sigma \vDash \Theta_2 \equiv \Theta_1 : \kappa &&({\vDash}\mathsf{tel}_\kappa.\mathsf{symm}) \\[1em]
+& \Sigma \vDash \Theta_1 \equiv \Theta_2 : \bar\kappa \le l \implies \Sigma \vDash \Theta_2 \equiv \Theta_1 : \bar\kappa \le l &&({\vDash}\mathsf{tel}_{\bar\kappa}.\mathsf{symm})
+\end{aligned}
+++++
 
 The two types that a xref:./15-typing.adoc#terms[projection] equates are structurally equal when the two instances of a declared type that its proof equates are, at its direction in the typing: at two closed instances latexmath:[T_1] and latexmath:[T_2] of a type latexmath:[D_j] that latexmath:[\mathsf{struct}(U_n)] relates, the types of a field at equal terms latexmath:[\bar b_1] and latexmath:[\bar b_2] of the fields before it are structurally equal, and so are the types of an argument of a destructor at equal terms of the arguments before it, at the second instance and at the first, and its results at equal arguments, at the first instance and at the second, the destructors before it observing at the two instances two equal terms latexmath:[u_1] and latexmath:[u_2].
 The structural equality is that of the sort that the declaration records at the first instance, whose level has the same value at the second.
