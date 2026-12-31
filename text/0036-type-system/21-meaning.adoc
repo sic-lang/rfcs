@@ -2114,3 +2114,25 @@ The equality of the canonical terms of a data type relates its constructors alon
 & \quad \text{not } t[\eta] \Downarrow T.c(\bar t)
 \end{aligned}
 ++++
+
+A type or a proposition without constructor has no closed term, which is the consistency of the typing: under an interpretation that interprets its signature, the type of a term in the empty context computes, at no assignment of its level variables, to an instance of a data type without constructor, whether this instance is a type of a universe or a proposition, and whatever the constructors of the other types of its block.
+Every interpretation interprets a signature without constant declaration, in which an instance of a data type without constructor is then the type of no term in the empty context, without a hypothesis on an interpretation:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{consistent}_\iota) \\
+& \quad \text{and} \\
+& \qquad \iota \text{ interprets } \Sigma \\
+& \qquad \Sigma;\ \varepsilon \vdash t : A \\
+& \qquad D \text{ is a data type of } \Sigma \\
+& \qquad D \text{ has no constructor} \\
+& \quad \text{not } A[\eta] \Downarrow D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \\[1em]
+& \text{⟹} &&(\mathsf{consistent}_\Sigma) \\
+& \quad \text{and} \\
+& \qquad \Sigma \text{ has no constant declaration} \\
+& \qquad D \text{ is a data type of } \Sigma \\
+& \qquad D \text{ has no constructor} \\
+& \quad \text{not } \Sigma;\ \varepsilon \vdash t : D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a
+\end{aligned}
+++++
