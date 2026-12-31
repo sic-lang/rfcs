@@ -62,6 +62,7 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[Z] |Skeletons of the data types
 |latexmath:[{\Xi, \Upsilon}] |Shapes of the nested fields and of their results
 |latexmath:[\mathcal{K}] |Marks of the strict positivity, latexmath:[\mathsf{flat}] or latexmath:[\mathsf{maps}], the declared types of a signature through which a type is read strictly positive in a parameter
+|latexmath:[\mathcal{R}] |Rules of the judgments
 |latexmath:[{\rho, \varrho, \varpi}] |Multiplicities at run time, latexmath:[\rho] being that of a recursor or of a case of a resumption through a map, latexmath:[\varrho] the requirement of an entry, and latexmath:[\varpi] the value of an ownership on an axis or the weight of the evaluation
 |latexmath:[\varphi] |Ownerships of the variables of a scope, one grade per variable whose telescope is empty, and the ownerships latexmath:[\varphi_\Sigma] of the constants of a signature
 |latexmath:[L] |Families of sets of pairs of multiplicities, one set per axis of the grades
@@ -87,7 +88,6 @@ The letters follow the order of the annexes that define their objects, and, with
 |latexmath:[Q] |Relations of run time, which relate closed terms to addresses in a heap, and the families latexmath:[\bar Q] of relations of run time of a block, latexmath:[Q(T)] being that of its closed instance latexmath:[T]
 |latexmath:[J] |Relations of run time of a telescope, of the fields of a constructor or of destructors, which relate families of closed terms or of closed abstractions to addresses in a heap, latexmath:[J(a)] being that of the rest of a telescope or of the destructors after the first one, for the term latexmath:[a] of the first entry or the abstraction latexmath:[a] for the first destructor
 |latexmath:[\mathcal{J}] |Judgments
-|latexmath:[\mathcal{R}] |Rules of the judgments
 |===
 
 The letters of the ownerships, latexmath:[o], latexmath:[\varphi], latexmath:[\psi], latexmath:[\varsigma] and latexmath:[\chi], are read in the modality of their language: they are grades in the typing, and multiplicities in the target language of the erasure.
