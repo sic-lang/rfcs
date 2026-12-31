@@ -8,13 +8,13 @@ The judgments mean what the meaning explanations of Martin-Löf type theory say 
 The meaning of the judgments ignores the modes, and asks nothing of the usage or of the ownership of a term, as the typing, no rule of which has a premise of the usage or of the ownership.
 It reads the grades, those of the ownerships included, only in these places:
 
-* the entries of the signature, which it reads at the grades of an instance, on which all that an entry gives may depend: the computation of a closed term takes there the body or the interpretation of a constant, and the quality of the sort that a declaration records for the result of an observation, and an instance of a declared type is a type, or a proposition, only when the constraint of its block admits its grades;
+* the entries of the signature, which it reads at the grades of an instance, on which the types, the terms and the sorts that an entry gives may depend: the computation of a closed term takes there the body or the interpretation of a constant, and the quality of the sort that a declaration records for the result of an observation, and an instance of a declared type is a type, or a proposition, only when the constraint of its block admits its grades;
 * the computation of a cast, which compares the grades of its two types;
 * the relations of run time, which tell by the grades which positions the erasure keeps, and with which multiplicities and ownerships a run stores and passes them;
-* the equality of the types, which compares the grades of two instances of a declared type, so that two instances at grades that erase a field in one and keep it in the other are different types;
+* the equality of the types, which compares the grades of two instances of a declared type in a universe, so that two instances at grades that erase a field in one and keep it in the other are different types;
 * the equalities of two telescopes and of the fields of a block, which compare the grades and the requirements of their entries, and ask that the type of an entry that the erasure keeps, unless it is a recursive field, be of a universe.
 
-What the usage and the ownership of a term guarantee of its erasure when it runs is stated by the run time, on these relations.
+What the usage and the ownership of a term guarantee of its erasure when it runs is stated by the run time, on its relations.
 
 == Definitions
 
