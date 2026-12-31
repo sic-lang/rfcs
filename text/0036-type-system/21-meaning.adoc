@@ -2157,7 +2157,8 @@ The term is one of the meaning: a constant declaration without meaning may give 
 & \text{⟹} &&(\mathsf{depth}_{\mathsf{skeleton}}) \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
-& \qquad \mathcal{D} \in \Sigma \text{ is a block of data types, of constraint } \Phi \text{ and of parameters } \Delta \\
+& \qquad \mathcal{D} \in \Sigma \text{ is a block of data types} \\
+& \qquad \Phi \text{ is the constraint of } \mathcal{D} \text{ and } \Delta \text{ its parameters} \\
 & \qquad D_1, \dots, D_k \text{ are the types of } \mathcal{D} \text{, of constructors } \bar c_1, \dots, \bar c_k \\
 & \qquad \Sigma \vDash \mathcal{D} \\
 & \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
