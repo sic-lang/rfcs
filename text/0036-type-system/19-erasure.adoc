@@ -903,7 +903,7 @@ In both, the bound latexmath:[\delta] shows no occurrence: when a term is used a
 The statement latexmath:[(\mathsf{drop}_{\mathsf{rec}})] gives a condition that suffices for a recursor to take a use without an occurrence, not a condition that every such recursor meets: a recursor each of whose branches uses a recursive result may be used at some of these bounds only, and latexmath:[(\mathsf{once}_{\mathsf{occurs}})] covers it too.
 
 These statements say what the two terms allow and what they do not: a permission that a term may use once is absent from its erasure only when one of them is the term or a part that the erasure keeps, and it never occurs twice along a branch, below them or elsewhere, since latexmath:[(\mathsf{once})] has no exception, and wherever one part of a term uses the variable, the rules of latexmath:[\mathsf{once}_m] leave it absent from the others.
-The elimination of a type of a block without constructor may thus drop a permission: it is an impossible case, which has no branch, and imposing a use there would serve nothing.
+The elimination of a type of a block without constructor may thus drop a permission: it has no branch and is an impossible case when the constant declarations of the signature have a meaning, so that imposing a use there would serve nothing.
 The usage gives it no rule of its own: the rule of the recursor applies to a block without constructor as to any other, and it also accepts the recursors whose branches all give the use to a recursion.
 The corecursor of a type of a block without destructor has no branch either, and takes the use in a value that no destructor observes.
 
