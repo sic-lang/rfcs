@@ -5,7 +5,15 @@ This annex defines the meaning of the judgments of the typing, with the interpre
 It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels], the xref:./07-sorts.adoc[sorts], the xref:./08-syntax.adoc[syntax], with the nesting, the parameters themselves and the cases, the xref:./09-substitution.adoc[substitution], the xref:./11-grade-sets.adoc[sets of grades], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings], the xref:./14-recursive-results.adoc#maps[maps] of the declared types, the xref:./15-typing.adoc[typing], the xref:./16-reduction.adoc[reduction], the xref:./19-erasure.adoc[erasure] and the xref:./20-evaluation.adoc[evaluation].
 
 The judgments mean what the meaning explanations of Martin-Löf type theory say of them, as https://www.cse.chalmers.se/research/group/logic/book/book.pdf[Nordström&#44; Petersson and Smith] present them (chapter 4): a judgment is true when its terms compute as it says.
-The meaning of the judgments ignores the grades, the modes and the ownerships, as the typing does, no rule of which has a premise of the usage or of the ownership; only the relations of run time read the grades, to tell which positions the erasure keeps, the equalities of two telescopes and of the fields of a block, to ask that the type of a position that the erasure keeps be of a universe, and the equality of the types, which compares them, so that two instances of a declared type at grades that erase a field in one and keep it in the other are different types.
+The meaning of the judgments ignores the modes, and asks nothing of the usage or of the ownership of a term, as the typing, no rule of which has a premise of the usage or of the ownership.
+It reads the grades, those of the ownerships included, only in these places:
+
+* the entries of the signature, which it reads at the grades of an instance, on which all that an entry gives may depend: the computation of a closed term takes there the body or the interpretation of a constant, and the quality of the sort that a declaration records for the result of an observation, and an instance of a declared type is a type, or a proposition, only when the constraint of its block admits its grades;
+* the computation of a cast, which compares the grades of its two types;
+* the relations of run time, which tell by the grades which positions the erasure keeps, and with which multiplicities and ownerships a run stores and passes them;
+* the equality of the types, which compares the grades of two instances of a declared type, so that two instances at grades that erase a field in one and keep it in the other are different types;
+* the equalities of two telescopes and of the fields of a block, which compare the grades and the requirements of their entries, and ask that the type of an entry that the erasure keeps, unless it is a recursive field, be of a universe.
+
 What the usage and the ownership of a term guarantee of its erasure when it runs is stated by the run time, on these relations.
 
 == Definitions
