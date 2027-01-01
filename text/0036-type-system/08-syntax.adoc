@@ -473,7 +473,8 @@ A destructor of a codata type of a block of codata types latexmath:[\mathcal{D}]
 
 A destructor is nested when its result is no instance of a type of the block, and the types of the block occur in it below instances of other declared types, as in a nested field: its xref:#fields-of-a-block[nesting] latexmath:[\mathsf{nest}_{\mathcal{D}}(B)] is that of an instance, latexmath:[(\bar\lambda)], while that of the result of a recursive destructor is the type of the block; latexmath:[\mathsf{nest}_{\mathcal{D}}(\bar d)] gives the nesting of the result of each destructor, in order.
 The xref:#nesting[nesting] latexmath:[\mathsf{nest}_\Pi(B)] of the result of a destructor of a codata type that is strictly positive in the parameters latexmath:[\Pi] gives the positions of these parameters in it, each of which holds its parameter, and no position to the other variables.
-The truth value latexmath:[\mathsf{holds}_\Pi(B)] tells whether the result of a destructor holds a parameter of latexmath:[\Pi] at a position, which is all that the rules read of this nesting; latexmath:[\mathsf{holds}_\Pi(\bar d)] gives it for each destructor, in order:
+The truth value latexmath:[\mathsf{holds}_\Pi(B)] tells whether the result of a destructor holds a parameter of latexmath:[\Pi] at a position, which is all that the rules read of this nesting; latexmath:[\mathsf{holds}_\Pi(\bar d)] gives it for each destructor, in order.
+The nesting latexmath:[\mathsf{nest}_{\mathcal{D};\ \Pi}(A)] of the type of a field or of the result of a destructor gives the positions of both, the types of the block and the parameters of latexmath:[\Pi]:
 
 [latexmath]
 ++++
@@ -484,7 +485,10 @@ The truth value latexmath:[\mathsf{holds}_\Pi(B)] tells whether the result of a 
 & \quad \text{where } \Lambda \text{ gives a position that holds it to each parameter of } \Pi \text{ alone} \\[1em]
 & \mathsf{holds}_\Pi(B) \iff \mathsf{nest}_\Pi(B) \ne \bot &&(\mathsf{nest}_B) \\[1em]
 & \mathsf{holds}_\Pi(\varepsilon) = () &&(\mathsf{nest}_{\bar d}) \\
-& \mathsf{holds}_\Pi(d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) = (\mathsf{holds}_\Pi(B),\ \mathsf{holds}_\Pi(\bar d))
+& \mathsf{holds}_\Pi(d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) = (\mathsf{holds}_\Pi(B),\ \mathsf{holds}_\Pi(\bar d)) \\[1em]
+& \mathsf{nest}_{\mathcal{D};\ \Pi}(A) = \mathsf{nest}_\Lambda(A) &&(\mathsf{nest}_{\mathcal{D};\Pi}) \\
+& \quad \text{where } \Lambda \text{ gives its name to each type of } \mathcal{D} \\
+& \qquad \text{and a position that holds it to each parameter of } \Pi \text{ alone}
 \end{aligned}
 ++++
 
