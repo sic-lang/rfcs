@@ -253,7 +253,7 @@ A signature declares its liftings in order when each lifting that it declares of
 ++++
 
 The lifting is an entry of the signature, whose formation and whose ownership are checked as those of the others, so that a type whose lifting is not well formed has none in a well-formed signature.
-Two kinds of codata types have no lifting that a well-formed signature declares: a type whose destructors hold another type of its block, since the types of a block share their parameters while each lifting has a term of its own type, and a type whose destructors hold it below a data type, which has no lifting, or below a codata type with a recursive or nested destructor, whose corecursor would start again inside the one of the lifting.
+Some codata types have no lifting that a well-formed signature declares, among them a type whose destructors hold another type of its block, since the types of a block share their parameters while each lifting has a term of its own type, a type whose destructors hold it below a data type, which has no lifting, or below a codata type with a recursive or nested destructor, whose corecursor would start again inside the one of the lifting, and a type whose destructors have a result that, lifted, lives in a sort that the sort of the lifting does not bound.
 
 == Properties
 
