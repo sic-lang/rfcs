@@ -1,7 +1,7 @@
 = Liftings
 :stem: latexmath
 
-This annex defines the lifting of a codata type at a set of its parameters, a codata type declared from it whose terms hold, for each observation of a term of the type, a term of a motive at each position of these parameters in the result; it defines the parameters of the lifting and its declaration, the lifting of a type at a term and of the arguments of an instance, the factor of the result of a destructor of a lifting, the lifting of the destructors of a codata type, and the signatures that hold it, with the uniqueness of the lifting and of its factor and the destructors of the lifting at an instance.
+This annex defines the lifting of a codata type at a set of its parameters, a codata type declared from it whose terms hold, for each observation of a term of the type, a term of a motive at each position of these parameters in the result; it defines the parameters of the lifting and its declaration, the lifting of a type at a term and of the arguments of an instance, the factor of the result of a destructor of a lifting, the lifting of the destructors of a codata type, and the signatures that hold it, with the uniqueness of the lifting, of its destructors and of its factor and the destructors of the lifting at an instance.
 It builds on the xref:./01-notation.adoc[notation], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels], the xref:./07-sorts.adoc[sorts], the xref:./08-syntax.adoc[syntax], with the xref:./08-syntax.adoc#nesting[nesting] of a type, and the xref:./09-substitution.adoc[substitution].
 
 == Definitions
@@ -257,7 +257,7 @@ Two kinds of codata types have no lifting that a well-formed signature declares:
 
 == Properties
 
-A type has one lifting at most, the result of a destructor of a lifting one factor at most, and the result of a destructor of a lifting, at an instance, is the result of the destructor that it lifts, lifted at an observation.
+A type has one lifting at most, the lifting of a codata type one sequence of destructors at most, the result of a destructor of a lifting one factor at most, and the result of a destructor of a lifting, at an instance, is the result of the destructor that it lifts, lifted at an observation.
 
 In a signature whose xref:./08-syntax.adoc[names are distinct], a type has one lifting at most at a term and at its nesting, of one level, one factor and one ownership, and the arguments of an instance are lifted in one way at most at their nestings, with the same parameters lifted, the same levels, the same factors and the same ownerships:
 
@@ -276,6 +276,21 @@ In a signature whose xref:./08-syntax.adoc[names are distinct], a type has one l
 & \qquad \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi_1;\ \bar l_1;\ \overline{\pi, \chi}_1;\ \bar a'_1) \\
 & \qquad \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi_2;\ \bar l_2;\ \overline{\pi, \chi}_2;\ \bar a'_2) \\
 & \quad \Pi_1 = \Pi_2 \text{ and } \bar l_1 = \bar l_2 \text{ and } \overline{\pi, \chi}_1 = \overline{\pi, \chi}_2 \text{ and } \bar a'_1 = \bar a'_2
+\end{aligned}
+++++
+
+In a signature whose names are distinct, the lifting of a type of one of its blocks at a set of its parameters has one sequence of destructors at most, so that this type determines its lifting:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{unique}_{\uparrow\mathcal{D}}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \mathcal{D} \in \Sigma \\
+& \qquad \Sigma;\ \mathcal{D} \vdash D \uparrow_\Pi \bar d'_1 \\
+& \qquad \Sigma;\ \mathcal{D} \vdash D \uparrow_\Pi \bar d'_2 \\
+& \quad \bar d'_1 = \bar d'_2
 \end{aligned}
 ++++
 
