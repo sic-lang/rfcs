@@ -1,7 +1,7 @@
 = Liftings
 :stem: latexmath
 
-This annex defines the lifting of a codata type at a set of its parameters, a codata type declared from it whose terms hold, for each observation of a term of the type, a term of a motive at each position of these parameters in the result; it defines the parameters of the lifting and its declaration, the lifting of a type at a term and of the arguments of an instance, the factor of the result of a destructor of a lifting, the lifting of the destructors of a codata type, and the signatures that hold it, with the uniqueness of the lifting and of its factor and the destructors of the lifting at an instance.
+This annex defines the lifting of a codata type at a set of its parameters, a codata type declared from it whose terms hold, for each observation of a term of the type, a term of a motive at each position of these parameters in the result; it defines the parameters of the lifting and its declaration, the lifting of a type at a term and of the arguments of an instance, the factor of the result of a destructor of a lifting, the lifting of the destructors of a codata type, and the signatures that hold it, with the uniqueness of the lifting, of its destructors and of its factor and the destructors of the lifting at an instance.
 It builds on the xref:./01-notation.adoc[notation], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels], the xref:./07-sorts.adoc[sorts], the xref:./08-syntax.adoc[syntax], with the xref:./08-syntax.adoc#nesting[nesting] of a type, and the xref:./09-substitution.adoc[substitution].
 
 == Definitions
@@ -109,17 +109,32 @@ The block that the declaration lifts, written latexmath:[\mathcal{B}_{D^\Pi}], g
 
 === Types
 
+The rules of the lifting read whether a parameter lifted has a position in a type, at its head or below the arguments of instances of declared types, and not whether it occurs in its terms.
+No parameter lifted has a position in a type when its xref:./08-syntax.adoc#destructors-of-a-block[nesting] latexmath:[\mathsf{nest}_\Pi(A)], which gives a position to each parameter of latexmath:[\Pi] and none to the other variables nor to the declared types, has none, and none has a position in several terms, such as the arguments of a variable, when none has one in any of them, read as a type:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{no parameter of } \Pi \text{ has a position in } A \iff \mathsf{nest}_\Pi(A) = \bot &&(\mathsf{nest}_{\uparrow}) \\[1em]
+& \text{⟺} &&(\mathsf{nest}_{\uparrow\bar t}) \\
+& \quad \text{no parameter of } \Pi \text{ has a position in } \bar t \\
+& \quad \text{no parameter of } \Pi \text{ has a position in any of } \bar t
+\end{aligned}
+++++
+
+An occurrence in a term, as in an observation, which carries the instance of the term that it observes, or below a second-order variable that is not lifted, is thus no position.
+
 The relation latexmath:[{\Sigma \vdash A \uparrow_\lambda u = A' : (s_C)_l \mathrel{\triangleright} \pi;\ \chi'}] reads: the type latexmath:[A'], of the level latexmath:[l], is the type latexmath:[A], whose nesting is latexmath:[\lambda], lifted at the term latexmath:[u] of latexmath:[A], and the recursive result whose type it is has the factor latexmath:[\pi] and the ownership latexmath:[\chi'].
-A parameter lifted, applied to arguments in which no parameter lifted occurs, without position, is lifted to its motive at these arguments and at the term, of the level, the factor and the ownership of this motive.
+A parameter lifted whose nesting is no position, applied to arguments in which no parameter lifted has a position, is lifted to its motive at these arguments and at the term, of the level, the factor and the ownership of this motive.
 An instance of a declared type latexmath:[E], at a position that holds a type latexmath:[D] of the block lifted, is lifted to the motive of latexmath:[D] at its arguments that vary and at the term, whatever its name, its variables and its uniform arguments are, of the level, the factor and the ownership that the block gives this motive.
-An instance of a declared type whose nesting is not a position, of which a uniform argument at least is lifted, is lifted to the instance of the lifting of this type at the parameters of these arguments, which the signature declares, at the variables of the lifting, at the levels, the factors and the ownerships of the arguments lifted, at these arguments, at the arguments that vary and at the term, of the level of the instance joined to these levels, of its factor, and of the ownership latexmath:[{11}^{\mathsf{p}}], since its recursive result is a new value, a corecursor; no parameter lifted occurs in an argument that varies, which has no position, and the motives are types unless the type xref:#declaration[holds its block directly], as the constraint of the lifting asks:
+An instance of a declared type whose nesting is not a position, of which a uniform argument at least is lifted, is lifted to the instance of the lifting of this type at the parameters of these arguments, which the signature declares, at the variables of the lifting, at the levels, the factors and the ownerships of the arguments lifted, at these arguments, at the arguments that vary and at the term, of the level of the instance joined to these levels, of its factor, and of the ownership latexmath:[{11}^{\mathsf{p}}], since its recursive result is a new value, a corecursor; no parameter lifted has a position in an argument that varies, whose nesting has none, and the motives are types unless the type xref:#declaration[holds its block directly], as the constraint of the lifting asks:
 
 [latexmath]
 ++++
 \begin{gathered}
-\frac{\begin{aligned}& Y \in \Pi \\[0.6em] & \text{no parameter of } \Pi \text{ occurs in } \bar t\end{aligned}}{\Sigma \vdash Y[\bar t] \uparrow_\bot u = C_Y[\bar t,\ u] : (s_C)_{l_Y} \mathrel{\triangleright} \pi_Y;\ \chi_Y}\;(\uparrow_X) \\[2em]
+\frac{\begin{aligned}& Y \in \Pi \\[0.6em] & \text{no parameter of } \Pi \text{ has a position in } \bar t\end{aligned}}{\Sigma \vdash Y[\bar t] \uparrow_\bot u = C_Y[\bar t,\ u] : (s_C)_{l_Y} \mathrel{\triangleright} \pi_Y;\ \chi_Y}\;(\uparrow_X) \\[2em]
 \frac{D \text{ is a type of } \mathcal{B}}{\Sigma \vdash E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \uparrow_D u = C_D[\bar a_{\mathsf{nu}} / \bar x,\ u / z] : (s_C)_{l_D} \mathrel{\triangleright} \pi_D;\ \chi_D}\;(\uparrow_T) \\[2em]
-\frac{\begin{aligned}& \lambda = \bot \text{ and each of } \bar\lambda \text{ is } \bot \text{, or } \lambda = (\bar\lambda) \\[0.6em] & D.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : s_l \in \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & \Sigma \vdash \bar a_{\mathsf{u}} \uparrow_{\bar\lambda_{\mathsf{u}}} = (\Pi';\ \bar l'';\ \overline{\pi'', \chi''};\ \bar a') \\[0.6em] & \Pi' \ne \varnothing \\[0.6em] & \text{no parameter of } \Pi \text{ occurs in } \bar a_{\mathsf{nu}} \\[0.6em] & \text{each of } \bar\lambda_{\mathsf{nu}} \text{ is } \bot \\[0.6em] & D \text{ holds its block directly, or } s_C = U \\[0.6em] & \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \in \Sigma \\[0.6em] & A' = D^{\Pi'}.\{\bar s', s_C;\ \bar l', \bar l'';\ \bar p', r, \varsigma, \overline{\pi'', \chi''}\}\ (\bar a',\ \bar a_{\mathsf{nu}},\ u) \\[0.6em] & \Sigma \vdash \mathsf{factor}_{\bar\pi_\Pi}(A') = \pi\end{aligned}}{\begin{aligned}& \Sigma \\ & {\vdash}\ D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \uparrow_\lambda u = A' \\ & {:}\ (s_C)_{l[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \sqcup \bigsqcup \bar l''} \\ & {\triangleright}\ \pi;\ {11}^{\mathsf{p}}\end{aligned}}\;(\uparrow_D)
+\frac{\begin{aligned}& \lambda = \bot \text{ and each of } \bar\lambda \text{ is } \bot \text{, or } \lambda = (\bar\lambda) \\[0.6em] & D.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : s_l \in \Sigma \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & \Sigma \vdash \bar a_{\mathsf{u}} \uparrow_{\bar\lambda_{\mathsf{u}}} = (\Pi';\ \bar l'';\ \overline{\pi'', \chi''};\ \bar a') \\[0.6em] & \Pi' \ne \varnothing \\[0.6em] & \text{no parameter of } \Pi \text{ has a position in } \bar a_{\mathsf{nu}} \\[0.6em] & \text{each of } \bar\lambda_{\mathsf{nu}} \text{ is } \bot \\[0.6em] & D \text{ holds its block directly, or } s_C = U \\[0.6em] & \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ D,\ \bar d'') \in \Sigma \\[0.6em] & A' = D^{\Pi'}.\{\bar s', s_C;\ \bar l', \bar l'';\ \bar p', r, \varsigma, \overline{\pi'', \chi''}\}\ (\bar a',\ \bar a_{\mathsf{nu}},\ u) \\[0.6em] & \Sigma \vdash \mathsf{factor}_{\bar\pi_\Pi}(A') = \pi\end{aligned}}{\begin{aligned}& \Sigma \\ & {\vdash}\ D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \uparrow_\lambda u = A' \\ & {:}\ (s_C)_{l[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p] \sqcup \bigsqcup \bar l''} \\ & {\triangleright}\ \pi;\ {11}^{\mathsf{p}}\end{aligned}}\;(\uparrow_D)
 \end{gathered}
 ++++
 
@@ -127,17 +142,19 @@ In the rule latexmath:[(\uparrow_T)], the position tells that the instance is la
 The position names the type of the block whose motive stands there, and the instance the type that stands there, by two names: the rule tells two positions whose instances have the same name apart by what they hold.
 In the rule latexmath:[(\uparrow_D)], latexmath:[\mathcal{D}'] is the block of the signature that declares latexmath:[D], and the signature declares the xref:#declaration[lifting] of latexmath:[D] at latexmath:[\Pi'] with some destructors latexmath:[\bar d''], whatever they are: the type lifted names this lifting, whose parameters and sort its declaration gives without its destructors, while the destructors of a lifting are defined from this relation.
 In the rule latexmath:[(\uparrow_D)], latexmath:[\bar\lambda] are the nestings of the arguments, none of which has a position when the instance has none, those of the uniform arguments being latexmath:[\bar\lambda_{\mathsf{u}}] and those of the arguments that vary latexmath:[\bar\lambda_{\mathsf{nu}}], and latexmath:[\bar\pi_\Pi] gives the motive of each parameter latexmath:[Y] of latexmath:[\Pi] its factor latexmath:[\pi_Y] and no type a factor, so that the xref:#factors[factor] of the instance is that of its own declaration.
-A type in which no parameter lifted occurs and whose nesting has no position has no lifting, nor has a type in which a parameter lifted occurs otherwise, in a term or below a second-order variable, nor an instance whose lifting the signature does not declare.
+A type in which no parameter lifted has a position and whose nesting has none has no lifting, nor has a parameter lifted applied to arguments in which one has a position, nor, when its nesting is not a position, an instance of which an argument that varies holds a parameter lifted at a position, or whose lifting the signature does not declare.
+Any other occurrence of a parameter lifted, in a term or below a second-order variable that is not lifted, neither prevents a lifting nor is lifted.
+A codata type may thus have a lifting at a parameter in which it is not strictly positive, which says nothing of the occurrences of this parameter that are no positions; no recursor uses such a lifting, since a nested field asks that the type at its head be strictly positive in each parameter below which it holds a type of its block.
 
 The relation latexmath:[{\Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi';\ \bar l;\ \overline{\pi, \chi};\ \bar a')}] reads: the arguments latexmath:[\bar a'] are the uniform arguments latexmath:[\bar a] of an instance lifted, whose nestings are latexmath:[\bar\lambda], latexmath:[\Pi'] is the set of the parameters of the instance whose arguments are lifted, latexmath:[\bar l] are the levels of these arguments lifted, and latexmath:[\overline{\pi, \chi}] the factors and the ownerships of the recursive results whose types they are, in the order of the parameters.
-An argument that is lifted is followed by its motive, the argument lifted at a term latexmath:[z] of its own, under the variables that its abstraction binds, and an argument in which no parameter lifted occurs and whose nesting has no position is kept; in these rules, latexmath:[Y] is the parameter of the instance whose argument is latexmath:[{\bar x.\, B}]:
+An argument that is lifted is followed by its motive, the argument lifted at a term latexmath:[z] of its own, under the variables that its abstraction binds, and an argument in which no parameter lifted has a position and whose nesting has none is kept; in these rules, latexmath:[Y] is the parameter of the instance whose argument is latexmath:[{\bar x.\, B}]:
 
 [latexmath]
 ++++
 \begin{gathered}
 \frac{}{\Sigma \vdash () \uparrow_{()} = (\varnothing;\ \varepsilon;\ \varepsilon;\ ())}\;(\uparrow_{\bar a\varepsilon}) \\[2em]
 \frac{\begin{aligned}& \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi';\ \bar l;\ \overline{\pi, \chi};\ \bar a') \\[0.6em] & \Sigma \vdash B \uparrow_\lambda z = B' : (s_C)_{l'} \mathrel{\triangleright} \pi';\ \chi'\end{aligned}}{\begin{aligned}& \Sigma \\ & {\vdash}\ (\bar a,\ \bar x.\, B) \uparrow_{(\bar\lambda,\ \lambda)} \\ & {=}\ (\Pi' \cup \{Y\};\ (\bar l, l');\ (\overline{\pi, \chi}, \pi', \chi');\ (\bar a',\ \bar x.\, B,\ (\bar x, z).\, B'))\end{aligned}}\;(\uparrow_{\bar a,}) \\[2em]
-\frac{\begin{aligned}& \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi';\ \bar l;\ \overline{\pi, \chi};\ \bar a') \\[0.6em] & \text{no parameter of } \Pi \text{ occurs in } B\end{aligned}}{\Sigma \vdash (\bar a,\ \bar x.\, B) \uparrow_{(\bar\lambda,\ \bot)} = (\Pi';\ \bar l;\ \overline{\pi, \chi};\ (\bar a',\ \bar x.\, B))}\;(\uparrow_{\bar a\notin})
+\frac{\begin{aligned}& \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi';\ \bar l;\ \overline{\pi, \chi};\ \bar a') \\[0.6em] & \text{no parameter of } \Pi \text{ has a position in } B\end{aligned}}{\Sigma \vdash (\bar a,\ \bar x.\, B) \uparrow_{(\bar\lambda,\ \bot)} = (\Pi';\ \bar l;\ \overline{\pi, \chi};\ (\bar a',\ \bar x.\, B))}\;(\uparrow_{\bar a\notin})
 \end{gathered}
 ++++
 
@@ -165,7 +182,7 @@ The factor is a relation, as the lifting is: an instance of a lifting that the s
 
 The relation latexmath:[{\Sigma \vdash (\bar d,\ \theta) \uparrow y = \bar d'}] reads: the destructors latexmath:[\bar d'] are the destructors latexmath:[\bar d] of the type latexmath:[D] of the block latexmath:[\mathcal{D}], read at the substitution latexmath:[\theta] of their variables, lifted at the term latexmath:[y] of its instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar x_\Delta}] at the xref:./08-syntax.adoc#telescopes-and-contexts[parameters themselves], in the block lifted latexmath:[\mathcal{B}_{D^\Pi}] of the xref:#declaration[declaration] of the lifting.
 The lifting has each destructor whose result is lifted, at its xref:./08-syntax.adoc#destructors-of-a-block[nesting] in the block latexmath:[\mathcal{D}], read before the substitution, and at the observation of latexmath:[y] by it, at its arguments latexmath:[\bar x], used latexmath:[{r \cdot \pi}] times more, where latexmath:[\pi] is the factor of the recursive result whose type is the result lifted, since the recursor eliminates this observation latexmath:[r] times and latexmath:[\pi] bounds the uses that a use of this recursive result makes of the scope, with this result, of the ownership latexmath:[\chi'] of this recursive result whatever the ownerships of the arguments are, and the requirement latexmath:[\varsigma].
-The lifting thus has each recursive destructor of latexmath:[D], whose result is the lifting itself at the arguments that vary of the result and at the observation, and each nested one, whose result is the lifting of the type of its result, at whose positions stands the lifting itself; it has no destructor for a destructor in whose result no parameter lifted occurs and whose nesting has no position, and a result that holds another type of the block, which latexmath:[\mathcal{B}_{D^\Pi}] does not give, has no lifting.
+The lifting thus has each recursive destructor of latexmath:[D], whose result is the lifting itself at the arguments that vary of the result and at the observation, and each nested one, whose result is the lifting of the type of its result, at whose positions stands the lifting itself; it has no destructor for a destructor in whose result no parameter lifted has a position and whose nesting has none, and a result that holds another type of the block, which latexmath:[\mathcal{B}_{D^\Pi}] does not give, has no lifting.
 The destructor lifted records the sort latexmath:[(s_C)_{l'}] that the lifting gives its result, which is bounded by the sort latexmath:[{\kappa' = (s_C)_{l \sqcup \bigsqcup \bar l_\Pi}}] of the lifting, where latexmath:[l] is the level of the sort of the block, as the formation of a destructor requires of its result: the relation reads the syntax only, while the level of the lifting of an instance is the level of the type that it lifts, which nothing here compares to the level of the block.
 The substitution latexmath:[\theta] gives each parameter itself, and each destructor before latexmath:[\bar d] the xref:./09-substitution.adoc[observation] of latexmath:[y] by it, so that the destructors of the lifting do not depend on one another, and none is used by the types of those after it:
 
@@ -174,7 +191,7 @@ The substitution latexmath:[\theta] gives each parameter itself, and each destru
 \begin{gathered}
 \frac{}{\Sigma \vdash (\varepsilon,\ \theta) \uparrow y = \varepsilon}\;(\uparrow_{\bar d\varepsilon}) \\[2em]
 \frac{\begin{aligned}& \Sigma \vdash_{\mathcal{B}_{D^\Pi}} B[\theta] \uparrow_{\mathsf{nest}_{\mathcal{D}}(B)} y.(T.d)(\bar x) = B' : (s_C)_{l'} \mathrel{\triangleright} \pi;\ \chi' \\[0.6em] & (s_C)_{l'} \preceq \kappa' \\[0.6em] & \Sigma \vdash (\bar d,\ (\theta,\ \bar x.\, y.(T.d)(\bar x) / d)) \uparrow y = \bar d'\end{aligned}}{\begin{aligned}& \Sigma \\ & {\vdash}\ ((d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma' \mid \bar d),\ \theta) \uparrow y \\ & {=}\ (d : ((r \cdot \pi) \cdot \Theta[\theta] : \bar\kappa \vdash B' : (s_C)_{l'} \mathrel{◀} \chi') \mathrel{▶} \mathsf{grade}_{s_C}(p);\ {00}^{\mathsf{p}} \mathrel{◀} \varsigma \mid \bar d')\end{aligned}}\;(\uparrow_{\bar d|}) \\[2em]
-\frac{\begin{aligned}& \text{no parameter of } \Pi \text{ occurs in } B[\theta] \\[0.6em] & \mathsf{nest}_{\mathcal{D}}(B) = \bot \\[0.6em] & \Sigma \vdash (\bar d,\ (\theta,\ \bar x.\, y.(T.d)(\bar x) / d)) \uparrow y = \bar d'\end{aligned}}{\Sigma \vdash ((d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma' \mid \bar d),\ \theta) \uparrow y = \bar d'}\;(\uparrow_{\bar d\notin})
+\frac{\begin{aligned}& \text{no parameter of } \Pi \text{ has a position in } B[\theta] \\[0.6em] & \mathsf{nest}_{\mathcal{D}}(B) = \bot \\[0.6em] & \Sigma \vdash (\bar d,\ (\theta,\ \bar x.\, y.(T.d)(\bar x) / d)) \uparrow y = \bar d'\end{aligned}}{\Sigma \vdash ((d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma' \mid \bar d),\ \theta) \uparrow y = \bar d'}\;(\uparrow_{\bar d\notin})
 \end{gathered}
 ++++
 
@@ -236,11 +253,11 @@ A signature declares its liftings in order when each lifting that it declares of
 ++++
 
 The lifting is an entry of the signature, whose formation and whose ownership are checked as those of the others, so that a type whose lifting is not well formed has none in a well-formed signature.
-Two kinds of codata types have no lifting that a well-formed signature declares: a type whose destructors hold another type of its block, since the types of a block share their parameters while each lifting has a term of its own type, and a type whose destructors hold it below a data type, which has no lifting, or below a codata type with a recursive or nested destructor, whose corecursor would start again inside the one of the lifting.
+Some codata types have no lifting that a well-formed signature declares, among them a type whose destructors hold another type of its block, since the types of a block share their parameters while each lifting has a term of its own type, a type whose destructors hold it below a data type, which has no lifting, or below a codata type with a recursive or nested destructor, whose corecursor would start again inside the one of the lifting, and a type whose destructors have a result that, lifted, lives in a sort that the sort of the lifting does not bound.
 
 == Properties
 
-A type has one lifting at most, the result of a destructor of a lifting one factor at most, and the result of a destructor of a lifting, at an instance, is the result of the destructor that it lifts, lifted at an observation.
+A type has one lifting at most, the lifting of a codata type one sequence of destructors at most, the result of a destructor of a lifting one factor at most, and the result of a destructor of a lifting, at an instance, is the result of the destructor that it lifts, lifted at an observation.
 
 In a signature whose xref:./08-syntax.adoc[names are distinct], a type has one lifting at most at a term and at its nesting, of one level, one factor and one ownership, and the arguments of an instance are lifted in one way at most at their nestings, with the same parameters lifted, the same levels, the same factors and the same ownerships:
 
@@ -259,6 +276,21 @@ In a signature whose xref:./08-syntax.adoc[names are distinct], a type has one l
 & \qquad \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi_1;\ \bar l_1;\ \overline{\pi, \chi}_1;\ \bar a'_1) \\
 & \qquad \Sigma \vdash \bar a \uparrow_{\bar\lambda} = (\Pi_2;\ \bar l_2;\ \overline{\pi, \chi}_2;\ \bar a'_2) \\
 & \quad \Pi_1 = \Pi_2 \text{ and } \bar l_1 = \bar l_2 \text{ and } \overline{\pi, \chi}_1 = \overline{\pi, \chi}_2 \text{ and } \bar a'_1 = \bar a'_2
+\end{aligned}
+++++
+
+In a signature whose names are distinct, the lifting of a type of one of its blocks at a set of its parameters has one sequence of destructors at most, so that this type determines its lifting:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{unique}_{\uparrow\mathcal{D}}) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \mathcal{D} \in \Sigma \\
+& \qquad \Sigma;\ \mathcal{D} \vdash D \uparrow_\Pi \bar d'_1 \\
+& \qquad \Sigma;\ \mathcal{D} \vdash D \uparrow_\Pi \bar d'_2 \\
+& \quad \bar d'_1 = \bar d'_2
 \end{aligned}
 ++++
 

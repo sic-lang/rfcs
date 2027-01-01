@@ -1629,17 +1629,7 @@ An interpretation latexmath:[\iota] interprets a signature when it makes each co
 
 === Positions of a Signature
 
-A field of a type of a block, or the result of one of its destructors, has a position when its type holds a type of the block, or a parameter in which the type declares that it is strictly positive, as the xref:./08-syntax.adoc#nesting[nesting] latexmath:[\mathsf{nest}_{\mathcal{D};\ \Pi}(A)] of the type latexmath:[A] of the field or of the result tells, so that the recursive and nested fields and destructors have one:
-
-[latexmath]
-++++
-\begin{aligned}
-& \mathsf{nest}_{\mathcal{D};\ \Pi}(A) = \mathsf{nest}_\Lambda(A) &&(\mathsf{nest}_{\mathcal{D};\Pi}) \\
-& \quad \text{where } \Lambda \text{ gives its name to each type of } \mathcal{D} \\
-& \qquad \text{and a position that holds it to each parameter of } \Pi \text{ alone}
-\end{aligned}
-++++
-
+A field of a type of a block, or the result of one of its destructors, has a position when its type holds a type of the block, or a parameter in which the type declares that it is strictly positive, as the xref:./08-syntax.adoc#destructors-of-a-block[nesting] latexmath:[\mathsf{nest}_{\mathcal{D};\ \Pi}(A)] of the type latexmath:[A] of the field or of the result tells, so that the recursive and nested fields and destructors have one.
 A cast computes part by part, on the fields of a constructor and under each observation, and the casts of the parts with a position are between two instances of the types of the block again, or below types that hold them, so that each of these parts and its cast are not yet known equal when the parts after them are compared: the types of these must not read them, and the positions must lie where the declarations keep this independence.
 
 The fields of a constructor are independent in the block latexmath:[\mathcal{D}] and the parameters latexmath:[\Pi] when no field depends on a field with a position before it, and the destructors when no destructor depends on a destructor before it whose result has one:
