@@ -1,12 +1,12 @@
 = Typing
 :stem: latexmath
 
-This annex defines the judgments of typing and of equality, with those of the signatures, of the contexts, of the arguments of the telescopes and of the instances, of the telescopes in a sort, of the strict positivity, with the conditions under which a lifting exists, of the fields and of the destructors of a block, of the entries of the signatures, of the renamings and of the substitutions of the first order, and their properties.
+This annex defines the judgments of typing and of equality, with those of the signatures, of the contexts, of the arguments of the telescopes and of the instances, of the telescopes in a sort, of the strict positivity, with the bound of the levels of a codata type, of the fields and of the destructors of a block, of the entries of the signatures, of the renamings and of the substitutions of the first order, and their properties.
 It builds on the xref:./01-notation.adoc[notation], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels], the xref:./07-sorts.adoc[sorts], the xref:./08-syntax.adoc[syntax], with the xref:./08-syntax.adoc#nesting[nesting] and the recursive fields and destructors of a block, the xref:./09-substitution.adoc[substitution], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings] and the xref:./14-recursive-results.adoc[recursive results] of the fields of a constructor, which the rules of the recursors read.
 
 == Definitions
 
-This section gives the judgments, then their rules, by the objects they check: the signatures and their entries, the contexts, the types, the terms, the arguments, the telescopes in a sort, the strict positivity, the conditions under which a lifting exists, and the fields and the destructors of a block, then the renamings and the substitutions of the first order.
+This section gives the judgments, then their rules, by the objects they check: the signatures and their entries, the contexts, the types, the terms, the arguments, the telescopes in a sort, the strict positivity, the bound of the levels of a codata type, and the fields and the destructors of a block, then the renamings and the substitutions of the first order.
 
 === Judgments
 
@@ -76,8 +76,8 @@ None of these names is the name latexmath:[D^\Pi] of a xref:./13-liftings.adoc#d
 ++++
 \begin{gathered}
 \frac{}{\vdash \varnothing}\;(\mathsf{sig}_\varnothing) \\[2em]
-\frac{\begin{aligned}& \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\[0.6em] & \text{no entry of } \Sigma \text{ introduces } f\end{aligned}}{\vdash \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t}\;(\mathsf{sig}_{\mathsf{def}}) \\[2em]
-\frac{\begin{aligned}& \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\[0.6em] & \text{no entry of } \Sigma \text{ introduces } f\end{aligned}}{\vdash \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p}\;(\mathsf{sig}_{\mathsf{decl}}) \\[2em]
+\frac{\begin{aligned}& \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t \\[0.6em] & \text{no entry of } \Sigma \text{ introduces } f \\[0.6em] & f \text{ is not the name of a lifting}\end{aligned}}{\vdash \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t}\;(\mathsf{sig}_{\mathsf{def}}) \\[2em]
+\frac{\begin{aligned}& \Sigma \vdash f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \\[0.6em] & \text{no entry of } \Sigma \text{ introduces } f \\[0.6em] & f \text{ is not the name of a lifting}\end{aligned}}{\vdash \Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p}\;(\mathsf{sig}_{\mathsf{decl}}) \\[2em]
 \frac{\begin{aligned}& \Sigma \vdash \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \oplus \Pi_1 \mathrel{≔} \bar c_1;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \bar c_k \\[0.6em] & \text{the names } D_1, \dots, D_k \text{ are distinct} \\[0.6em] & \text{none of } D_1, \dots, D_k \text{ is the name of a lifting}\end{aligned}}{\vdash \Sigma,\ \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \oplus \Pi_1 \mathrel{≔} \bar c_1;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \bar c_k}\;(\mathsf{sig}_{\mathsf{data}}) \\[2em]
 \frac{\begin{aligned}& \Sigma \vdash \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \oplus \Pi_1 \mathrel{≔} \bar d_1;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \bar d_k \\[0.6em] & \text{the names } D_1, \dots, D_k \text{ are distinct} \\[0.6em] & \text{none of } D_1, \dots, D_k \text{ is the name of a lifting}\end{aligned}}{\vdash \Sigma,\ \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \oplus \Pi_1 \mathrel{≔} \bar d_1;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \bar d_k}\;(\mathsf{sig}_{\mathsf{codata}}) \\[2em]
 \frac{\begin{aligned}& \Sigma \vdash \mathsf{lifting}_\Pi(\mathcal{D},\ D,\ \bar d') \\[0.6em] & \mathcal{D} \in \Sigma \\[0.6em] & \Sigma;\ \mathcal{D} \vdash \mathsf{liftable}(D) \\[0.6em] & \Sigma;\ \mathcal{D} \vdash D \uparrow_\Pi \bar d'\end{aligned}}{\vdash \Sigma,\ \mathsf{lifting}_\Pi(\mathcal{D},\ D,\ \bar d')}\;(\mathsf{sig}_{\mathsf{lift}})
@@ -390,8 +390,12 @@ Two telescopes are equal in a sort latexmath:[\kappa] when their entries have th
 
 A type is strictly positive in a variable when the variable occurs in it only as the type itself or below instances of declared types, at the parameters in which these types are strictly positive, and never in a term: the judgment latexmath:[{\Sigma;\ \mathcal{D};\ \mathcal{K} \vdash A \oplus X}] reads the type latexmath:[A] is strictly positive in the variable latexmath:[X], in the signature latexmath:[\Sigma] and the block latexmath:[\mathcal{D}] whose formation checks it, through the declared types of the signature that latexmath:[\mathcal{K}] marks.
 The judgment reads that a declared type latexmath:[D] is strictly positive in its parameter latexmath:[X], written latexmath:[{D \oplus X \in \Sigma;\ \mathcal{D};\ \mathcal{K}}], when latexmath:[D] is a type of the block that declares latexmath:[X] among the parameters latexmath:[\Pi] in which it is strictly positive, as the type of a recursive field or the result of a recursive destructor is, or when latexmath:[\mathcal{K}] marks latexmath:[D] at latexmath:[X].
-The marks latexmath:[\mathsf{flat}_\Sigma] are the flat codata types of the signature, none of whose destructors is xref:./08-syntax.adoc#destructors-of-a-block[recursive or nested] at any instance of their sort and grade variables, that declare latexmath:[X] so and whose destructors hold it, at each instance that the constraint of their block admits, below flat codata types only, at every depth: the types of a block are nested in a field through such types only, below the head of its type, since the recursor of a nested field observes it through the xref:./13-liftings.adoc[lifting] of each of these types, down to the types of the block; latexmath:[\mathsf{flat}_\Sigma] is the least set with this clause.
+The marks latexmath:[\mathsf{flat}_\Sigma] are the flat codata types of the signature, none of whose destructors is xref:./08-syntax.adoc#destructors-of-a-block[recursive or nested] at any instance of their sort and grade variables, that declare latexmath:[X] so and whose destructors hold it, at each instance that the constraint of their block admits, below flat codata types only, at every depth: the types of a block are nested in a field through such types only, below the head of its type, since the recursor of a nested field observes it through the xref:./13-liftings.adoc[lifting] of each of these types, down to the types of the block.
+At each instance that the constraint admits, the type of latexmath:[X] is also written as a sort, over its telescope for a second-order variable: the lifting of latexmath:[D] gives latexmath:[X] a motive over a term of it, which asks that latexmath:[X] be a type at the variables of this telescope.
+The strict positivity does not give it, since a parameter that occurs in no destructor is strictly positive whatever its type is, and since a parameter may be a type at the arguments that a destructor gives it and not at the variables of its telescope.
+The set latexmath:[\mathsf{flat}_\Sigma] is the least one with this clause.
 The marks latexmath:[\mathsf{maps}_\Sigma] are the types of the signature that have a xref:./14-recursive-results.adoc#maps[map] at latexmath:[X], derived from their declaration, through which the strict positivity of a declaration and the nesting of the results of the destructors read, since a corecursor resumes the positions of a nested result through the maps of the types above them: the types such that every type of their block declares latexmath:[X] so, since a map resumes the block as a whole, and, for a block of data types, no field of a constructor of the block is nested at any instance of its sort and grade variables.
+These marks ask nothing of the type of latexmath:[X], since a map resumes the positions of the parameter and needs no lifting.
 A data type of a block with a nested field thus has no map, so that no other declaration is strictly positive through it and no destructor nests a type of its block below it; https://github.com/sic-lang/rfcs/issues/179[#179] tracks the map of these types:
 
 [latexmath]
@@ -404,6 +408,11 @@ A data type of a block with a nested field thus has no map, so that no other dec
 & \qquad \quad \mathcal{D} \text{ declares } D \oplus \Pi \mathrel{≔} \dots \\
 & \qquad \quad X \in \Pi \\
 & \qquad (D,\ X) \in \mathcal{K}_\Sigma \\[1em]
+& \text{⟺} &&(\mathsf{sort}_X) \\
+& \quad \text{the type of } X \text{ in } \Delta \text{ is written as a sort} \\
+& \quad \text{or} \\
+& \qquad \exists \kappa.\ X : \kappa \in \Delta \\
+& \qquad \exists \Theta,\ \kappa,\ \psi.\ X : (\Theta \vdash \kappa \mathrel{◀} \psi) \in \Delta \\[1em]
 & (D,\ X) \in \mathsf{flat}_\Sigma \text{ if} &&(\mathsf{flat}_D) \\
 & \quad \text{and} \\
 & \qquad {\in} \\
@@ -413,7 +422,11 @@ A data type of a block with a nested field thus has no map, so that no other dec
 & \qquad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\
 & \qquad \quad \text{and} \\
 & \qquad \qquad \mathsf{nest}_{\mathcal{D}'}(\bar d[\bar s' / \bar s,\ \bar p' / \bar p]) = (\bot,\ \dots,\ \bot) \\
-& \qquad \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \implies \Sigma;\ \mathcal{D}';\ \mathsf{flat} \vdash \bar d[\bar s' / \bar s,\ \bar p' / \bar p] \oplus X \\[1em]
+& \qquad \qquad \text{⟹} \\
+& \qquad \qquad \quad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad \qquad \quad \text{and} \\
+& \qquad \qquad \qquad \Sigma;\ \mathcal{D}';\ \mathsf{flat} \vdash \bar d[\bar s' / \bar s,\ \bar p' / \bar p] \oplus X \\
+& \qquad \qquad \qquad \text{the type of } X \text{ in } \Delta[\bar s' / \bar s,\ \bar p' / \bar p] \text{ is written as a sort} \\[1em]
 & \text{⟺} &&(\mathsf{maps}_D) \\
 & \quad (D,\ X) \in \mathsf{maps}_\Sigma \\
 & \quad \text{or} \\
@@ -455,7 +468,7 @@ The arguments latexmath:[\bar a] of an instance of the declared type latexmath:[
 \end{gathered}
 ++++
 
-The fields of a constructor are strictly positive in a variable when the type of each of them is, and the destructors of a codata type when the variable does not occur in the arguments of any of them and the result of each of them is strictly positive in it; the rule latexmath:[(\bar d_{\kappa\lambda})] of the xref:#formation-of-the-destructors-of-a-block[destructors of a block] checks that no destructor depends on a destructor in whose result such a variable occurs:
+The fields of a constructor are strictly positive in a variable when the type of each of them is, and the destructors of a codata type when the variable does not occur in the arguments of any of them and the result of each of them is strictly positive in it; the rule latexmath:[(\bar d_{\kappa\lambda})] of the xref:#formation-of-the-destructors-of-a-block[destructors of a block] checks that no destructor depends on a destructor in whose result a parameter in which its type declares that it is strictly positive has a xref:./08-syntax.adoc#destructors-of-a-block[position]:
 
 [latexmath]
 ++++
@@ -492,7 +505,7 @@ The second one is that of the evaluation of the recursor of a nested field, whos
 \end{aligned}
 ++++
 
-The marks latexmath:[\mathsf{heads}_\Sigma] are the codata types below whose instance a field may nest a type of its block at the parameter latexmath:[X], as the head of its type: those that declare latexmath:[X] so, that are liftable, and whose destructors hold latexmath:[X], at each instance that the constraint of their block admits, below themselves and flat codata types only, so that each flat type is such a head at latexmath:[X].
+The marks latexmath:[\mathsf{heads}_\Sigma] are the codata types below whose instance a field may nest a type of its block at the parameter latexmath:[X], as the head of its type: those that declare latexmath:[X] so, that are liftable, and, at each instance that the constraint of their block admits, whose destructors hold latexmath:[X] below themselves and flat codata types only and in which the type of latexmath:[X] is written as a sort, as for a flat type, so that each flat type is such a head at latexmath:[X].
 The type latexmath:[A] of a nested field is strictly positive in the variable latexmath:[X], written latexmath:[{\Sigma;\ \mathcal{D} \vdash_\lambda A \oplus X}], when it is so through the flat codata types, or when it is an instance of a codata type whose argument of each parameter latexmath:[Y], written latexmath:[{\bar x.\, B_Y}], does not mention latexmath:[X] or is so through the flat codata types, latexmath:[Y] being a parameter at which this type is such a head:
 
 [latexmath]
@@ -507,7 +520,11 @@ The type latexmath:[A] of a nested field is strictly positive in the variable la
 & \qquad X \in \Pi \\
 & \qquad \Sigma;\ \mathcal{D}' \vdash \mathsf{liftable}(D) \\
 & \qquad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\
-& \qquad \quad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \implies \Sigma;\ \mathcal{D}';\ \mathsf{flat} \vdash \bar d[\bar s' / \bar s,\ \bar p' / \bar p] \oplus X
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad \qquad \text{and} \\
+& \qquad \qquad \quad \Sigma;\ \mathcal{D}';\ \mathsf{flat} \vdash \bar d[\bar s' / \bar s,\ \bar p' / \bar p] \oplus X \\
+& \qquad \qquad \quad \text{the type of } X \text{ in } \Delta[\bar s' / \bar s,\ \bar p' / \bar p] \text{ is written as a sort}
 \end{aligned}
 ++++
 
@@ -524,9 +541,9 @@ The evaluation of the recursor starts the corecursor of this lifting again by bi
 The condition stands at the nested field, where its reason is, rather than at the declaration of the type at the head: a codata type whose destructors hold a parameter below a recursive codata type may still declare itself strictly positive in it, and have a map at it, but no field nests a type of its block below it at this parameter.
 https://github.com/sic-lang/rfcs/issues/175[#175] tracks the deeper nestings.
 
-=== Conditions of the Liftings
+=== Bounded Levels
 
-Three conditions on a type latexmath:[D] of a block of codata types latexmath:[{\mathcal{D} = \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : s_l\ \mathsf{where}\ \dots;\ D \oplus \Pi_D \mathrel{≔} \bar d;\ \dots}] are hypotheses of the xref:#properties[existence] of its xref:./13-liftings.adoc[lifting] at a set latexmath:[\Pi] of its parameters: they read the results of the destructors of latexmath:[D], the declared types that these results go through and the liftings that the signature declares.
+The xref:#type-declarations[formation] of a block of codata types latexmath:[{\mathcal{D} = \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : s_l\ \mathsf{where}\ \dots;\ D \oplus \Pi_D \mathrel{≔} \bar d;\ \dots}] bounds by the level of the block the levels of the declared types that the results of the destructors of each of its types latexmath:[D] go through, so that the xref:./13-liftings.adoc#destructors[lifting of these results] lives in the sort of the lifting of latexmath:[D].
 
 A type latexmath:[B] goes through an instance of a type latexmath:[E] of another block, at the block latexmath:[\mathcal{D}] and the parameters latexmath:[\Pi], when its xref:./08-syntax.adoc#destructors-of-a-block[nesting] reads this instance and has a position below it, of a type of latexmath:[\mathcal{D}] or of a parameter of latexmath:[\Pi]:
 
@@ -543,7 +560,8 @@ A type latexmath:[B] goes through an instance of a type latexmath:[E] of another
 ++++
 
 The levels of latexmath:[D] are bounded at latexmath:[\Pi], written latexmath:[{\Sigma;\ \mathcal{D} \vdash \mathsf{bounded}_\Pi(D)}], when, at every instance of the sort and grade variables of the block, each instance of a declared type that a result of a destructor of latexmath:[D] goes through has a level at most that of the block.
-This condition excludes a type whose destructors hold a parameter of latexmath:[\Pi], or the type itself, below a declared type of a level higher than that of the block: the lifting of this declared type has at least its level, while the level of the lifting of latexmath:[D] is that of the block joined to those of the motives alone:
+The rule latexmath:[(\mathsf{codata})] has this condition as a premise, at the parameters in which latexmath:[D] declares that it is strictly positive: the lifting of a declared type has at least the level of this type, while the level of the lifting of latexmath:[D] is that of the block joined to those of the motives alone, so that a parameter lifted, or the type itself, held below a declared type of a level higher than that of the block would leave latexmath:[D] without lifting.
+The instances that the constraint of the block refuses count too, since the lifting is defined at them:
 
 [latexmath]
 ++++
@@ -559,61 +577,6 @@ This condition excludes a type whose destructors hold a parameter of latexmath:[
 & \qquad \quad {\le} \\
 & \qquad \qquad l_E[\bar s'' / \bar s_E,\ \bar l'' / \bar l_E,\ \bar p'' / \bar p_E] \\
 & \qquad \qquad l[\bar s' / \bar s,\ \bar p' / \bar p]
-\end{aligned}
-++++
-
-The outline latexmath:[\mathsf{outline}(A)] of a type keeps what its lifting reads of it: a variable at the outlines of its arguments, or an instance of a declared type at the numbers of its qualities, of its levels and of its grades and at the outlines of its arguments, each under the variables that its abstraction binds; any other type or term has the outline latexmath:[\mathsf{other}], and the outline latexmath:[\mathsf{outline}(\bar d)] of destructors gives that of the result of each of them, in order:
-
-[latexmath]
-++++
-\begin{aligned}
-& \mathsf{outline}(x[\bar t]) = x[\mathsf{outline}(\bar t)] &&(\mathsf{outline}_A) \\
-& \mathsf{outline}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a) = D.\{|\bar s|;\ |\bar l|;\ |\bar p|\}\ \mathsf{outline}(\bar a) \\
-& \mathsf{outline}(A) = \mathsf{other} \text{ for any other type or term } A \\[1em]
-& \mathsf{outline}(t_1, \dots, t_n) = (\mathsf{outline}(t_1), \dots, \mathsf{outline}(t_n)) &&(\mathsf{outline}_{\bar t}) \\[1em]
-& \mathsf{outline}(()) = () &&(\mathsf{outline}_{\bar a}) \\
-& \mathsf{outline}((\bar a,\ \bar x.\, B)) = (\mathsf{outline}(\bar a),\ \bar x.\, \mathsf{outline}(B)) \\[1em]
-& \mathsf{outline}(\varepsilon) = () &&(\mathsf{outline}_{\bar d}) \\
-& {=} \\
-& \quad \mathsf{outline}(d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) \\
-& \quad (\mathsf{outline}(B),\ \mathsf{outline}(\bar d))
-\end{aligned}
-++++
-
-The results of latexmath:[D] have one outline, written latexmath:[{\mathcal{D} \vdash \mathsf{outlined}(D)}], when the outlines of the results of its destructors are the same at every two instances of the sort and grade variables of the block.
-This condition excludes a type whose destructors hold a parameter at some instances only, since its lifting has the same destructors at every instance; the instances that the constraint of the block refuses count too, since the lifting is defined at them:
-
-[latexmath]
-++++
-\begin{aligned}
-& \text{⟺} &&(\mathsf{outlined}_D) \\
-& \quad \mathcal{D} \vdash \mathsf{outlined}(D) \\
-& \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall \bar s'',\ \bar p'' \text{ as many as } \bar s,\ \bar p. \\
-& \qquad {=} \\
-& \qquad \quad \mathsf{outline}(\bar d[\bar s' / \bar s,\ \bar p' / \bar p]) \\
-& \qquad \quad \mathsf{outline}(\bar d[\bar s'' / \bar s,\ \bar p'' / \bar p])
-\end{aligned}
-++++
-
-The signature declares the liftings of the results of latexmath:[D] at latexmath:[\Pi], written latexmath:[{\Sigma;\ \mathcal{D} \vdash \mathsf{declared}_\Pi(D)}], when, at each instance that the constraint of the block admits, it declares the xref:./13-liftings.adoc#declaration[lifting] of each declared type that a result of a destructor of latexmath:[D] goes through, with some destructors, at the parameters whose arguments have a position, latexmath:[{\bar x.\, B_Y}] being the argument of the parameter latexmath:[Y] in latexmath:[\bar a].
-This condition excludes a signature that declares latexmath:[D] and not the lifting of a type below which the destructors of latexmath:[D] hold a parameter of latexmath:[\Pi] or the type itself, since the lifting of a result is an instance of this lifting:
-
-[latexmath]
-++++
-\begin{aligned}
-& \text{⟺} &&(\mathsf{declared}_D) \\
-& \quad \Sigma;\ \mathcal{D} \vdash \mathsf{declared}_\Pi(D) \\
-& \quad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\
-& \qquad \text{⟹} \\
-& \qquad \quad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
-& \qquad \quad \forall B \text{ the result of a destructor of } \bar d[\bar s' / \bar s,\ \bar p' / \bar p]. \\
-& \qquad \quad \forall E.\{\bar s'';\ \bar l'';\ \bar p''\}\ \bar a \text{ that } B \text{ goes through at } \mathcal{D};\ \Pi. \\
-& \qquad \quad \exists \mathcal{D}',\ \bar d'. \\
-& \qquad \qquad \text{and} \\
-& \qquad \qquad \quad \mathcal{D}' \in \Sigma \\
-& \qquad \qquad \quad E \text{ is a type of } \mathcal{D}' \\
-& \qquad \qquad \quad \mathsf{lifting}_{\Pi'}(\mathcal{D}',\ E,\ \bar d') \in \Sigma \\
-& \qquad \qquad \text{where } \Pi' = \{Y \mid \mathsf{nest}_{\mathcal{D};\ \Pi}(B_Y) \ne \bot\}
 \end{aligned}
 ++++
 
@@ -663,12 +626,12 @@ The fields of a type in a universe of propositions are propositions, by the rule
 \frac{\begin{aligned}& \exists \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\[0.6em] & \begin{aligned}& \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\ & \quad \text{⟹} \\ & \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \text{and} \\ & \qquad \quad \Sigma \vdash \Delta[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \quad \forall j, i. \\ & \qquad \qquad \Sigma;\ \Delta[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \qquad {\vdash_{\mathcal{D}[\bar s' / \bar s,\ \bar p' / \bar p];\ \Pi_j}}\ \Theta_{ji}[\bar s' / \bar s,\ \bar p' / \bar p] : \bar\kappa_{ji}[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \qquad \preceq \kappa[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \quad \forall j, i.\ \forall X \in \Pi_j.\ \Sigma;\ \mathcal{D};\ \mathsf{maps} \vdash \Theta_{ji}[\bar s' / \bar s,\ \bar p' / \bar p] \oplus X\end{aligned} \\[0.6em] & \forall j.\ \Pi_j \subseteq \Delta_{\mathsf{u}} \\[0.6em] & \forall j.\ \text{the names } c_{j1}, \dots, c_{j n_j} \text{ are distinct} \\[0.6em] & \text{no entry of } \Sigma \text{ introduces one of } D_1, \dots, D_k\end{aligned}}{\Sigma \vdash \mathcal{D}}\;(\mathsf{data})
 ++++
 
-A block of codata types is well formed likewise, with the destructors latexmath:[\bar d_j] of each type latexmath:[D_j] in place of its constructors: its constraint admits an instance and, at each instance it admits, its parameters form a context, the destructors of each type live in its sort, at the parameters in which the type declares that it is strictly positive, and they are strictly positive in each parameter in which their type declares that it is, a uniform parameter, as for the data types; the destructors of each type have distinct names, and no entry of the signature introduces the name of one of its types.
+A block of codata types is well formed likewise, with the destructors latexmath:[\bar d_j] of each type latexmath:[D_j] in place of its constructors: its constraint admits an instance and, at each instance it admits, its parameters form a context, the destructors of each type live in its sort, at the parameters in which the type declares that it is strictly positive, and they are strictly positive in each parameter in which their type declares that it is, a uniform parameter, as for the data types; the levels of each type are xref:#bounded-levels[bounded] at these parameters, at every instance of the sort and grade variables, those that the constraint refuses included, so that the type has its liftings; the destructors of each type have distinct names, and no entry of the signature introduces the name of one of its types.
 The arguments of the destructors and the results of those that are not recursive are checked in the signature latexmath:[\Sigma], which the block does not extend, so that the types of the block occur only as the results of the recursive destructors and at the positions of the results of the nested destructors, at its uniform parameters:
 
 [latexmath]
 ++++
-\frac{\begin{aligned}& \exists \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\[0.6em] & \begin{aligned}& \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\ & \quad \text{⟹} \\ & \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \text{and} \\ & \qquad \quad \Sigma \vdash \Delta[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \quad \forall j. \\ & \qquad \qquad \Sigma;\ \Delta[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \qquad {\vdash_{\mathcal{D}[\bar s' / \bar s,\ \bar p' / \bar p];\ \Pi_j}}\ \bar d_j[\bar s' / \bar s,\ \bar p' / \bar p] : \kappa[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \quad \forall j.\ \forall X \in \Pi_j.\ \Sigma;\ \mathcal{D};\ \mathsf{maps} \vdash \bar d_j[\bar s' / \bar s,\ \bar p' / \bar p] \oplus X\end{aligned} \\[0.6em] & \forall j.\ \Pi_j \subseteq \Delta_{\mathsf{u}} \\[0.6em] & \forall j.\ \text{the names } d_{j1}, \dots, d_{j n_j} \text{ are distinct} \\[0.6em] & \text{no entry of } \Sigma \text{ introduces one of } D_1, \dots, D_k\end{aligned}}{\Sigma \vdash \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \oplus \Pi_1 \mathrel{≔} \bar d_1;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \bar d_k}\;(\mathsf{codata})
+\frac{\begin{aligned}& \exists \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\[0.6em] & \begin{aligned}& \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\ & \quad \text{⟹} \\ & \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \text{and} \\ & \qquad \quad \Sigma \vdash \Delta[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \quad \forall j. \\ & \qquad \qquad \Sigma;\ \Delta[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \qquad {\vdash_{\mathcal{D}[\bar s' / \bar s,\ \bar p' / \bar p];\ \Pi_j}}\ \bar d_j[\bar s' / \bar s,\ \bar p' / \bar p] : \kappa[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \quad \forall j.\ \forall X \in \Pi_j.\ \Sigma;\ \mathcal{D};\ \mathsf{maps} \vdash \bar d_j[\bar s' / \bar s,\ \bar p' / \bar p] \oplus X\end{aligned} \\[0.6em] & \forall j.\ \Sigma;\ \mathcal{D} \vdash \mathsf{bounded}_{\Pi_j}(D_j) \\[0.6em] & \forall j.\ \Pi_j \subseteq \Delta_{\mathsf{u}} \\[0.6em] & \forall j.\ \text{the names } d_{j1}, \dots, d_{j n_j} \text{ are distinct} \\[0.6em] & \text{no entry of } \Sigma \text{ introduces one of } D_1, \dots, D_k\end{aligned}}{\Sigma \vdash \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa\ \mathsf{where}\ D_1 \oplus \Pi_1 \mathrel{≔} \bar d_1;\ \dots;\ D_k \oplus \Pi_k \mathrel{≔} \bar d_k}\;(\mathsf{codata})
 ++++
 
 === Renamings
@@ -1048,7 +1011,8 @@ A well-formed signature gives a well-formed xref:#type-declarations[type declara
 \end{aligned}
 ++++
 
-In a well-formed signature, a xref:#strict-positivity[liftable] codata type of one of its blocks has destructors of its lifting at each set of parameters at each of which it may stand at the head of the type of a nested field, under the three xref:#conditions-of-the-liftings[conditions of the liftings]: its levels are bounded, its results have one outline, and the signature declares the liftings of its results:
+A well-formed signature extends, by liftings alone, to a well-formed one that xref:./13-liftings.adoc#signatures[holds the lifting] of a codata type at any set of its parameters that is not empty and at each of which this type may stand at the xref:#strict-positivity[head] of the type of a nested field.
+It is an extension since nothing makes a signature declare a lifting: a signature may declare a type without its liftings, and nest fields below it, while the type of the recursive result of such a field is an instance of a lifting, which only the signature gives:
 
 [latexmath]
 ++++
@@ -1056,19 +1020,17 @@ In a well-formed signature, a xref:#strict-positivity[liftable] codata type of o
 & \text{⟹} &&(\mathsf{exists}_{\uparrow}) \\
 & \quad \text{and} \\
 & \qquad {}\vdash \Sigma \\
-& \qquad \mathcal{D} \in \Sigma \\
-& \qquad D \text{ is a type of } \mathcal{D} \text{, a block of codata types} \\
-& \qquad \Sigma;\ \mathcal{D} \vdash \mathsf{liftable}(D) \\
+& \qquad \Pi \ne \varnothing \\
 & \qquad \forall Y \in \Pi.\ (D,\ Y) \in \mathsf{heads}_\Sigma \\
-& \qquad \Sigma;\ \mathcal{D} \vdash \mathsf{bounded}_\Pi(D) \\
-& \qquad \mathcal{D} \vdash \mathsf{outlined}(D) \\
-& \qquad \Sigma;\ \mathcal{D} \vdash \mathsf{declared}_\Pi(D) \\
-& \quad \exists \bar d'.\ \Sigma;\ \mathcal{D} \vdash D \uparrow_\Pi \bar d'
+& \quad \exists \mathcal{E}_1, \dots, \mathcal{E}_n. \\
+& \qquad \text{and} \\
+& \qquad \quad \forall i.\ \exists \mathcal{D},\ E,\ \Pi',\ \bar d'.\ \mathcal{E}_i = \mathsf{lifting}_{\Pi'}(\mathcal{D},\ E,\ \bar d') \\
+& \qquad \quad {}\vdash \Sigma,\ \mathcal{E}_1, \dots, \mathcal{E}_n \\
+& \qquad \quad D^\Pi \in (\Sigma,\ \mathcal{E}_1, \dots, \mathcal{E}_n)
 \end{aligned}
 ++++
 
-These destructors are the only ones, by latexmath:[(\mathsf{unique}_{\uparrow\mathcal{D}})] of the xref:./13-liftings.adoc#properties[liftings], and the lifting that they give is well formed under the hypotheses of latexmath:[(\mathsf{lift}_\vdash)].
-The formation of a block asks for none of the three conditions: a codata type that may stand at the head of the type of a nested field and that does not satisfy them may have no lifting, and no recursor of a block with this field has then a type; https://github.com/sic-lang/rfcs/issues/246[#246] tracks this limit.
+The destructors of this lifting are the only ones, by latexmath:[(\mathsf{unique}_{\uparrow\mathcal{D}})] of the xref:./13-liftings.adoc#properties[liftings].
 
 In a well-formed signature, where no parameter is lifted, the terms of fields whose xref:./14-recursive-results.adoc#types-of-the-results[recursive results] have types have xref:./14-recursive-results.adoc#terms-of-the-results[recursive results], whatever the results latexmath:[\mathcal{F}] of the terms of the types of the block are, when no position of the fields holds the name of a lifting, which marks the type lifted itself in the branches of the corecursor of a nested result: the signature declares each lifting after the destructors that it lifts, so that the result of each observation of a term of a type lifted exists, down to the terms of the types of the block, and a recursor on a constructor is never stuck for want of a recursive result:
 

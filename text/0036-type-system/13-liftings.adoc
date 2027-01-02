@@ -197,7 +197,7 @@ The substitution latexmath:[\theta] gives each parameter itself, and each destru
 
 === Signatures
 
-The destructors latexmath:[\bar d'] are those of the lifting of latexmath:[D] at latexmath:[\Pi], written latexmath:[{\Sigma;\ \mathcal{D} \vdash D \uparrow_\Pi \bar d'}], when latexmath:[D] is a type of the block and, at each instance of the variables of the lifting, they are its destructors latexmath:[\bar d_D], at the xref:./08-syntax.adoc#telescopes-and-contexts[parameters themselves], lifted at latexmath:[y], with the variables of the lifting at this xref:./09-substitution.adoc#instances-of-the-entries[instance]; their names are those of the destructors of latexmath:[D] whose results are lifted, which are thus the same at each instance:
+The destructors latexmath:[\bar d'] are those of the lifting of latexmath:[D] at latexmath:[\Pi], written latexmath:[{\Sigma;\ \mathcal{D} \vdash D \uparrow_\Pi \bar d'}], when latexmath:[D] is a type of the block and, at each instance of the variables of the lifting, they are its destructors latexmath:[\bar d_D], at the xref:./08-syntax.adoc#telescopes-and-contexts[parameters themselves], lifted at latexmath:[y], with the variables of the lifting at this xref:./09-substitution.adoc#instances-of-the-entries[instance]; their names are those of the destructors of latexmath:[D] whose results are lifted, which are the same at each instance, since a declaration is one expression over its sort and grade variables, whose instances have the same variables and the same declared types at the same places:
 
 [latexmath]
 ++++
@@ -253,7 +253,12 @@ A signature declares its liftings in order when each lifting that it declares of
 ++++
 
 The lifting is an entry of the signature, whose formation and whose ownership are checked as those of the others, so that a type whose lifting is not well formed has none in a well-formed signature.
-Some codata types have no lifting that a well-formed signature declares, among them a type whose destructors hold another type of its block, since the types of a block share their parameters while each lifting has a term of its own type, a type whose destructors hold it below a data type, which has no lifting, or below a codata type with a recursive or nested destructor, whose corecursor would start again inside the one of the lifting, and a type whose destructors have a result that, lifted, lives in a sort that the sort of the lifting does not bound.
+Among the liftings that no well-formed signature declares are these:
+
+* those of a type whose destructors hold another type of its block, since the types of a block share their parameters while each lifting has a term of its own type;
+* those of a type whose destructors hold it below a data type, which has no lifting, or below a codata type with a recursive or nested destructor, whose corecursor would start again inside the one of the lifting;
+* those at a parameter that is no type at the variables of its telescope, since its motive is a type over a term of it;
+* those at a parameter in which the type does not declare that it is strictly positive, when a result of its destructors, lifted there, lives in a sort that the sort of the lifting does not bound.
 
 == Properties
 
