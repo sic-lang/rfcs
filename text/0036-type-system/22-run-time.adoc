@@ -1,8 +1,8 @@
 = Run Time
 :stem: latexmath
 
-This annex defines the relation of run time between the closed terms of a closed type and the values that their erasure computes, which states what the erasure of a term computes when it runs, the validity at run time of a term in a context, which extends it to open terms, the programs that realize a signature, and their properties, among them the fundamental lemma of the run time, by which a term typed and used in the mode latexmath:[{11}^{\mathsf{m}}] is valid at run time, the soundness of the extraction, by which the erasure of a closed term computes what the term computes, its conservation of the bindings, by which this erasure reads each variable as the run-time multiplicity of its grade allows, the closure-free types, by which the type of the term tells that this erasure reads each binding of the multiplicity latexmath:[1] exactly once, and its uniqueness, by which the value of this erasure does not share what it owns alone.
-It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels], by the assignments of their variables, the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], with the instances of the entries, the xref:./10-grade-vectors.adoc[grade vectors], the xref:./11-grade-sets.adoc[sets of grades], the xref:./13-liftings.adoc[liftings], the xref:./17-usage.adoc[usage], the xref:./18-ownership.adoc[ownership], the xref:./15-typing.adoc[typing], the xref:./16-reduction.adoc[reduction], by its steps, those of the transport among them, the xref:./19-erasure.adoc[erasure], the xref:./20-evaluation.adoc[evaluation] and the xref:./21-meaning.adoc[meaning], which gives each closed canonical type its xref:./21-meaning.adoc#relations-of-run-time[relation of run time].
+This annex defines the relation of run time between the closed terms of a closed type and the values that their erasure computes, which states what the erasure of a term computes when it runs, the validity at run time of a term in a context, which extends it to open terms, the programs that realize a signature, and their properties, among them the fundamental lemma of the run time, by which a term typed and used in the mode latexmath:[{11}^{\mathsf{m}}] is valid at run time, the soundness of the extraction, by which the erasure of a closed term computes what the term computes, its conservation of the bindings, by which this erasure reads each variable as the run-time multiplicity of its grade allows, and its uniqueness, by which the value of this erasure does not share what it owns alone.
+It builds on the xref:./01-notation.adoc[notation], the xref:./03-multiplicities.adoc[multiplicities], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./06-levels.adoc[levels], by the assignments of their variables, the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], with the instances of the entries, the xref:./10-grade-vectors.adoc[grade vectors], the xref:./11-grade-sets.adoc[sets of grades], the xref:./13-liftings.adoc[liftings], the xref:./17-usage.adoc[usage], the xref:./18-ownership.adoc[ownership], the xref:./15-typing.adoc[typing], the xref:./16-reduction.adoc[reduction], by the steps of the transport, the xref:./19-erasure.adoc[erasure], the xref:./20-evaluation.adoc[evaluation] and the xref:./21-meaning.adoc[meaning], which gives each closed canonical type its xref:./21-meaning.adoc#relations-of-run-time[relation of run time].
 
 == Definitions
 
@@ -92,51 +92,6 @@ Arguments of a telescope latexmath:[\Theta], whose entries have the grades latex
 & \qquad\qquad\quad \bar t[\theta] \circledR_{H'}^{\bar p} \bar\ell : \Theta[\theta]
 \end{aligned}
 ++++
-
-Some types tell, before any run, that the values of their terms hold no closure at a position that run time uses.
-The set latexmath:[\mathsf{used}(\Theta)] holds the types of the entries of a closed telescope latexmath:[\Theta] that run time uses, those whose grade is not in latexmath:[S^{{11}^{\mathsf{m}}}], each at all closed terms of the entries before it, typed or not, so that the set reads no judgment:
-
-[latexmath]
-++++
-\begin{aligned}
-& \mathsf{used}(\varepsilon) = \varnothing &&(\mathsf{used}_\Theta) \\[1em]
-& = \\
-& \quad \mathsf{used}(x : A \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta) \\
-& \quad \{B \mid \\
-& \qquad \text{or} \\
-& \qquad \quad B = A \text{ and } p \notin S^{{11}^{\mathsf{m}}} \\
-& \qquad \quad \exists t \text{ a closed term}.\ B \in \mathsf{used}(\Theta[t / x])\}
-\end{aligned}
-++++
-
-The constituents latexmath:[\mathsf{constituents}_\Sigma(A)] of a closed type latexmath:[A] are latexmath:[A] itself and, when latexmath:[A] reduces to an instance of a data type, the constituents of the types that run time uses among the fields of the constructors of this instance, latexmath:[\Theta_{ji}[T\]] being the fields of the constructor latexmath:[c_{ji}] of latexmath:[D_j] at the instance latexmath:[T], as latexmath:[(\mathsf{inst}_T)] of the xref:./21-meaning.adoc#equality-of-the-canonical-terms[meaning] gives them:
-
-[latexmath]
-++++
-\begin{gathered}
-\frac{}{A \in \mathsf{constituents}_\Sigma(A)}\;(\mathsf{constituent}.\mathsf{self}) \\[2em]
-\frac{\begin{aligned}& \Sigma \vdash A \longrightarrow^{*} T \\[0.6em] & D_j \text{ is a data type of } \Sigma \text{ and } c_{ji} \text{ a constructor of } D_j \\[0.6em] & T = D_j.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance} \\[0.6em] & B \in \mathsf{used}(\Theta_{ji}[T]) \\[0.6em] & C \in \mathsf{constituents}_\Sigma(B)\end{aligned}}{C \in \mathsf{constituents}_\Sigma(A)}\;(\mathsf{constituent}.\mathsf{field})
-\end{gathered}
-++++
-
-A closed type is closure-free when each of its constituents reduces to an instance of a data type in a universe, which excludes the codata types, the sorts and the propositions:
-
-[latexmath]
-++++
-\begin{aligned}
-& \text{⟺} &&(\mathsf{closurefree}_A) \\
-& \quad A \text{ is closure-free in } \Sigma \\
-& \quad \forall B \in \mathsf{constituents}_\Sigma(A).\ \exists D, T. \\
-& \qquad \text{and} \\
-& \qquad \quad \Sigma \vdash B \longrightarrow^{*} T \\
-& \qquad \quad D \text{ is a data type of } \Sigma \\
-& \qquad \quad T = D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \text{ is a closed instance} \\
-& \qquad \quad \text{the quality of } \kappa[T] \text{ is } U
-\end{aligned}
-++++
-
-The condition reads the type and the declarations of the signature alone, by the reduction in latexmath:[\Sigma] itself, which unfolds no constant declaration, so that it depends on no interpretation.
-Under the hypotheses of the xref:#properties[soundness of the extraction], it is sufficient for the value of the erasure of a term of the type to hold no closure at a position that run time uses, and not necessary: it refuses a type with a used field whose type a recursor computes by cases on an earlier field, since this type does not reduce at every closed term of the earlier field, and a type with a used field of a sort, whose terms are types, which the relation of run time relates to every address.
 
 A program realizes a signature when it gives each constant that the xref:./20-evaluation.adoc[program of the signature] erased by latexmath:[S^{{11}^{\mathsf{m}}}] gives a body the same body, and when each constant declaration of the mode latexmath:[{11}^{\mathsf{m}}], which has no body, is valid at run time in the empty context at each xref:./09-substitution.adoc#instances-of-the-entries[instance] of its variables whose levels have no variables, as an xref:./21-meaning.adoc#interpretations-of-a-signature[interpretation interprets a signature] in the meaning:
 
@@ -242,7 +197,7 @@ The signature of the lemma is well formed, so that latexmath:[(\mathsf{positions
 \end{aligned}
 ++++
 
-A value of a codata type is a closure or a xref:./20-evaluation.adoc#definitions[resumed value], which the relation of run time of the type reads alike, by its observations, which latexmath:[(\beta_\Downarrow.\varkappa)] evaluates through the value that a resumed value wraps; a resumed value holds the closure of its resumption, so that latexmath:[(\mathsf{cons}_{\lfloor\rfloor}.\mathsf{data})] does not read it, and has the reach and the claims of latexmath:[(\mathsf{reach}_\ell.\varkappa)], latexmath:[(\mathsf{claim}.\varkappa)] and latexmath:[(\mathsf{claim}.\varkappa\mathsf{scope})], which latexmath:[(\mathsf{uniq}_{\lfloor\rfloor})] reads, so that the statements below read the resumed values without change.
+A value of a codata type is a closure or a xref:./20-evaluation.adoc#definitions[resumed value], which the relation of run time of the type reads alike, by its observations, which latexmath:[(\beta_\Downarrow.\varkappa)] evaluates through the value that a resumed value wraps; a resumed value has the demands of latexmath:[(\mathsf{demand}_\ell.\varkappa)], which latexmath:[(\mathsf{cons}_{\lfloor\rfloor})] and latexmath:[(\mathsf{cons}_{\lfloor\rfloor}.\mathsf{count})] read, and the reach and the claims of latexmath:[(\mathsf{reach}_\ell.\varkappa)], latexmath:[(\mathsf{claim}.\varkappa)] and latexmath:[(\mathsf{claim}.\varkappa\mathsf{scope})], which latexmath:[(\mathsf{uniq}_{\lfloor\rfloor})] reads, so that the statements below read the resumed values without change.
 The value of a nested result is a closure too, and the resumption latexmath:[\mathsf{rebind}] of a recursive destructor gives a closure of the same branches at the value observed, as the corecursor of the lifting that it follows goes on at the observation, so that they read it as any other closure.
 
 The soundness of the extraction is the fundamental lemma for a closed term, run at the weight latexmath:[1], its value being used once, in the empty heap and the empty environment: its erasure by latexmath:[S^{{11}^{\mathsf{m}}}] evaluates to an address in a heap, to which the term is related at its type; when its type computes to an instance of a data type that is not a proposition, the value at this address is the constructor of the target language of the case of the constructor that the term computes, by latexmath:[(\circledR_c)], as the relation latexmath:[(\circledR_\mu)] is the least one closed under it:
@@ -280,7 +235,7 @@ The soundness of the extraction is the fundamental lemma for a closed term, run 
 \end{aligned}
 ++++
 
-The extraction conserves the bindings: the erasure by latexmath:[S^{{11}^{\mathsf{m}}}] of a closed term used in the mode latexmath:[{11}^{\mathsf{m}}], run at the weight latexmath:[1] in the empty heap under the program of a signature whose names are distinct, that xref:./13-liftings.adoc#signatures[declares its liftings in order] and whose entries use their variables as their grades allow, reads each cell of its heap as the multiplicity of the cell allows, once the reads that its value can still do are counted, and each cell of the multiplicity latexmath:[1] exactly once when its value holds no closure at a position that run time uses, by latexmath:[(\mathsf{erase}_{▶})], latexmath:[(\mathsf{usage}_{\lfloor \Sigma \rfloor})], latexmath:[(\mathsf{cons})] and latexmath:[(\mathsf{cons}_{\mathsf{data}})], since the grades of the empty context have the run-time multiplicities latexmath:[0^{\nu}]; the erasure keeps no level, so that the run is that of latexmath:[(\mathsf{sound}_{\lfloor\rfloor})] at every assignment latexmath:[\eta], and the usage alone bounds the reads, without the typing:
+The extraction conserves the bindings: the erasure by latexmath:[S^{{11}^{\mathsf{m}}}] of a closed term used in the mode latexmath:[{11}^{\mathsf{m}}], run at the weight latexmath:[1] in the empty heap under the program of a signature whose names are distinct, that xref:./13-liftings.adoc#signatures[declares its liftings in order] and whose entries use their variables as their grades allow, reads each cell of its heap as the multiplicity of the cell allows, once the reads that its value can still do are counted, and each cell of the multiplicity latexmath:[1] exactly once when no demand of its value gives the cell the multiplicity latexmath:[1], by latexmath:[(\mathsf{erase}_{▶})], latexmath:[(\mathsf{usage}_{\lfloor \Sigma \rfloor})], latexmath:[(\mathsf{cons})] and latexmath:[(\mathsf{cons}_{\mathsf{count}})], since the grades of the empty context have the run-time multiplicities latexmath:[0^{\nu}]; the erasure keeps no level, so that the run is that of latexmath:[(\mathsf{sound}_{\lfloor\rfloor})] at every assignment latexmath:[\eta], and the usage alone bounds the reads, without the typing:
 
 [latexmath]
 ++++
@@ -296,71 +251,20 @@ The extraction conserves the bindings: the erasure by latexmath:[S^{{11}^{\maths
 & \qquad \text{and} \\
 & \qquad\quad H \vdash \ell \mathrel{▶} \mu \\
 & \qquad\quad \forall \ell', \pi, \ell''.\ H(\ell') = \mathsf{bind}_\pi(\ell'') \implies \pi \le \#\mathcal{T}(\ell') + \mu(\ell') \\[1em]
-& \text{⟹} &&(\mathsf{cons}_{\lfloor\rfloor}.\mathsf{data}) \\
+& \text{⟹} &&(\mathsf{cons}_{\lfloor\rfloor}.\mathsf{count}) \\
 & \quad \text{and} \\
 & \qquad \text{the names of } \Sigma \text{ are distinct} \\
 & \qquad \Sigma \text{ declares its liftings in order} \\
 & \qquad \vdash \Sigma \mathrel{▶} \\
 & \qquad \Sigma;\ \varepsilon \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
 & \qquad \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
-& \qquad H \vdash \mathsf{data}(\ell) \\
 & \quad \forall \ell', \ell''. \\
 & \qquad \text{and} \\
-& \qquad\quad H(\ell') = \mathsf{bind}_1(\ell'') \implies \ell' \text{ occurs once in } \mathcal{T} \\
-& \qquad\quad H(\ell') = \mathsf{bind}_0(\ell'') \implies \ell' \text{ occurs no time in } \mathcal{T}
-\end{aligned}
-++++
-
-The type of a closed term tells this exact count before the run: under the hypotheses of the soundness of the extraction, when the type of the term is xref:#definitions[closure-free] at one assignment latexmath:[\eta] of its level variables, the value of the erasure of the term holds no closure at a position that run time uses, and, when the program is that of the signature, the run reads each cell of the multiplicity latexmath:[1] exactly once and no cell of the multiplicity latexmath:[0].
-One assignment is enough, since the erasure keeps no level, and a type without level variables is read as it is, being its own instance at every assignment.
-In a signature without constant declaration, which every interpretation interprets and which its program realizes, the interpretation and the realization are no hypotheses:
-
-[latexmath]
-++++
-\begin{aligned}
-& \text{⟹} &&(\mathsf{data}_{\lfloor\rfloor}) \\
-& \quad \text{and} \\
-& \qquad \iota \text{ interprets } \Sigma \\
-& \qquad \mathcal{P} \text{ realizes } \Sigma \\
-& \qquad \vdash \Sigma \mathrel{▶} \\
-& \qquad \Sigma;\ \varepsilon \vdash t : A \\
-& \qquad \Sigma;\ \varepsilon \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
-& \qquad A[\eta] \text{ is closure-free in } \Sigma \\
-& \qquad \mathcal{P};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
-& \quad H \vdash \mathsf{data}(\ell) \\[1em]
-& \text{⟹} &&(\mathsf{data}_{\lfloor\rfloor}.\Sigma) \\
-& \quad \text{and} \\
-& \qquad \Sigma \text{ has no constant declaration} \\
-& \qquad \vdash \Sigma \mathrel{▶} \\
-& \qquad \Sigma;\ \varepsilon \vdash t : A \\
-& \qquad \Sigma;\ \varepsilon \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
-& \qquad A[\eta] \text{ is closure-free in } \Sigma \\
-& \qquad \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
-& \quad H \vdash \mathsf{data}(\ell) \\[1em]
-& \text{⟹} &&(\mathsf{cons}_{\lfloor\rfloor}.\mathsf{type}) \\
-& \quad \text{and} \\
-& \qquad \iota \text{ interprets } \Sigma \\
-& \qquad \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}} \text{ realizes } \Sigma \\
-& \qquad \vdash \Sigma \mathrel{▶} \\
-& \qquad \Sigma;\ \varepsilon \vdash t : A \\
-& \qquad \Sigma;\ \varepsilon \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
-& \qquad A[\eta] \text{ is closure-free in } \Sigma \\
-& \qquad \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
-& \quad \forall \ell', \ell''. \\
-& \qquad \text{and} \\
-& \qquad\quad H(\ell') = \mathsf{bind}_1(\ell'') \implies \ell' \text{ occurs once in } \mathcal{T} \\
-& \qquad\quad H(\ell') = \mathsf{bind}_0(\ell'') \implies \ell' \text{ occurs no time in } \mathcal{T} \\[1em]
-& \text{⟹} &&(\mathsf{cons}_{\lfloor\rfloor}.\mathsf{type}.\Sigma) \\
-& \quad \text{and} \\
-& \qquad \Sigma \text{ has no constant declaration} \\
-& \qquad \vdash \Sigma \mathrel{▶} \\
-& \qquad \Sigma;\ \varepsilon \vdash t : A \\
-& \qquad \Sigma;\ \varepsilon \vdash t \mathrel{▶} {11}^{\mathsf{m}} \\
-& \qquad A[\eta] \text{ is closure-free in } \Sigma \\
-& \qquad \lfloor \Sigma \rfloor_{S^{{11}^{\mathsf{m}}}};\ 1;\ \varepsilon;\ \varepsilon \vdash \lfloor t \rfloor_{S^{{11}^{\mathsf{m}}}} \Downarrow \ell;\ H;\ \mathcal{T} \\
-& \quad \forall \ell', \ell''. \\
-& \qquad \text{and} \\
-& \qquad\quad H(\ell') = \mathsf{bind}_1(\ell'') \implies \ell' \text{ occurs once in } \mathcal{T} \\
+& \qquad\quad \text{⟹} \\
+& \qquad\qquad \text{and} \\
+& \qquad\qquad\quad H(\ell') = \mathsf{bind}_1(\ell'') \\
+& \qquad\qquad\quad \forall \mu.\ H \vdash \ell \mathrel{▶} \mu \implies \mu(\ell') \ne 1 \\
+& \qquad\qquad \ell' \text{ occurs once in } \mathcal{T} \\
 & \qquad\quad H(\ell') = \mathsf{bind}_0(\ell'') \implies \ell' \text{ occurs no time in } \mathcal{T}
 \end{aligned}
 ++++
