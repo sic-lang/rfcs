@@ -1,0 +1,389 @@
+= Usage
+:stem: latexmath
+
+This annex defines the judgment of usage, which checks how a term uses the variables of its scope, in a mode, the usage of the entries of a signature, and their properties.
+It builds on the xref:./01-notation.adoc[notation], the xref:./04-grades.adoc[grades], the xref:./05-modes.adoc[modes], the xref:./07-sorts.adoc[sorts], by their qualities, the xref:./08-syntax.adoc[syntax], the xref:./09-substitution.adoc[substitution], the xref:./10-grade-vectors.adoc[grade vectors], the xref:./12-prelude.adoc[prelude], the xref:./13-liftings.adoc[liftings], the xref:./14-recursive-results.adoc[recursive results] of the fields of a constructor, the xref:./15-typing.adoc[typing], by the equality of two instances and the constraint that it asks of an instance, and the steps of the transport in the xref:./16-reduction.adoc[reduction], whose usage its properties state.
+
+== Definitions
+
+The judgment latexmath:[{\Sigma;\ \gamma \vdash t \mathrel{▶} m}] reads: checked in the mode latexmath:[m], the term latexmath:[t] uses each variable of its scope as the grade that the vector latexmath:[\gamma], over this scope, gives it allows.
+The judgment latexmath:[{\Sigma;\ \gamma \vdash \bar t \mathrel{▶} \bar p;\ m}] reads: checked in the mode latexmath:[m], the arguments latexmath:[\bar t] of a telescope whose grades are latexmath:[\bar p] use the variables of their scope as latexmath:[\gamma] allows.
+The judgment latexmath:[{\Sigma;\ \gamma \vdash \bar a \mathrel{▶} m}] reads: checked in the mode latexmath:[m], the arguments latexmath:[\bar a] of an instance use the variables of their scope as latexmath:[\gamma] allows.
+The judgment latexmath:[{\Sigma;\ \gamma \vdash \Theta \mathrel{▶} m}] reads: checked in the mode latexmath:[m], the types of the telescope latexmath:[\Theta] use the variables of its scope as latexmath:[\gamma] allows, the judgment latexmath:[{\Sigma;\ \gamma \vdash \bar c \mathrel{▶} m}] likewise for the telescopes of the fields of the constructors latexmath:[\bar c] of a data type, and the judgment latexmath:[{\Sigma;\ \gamma \vdash \bar d \mathrel{▶} m}] likewise for the arguments and the results of the destructors latexmath:[\bar d] of a codata type, which the usage of the type declarations reads.
+The judgment latexmath:[{\vdash \Sigma \mathrel{▶}}] reads: the entries of the signature latexmath:[\Sigma] use the variables as their grades allow.
+
+Usage is defined on the term and the signature alone, without a context: the scope gives each variable the grades of its telescope, with which an application uses its arguments, and the signature gives each constant its mode.
+The signature also gives each declared type its parameters, which the usage of the arguments of its instances reads, each constructor the grades of its fields, which the usage of the constructors and of the recursors reads at their xref:./09-substitution.adoc#instances-of-the-entries[instance], and each destructor its grade and the grades of its arguments, which the usage of the observations reads at their instance.
+
+An application latexmath:[x[\bar t\]] uses latexmath:[x] with the grade of the mode, and each argument latexmath:[t_j] with the grade latexmath:[p_j] of its entry, checked in the mode latexmath:[{m \odot p_j}]; a variable with an empty telescope uses itself only:
+
+[latexmath]
+++++
+\begin{gathered}
+\frac{\begin{aligned}& x \text{ has the grades } \bar p \text{ in the scope of } x[\bar t] \\[0.6em] & \Sigma;\ \delta \vdash \bar t \mathrel{▶} \bar p;\ m\end{aligned}}{\Sigma;\ ({00}^{\gamma},\ x \mathrel{≔} \ulcorner m \urcorner) +^{\gamma} \delta \vdash x[\bar t] \mathrel{▶} m}\;(\mathsf{var}_{X▶}) \\[2em]
+\frac{}{\Sigma;\ {00}^{\gamma} \vdash () \mathrel{▶} ();\ m}\;(\mathsf{tel}_{\varepsilon▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ \gamma \vdash t \mathrel{▶} m \odot p \\[0.6em] & \Sigma;\ \delta \vdash \bar t \mathrel{▶} \bar p;\ m\end{aligned}}{\Sigma;\ (p \cdot^{\gamma} \gamma) +^{\gamma} \delta \vdash (t,\ \bar t) \mathrel{▶} (p,\ \bar p);\ m}\;(\mathsf{tel}_{,▶})
+\end{gathered}
+++++
+
+A constant, defined or declared, uses no variable, in a mode latexmath:[m_1] that the mode latexmath:[m_2] of its entry allows, which latexmath:[{m_1 \cdot^{\mathsf{m}} m_2 = m_1}] states: a constant of the mode latexmath:[{00}^{\mathsf{m}}] is used in this mode only, one of the mode latexmath:[{01}^{\mathsf{m}}] in the modes latexmath:[{00}^{\mathsf{m}}] and latexmath:[{01}^{\mathsf{m}}], and one of the mode latexmath:[{11}^{\mathsf{m}}] in every mode.
+A sort uses no variable:
+
+[latexmath]
+++++
+\begin{gathered}
+\frac{\begin{aligned}& f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m_2 \mathrel{◀} p \in \Sigma \\[0.6em] & m_1 \cdot^{\mathsf{m}} m_2 = m_1\end{aligned}}{\Sigma;\ {00}^{\gamma} \vdash f.\{\bar s';\ \bar l';\ \bar p'\} \mathrel{▶} m_1}\;(f_{▶}) \\[2em]
+\frac{}{\Sigma;\ {00}^{\gamma} \vdash \kappa \mathrel{▶} m}\;(\kappa_{▶})
+\end{gathered}
+++++
+
+An instance of a declared type uses no variable, in every mode: its arguments are checked in the mode latexmath:[{00}^{\mathsf{m}}], as the motives of a recursor and the states of a corecursor are, since an instance is neither code nor a proof and every erasure removes it, so that the total multiplicity of a grade counts no use in an instance; a constructor uses the variables of its fields as the arguments of its telescope at the instance do, and the instance that it carries uses none; the abstraction latexmath:[{\bar x.\, B}] for a second-order parameter uses the variables latexmath:[\bar x] of its telescope as their grades allow, in the mode of its term:
+
+[latexmath]
+++++
+\begin{gathered}
+\frac{\begin{aligned}& D.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \in \Sigma \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash \bar a \mathrel{▶} {00}^{\mathsf{m}}\end{aligned}}{\Sigma;\ {00}^{\gamma} \vdash D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a \mathrel{▶} m}\;(D_{▶}) \\[2em]
+\frac{\begin{aligned}& {\in} \\ & \quad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\ & \qquad \mathsf{where} \\ & \qquad \quad \dots; \\ & \qquad \quad D \oplus \Pi \mathrel{≔} \dots \mid c : \Theta : \bar\kappa \mid \dots; \\ & \qquad \quad \dots \\ & \quad \Sigma \\[0.6em] & \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p \\[0.6em] & \Theta[\bar s' / \bar s,\ \bar p' / \bar p] \text{ has the grades } \bar q \\[0.6em] & \Sigma;\ \gamma \vdash \bar t \mathrel{▶} \bar q;\ m\end{aligned}}{\Sigma;\ \gamma \vdash (D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a).c(\bar t) \mathrel{▶} m}\;(c_{▶}) \\[2em]
+\frac{}{\Sigma;\ {00}^{\gamma} \vdash () \mathrel{▶} m}\;(\mathsf{arg}_{\varepsilon▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ \gamma \vdash \bar a \mathrel{▶} m \\[0.6em] & \Sigma;\ \delta \vdash a \mathrel{▶} m\end{aligned}}{\Sigma;\ \gamma +^{\gamma} \delta \vdash (\bar a,\ a) \mathrel{▶} m}\;(\mathsf{arg}_{x▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ \gamma \vdash \bar a \mathrel{▶} m \\[0.6em] & X \text{, the parameter of } \bar x.\, B \text{, has the grades } p_1, \dots, p_n \\[0.6em] & \Sigma;\ \delta \bullet (\ulcorner m \urcorner \cdot p_1) \bullet \dots \bullet (\ulcorner m \urcorner \cdot p_n) \vdash B \mathrel{▶} m\end{aligned}}{\Sigma;\ \gamma +^{\gamma} \delta \vdash (\bar a,\ \bar x.\, B) \mathrel{▶} m}\;(\mathsf{arg}_{X▶})
+\end{gathered}
+++++
+
+A recursor, written as in its typing, uses the variables of its term latexmath:[r] times, the term checked in the mode latexmath:[{m \odot r}], and those of its branches, as the eliminations of the pairs, in the https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/Graded/Usage.agda#L389-L394[rule `prodrecₘ`], and of the natural numbers without latexmath:[\mathsf{nr}], in the https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/Graded/Usage.agda#L438-L450[rule `natrec-no-nrₘ`], of Abel, Danielsson and Eriksson do.
+The xref:./14-recursive-results.adoc[recursive results] latexmath:[\Theta^{\uparrow}_{ji}] of the fields of each constructor, whose variables are latexmath:[\bar z_{ji}], are those of the fields latexmath:[{\Theta'_{ji} = \Theta_{ji}[\bar s' / \bar s,\ \bar l' / \bar l,\ \bar p' / \bar p\][(\bar a_{\mathsf{u}},\ \bar x) / \Delta\]}] at the instance and at the uniform arguments of the recursor, and at the variables latexmath:[\bar x] of the xref:./08-syntax.adoc#entries-and-signatures[parameters that vary], at the nestings latexmath:[\mathsf{nest}_{\mathcal{D}}(\Theta_{ji})], the recursor fixing the variables of their definitions as the xref:./14-recursive-results.adoc#definitions[recursive results] say, with the second ownership latexmath:[\chi]; the relation gives them their factors latexmath:[\bar\pi_{ji}]: a result for each field whose nesting has a position, recursive or nested, and none for a field without position.
+Each branch uses the variables of the scope as latexmath:[\delta_{ji}], the variables latexmath:[\bar x] of the parameters that vary with the grade latexmath:[{00}^{\mathsf{p}}], since only the types read them, the variable of its field latexmath:[y_{jib}] with the grade latexmath:[q'_{jib}] and that of the recursive result of this field with the grade latexmath:[{\ulcorner m \urcorner \cdot e_{jib}}], for the grade latexmath:[e_{jib}] that the branch gives it in its grades latexmath:[\bar e_{ji}], those of the results in order, the result having the factor latexmath:[\pi_{jib}], and the grade latexmath:[e_{jib}] and the factor latexmath:[\pi_{jib}] of a field without result being latexmath:[{00}^{\mathsf{p}}].
+The grade of the mode scales the grades of the recursive results, as it scales every other grade that the syntax fixes, so that a branch counts the uses of its results in the mode in which it is checked; in the mode latexmath:[{11}^{\mathsf{m}}], whose grade is latexmath:[{11}^{\mathsf{p}}], they are the grades that the branch gives.
+The factor of the recursive result of a field bounds the uses that a use of this result makes of the field, by the factor times latexmath:[r], and of the variables of the scope, by the factor times latexmath:[\delta]: it is latexmath:[{11}^{\mathsf{p}}] for a recursive field, whose result is the recursor on the field, and the factor of the lifting of its type for a nested field, whose result is a corecursor.
+A result thus counts its grade in the mode times its factor: the uses of a field and of its recursive result must cover latexmath:[{\ulcorner m \urcorner \cdot r}] times the grade of the field, and latexmath:[\delta] the uses of each branch and of its recursive results, since one branch runs at each step.
+The bound latexmath:[\delta] lies in the image of the mode, latexmath:[{\delta \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \delta}], which latexmath:[(\mathsf{image}_{▶})] states of the vector of every term, so that the recursor gives no variable a use that the xref:./05-modes.adoc#definitions[mode] does not count; the premises on the branches do not give it on a block without constructor, whose recursor has no branch, and in the mode latexmath:[{11}^{\mathsf{m}}], whose grade is latexmath:[{11}^{\mathsf{p}}], every vector lies in this image.
+Its motives, which are types, use no variable, checked in the mode latexmath:[{00}^{\mathsf{m}}]; in the mode latexmath:[{11}^{\mathsf{m}}], a recursor on a block of which a type has two constructors or more uses its term at run time, since the constructor of the term chooses the branch that runs, and a recursor on a block of propositions that has a constructor, whose motives are then propositions, is checked only in a mode other than latexmath:[{11}^{\mathsf{m}}], as an observation whose result is a proof, since it builds a proof from a proof, and no proof is a value at run time that a recursor could eliminate:
+
+[latexmath]
+++++
+\frac{\begin{aligned}& \mathcal{D} \in \Sigma \\[0.6em] & {=} \\ & \quad \mathcal{D} \\ & \quad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\ & \qquad \mathsf{where} \\ & \qquad \quad D_1 \oplus \Pi_1 \mathrel{≔} \bar c_1; \\ & \qquad \quad \dots; \\ & \qquad \quad D_k \oplus \Pi_k \mathrel{≔} \bar c_k \\[0.6em] & \bar s',\ \bar l',\ \bar p' \text{ as many as } \bar s,\ \bar l,\ \bar p \\[0.6em] & \forall j.\ \Sigma;\ {00}^{\gamma} \vdash C_j \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ \gamma \vdash t \mathrel{▶} m \odot r \\[0.6em] & \forall j, i.\ \Theta_{ji}[\bar s' / \bar s,\ \bar p' / \bar p] \text{ has the grades } q_{ji1}, \dots, q_{jik_{ji}} \\[0.6em] & \bar u = (D_1.c_{11}(\bar x;\ \bar y_{11};\ \bar z_{11} \mathrel{▶} \bar e_{11}) \Rightarrow u_{11},\ \dots,\ D_k.c_{kn_k}(\bar x;\ \bar y_{kn_k};\ \bar z_{kn_k} \mathrel{▶} \bar e_{kn_k}) \Rightarrow u_{kn_k}) \\[0.6em] & \forall j, i.\ \Sigma \vdash \Theta'_{ji} \uparrow_{\mathsf{nest}_{\mathcal{D}}(\Theta_{ji})} = \Theta^{\uparrow}_{ji} \mathrel{\triangleright} \bar\pi_{ji} \\[0.6em] & \forall j, i. \\ & \quad \bar e_{ji} \text{ are the grades } e_{jib} \text{ at the positions } b \text{ at which } \mathsf{nest}_{\mathcal{D}}(\Theta_{ji}) \text{ is not } \bot \text{, in order} \\[0.6em] & \forall j, i. \\ & \quad \bar e'_{ji} \text{ are the grades } \ulcorner m \urcorner \cdot e_{jib} \text{ at the positions } b \text{ at which } \mathsf{nest}_{\mathcal{D}}(\Theta_{ji}) \text{ is not } \bot \text{, in order} \\[0.6em] & \forall j, i. \\ & \quad \bar\pi_{ji} \text{ are the grades } \pi_{jib} \text{ at the positions } b \text{ at which } \mathsf{nest}_{\mathcal{D}}(\Theta_{ji}) \text{ is not } \bot \text{, in order} \\[0.6em] & \forall j, i, b.\ e_{jib} = \pi_{jib} = {00}^{\mathsf{p}} \text{ if } \mathsf{nest}_{\mathcal{D}}(\Theta_{ji}) \text{ is } \bot \text{ at } b \\[0.6em] & \forall j, i.\ \Sigma;\ \delta_{ji} \bullet {00}^{\mathsf{p}} \bullet \dots \bullet {00}^{\mathsf{p}} \bullet q'_{ji1} \bullet \dots \bullet q'_{jik_{ji}} \bullet \bar e'_{ji} \vdash u_{ji} \mathrel{▶} m \\[0.6em] & \forall j, i, b.\ \ulcorner m \urcorner \cdot r \cdot q_{jib} \le q'_{jib} + \ulcorner m \urcorner \cdot e_{jib} \cdot \pi_{jib} \cdot r \\[0.6em] & \forall j, i.\ \delta \le^{\gamma} \delta_{ji} +^{\gamma} (\ulcorner m \urcorner \cdot e_{ji1} \cdot \pi_{ji1} + \dots + \ulcorner m \urcorner \cdot e_{jik_{ji}} \cdot \pi_{jik_{ji}}) \cdot^{\gamma} \delta \\[0.6em] & \delta \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \delta \\[0.6em] & \llcorner r \lrcorner = {11}^{\mathsf{m}} \\ & \quad \text{if} \\ & \qquad \text{and} \\ & \qquad \quad m = {11}^{\mathsf{m}} \\ & \qquad \quad \text{one of } \bar c_1, \dots, \bar c_k \text{ has two constructors or more} \\[0.6em] & m \ne {11}^{\mathsf{m}} \\ & \quad \text{if} \\ & \qquad \text{and} \\ & \qquad \quad \text{the quality of } \kappa[\bar s' / \bar s,\ \bar p' / \bar p] \text{ is } \Omega \\ & \qquad \quad \text{one of } \bar c_1, \dots, \bar c_k \text{ has a constructor}\end{aligned}}{\begin{aligned}& \Sigma;\ (r \cdot^{\gamma} \gamma) +^{\gamma} \delta \\ & {\vdash}\ \mathsf{rec}_{r;\ \varsigma;\ \chi}\ (D_h.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a)\ t \\ & \qquad \mathsf{return}\ \bar C : \kappa_C \\ & \qquad \mathsf{with}\ \bar u \\ & \mathrel{▶} m\end{aligned}}\;(\mathsf{rec}_{▶})
+++++
+
+An observation, written as in its typing, uses the variables of its term once, the term checked in the mode latexmath:[m], and those of its arguments as the arguments of the telescope of the destructor at the instance do, and the instance it carries uses none; the mode must allow the grade latexmath:[p] of the destructor, as the mode of a constant must, so that a result without use at run time is observed only in a term without use at run time:
+
+[latexmath]
+++++
+\frac{\begin{aligned}& {\in} \\ & \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\ & \qquad \mathsf{where} \\ & \qquad \quad \dots; \\ & \qquad \quad D \oplus \Pi \mathrel{≔} \bar d; \\ & \qquad \quad \dots \\ & \quad \Sigma \\[0.6em] & \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p \\[0.6em] & \bar d[\bar s' / \bar s,\ \bar p' / \bar p] = (\bar d_1 \mid d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d_2) \\[0.6em] & \Theta \text{ has the grades } p_1, \dots, p_n \\[0.6em] & \Sigma;\ \gamma \vdash t \mathrel{▶} m \\[0.6em] & \Sigma;\ \delta \vdash \bar t \mathrel{▶} p_1, \dots, p_n;\ m \\[0.6em] & m \cdot^{\mathsf{m}} \llcorner p \lrcorner = m\end{aligned}}{\Sigma;\ \gamma +^{\gamma} \delta \vdash t.((D.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a).d)(\bar t) \mathrel{▶} m}\;(d_{▶})
+++++
+
+A corecursor, written as in its typing, uses the variables of its state latexmath:[r] times, the state checked in the mode latexmath:[{m \odot r}] as arguments of the state of its type, and those of its branches, each checked in the mode latexmath:[{m_{ji} = m \odot p_{ji}}] of the grade of its destructor, with uses latexmath:[\delta_{ji}] counted latexmath:[p_{ji}] times: an observation runs one branch, so that the corecursor uses the variables as a lower bound latexmath:[\delta] of these uses allows, as the introduction of a pair whose eliminations are its projections, in the https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/Graded/Usage.agda#L374-L377[rule `prodˢₘ`] of Abel, Danielsson and Eriksson, shares the uses of its two components, which its projections observe.
+An observation of a xref:./08-syntax.adoc#destructors-of-a-block[recursive] destructor resumes the xref:./12-prelude.adoc#positions[position] that its branch gives into the corecursor, which uses the variables again, or gives the term already built, so that latexmath:[\delta] is also a lower bound of the uses of the branch plus those of the corecursor, both counted latexmath:[p_{ji}] times, as the eliminator of the natural numbers of Abel, Danielsson and Eriksson bounds its uses by those of its branch for the successor plus its own uses again.
+An observation of a xref:./08-syntax.adoc#destructors-of-a-block[nested] destructor resumes each position of its result through the xref:./14-recursive-results.adoc#maps[maps] of the declared types above it, and the factor latexmath:[\pi_{ji}] of this result bounds the uses that the corecursors resumed make of the variables, by latexmath:[\pi_{ji}] times latexmath:[\delta]: latexmath:[\delta] is a lower bound of the uses of the branch plus those of the corecursor times this factor, both counted latexmath:[p_{ji}] times, the factor of a recursive result being latexmath:[{11}^{\mathsf{p}}] and that of a result without position latexmath:[{00}^{\mathsf{p}}], for which the bound is that of the branch alone.
+The factors latexmath:[\mathsf{factors}_\Sigma(T)] of an instance latexmath:[{T = D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}] are those of the results of the destructors of the block of latexmath:[D], in the order of the declaration, in the last entry of latexmath:[\Sigma] that declares a codata type latexmath:[D] and as many sort and grade variables as latexmath:[\bar s] and latexmath:[\bar p], and none when latexmath:[\Sigma] has no such entry: each is read in the signature latexmath:[\Sigma'] of the entries before this one, where latexmath:[\Lambda] gives latexmath:[{11}^{\mathsf{p}}], the factor of a position, to each type of the block.
+The factor latexmath:[{\mathsf{factor}_{\Sigma;\ \Lambda}(A)}] of a type latexmath:[A] is read at its xref:./08-syntax.adoc#nesting[nesting], where latexmath:[\Lambda] gives a factor, held by a position, to types and to variables: it is latexmath:[{00}^{\mathsf{p}}] without position, the factor that latexmath:[\Lambda] gives at a type or a variable that it names, and that of the map of its declared type otherwise.
+The factor of this map is read on the last entry of latexmath:[\Sigma] that declares the type and as many sort and grade variables as its instance has, whose results and fields have their factors in the signature latexmath:[\Sigma'] of the entries before it, and is latexmath:[{00}^{\mathsf{p}}] when latexmath:[\Sigma] has no such entry.
+In this entry, latexmath:[\Lambda_{\bar a}] gives to each parameter the factor of its argument in latexmath:[\bar a], if this argument has a position, and to each type of the block of the declared type the factor latexmath:[{\omega\omega}^{\mathsf{p}}], since the map resumes this type again by itself: a value of a data type holds any number of values of its block, and, for a codata type, this factor, which allows any number of observations whatever the grades of the destructors are, keeps the factor of the map a closed form, while a tighter one, where these grades limit the observations, would need a fixed point on the grades.
+The factor of a map is, for a codata type, the meet of the grades of its destructors times the factors of their results, as the xref:./13-liftings.adoc#factors[factor] of a lifting is, latexmath:[{00}^{\mathsf{p}}] without destructor, since its map is a corecursor, an observation of which runs one branch, and, for a data type, the meet over its constructors of the sum of the grades of their fields times the factors of their types, latexmath:[{00}^{\mathsf{p}}] without constructor, since its map rebuilds one constructor from all its fields:
+
+[latexmath]
+++++
+\begin{aligned}
+& {=} \text{ if} &&(\mathsf{factor}_d) \\
+& \quad \mathsf{factors}_\Sigma(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a) \\
+& \quad \mathsf{factor}_{\Sigma';\ \Lambda}(B_1), \dots, \mathsf{factor}_{\Sigma';\ \Lambda}(B_n) \\
+& \quad \text{and} \\
+& \qquad \mathcal{D} \text{ is the last entry of } \Sigma \text{ that declares a codata type } D \\
+& \qquad \quad \text{and as many sort and grade variables as } \bar s,\ \bar p \\
+& \qquad \Sigma' \text{ is the signature of the entries of } \Sigma \text{ before } \mathcal{D} \\
+& \qquad \text{the destructors of } \mathcal{D} \text{ have the results } B_1, \dots, B_n \text{ at the instance} \\
+& \qquad \Lambda \text{ gives } {11}^{\mathsf{p}} \text{ to each type of } \mathcal{D} \\
+& \mathsf{factors}_\Sigma(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a) = () \text{ if } \Sigma \text{ has no such entry} \\[1em]
+& \mathsf{factor}_{\Sigma;\ \Lambda}(A) = {00}^{\mathsf{p}} \text{ if } \mathsf{nest}_\Lambda(A) = \bot &&(\mathsf{factor}_\lambda) \\
+& \mathsf{factor}_{\Sigma;\ \Lambda}(A) = \pi \text{ if } \mathsf{nest}_\Lambda(A) = \pi \\
+& {=} \text{ if} \\
+& \quad \mathsf{factor}_{\Sigma;\ \Lambda}(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\
+& \quad \textstyle\bigwedge_e p_e \cdot \mathsf{factor}_{\Sigma';\ \Lambda_{\bar a}}(B_e) \\
+& \quad \text{and} \\
+& \qquad \mathsf{nest}_\Lambda(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) = (\bar\lambda) \\
+& \qquad \mathcal{D}' \text{ is the last entry of } \Sigma \text{ that declares a type } E \\
+& \qquad \quad \text{and as many sort and grade variables as } \bar s',\ \bar p' \\
+& \qquad \Sigma' \text{ is the signature of the entries of } \Sigma \text{ before } \mathcal{D}' \\
+& \qquad E \text{ is a codata type of } \mathcal{D}' \\
+& \qquad \text{its destructors } e \text{ have the grades } p_e \text{ and the results } B_e \text{ at the instance} \\
+& {=} \text{ if} \\
+& \quad \mathsf{factor}_{\Sigma;\ \Lambda}(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\
+& \quad \textstyle\bigwedge_c \sum_b p_b \cdot \mathsf{factor}_{\Sigma';\ \Lambda_{\bar a}}(A_b) \\
+& \quad \text{and} \\
+& \qquad \mathsf{nest}_\Lambda(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) = (\bar\lambda) \\
+& \qquad \mathcal{D}' \text{ is the last entry of } \Sigma \text{ that declares a type } E \\
+& \qquad \quad \text{and as many sort and grade variables as } \bar s',\ \bar p' \\
+& \qquad \Sigma' \text{ is the signature of the entries of } \Sigma \text{ before } \mathcal{D}' \\
+& \qquad E \text{ is a data type of } \mathcal{D}' \\
+& \qquad \text{its constructors } c \text{ have fields } b \text{ of grades } p_b \text{ and types } A_b \text{ at the instance} \\
+& {=} \text{ if} \\
+& \quad \mathsf{factor}_{\Sigma;\ \Lambda}(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\
+& \quad {00}^{\mathsf{p}} \\
+& \quad \text{and} \\
+& \qquad \mathsf{nest}_\Lambda(E.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) = (\bar\lambda) \\
+& \qquad \Sigma \text{ has no such entry}
+\end{aligned}
+++++
+The bound latexmath:[\delta] lies in the image of the mode, latexmath:[{\delta \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \delta}], which latexmath:[(\mathsf{image}_{▶})] states of the vector of every term, so that the corecursor gives no variable a use that the xref:./05-modes.adoc#definitions[mode] does not count; the bounds by the uses of the branches do not give it on a block without destructor, whose corecursor has no branch, and in the mode latexmath:[{11}^{\mathsf{m}}], whose grade is latexmath:[{11}^{\mathsf{p}}], every vector lies in this image.
+Each branch uses the variables of the parameters that vary with the grade latexmath:[{00}^{\mathsf{p}}], as a branch of a recursor does, the variable of an entry of the state as latexmath:[{\ulcorner m_{ji} \urcorner \cdot r}] times the grade of the entry allows, and that of an argument as latexmath:[\ulcorner m_{ji} \urcorner] times the grade of its entry allows, as the result of a destructor uses its arguments; its states, which are types, use no variable, checked in the mode latexmath:[{00}^{\mathsf{m}}], and the instance it carries uses none:
+
+[latexmath]
+++++
+\frac{\begin{aligned}& \mathcal{D} \in \Sigma \\[0.6em] & {=} \\ & \quad \mathcal{D} \\ & \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\ & \qquad \mathsf{where} \\ & \qquad \quad D_1 \oplus \Pi_1 \mathrel{≔} \bar d_1; \\ & \qquad \quad \dots; \\ & \qquad \quad D_k \oplus \Pi_k \mathrel{≔} \bar d_k \\[0.6em] & \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p \\[0.6em] & \forall j.\ \Sigma;\ {00}^{\gamma} \vdash \Theta_j \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \forall j.\ \Theta_j \text{ has the grades } q_{j1}, \dots, q_{jn_j} \\[0.6em] & \Sigma;\ \gamma \vdash \bar t \mathrel{▶} q_{h1}, \dots, q_{hn_h};\ m \odot r \\[0.6em] & \forall j, i. \\ & \quad {=} \\ & \qquad \bar d_j[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad (\bar d_{ji,1} \mid d_{ji} : (\Theta_{ji} : \bar\kappa_{ji} \vdash B_{ji} : \kappa_{B_{ji}} \mathrel{◀} \psi_{ji}) \mathrel{▶} p_{ji};\ q' \mathrel{◀} \varsigma_{ji} \mid \bar d_{ji,2}) \\[0.6em] & \forall j, i. \\ & \quad \pi_{ji} \text{ is the element of } \mathsf{factors}_\Sigma(D_h.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\ & \quad \text{at the position of } d_{ji} \text{ in } \mathcal{D} \text{, or } {00}^{\mathsf{p}} \text{ when it has none} \\[0.6em] & \forall j, i.\ m_{ji} = m \odot p_{ji} \\[0.6em] & \forall j, i.\ \Theta_{ji} \text{ has the grades } p_{ji1}, \dots, p_{jia_{ji}} \\[0.6em] & \forall j, i. \\ & \quad \Sigma; \\ & \qquad {\bullet} \\ & \qquad \quad \delta_{ji} \\ & \qquad \quad {00}^{\mathsf{p}} \bullet \dots \bullet {00}^{\mathsf{p}} \\ & \qquad \quad (\ulcorner m_{ji} \urcorner \cdot r \cdot q_{j1}) \bullet \dots \bullet (\ulcorner m_{ji} \urcorner \cdot r \cdot q_{jn_j}) \\ & \qquad \quad (\ulcorner m_{ji} \urcorner \cdot p_{ji1}) \bullet \dots \bullet (\ulcorner m_{ji} \urcorner \cdot p_{jia_{ji}}) \\ & \quad {\vdash}\ g_{ji} \mathrel{▶} m_{ji} \\[0.6em] & \forall j, i.\ \delta \le^{\gamma} p_{ji} \cdot^{\gamma} \delta_{ji} \\[0.6em] & \forall j, i.\ \delta \le^{\gamma} (p_{ji} \cdot^{\gamma} \delta_{ji}) +^{\gamma} ((p_{ji} \cdot \pi_{ji}) \cdot^{\gamma} \delta) \\[0.6em] & \delta \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \delta\end{aligned}}{\begin{aligned}& \Sigma;\ (r \cdot^{\gamma} \gamma) +^{\gamma} \delta \\ & {\vdash}\ \mathsf{corec}_r\ (D_h.\{\bar s';\ \bar l';\ \bar p'\}\ \bar a) \\ & \qquad \mathsf{from}\ \bar t \\ & \qquad \mathsf{return}\ \bar\Theta \\ & \qquad \mathsf{with}\ \bar g \\ & \mathrel{▶} m\end{aligned}}\;(\mathsf{corec}_{▶})
+++++
+
+An equality and its proofs use no variable, in every mode: their parts are checked in the mode latexmath:[{00}^{\mathsf{m}}], the terms over new variables at the zero vector of their scope, as the motives of a recursor are, since an equality is a type and its proofs are absent at run time, so that every erasure removes them, and the total multiplicity of a grade counts no use in them.
+A transport uses the variables as its term latexmath:[u] does, in the mode of the transport: every erasure keeps only its term, so that the transport is transparent, while its type, its two terms and its motive, which are types or parts of a type, and its proof, absent at run time, use no variable, checked in the mode latexmath:[{00}^{\mathsf{m}}]:
+
+[latexmath]
+++++
+\begin{gathered}
+\frac{\begin{aligned}& \Sigma;\ {00}^{\gamma} \vdash A \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash t \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash u \mathrel{▶} {00}^{\mathsf{m}}\end{aligned}}{\Sigma;\ {00}^{\gamma} \vdash t \mathrel{{\sim}.\{s;\ l\}_A} u \mathrel{▶} m}\;(\sim_{▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ {00}^{\gamma} \vdash A \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash t \mathrel{▶} {00}^{\mathsf{m}}\end{aligned}}{\Sigma;\ {00}^{\gamma} \vdash \mathsf{refl}.\{s;\ l\}_A(t) \mathrel{▶} m}\;(\mathsf{refl}_{\sim▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ {00}^{\gamma} \vdash A \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash t_1 \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash t_2 \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash C \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash t \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ \gamma \vdash u \mathrel{▶} m\end{aligned}}{\Sigma;\ \gamma \vdash \mathsf{transp}(A,\ t_1,\ t_2,\ x.\, C : \kappa,\ t,\ u) \mathrel{▶} m}\;(\mathsf{transp}_{▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ {00}^{\gamma} \vdash A \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash B \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash t \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash u \mathrel{▶} {00}^{\mathsf{m}}\end{aligned}}{\Sigma;\ {00}^{\gamma} \vdash \mathsf{propext}.\{l\}(A,\ B,\ x.\, t,\ y.\, u) \mathrel{▶} m}\;(\mathsf{propext}_{▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ {00}^{\gamma} \vdash T_1 \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash T_2 \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash t \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \forall j.\ \Sigma;\ {00}^{\gamma} \vdash t_j \mathrel{▶} {00}^{\mathsf{m}}\end{aligned}}{\Sigma;\ {00}^{\gamma} \vdash \mathsf{proj}_\zeta(T_1,\ T_2,\ t,\ \bar t) \mathrel{▶} m}\;(\mathsf{proj}_{▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ {00}^{\gamma} \vdash \bar a \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash t_1 \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash t_2 \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \bar A = (A_1,\ \dots,\ A_k) \\[0.6em] & \forall j.\ \Sigma;\ {00}^{\gamma} \vdash A_j \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \Sigma;\ {00}^{\gamma} \vdash t \mathrel{▶} {00}^{\mathsf{m}} \\[0.6em] & \bar g = (D_1.d_{11}(\bar x;\ x_1,\ x_2,\ y;\ \bar z_{11}) \Rightarrow g_{11},\ \dots,\ D_k.d_{kn_k}(\bar x;\ x_1,\ x_2,\ y;\ \bar z_{kn_k}) \Rightarrow g_{kn_k}) \\[0.6em] & \forall j, i.\ \Sigma;\ {00}^{\gamma} \vdash g_{ji} \mathrel{▶} {00}^{\mathsf{m}}\end{aligned}}{\Sigma;\ {00}^{\gamma} \vdash \mathsf{coind}(D.\{\bar s;\ \bar l;\ \bar p\}\ \bar a,\ t_1,\ t_2,\ (\bar x;\ x_1,\ x_2).\, \bar A,\ t,\ \bar g) \mathrel{▶} m}\;(\mathsf{coind}_{▶})
+\end{gathered}
+++++
+
+A term may be given grades lower than its uses:
+
+[latexmath]
+++++
+\frac{\begin{aligned}& \Sigma;\ \gamma \vdash t \mathrel{▶} m \\[0.6em] & \delta \le^{\gamma} \gamma\end{aligned}}{\Sigma;\ \delta \vdash t \mathrel{▶} m}\;(\mathsf{sub}_{▶})
+++++
+
+The types of a telescope use the variables of its scope as the types of the functions and of the pairs of https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/Graded/Usage.agda#L363[Abel&#44; Danielsson and Eriksson] do, entry by entry: the type of an entry counts its uses as many times as the grade latexmath:[p] of the entry says, checked in the mode latexmath:[{m \odot p}], and the types after it use the variable of the entry as latexmath:[{\ulcorner m \urcorner \cdot q}] allows, latexmath:[q] being its grade in these types; a telescope may be given grades lower than its uses, without which latexmath:[q] would have to be exactly the uses of the variable:
+
+[latexmath]
+++++
+\begin{gathered}
+\frac{}{\Sigma;\ {00}^{\gamma} \vdash \varepsilon \mathrel{▶} m}\;(\Theta_{\varepsilon▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ \gamma \vdash A \mathrel{▶} m \odot p \\[0.6em] & \Sigma;\ \delta \bullet (\ulcorner m \urcorner \cdot q) \vdash \Theta \mathrel{▶} m\end{aligned}}{\Sigma;\ (p \cdot^{\gamma} \gamma) +^{\gamma} \delta \vdash (x : A \mathrel{▶} p;\ q \mathrel{◀} r,\ \Theta) \mathrel{▶} m}\;(\Theta_{,▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ \gamma \vdash \Theta \mathrel{▶} m \\[0.6em] & \delta \le^{\gamma} \gamma\end{aligned}}{\Sigma;\ \delta \vdash \Theta \mathrel{▶} m}\;(\mathsf{sub}_{\Theta▶})
+\end{gathered}
+++++
+
+The constructors latexmath:[\bar c] of a data type, latexmath:[c_1 : \Theta_1 : \bar\kappa_1 \mid \dots \mid c_n : \Theta_n : \bar\kappa_n], or latexmath:[\varepsilon] when there is none, use the variables as the telescopes of their fields do, the uses of all the constructors added, since the type mentions all of them:
+
+[latexmath]
+++++
+\begin{gathered}
+\frac{}{\Sigma;\ {00}^{\gamma} \vdash \varepsilon \mathrel{▶} m}\;(\bar c_{\varepsilon▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ \gamma \vdash \Theta \mathrel{▶} m \\[0.6em] & \Sigma;\ \delta \vdash \bar c \mathrel{▶} m\end{aligned}}{\Sigma;\ \gamma +^{\gamma} \delta \vdash (c : \Theta : \bar\kappa \mid \bar c) \mathrel{▶} m}\;(\bar c_{|▶})
+\end{gathered}
+++++
+
+The destructors latexmath:[\bar d] of a codata type, latexmath:[{d_1 : (\Theta_1 : \bar\kappa_1 \vdash B_1 : \kappa_{B_1} \mathrel{◀} \psi_1) \mathrel{▶} p_1;\ q_1 \mathrel{◀} \varsigma_1 \mid \dots \mid d_n : (\Theta_n : \bar\kappa_n \vdash B_n : \kappa_{B_n} \mathrel{◀} \psi_n) \mathrel{▶} p_n;\ q_n \mathrel{◀} \varsigma_n}], or latexmath:[\varepsilon] when there is none, use the variables as the entries of a telescope do, each destructor as one entry: its arguments and its result count their uses as many times as its grade latexmath:[p] says, checked in the mode latexmath:[{m' = m \odot p}], its result using each argument latexmath:[x_i] of latexmath:[\Theta] as latexmath:[{\ulcorner m' \urcorner \cdot q_i}] allows, as the types after the entry of latexmath:[x_i] do, and the destructors after it use latexmath:[d] as latexmath:[{\ulcorner m \urcorner \cdot q}] allows; destructors may be given grades lower than their uses, as a telescope may:
+
+[latexmath]
+++++
+\begin{gathered}
+\frac{}{\Sigma;\ {00}^{\gamma} \vdash \varepsilon \mathrel{▶} m}\;(\bar d_{\varepsilon▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ \gamma \vdash \Theta \mathrel{▶} m \odot p \\[0.6em] & \Theta = (x_1 : A_1 \mathrel{▶} p_1;\ q_1 \mathrel{◀} r_1,\ \dots,\ x_n : A_n \mathrel{▶} p_n;\ q_n \mathrel{◀} r_n) \\[0.6em] & \Sigma;\ \delta_1 \bullet (\ulcorner m \odot p \urcorner \cdot q_1) \bullet \dots \bullet (\ulcorner m \odot p \urcorner \cdot q_n) \vdash B \mathrel{▶} m \odot p \\[0.6em] & \Sigma;\ \delta_2 \bullet (\ulcorner m \urcorner \cdot q) \vdash \bar d \mathrel{▶} m\end{aligned}}{\Sigma;\ (p \cdot^{\gamma} (\gamma +^{\gamma} \delta_1)) +^{\gamma} \delta_2 \vdash (d : (\Theta : \bar\kappa \vdash B : \kappa_B \mathrel{◀} \psi) \mathrel{▶} p;\ q \mathrel{◀} \varsigma \mid \bar d) \mathrel{▶} m}\;(\bar d_{|▶}) \\[2em]
+\frac{\begin{aligned}& \Sigma;\ \gamma \vdash \bar d \mathrel{▶} m \\[0.6em] & \delta \le^{\gamma} \gamma\end{aligned}}{\Sigma;\ \delta \vdash \bar d \mathrel{▶} m}\;(\mathsf{sub}_{\bar d▶})
+\end{gathered}
+++++
+
+The entries of a signature use the variables as their grades allow when, at each instance of its sort and grade variables, the body of each constant definition uses no variable, in the mode of the definition, and, at each instance that the constraint latexmath:[\Phi] of a type declaration admits, the constructors latexmath:[\bar c_j] or the destructors latexmath:[\bar d_j] of each of its types latexmath:[D_j] use the variables of their telescopes as their grades allow, whatever their uses of the parameters.
+Each entry is checked in the signature before it, as its formation is, and the constructors or the destructors of a type declaration in the signature latexmath:[{\Sigma,\ \mathcal{D}}], which declares the types of the block that they name.
+The xref:./13-liftings.adoc#declaration[lifting] of a type of a block of the signature, with xref:./13-liftings.adoc#signatures[its destructors], is an entry of its own, whose destructors the usage does not check, since the lifting replaces each destructor on which a later one depends by an observation of its term, which latexmath:[(d_{▶})] checks against the grade latexmath:[p] of the destructor, while the usage of the type lifted checks the variable that the observation replaces against the grade latexmath:[q] of the destructor in those after it:
+
+[latexmath]
+++++
+\begin{gathered}
+\frac{}{\vdash \varnothing \mathrel{▶}}\;(\mathsf{sig}_{\varnothing▶}) \\[2em]
+\frac{\begin{aligned}& \vdash \Sigma \mathrel{▶} \\[0.6em] & \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \Sigma;\ {00}^{\gamma} \vdash t[\bar s' / \bar s,\ \bar p' / \bar p] \mathrel{▶} m\end{aligned}}{\vdash (\Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p \mathrel{≔} t) \mathrel{▶}}\;(\mathsf{sig}_{\mathsf{def}▶}) \\[2em]
+\frac{\vdash \Sigma \mathrel{▶}}{\vdash (\Sigma,\ f.\{\bar s;\ \bar l;\ \bar p\} : A : \kappa \mathrel{▶} m \mathrel{◀} p) \mathrel{▶}}\;(\mathsf{sig}_{\mathsf{decl}▶}) \\[2em]
+\frac{\begin{aligned}& {=} \\ & \quad \mathcal{D} \\ & \quad \mathsf{data}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\ & \qquad \mathsf{where} \\ & \qquad \quad D_1 \oplus \Pi_1 \mathrel{≔} \bar c_1; \\ & \qquad \quad \dots; \\ & \qquad \quad D_k \oplus \Pi_k \mathrel{≔} \bar c_k \\[0.6em] & \vdash \Sigma \mathrel{▶} \\[0.6em] & \begin{aligned}& \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall j. \\ & \quad \text{⟹} \\ & \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \exists \gamma.\ \Sigma,\ \mathcal{D};\ \gamma \vdash \bar c_j[\bar s' / \bar s,\ \bar p' / \bar p] \mathrel{▶} {11}^{\mathsf{m}}\end{aligned}\end{aligned}}{\vdash (\Sigma,\ \mathcal{D}) \mathrel{▶}}\;(\mathsf{sig}_{\mathsf{data}▶}) \\[2em]
+\frac{\begin{aligned}& {=} \\ & \quad \mathcal{D} \\ & \quad \mathsf{codata}.\{\bar s;\ \bar l;\ \bar p \mid \Phi\}\ \Delta : \kappa \\ & \qquad \mathsf{where} \\ & \qquad \quad D_1 \oplus \Pi_1 \mathrel{≔} \bar d_1; \\ & \qquad \quad \dots; \\ & \qquad \quad D_k \oplus \Pi_k \mathrel{≔} \bar d_k \\[0.6em] & \vdash \Sigma \mathrel{▶} \\[0.6em] & \begin{aligned}& \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p.\ \forall j. \\ & \quad \text{⟹} \\ & \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\ & \qquad \exists \gamma.\ \Sigma,\ \mathcal{D};\ \gamma \vdash \bar d_j[\bar s' / \bar s,\ \bar p' / \bar p] \mathrel{▶} {11}^{\mathsf{m}}\end{aligned}\end{aligned}}{\vdash (\Sigma,\ \mathcal{D}) \mathrel{▶}}\;(\mathsf{sig}_{\mathsf{codata}▶}) \\[2em]
+\frac{\begin{aligned}& \vdash \Sigma \mathrel{▶} \\[0.6em] & \mathcal{D} \in \Sigma \\[0.6em] & \Sigma;\ \mathcal{D} \vdash D \uparrow_\Pi \bar d'\end{aligned}}{\vdash (\Sigma,\ \mathsf{lifting}_\Pi(\mathcal{D},\ D,\ \bar d')) \mathrel{▶}}\;(\mathsf{sig}_{\mathsf{lift}▶})
+\end{gathered}
+++++
+
+== Properties
+
+Usage is stable under the xref:./09-substitution.adoc#renamings[renamings]: renamed, a term uses the variables as the xref:./10-grade-vectors.adoc[vector renamed] allows:
+
+[latexmath]
+++++
+\begin{aligned}
+& \Sigma;\ \gamma \vdash t \mathrel{▶} m \implies \Sigma;\ \gamma[\alpha] \vdash t[\alpha] \mathrel{▶} m &&(\mathsf{ren}_{▶}.t) \\[1em]
+& \Sigma;\ \gamma \vdash \bar t \mathrel{▶} \bar p;\ m \implies \Sigma;\ \gamma[\alpha] \vdash \bar t[\alpha] \mathrel{▶} \bar p;\ m &&(\mathsf{ren}_{▶}.\bar t) \\[1em]
+& \Sigma;\ \gamma \vdash \bar a \mathrel{▶} m \implies \Sigma;\ \gamma[\alpha] \vdash \bar a[\alpha] \mathrel{▶} m &&(\mathsf{ren}_{▶}.\bar a) \\[1em]
+& \Sigma;\ \gamma \vdash \Theta \mathrel{▶} m \implies \Sigma;\ \gamma[\alpha] \vdash \Theta[\alpha] \mathrel{▶} m &&(\mathsf{ren}_{▶}.\Theta)
+\end{aligned}
+++++
+
+The vector of a term checked in a mode lies in the image of the mode, so that the term gives no variable a use that the xref:./05-modes.adoc#definitions[mode] does not count, as the usage of https://github.com/graded-type-theory/graded-type-theory/blob/1f720ee636cb16aec130cc1ddc1c32acea8809d0/Graded/Usage/Properties.agda#L536[Abel&#44; Danielsson and Eriksson] keeps its vectors; the same holds of the arguments of a telescope, of the arguments of an instance and of the types of a telescope:
+
+[latexmath]
+++++
+\begin{aligned}
+& \Sigma;\ \gamma \vdash t \mathrel{▶} m \implies \gamma \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \gamma &&(\mathsf{image}_{▶}.t) \\[1em]
+& \Sigma;\ \gamma \vdash \bar t \mathrel{▶} \bar p;\ m \implies \gamma \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \gamma &&(\mathsf{image}_{▶}.\bar t) \\[1em]
+& \Sigma;\ \gamma \vdash \bar a \mathrel{▶} m \implies \gamma \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \gamma &&(\mathsf{image}_{▶}.\bar a) \\[1em]
+& \Sigma;\ \gamma \vdash \Theta \mathrel{▶} m \implies \gamma \le^{\gamma} \ulcorner m \urcorner \cdot^{\gamma} \gamma &&(\mathsf{image}_{▶}.\Theta)
+\end{aligned}
+++++
+
+Usage is stable under the xref:./09-substitution.adoc#substitutions-of-the-second-order[substitution] of an abstraction latexmath:[{\bar x.\, u}] for the variable latexmath:[x] that extends the scope, which gives each other variable itself: substituted, a term uses the other variables as it did, plus the uses of latexmath:[u] counted as many times as the grade latexmath:[p] of latexmath:[x] says, latexmath:[u] being checked as latexmath:[(\mathsf{arg}_{X▶})] checks the abstraction in the mode latexmath:[{m \odot p}]:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{subst}_{▶}.t) \\
+& \quad \text{and} \\
+& \qquad x \text{ extends the scope of } \gamma \text{ and has the grades } p_1, \dots, p_n \\
+& \qquad \Sigma;\ \delta \bullet (\ulcorner m \odot p \urcorner \cdot p_1) \bullet \dots \bullet (\ulcorner m \odot p \urcorner \cdot p_n) \vdash u \mathrel{▶} m \odot p \\
+& \qquad \theta(x) = \bar x.\, u \\
+& \qquad \theta(y) = \mathsf{id}(y) \text{ if } y \ne x \\
+& \qquad \Sigma;\ \gamma \bullet p \vdash t \mathrel{▶} m \\
+& \quad \Sigma;\ \gamma +^{\gamma} (p \cdot^{\gamma} \delta) \vdash t[\theta] \mathrel{▶} m \\[1em]
+& \text{⟹} &&(\mathsf{subst}_{▶}.\bar t) \\
+& \quad \text{and} \\
+& \qquad x \text{ extends the scope of } \gamma \text{ and has the grades } p_1, \dots, p_n \\
+& \qquad \Sigma;\ \delta \bullet (\ulcorner m \odot p \urcorner \cdot p_1) \bullet \dots \bullet (\ulcorner m \odot p \urcorner \cdot p_n) \vdash u \mathrel{▶} m \odot p \\
+& \qquad \theta(x) = \bar x.\, u \\
+& \qquad \theta(y) = \mathsf{id}(y) \text{ if } y \ne x \\
+& \qquad \Sigma;\ \gamma \bullet p \vdash \bar t \mathrel{▶} \bar q;\ m \\
+& \quad \Sigma;\ \gamma +^{\gamma} (p \cdot^{\gamma} \delta) \vdash \bar t[\theta] \mathrel{▶} \bar q;\ m \\[1em]
+& \text{⟹} &&(\mathsf{subst}_{▶}.\bar a) \\
+& \quad \text{and} \\
+& \qquad x \text{ extends the scope of } \gamma \text{ and has the grades } p_1, \dots, p_n \\
+& \qquad \Sigma;\ \delta \bullet (\ulcorner m \odot p \urcorner \cdot p_1) \bullet \dots \bullet (\ulcorner m \odot p \urcorner \cdot p_n) \vdash u \mathrel{▶} m \odot p \\
+& \qquad \theta(x) = \bar x.\, u \\
+& \qquad \theta(y) = \mathsf{id}(y) \text{ if } y \ne x \\
+& \qquad \Sigma;\ \gamma \bullet p \vdash \bar a \mathrel{▶} m \\
+& \quad \Sigma;\ \gamma +^{\gamma} (p \cdot^{\gamma} \delta) \vdash \bar a[\theta] \mathrel{▶} m \\[1em]
+& \text{⟹} &&(\mathsf{subst}_{▶}.\Theta) \\
+& \quad \text{and} \\
+& \qquad x \text{ extends the scope of } \gamma \text{ and has the grades } p_1, \dots, p_n \\
+& \qquad \Sigma;\ \delta \bullet (\ulcorner m \odot p \urcorner \cdot p_1) \bullet \dots \bullet (\ulcorner m \odot p \urcorner \cdot p_n) \vdash u \mathrel{▶} m \odot p \\
+& \qquad \theta(x) = \bar x.\, u \\
+& \qquad \theta(y) = \mathsf{id}(y) \text{ if } y \ne x \\
+& \qquad \Sigma;\ \gamma \bullet p \vdash \Theta \mathrel{▶} m \\
+& \quad \Sigma;\ \gamma +^{\gamma} (p \cdot^{\gamma} \delta) \vdash \Theta[\theta] \mathrel{▶} m
+\end{aligned}
+++++
+
+Usage holds in every signature that has more entries after its own, all of xref:./08-syntax.adoc#entries-and-signatures[distinct names], since it reads its signature only by the entries that it has, its constants and its declared types, and by the factor of the result of each destructor of a block, which the usage of a corecursor reads in the last entry that declares the block and in the entries before it: an entry after them, of another name, changes no factor, while an entry of the same name could give another one.
+The judgment latexmath:[{\vdash \Sigma \mathrel{▶}}] checks the body of a constant definition in the signature before it, which every later signature extends by entries after it:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{ext}_{▶}.t) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma,\ \mathcal{E}_1, \dots, \mathcal{E}_n \text{ are distinct} \\
+& \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \\
+& \quad \Sigma,\ \mathcal{E}_1, \dots, \mathcal{E}_n;\ \gamma \vdash t \mathrel{▶} m \\[1em]
+& \text{⟹} &&(\mathsf{ext}_{▶}.\bar t) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma,\ \mathcal{E}_1, \dots, \mathcal{E}_n \text{ are distinct} \\
+& \qquad \Sigma;\ \gamma \vdash \bar t \mathrel{▶} \bar p;\ m \\
+& \quad \Sigma,\ \mathcal{E}_1, \dots, \mathcal{E}_n;\ \gamma \vdash \bar t \mathrel{▶} \bar p;\ m \\[1em]
+& \text{⟹} &&(\mathsf{ext}_{▶}.\bar a) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma,\ \mathcal{E}_1, \dots, \mathcal{E}_n \text{ are distinct} \\
+& \qquad \Sigma;\ \gamma \vdash \bar a \mathrel{▶} m \\
+& \quad \Sigma,\ \mathcal{E}_1, \dots, \mathcal{E}_n;\ \gamma \vdash \bar a \mathrel{▶} m \\[1em]
+& \text{⟹} &&(\mathsf{ext}_{▶}.\Theta) \\
+& \quad \text{and} \\
+& \qquad \text{the names of } \Sigma,\ \mathcal{E}_1, \dots, \mathcal{E}_n \text{ are distinct} \\
+& \qquad \Sigma;\ \gamma \vdash \Theta \mathrel{▶} m \\
+& \quad \Sigma,\ \mathcal{E}_1, \dots, \mathcal{E}_n;\ \gamma \vdash \Theta \mathrel{▶} m
+\end{aligned}
+++++
+
+The constructors of each type of the xref:./12-prelude.adoc#declarations[prelude] use the variables of their telescopes as their grades allow:
+
+[latexmath]
+++++
+\begin{aligned}
+& \vdash \mathsf{prelude} \mathrel{▶} &&(\mathsf{prelude}_{▶})
+\end{aligned}
+++++
+
+In a signature that holds the prelude, the xref:./12-prelude.adoc#packing[packing] of arguments uses the variables as the arguments do, each pair using its first term with the grade of its entry and the rest once:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{pack}_{\bar t▶}) \\
+& \quad \text{and} \\
+& \qquad \Sigma \ni \mathsf{prelude} \\
+& \qquad \Sigma;\ \gamma \vdash \bar t \mathrel{▶} \bar p;\ m \text{ for the grades } \bar p \text{ of } \Theta \\
+& \quad \Sigma;\ \gamma \vdash \langle \bar t \rangle_{\Theta;\ \bar\kappa;\ l} \mathrel{▶} m
+\end{aligned}
+++++
+
+In a signature that holds the prelude, the xref:./12-prelude.adoc#unpacking[unpacking] uses the variables of its term latexmath:[r] times and those of its term latexmath:[u], which uses the variable of each entry of the telescope latexmath:[{\ulcorner m \urcorner \cdot r}] times its grade, its motive using no variable, as a xref:#definitions[recursor] does:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{unpack}_{▶}) \\
+& \quad \text{and} \\
+& \qquad \Sigma \ni \mathsf{prelude} \\
+& \qquad \Sigma;\ {00}^{\gamma} \vdash C \mathrel{▶} {00}^{\mathsf{m}} \\
+& \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \odot r \\
+& \qquad \Theta \text{ has the grades } p_1, \dots, p_n \\
+& \qquad \Sigma;\ \delta \bullet (\ulcorner m \urcorner \cdot r \cdot p_1) \bullet \dots \bullet (\ulcorner m \urcorner \cdot r \cdot p_n) \vdash u \mathrel{▶} m \\
+& \quad \Sigma;\ (r \cdot^{\gamma} \gamma) +^{\gamma} \delta \vdash \mathsf{unpack}_r\ t : \langle \Theta \rangle_{\bar\kappa;\ l}\ \mathsf{return}\ C : \kappa\ \mathsf{with}\ u \mathrel{▶} m
+\end{aligned}
+++++
+
+In a signature that holds the prelude, the xref:./12-prelude.adoc#positions[resumption] of a position latexmath:[t] by a corecursor of the grade latexmath:[r] of the instance latexmath:[{T = D_j.\{\bar s;\ \bar l;\ \bar p\}\ \bar a}], of the sort latexmath:[\kappa] of the quality latexmath:[s], uses the variables of latexmath:[t] and those of the corecursor from the variables latexmath:[\bar y_j] of the state latexmath:[\Theta_j] at the arguments that vary of latexmath:[T], which it uses latexmath:[{\ulcorner m \urcorner \cdot r}] times their grades, as a lower bound latexmath:[\delta'] of the uses latexmath:[\delta] of the corecursor and of no use allows, in a mode that allows the grade latexmath:[q_s] of a term already built, since a position resumes the corecursor or gives a term already built, as a xref:#definitions[recursor] shares the uses of its branches:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{resume}_{▶}) \\
+& \quad \text{and} \\
+& \qquad \Sigma \ni \mathsf{prelude} \\
+& \qquad \Sigma;\ {00}^{\gamma} \vdash T \mathrel{▶} {00}^{\mathsf{m}} \\
+& \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \\
+& \qquad \Theta_j \text{ has the grades } q_1, \dots, q_n \\
+& \qquad \Sigma;\ \delta \bullet (\ulcorner m \urcorner \cdot r \cdot q_1) \bullet \dots \bullet (\ulcorner m \urcorner \cdot r \cdot q_n) \vdash \mathsf{corec}_r\ T\ \mathsf{from}\ \bar y_j\ \mathsf{return}\ \bar\Theta\ \mathsf{with}\ \bar g \mathrel{▶} m \\
+& \qquad m \cdot^{\mathsf{m}} \llcorner q_s \lrcorner = m \\
+& \qquad \delta' \le^{\gamma} \delta \\
+& \qquad \delta' \le^{\gamma} {00}^{\gamma} \\
+& \quad \Sigma;\ \gamma +^{\gamma} \delta' \vdash \mathsf{resume}_{r;\ \chi}(t,\ T : \kappa,\ \bar\Theta,\ \bar g) \mathrel{▶} m
+\end{aligned}
+++++
+
+This property shows what the rule of a corecursor requires of the branch of a recursive destructor, whose observation resumes its position: the usage of the corecursor bounds its uses by those of the branch plus its own, as the uses of the corecursor resumed.
+
+In a signature whose entries use the variables as their grades allow, a step of a transport at its head keeps the usage of the transport, provided, for a step that reads a constructor or an observation, that this term carries the qualities and the grades of the instances of its cast, that the constraint of the block of these instances admits them and that the xref:./08-syntax.adoc#entries-and-signatures[names of the signature are distinct]: the reduct uses the variables as the term of the transport does, since the types and the proofs that the step adds use none, checked in the mode latexmath:[{00}^{\mathsf{m}}], the transports that it adds use the variables of their terms only, and the fields, the arguments and the term that it casts keep the grades that the declaration gives them at these qualities and grades, which two instances with the same head share, as two equal instances do by latexmath:[(D_\equiv)] of the xref:./15-typing.adoc#equal-terms[typing].
+The constraint latexmath:[\Phi] of the block admits these qualities and grades so that the types that the step adds, those of the fields, or of the arguments and of the result, use no variable: the judgment latexmath:[{\vdash \Sigma \mathrel{▶}}] checks them, or those that they lift in a lifting, only at the instances that latexmath:[\Phi] admits, and neither the step nor the usage of an instance asks it, while the typing asks it of every instance, by latexmath:[(D)] of the xref:./15-typing.adoc#terms[typing].
+The names are distinct so that the usage reads the constructor or the observation in the declaration that the step reads, and so that these types, checked in the signature up to their block, keep their usage in the whole signature, by latexmath:[(\mathsf{ext}_{▶})].
+A step below a cast keeps the usage of the cast when the step of its part keeps the usage of the part:
+
+[latexmath]
+++++
+\begin{aligned}
+& \text{⟹} &&(\mathsf{transp}_{\longrightarrow▶}.\mathsf{head}) \\
+& \quad \text{and} \\
+& \qquad \vdash \Sigma \mathrel{▶} \\
+& \qquad \text{or} \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{U\longrightarrow}) \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{\kappa\longrightarrow}) \\
+& \qquad \quad \text{and} \\
+& \qquad \qquad \text{the names of } \Sigma \text{ are distinct} \\
+& \qquad \qquad \text{or} \\
+& \qquad \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{c\longrightarrow}) \text{ with } \bar s'' = \bar s',\ \bar p'' = \bar p' \text{ and } \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{d\longrightarrow}) \text{ with } \bar s'' = \bar s',\ \bar p'' = \bar p' \text{ and } \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \\
+& \quad \Sigma;\ \gamma \vdash u \mathrel{▶} m \\[1em]
+& \text{⟹} &&(\mathsf{transp}_{\longrightarrow▶}.\mathsf{below}) \\
+& \quad \text{and} \\
+& \qquad \text{or} \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{T_1\longrightarrow}) \text{ from } \Sigma \vdash t' \longrightarrow u' \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{T_2\longrightarrow}) \text{ from } \Sigma \vdash t' \longrightarrow u' \\
+& \qquad \quad \Sigma \vdash t \longrightarrow u \text{ by } (\mathsf{transp}_{u\longrightarrow}) \text{ from } \Sigma \vdash t' \longrightarrow u' \\
+& \qquad \forall \gamma',\ m'.\ \Sigma;\ \gamma' \vdash t' \mathrel{▶} m' \implies \Sigma;\ \gamma' \vdash u' \mathrel{▶} m' \\
+& \qquad \Sigma;\ \gamma \vdash t \mathrel{▶} m \\
+& \quad \Sigma;\ \gamma \vdash u \mathrel{▶} m
+\end{aligned}
+++++
