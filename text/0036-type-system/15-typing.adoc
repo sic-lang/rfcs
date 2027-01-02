@@ -390,8 +390,12 @@ Two telescopes are equal in a sort latexmath:[\kappa] when their entries have th
 
 A type is strictly positive in a variable when the variable occurs in it only as the type itself or below instances of declared types, at the parameters in which these types are strictly positive, and never in a term: the judgment latexmath:[{\Sigma;\ \mathcal{D};\ \mathcal{K} \vdash A \oplus X}] reads the type latexmath:[A] is strictly positive in the variable latexmath:[X], in the signature latexmath:[\Sigma] and the block latexmath:[\mathcal{D}] whose formation checks it, through the declared types of the signature that latexmath:[\mathcal{K}] marks.
 The judgment reads that a declared type latexmath:[D] is strictly positive in its parameter latexmath:[X], written latexmath:[{D \oplus X \in \Sigma;\ \mathcal{D};\ \mathcal{K}}], when latexmath:[D] is a type of the block that declares latexmath:[X] among the parameters latexmath:[\Pi] in which it is strictly positive, as the type of a recursive field or the result of a recursive destructor is, or when latexmath:[\mathcal{K}] marks latexmath:[D] at latexmath:[X].
-The marks latexmath:[\mathsf{flat}_\Sigma] are the flat codata types of the signature, none of whose destructors is xref:./08-syntax.adoc#destructors-of-a-block[recursive or nested] at any instance of their sort and grade variables, that declare latexmath:[X] so and whose destructors hold it, at each instance that the constraint of their block admits, below flat codata types only, at every depth: the types of a block are nested in a field through such types only, below the head of its type, since the recursor of a nested field observes it through the xref:./13-liftings.adoc[lifting] of each of these types, down to the types of the block; latexmath:[\mathsf{flat}_\Sigma] is the least set with this clause.
+The marks latexmath:[\mathsf{flat}_\Sigma] are the flat codata types of the signature, none of whose destructors is xref:./08-syntax.adoc#destructors-of-a-block[recursive or nested] at any instance of their sort and grade variables, that declare latexmath:[X] so and whose destructors hold it, at each instance that the constraint of their block admits, below flat codata types only, at every depth: the types of a block are nested in a field through such types only, below the head of its type, since the recursor of a nested field observes it through the xref:./13-liftings.adoc[lifting] of each of these types, down to the types of the block.
+At each instance that the constraint admits, the type of latexmath:[X] is also written as a sort, over its telescope for a second-order variable: the lifting of latexmath:[D] gives latexmath:[X] a motive over a term of it, which asks that latexmath:[X] be a type at the variables of this telescope.
+The strict positivity does not give it, since a parameter that occurs in no destructor is strictly positive whatever its type is, and since a parameter may be a type at the arguments that a destructor gives it and not at the variables of its telescope.
+The set latexmath:[\mathsf{flat}_\Sigma] is the least one with this clause.
 The marks latexmath:[\mathsf{maps}_\Sigma] are the types of the signature that have a xref:./14-recursive-results.adoc#maps[map] at latexmath:[X], derived from their declaration, through which the strict positivity of a declaration and the nesting of the results of the destructors read, since a corecursor resumes the positions of a nested result through the maps of the types above them: the types such that every type of their block declares latexmath:[X] so, since a map resumes the block as a whole, and, for a block of data types, no field of a constructor of the block is nested at any instance of its sort and grade variables.
+These marks ask nothing of the type of latexmath:[X], since a map resumes the positions of the parameter and needs no lifting.
 A data type of a block with a nested field thus has no map, so that no other declaration is strictly positive through it and no destructor nests a type of its block below it; https://github.com/sic-lang/rfcs/issues/179[#179] tracks the map of these types:
 
 [latexmath]
@@ -404,6 +408,11 @@ A data type of a block with a nested field thus has no map, so that no other dec
 & \qquad \quad \mathcal{D} \text{ declares } D \oplus \Pi \mathrel{≔} \dots \\
 & \qquad \quad X \in \Pi \\
 & \qquad (D,\ X) \in \mathcal{K}_\Sigma \\[1em]
+& \text{⟺} &&(\mathsf{sort}_X) \\
+& \quad \text{the type of } X \text{ in } \Delta \text{ is written as a sort} \\
+& \quad \text{or} \\
+& \qquad \exists \kappa.\ X : \kappa \in \Delta \\
+& \qquad \exists \Theta,\ \kappa,\ \psi.\ X : (\Theta \vdash \kappa \mathrel{◀} \psi) \in \Delta \\[1em]
 & (D,\ X) \in \mathsf{flat}_\Sigma \text{ if} &&(\mathsf{flat}_D) \\
 & \quad \text{and} \\
 & \qquad {\in} \\
@@ -413,7 +422,11 @@ A data type of a block with a nested field thus has no map, so that no other dec
 & \qquad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\
 & \qquad \quad \text{and} \\
 & \qquad \qquad \mathsf{nest}_{\mathcal{D}'}(\bar d[\bar s' / \bar s,\ \bar p' / \bar p]) = (\bot,\ \dots,\ \bot) \\
-& \qquad \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \implies \Sigma;\ \mathcal{D}';\ \mathsf{flat} \vdash \bar d[\bar s' / \bar s,\ \bar p' / \bar p] \oplus X \\[1em]
+& \qquad \qquad \text{⟹} \\
+& \qquad \qquad \quad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad \qquad \quad \text{and} \\
+& \qquad \qquad \qquad \Sigma;\ \mathcal{D}';\ \mathsf{flat} \vdash \bar d[\bar s' / \bar s,\ \bar p' / \bar p] \oplus X \\
+& \qquad \qquad \qquad \text{the type of } X \text{ in } \Delta[\bar s' / \bar s,\ \bar p' / \bar p] \text{ is written as a sort} \\[1em]
 & \text{⟺} &&(\mathsf{maps}_D) \\
 & \quad (D,\ X) \in \mathsf{maps}_\Sigma \\
 & \quad \text{or} \\
@@ -492,7 +505,7 @@ The second one is that of the evaluation of the recursor of a nested field, whos
 \end{aligned}
 ++++
 
-The marks latexmath:[\mathsf{heads}_\Sigma] are the codata types below whose instance a field may nest a type of its block at the parameter latexmath:[X], as the head of its type: those that declare latexmath:[X] so, that are liftable, and whose destructors hold latexmath:[X], at each instance that the constraint of their block admits, below themselves and flat codata types only, so that each flat type is such a head at latexmath:[X].
+The marks latexmath:[\mathsf{heads}_\Sigma] are the codata types below whose instance a field may nest a type of its block at the parameter latexmath:[X], as the head of its type: those that declare latexmath:[X] so, that are liftable, and, at each instance that the constraint of their block admits, whose destructors hold latexmath:[X] below themselves and flat codata types only and in which the type of latexmath:[X] is written as a sort, as for a flat type, so that each flat type is such a head at latexmath:[X].
 The type latexmath:[A] of a nested field is strictly positive in the variable latexmath:[X], written latexmath:[{\Sigma;\ \mathcal{D} \vdash_\lambda A \oplus X}], when it is so through the flat codata types, or when it is an instance of a codata type whose argument of each parameter latexmath:[Y], written latexmath:[{\bar x.\, B_Y}], does not mention latexmath:[X] or is so through the flat codata types, latexmath:[Y] being a parameter at which this type is such a head:
 
 [latexmath]
@@ -507,7 +520,11 @@ The type latexmath:[A] of a nested field is strictly positive in the variable la
 & \qquad X \in \Pi \\
 & \qquad \Sigma;\ \mathcal{D}' \vdash \mathsf{liftable}(D) \\
 & \qquad \forall \bar s',\ \bar p' \text{ as many as } \bar s,\ \bar p. \\
-& \qquad \quad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \implies \Sigma;\ \mathcal{D}';\ \mathsf{flat} \vdash \bar d[\bar s' / \bar s,\ \bar p' / \bar p] \oplus X
+& \qquad \quad \text{⟹} \\
+& \qquad \qquad \Phi[\bar s' / \bar s,\ \bar p' / \bar p] \\
+& \qquad \qquad \text{and} \\
+& \qquad \qquad \quad \Sigma;\ \mathcal{D}';\ \mathsf{flat} \vdash \bar d[\bar s' / \bar s,\ \bar p' / \bar p] \oplus X \\
+& \qquad \qquad \quad \text{the type of } X \text{ in } \Delta[\bar s' / \bar s,\ \bar p' / \bar p] \text{ is written as a sort}
 \end{aligned}
 ++++
 
