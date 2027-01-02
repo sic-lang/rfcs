@@ -455,7 +455,7 @@ The arguments latexmath:[\bar a] of an instance of the declared type latexmath:[
 \end{gathered}
 ++++
 
-The fields of a constructor are strictly positive in a variable when the type of each of them is, and the destructors of a codata type when the variable does not occur in the arguments of any of them and the result of each of them is strictly positive in it; the rule latexmath:[(\bar d_{\kappa\lambda})] of the xref:#formation-of-the-destructors-of-a-block[destructors of a block] checks that no destructor depends on a destructor in whose result such a variable occurs:
+The fields of a constructor are strictly positive in a variable when the type of each of them is, and the destructors of a codata type when the variable does not occur in the arguments of any of them and the result of each of them is strictly positive in it; the rule latexmath:[(\bar d_{\kappa\lambda})] of the xref:#formation-of-the-destructors-of-a-block[destructors of a block] checks that no destructor depends on a destructor in whose result a parameter in which its type declares that it is strictly positive has a xref:./08-syntax.adoc#destructors-of-a-block[position]:
 
 [latexmath]
 ++++
